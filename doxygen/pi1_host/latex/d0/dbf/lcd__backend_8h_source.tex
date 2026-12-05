@@ -1,0 +1,44 @@
+\doxysection{lcd\+\_\+backend.\+h}
+\hypertarget{lcd__backend_8h_source}{}\label{lcd__backend_8h_source}\index{src/pi1\_host/lcd\_backend.h@{src/pi1\_host/lcd\_backend.h}}
+\doxymbox{\hyperlink{lcd__backend_8h}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ lcd\_backend.h\ -\/\ Ausgabe\ der\ vier\ Anzeigezeilen:\ Konsole\ (lcd\_console.c)}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ oder\ LCD\ 20x4\ HD44780\ ueber\ I2C-\/Backpack\ PCF8574\ (lcd\_i2c.c,\ Festlegung\ 9).}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ PI1\_LCD\_BACKEND\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ PI1\_LCD\_BACKEND\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{/*\ -\/-\/-\/\ Konsole\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{comment}{/*\ Merkt\ sich,\ ob\ stdout\ ein\ Terminal\ ist.\ Immer\ erfolgreich.\ */}}
+\DoxyCodeLine{00018\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{lcd__backend_8h_a4bca0196caf59c7750d4a4ba50a14739}{lcd\_console\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{/*\ Gibt\ die\ Zeile\ row\ (0-\/3)\ aus;\ text\ hat\ 20\ Zeichen.\ 0\ =\ OK.\ */}}
+\DoxyCodeLine{00021\ int32\_t\ \doxymbox{\hyperlink{lcd__backend_8h_a33f65ecbc7eb7ea3fb1e379aa88aa7c4}{lcd\_console\_write\_line}}(uint8\_t\ row,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{/*\ Am\ Ende\ jedes\ Anzeigezyklus:\ Ausgabe\ abschliessen.\ */}}
+\DoxyCodeLine{00024\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{lcd__backend_8h_a85b2a7ce5def4dfd7d74e9ca478c84c8}{lcd\_console\_refresh}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{lcd__backend_8h_a63eb8fdff69c0d7d97cb85da7f9ee926}{lcd\_console\_close}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{/*\ -\/-\/-\/\ I2C-\/LCD\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{/*\ Oeffnet\ den\ I2C-\/Bus\ und\ initialisiert\ das\ LCD.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
+\DoxyCodeLine{00031\ int32\_t\ \doxymbox{\hyperlink{lcd__backend_8h_ab79c8125c69e95596b6bbbb928d3630e}{lcd\_i2c\_init}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *bus,\ uint8\_t\ addr);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ Schreibt\ Zeile\ row\ (0-\/3),\ 20\ Zeichen.\ 0\ =\ OK,\ -\/1\ =\ Fehler\ (LCD\ ausgefallen).\ */}}
+\DoxyCodeLine{00034\ int32\_t\ \doxymbox{\hyperlink{lcd__backend_8h_ac06f993dcb949aa7b77564c904cc11a5}{lcd\_i2c\_write\_line}}(uint8\_t\ row,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{lcd__backend_8h_ac193b2b799424913da8e0e3663e661be}{lcd\_i2c\_close}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_LCD\_BACKEND\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

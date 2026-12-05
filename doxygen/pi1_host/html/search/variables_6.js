@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['g_5fchanged_0',['g_changed',['../d4/d6b/lcd__console_8c.html#a63f4d49ca2cf592e0a5de447ee5e9e43',1,'lcd_console.c']]],
+  ['g_5fctrl_1',['g_ctrl',['../d1/d8c/shared_8c.html#a9b472d73ae8ff9e09f7ff5b4d3d65aa6',1,'shared.c']]],
+  ['g_5fctrl_5fmutex_2',['g_ctrl_mutex',['../d1/d8c/shared_8c.html#aaa559c9aa0e0e169dc38506aa7dc31b6',1,'shared.c']]],
+  ['g_5fdec_5fctx_3',['g_dec_ctx',['../dc/d33/crypto__utils_8c.html#ae6a57c5b16bdc8405992ad021243ac48',1,'crypto_utils.c']]],
+  ['g_5fenc_5fctx_4',['g_enc_ctx',['../dc/d33/crypto__utils_8c.html#a107d1de4d347f33a5a3bd390cca1cdf8',1,'crypto_utils.c']]],
+  ['g_5ffd_5',['g_fd',['../d5/dd7/lcd__i2c_8c.html#a9ad93de703e19b49ee0e198709e25eb9',1,'lcd_i2c.c']]],
+  ['g_5ffile_6',['g_file',['../d2/dbd/logging_8c.html#aa89e402ac36fcbba5cf90898038cdef4',1,'logging.c']]],
+  ['g_5fis_5ftty_7',['g_is_tty',['../d4/d6b/lcd__console_8c.html#affe46c540237fb9b40ab13eb2b6e1fb0',1,'lcd_console.c']]],
+  ['g_5flines_8',['g_lines',['../d4/d6b/lcd__console_8c.html#a870eec0c9c574a13f1dc7fa32b5db975',1,'lcd_console.c']]],
+  ['g_5flink_9',['g_link',['../d1/d8c/shared_8c.html#af64c47378238ab1adca10f4e5f3878b3',1,'shared.c']]],
+  ['g_5flink_5fmutex_10',['g_link_mutex',['../d1/d8c/shared_8c.html#a3dbf1ecdfec973ca2644adccd9ab7229',1,'shared.c']]],
+  ['g_5foperator_11',['g_operator',['../d1/d8c/shared_8c.html#ab8f7fd70f8971a759db8e3ad024c3854',1,'shared.c']]],
+  ['g_5foperator_5fmutex_12',['g_operator_mutex',['../d1/d8c/shared_8c.html#a42484dea1e85de19db087b0c1822a262',1,'shared.c']]],
+  ['g_5fpath_13',['g_path',['../d2/dbd/logging_8c.html#a5694f82701a1c59706e8c20b0f2fd09b',1,'logging.c']]],
+  ['g_5fring_5fmutex_14',['g_ring_mutex',['../d2/dbd/logging_8c.html#aa1d16ec42ab46f34813dc9412855f2b0',1,'logging.c']]],
+  ['g_5frings_15',['g_rings',['../d2/dbd/logging_8c.html#ad0dfa54cdd2e4844fa9f48ee07d43bf6',1,'logging.c']]],
+  ['g_5frings_5fready_16',['g_rings_ready',['../d2/dbd/logging_8c.html#a1c534887add4b81b2411cdf1c057a456',1,'logging.c']]],
+  ['g_5frow_5faddr_17',['g_row_addr',['../d5/dd7/lcd__i2c_8c.html#a5213a494a054f808763c6dc8e3ff0dc3',1,'lcd_i2c.c']]],
+  ['g_5fsaved_5ftermios_18',['g_saved_termios',['../d1/d06/input_8c.html#ad0c29df0fa04c622f5c0110443feae8d',1,'input.c']]],
+  ['g_5fsignal_5freceived_19',['g_signal_received',['../d7/d17/main__pi1_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9',1,'main_pi1.c']]],
+  ['g_5fstdio_5fbuf_20',['g_stdio_buf',['../d2/dbd/logging_8c.html#a88c0fc4142d2e95198961303b9538654',1,'logging.c']]],
+  ['g_5ftermios_5fsaved_21',['g_termios_saved',['../d1/d06/input_8c.html#a4d2baea17b954c6d69aca7f46f1c3f3d',1,'input.c']]]
+];

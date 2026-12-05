@@ -1,0 +1,74 @@
+\doxysection{safety\+\_\+logic.\+h}
+\hypertarget{safety__logic_8h_source}{}\label{safety__logic_8h_source}\index{src/pi2\_safety/safety\_logic.h@{src/pi2\_safety/safety\_logic.h}}
+\doxymbox{\hyperlink{safety__logic_8h}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ safety\_logic.h\ -\/\ Safety-\/Logik\ von\ Pi\ 2\ (SAF-\/06,\ SAF-\/08,\ SAF-\/11).}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ safety\_evaluate()\ ist\ eine\ reine\ Funktion\ ohne\ Hardware-\/,\ Zeit-\/\ oder}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Thread-\/Abhaengigkeit\ und\ wird\ in\ tests/\ direkt\ geprueft.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ SAFETY\_LOGIC\_H}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ SAFETY\_LOGIC\_H}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{/*\ Zustand,\ der\ ueber\ Zyklen\ erhalten\ bleibt.\ */}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00020\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structsafety__ctx__t_abe9bc176610ba00ba35bd5cb9e6d6037}{last\_seq}}[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];\ \textcolor{comment}{/*\ zuletzt\ fuer\ P3\ bewerteter\ Messzyklus\ */}}
+\DoxyCodeLine{00021\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structsafety__ctx__t_a58e4c13c0ee62e3aa289f3c9a22237c2}{mismatch\_cycles}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ aufeinanderfolgende\ P3-\/Abweichungen\ */}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structsafety__ctx__t_afdad822e3f8e7b7b7352f2340834d40d}{shutdown}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ SHUTDOWN\ ist\ Endzustand\ */}}
+\DoxyCodeLine{00023\ \}\ \doxymbox{\hyperlink{structsafety__ctx__t}{safety\_ctx\_t}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00026\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structsafety__decision__t_ae09168bf85de5564e72ad11df717131b}{state}};\ \ \ \ \ \ \ \textcolor{comment}{/*\ STATE\_*\ */}}
+\DoxyCodeLine{00027\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structsafety__decision__t_a9317b1009220ddae1182921d66bccffc}{error}};\ \ \ \ \ \ \ \textcolor{comment}{/*\ ERR\_*\ */}}
+\DoxyCodeLine{00028\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structsafety__decision__t_a0b8e17d15ce2530c759597b7de51cdb5}{motor\_level}};\ \textcolor{comment}{/*\ freigegebene\ Stufe;\ LEVEL\_OFF\ =\ Motor\ AUS\ */}}
+\DoxyCodeLine{00029\ \}\ \doxymbox{\hyperlink{structsafety__decision__t}{safety\_decision\_t}};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6}{safety\_ctx\_init}}(\doxymbox{\hyperlink{structsafety__ctx__t}{safety\_ctx\_t}}\ *ctx);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*\ Sicherheitsabstand\ S\ zur\ Stufe\ in\ mm;\ 0\ bei\ ungueltiger\ Stufe.\ */}}
+\DoxyCodeLine{00034\ uint16\_t\ \doxymbox{\hyperlink{safety__logic_8c_a073e661a52050b4b7e957b920eb361ea}{safety\_distance\_mm}}(uint8\_t\ level);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{/*\ Prueft\ die\ Konfiguration:\ 0\ <\ S\_LOW\ <\ S\_MEDIUM\ <\ S\_HIGH\ (SAF-\/07).\ */}}
+\DoxyCodeLine{00037\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7}{safety\_config\_valid}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *\ Ein\ Zyklus\ der\ Safety-\/Logik.\ Pruefreihenfolge\ wie\ im\ Designdokument:}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ \ \ 1.\ Stop/Shutdown\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ SHUTDOWN}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *\ \ \ 2.\ Sensoren\ gueltig\ und\ plausibel\ (P1-\/P3)\ -\/>\ sonst\ FEHLER\ /\ SENSOR}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ \ 3.\ Kommunikation\ aktuell,\ Stufe\ gueltig\ \ \ -\/>\ sonst\ FEHLER\ /\ KOMMUNIKATION}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ *\ \ \ 4.\ Sensordaten\ aktuell\ (P4)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ sonst\ FEHLER\ /\ DATENALTER}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ *\ \ \ 5.\ Sicherheitsabstand\ S\ zur\ Stufe\ waehlen}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ *\ \ \ 6.\ d\_min\ <\ S\ -\/>\ OBJEKT\_STOPP,\ sonst\ BETRIEB\ mit\ der\ Sollstufe}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549}{safety\_evaluate}}(\doxymbox{\hyperlink{structsafety__ctx__t}{safety\_ctx\_t}}\ *ctx,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ sensors[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}],}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm,\ \textcolor{keywordtype}{bool}\ local\_stop,\ uint64\_t\ now\_us,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structsafety__decision__t}{safety\_decision\_t}}\ *decision);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ *\ Watchdog-\/Bedingung:\ true,\ wenn\ die\ Motorsteuerung\ die\ zuletzt\ geschriebene}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ *\ Generation\ von\ safety\_state\ (oder\ die\ davor)\ umgesetzt\ hat\ und\ der\ Motor}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ *\ nicht\ in\ einem\ unbekannten\ Zustand\ ist.}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{safety__logic_8c_a13743afa26a23a9ed79907a3211bab78}{safety\_motor\_up\_to\_date}}(uint32\_t\ last\_generation,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{safety__logic_8c_adc6557ace421f8189e17368be0fee169}{safety\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{00062\ \textcolor{comment}{/*\ Nachlaufmessung\ (SAF-\/10):\ ersetzt\ fuer\ duration\_ms\ den\ Befehl\ von\ Pi\ 1\ durch}}
+\DoxyCodeLine{00063\ \textcolor{comment}{\ *\ die\ Stufe\ level.\ Alle\ Sensorpruefungen\ und\ der\ Sicherheitsabstand\ bleiben}}
+\DoxyCodeLine{00064\ \textcolor{comment}{\ *\ aktiv;\ nach\ Ablauf\ folgt\ Motor\ AUS\ ueber\ den\ Kommunikations-\/Timeout.\ */}}
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ safety\_test\_run(uint8\_t\ level,\ uint32\_t\ duration\_ms);}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SAFETY\_LOGIC\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

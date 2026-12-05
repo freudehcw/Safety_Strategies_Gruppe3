@@ -1,0 +1,129 @@
+\doxysection{src/\+pi2\+\_\+safety/\+sensors.h-\/\+Dateireferenz}
+\hypertarget{sensors_8h}{}\label{sensors_8h}\index{src/pi2\_safety/sensors.h@{src/pi2\_safety/sensors.h}}
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+Include-\/\+Abhängigkeitsdiagramm für sensors.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{d1/d85/sensors_8h__incl}
+\end{center}
+\end{figure}
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{d7/d0b/sensors_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Datenstrukturen}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8}{sensor\+\_\+check\+\_\+init}} (\doxymbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx)
+\item 
+bool \doxymbox{\hyperlink{sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c}{sensor\+\_\+check\+\_\+sample}} (\doxymbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, bool have\+\_\+echo, uint32\+\_\+t distance\+\_\+mm, uint64\+\_\+t timestamp\+\_\+us, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+mm)
+\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+\item 
+void \doxymbox{\hyperlink{sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e}{sensors\+\_\+set\+\_\+start\+\_\+time}} (uint64\+\_\+t start\+\_\+us)
+\end{DoxyCompactItemize}
+
+
+\label{sensors_8h_doc-func-members}
+\Hypertarget{sensors_8h_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8}\index{sensors.h@{sensors.h}!sensor\_check\_init@{sensor\_check\_init}}
+\index{sensor\_check\_init@{sensor\_check\_init}!sensors.h@{sensors.h}}
+\doxysubsubsection{\texorpdfstring{sensor\_check\_init()}{sensor\_check\_init()}}
+{\footnotesize\ttfamily \label{sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8} 
+void sensor\+\_\+check\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{d1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c}\index{sensors.h@{sensors.h}!sensor\_check\_sample@{sensor\_check\_sample}}
+\index{sensor\_check\_sample@{sensor\_check\_sample}!sensors.h@{sensors.h}}
+\doxysubsubsection{\texorpdfstring{sensor\_check\_sample()}{sensor\_check\_sample()}}
+{\footnotesize\ttfamily \label{sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c} 
+bool sensor\+\_\+check\+\_\+sample (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{bool}]{have\+\_\+echo}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{, }\item[{uint64\+\_\+t}]{timestamp\+\_\+us}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+mm}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=194pt]{d1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7}\index{sensors.h@{sensors.h}!sensor\_thread@{sensor\_thread}}
+\index{sensor\_thread@{sensor\_thread}!sensors.h@{sensors.h}}
+\doxysubsubsection{\texorpdfstring{sensor\_thread()}{sensor\_thread()}}
+{\footnotesize\ttfamily \label{sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7} 
+void \texorpdfstring{$\ast$}{*} sensor\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{d1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{d1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e}\index{sensors.h@{sensors.h}!sensors\_set\_start\_time@{sensors\_set\_start\_time}}
+\index{sensors\_set\_start\_time@{sensors\_set\_start\_time}!sensors.h@{sensors.h}}
+\doxysubsubsection{\texorpdfstring{sensors\_set\_start\_time()}{sensors\_set\_start\_time()}}
+{\footnotesize\ttfamily \label{sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e} 
+void sensors\+\_\+set\+\_\+start\+\_\+time (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{start\+\_\+us}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{d1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_icgraph}
+\end{center}
+\end{figure}

@@ -1,0 +1,208 @@
+\doxysection{src/\+pi2\+\_\+safety/\+hal\+\_\+pigpio.c-\/\+Dateireferenz}
+\hypertarget{hal__pigpio_8c}{}\label{hal__pigpio_8c}\index{src/pi2\_safety/hal\_pigpio.c@{src/pi2\_safety/hal\_pigpio.c}}
+{\ttfamily \+\#include "{}hal.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$pigpio.\+h$>$}\newline
+{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für hal\+\_\+pigpio.\+c:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d66/hal__pigpio_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Makrodefinitionen}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431}{PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE}}~1000U
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918}{echo\+\_\+callback}} (int gpio, int level, uint32\+\_\+t tick, void \texorpdfstring{$\ast$}{*}userdata)
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_ad8dfb118f8f797c109e635bfca0e846b}{hal\+\_\+init}} (void)
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a799244c4873dd2715df7658ced53f953}{hal\+\_\+shutdown}} (void)
+\item 
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44}{hal\+\_\+name}} (void)
+\item 
+bool \doxymbox{\hyperlink{hal__pigpio_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\+\_\+is\+\_\+simulation}} (void)
+\item 
+void \doxymbox{\hyperlink{hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30}{hal\+\_\+motor\+\_\+emergency\+\_\+off}} (void)
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\+\_\+motor\+\_\+off}} (void)
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_abe60ab8ad99885875927c8ed24bbf81b}{hal\+\_\+motor\+\_\+run}} (uint32\+\_\+t duty\+\_\+permille)
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_af6a26c05ac7003214738fed56cf9f2d1}{hal\+\_\+sonar\+\_\+trigger}} (uint32\+\_\+t idx)
+\item 
+bool \doxymbox{\hyperlink{hal__pigpio_8c_a13725409c2fb68b949fcfd0b6ba73580}{hal\+\_\+sonar\+\_\+result}} (uint32\+\_\+t idx, uint32\+\_\+t \texorpdfstring{$\ast$}{*}echo\+\_\+us)
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm}} (uint32\+\_\+t idx, uint32\+\_\+t distance\+\_\+mm)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variablen}
+\begin{DoxyCompactItemize}
+\item 
+static const uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f}{g\+\_\+trig\+\_\+pin}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{PIN\+\_\+\+SONAR1\+\_\+\+TRIG}}, \doxymbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{PIN\+\_\+\+SONAR2\+\_\+\+TRIG}} \}
+\item 
+static const uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7}{g\+\_\+echo\+\_\+pin}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{PIN\+\_\+\+SONAR1\+\_\+\+ECHO}}, \doxymbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{PIN\+\_\+\+SONAR2\+\_\+\+ECHO}} \}
+\item 
+static const uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\+\_\+sensor\+\_\+index}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ 0U, 1U \}
+\item 
+static \+\_\+\+Atomic uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989}{g\+\_\+rise\+\_\+tick}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]
+\item 
+static \+\_\+\+Atomic uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491}{g\+\_\+echo\+\_\+us}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]
+\item 
+static \+\_\+\+Atomic int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e}{g\+\_\+echo\+\_\+phase}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]
+\item 
+static atomic\+\_\+bool \doxymbox{\hyperlink{hal__pigpio_8c_ae68b31ff89d423f9cd5d2f587e4b90db}{g\+\_\+initialised}}
+\end{DoxyCompactItemize}
+
+
+\label{hal__pigpio_8c_doc-define-members}
+\Hypertarget{hal__pigpio_8c_doc-define-members}
+\doxysubsection{Makro-\/\+Dokumentation}
+\Hypertarget{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431}\index{hal\_pigpio.c@{hal\_pigpio.c}!PWM\_DUTY\_PER\_PERMILLE@{PWM\_DUTY\_PER\_PERMILLE}}
+\index{PWM\_DUTY\_PER\_PERMILLE@{PWM\_DUTY\_PER\_PERMILLE}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{PWM\_DUTY\_PER\_PERMILLE}{PWM\_DUTY\_PER\_PERMILLE}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431} 
+\+\#define PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE~1000U}
+
+
+
+\label{hal__pigpio_8c_doc-func-members}
+\Hypertarget{hal__pigpio_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918}\index{hal\_pigpio.c@{hal\_pigpio.c}!echo\_callback@{echo\_callback}}
+\index{echo\_callback@{echo\_callback}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{echo\_callback()}{echo\_callback()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918} 
+void echo\+\_\+callback (\begin{DoxyParamCaption}\item[{int}]{gpio}{, }\item[{int}]{level}{, }\item[{uint32\+\_\+t}]{tick}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{userdata}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=158pt]{d9/d04/hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d9/d04/hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal__pigpio_8c_ad8dfb118f8f797c109e635bfca0e846b}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_init@{hal\_init}}
+\index{hal\_init@{hal\_init}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_init()}{hal\_init()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_ad8dfb118f8f797c109e635bfca0e846b} 
+int32\+\_\+t hal\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_is\_simulation@{hal\_is\_simulation}}
+\index{hal\_is\_simulation@{hal\_is\_simulation}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_is\_simulation()}{hal\_is\_simulation()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2} 
+bool hal\+\_\+is\+\_\+simulation (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_motor\_emergency\_off@{hal\_motor\_emergency\_off}}
+\index{hal\_motor\_emergency\_off@{hal\_motor\_emergency\_off}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_motor\_emergency\_off()}{hal\_motor\_emergency\_off()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30} 
+void hal\+\_\+motor\+\_\+emergency\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_motor\_off@{hal\_motor\_off}}
+\index{hal\_motor\_off@{hal\_motor\_off}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_motor\_off()}{hal\_motor\_off()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342} 
+int32\+\_\+t hal\+\_\+motor\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_abe60ab8ad99885875927c8ed24bbf81b}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_motor\_run@{hal\_motor\_run}}
+\index{hal\_motor\_run@{hal\_motor\_run}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_motor\_run()}{hal\_motor\_run()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_abe60ab8ad99885875927c8ed24bbf81b} 
+int32\+\_\+t hal\+\_\+motor\+\_\+run (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{duty\+\_\+permille}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_name@{hal\_name}}
+\index{hal\_name@{hal\_name}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_name()}{hal\_name()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44} 
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_a799244c4873dd2715df7658ced53f953}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_shutdown@{hal\_shutdown}}
+\index{hal\_shutdown@{hal\_shutdown}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_shutdown()}{hal\_shutdown()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a799244c4873dd2715df7658ced53f953} 
+int32\+\_\+t hal\+\_\+shutdown (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_a13725409c2fb68b949fcfd0b6ba73580}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_sonar\_result@{hal\_sonar\_result}}
+\index{hal\_sonar\_result@{hal\_sonar\_result}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_sonar\_result()}{hal\_sonar\_result()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a13725409c2fb68b949fcfd0b6ba73580} 
+bool hal\+\_\+sonar\+\_\+result (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{echo\+\_\+us}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_af6a26c05ac7003214738fed56cf9f2d1}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_sonar\_trigger@{hal\_sonar\_trigger}}
+\index{hal\_sonar\_trigger@{hal\_sonar\_trigger}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_sonar\_trigger()}{hal\_sonar\_trigger()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_af6a26c05ac7003214738fed56cf9f2d1} 
+int32\+\_\+t hal\+\_\+sonar\+\_\+trigger (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{}\end{DoxyParamCaption})}
+
+\Hypertarget{hal__pigpio_8c_aa69369e8327c1e140f68fd4d15f2aac3}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_test\_set\_distance\_mm@{hal\_test\_set\_distance\_mm}}
+\index{hal\_test\_set\_distance\_mm@{hal\_test\_set\_distance\_mm}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{hal\_test\_set\_distance\_mm()}{hal\_test\_set\_distance\_mm()}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_aa69369e8327c1e140f68fd4d15f2aac3} 
+int32\+\_\+t hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{}\end{DoxyParamCaption})}
+
+
+
+\label{hal__pigpio_8c_doc-var-members}
+\Hypertarget{hal__pigpio_8c_doc-var-members}
+\doxysubsection{Variablen-\/\+Dokumentation}
+\Hypertarget{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_echo\_phase@{g\_echo\_phase}}
+\index{g\_echo\_phase@{g\_echo\_phase}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_echo\_phase}{g\_echo\_phase}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e} 
+\+\_\+\+Atomic int32\+\_\+t g\+\_\+echo\+\_\+phase\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_echo\_pin@{g\_echo\_pin}}
+\index{g\_echo\_pin@{g\_echo\_pin}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_echo\_pin}{g\_echo\_pin}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7} 
+const uint32\+\_\+t g\+\_\+echo\+\_\+pin\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{PIN\+\_\+\+SONAR1\+\_\+\+ECHO}}, \doxymbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{PIN\+\_\+\+SONAR2\+\_\+\+ECHO}} \}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_echo\_us@{g\_echo\_us}}
+\index{g\_echo\_us@{g\_echo\_us}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_echo\_us}{g\_echo\_us}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491} 
+\+\_\+\+Atomic uint32\+\_\+t g\+\_\+echo\+\_\+us\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{hal__pigpio_8c_ae68b31ff89d423f9cd5d2f587e4b90db}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_initialised@{g\_initialised}}
+\index{g\_initialised@{g\_initialised}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_initialised}{g\_initialised}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_ae68b31ff89d423f9cd5d2f587e4b90db} 
+atomic\+\_\+bool g\+\_\+initialised\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_rise\_tick@{g\_rise\_tick}}
+\index{g\_rise\_tick@{g\_rise\_tick}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_rise\_tick}{g\_rise\_tick}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989} 
+\+\_\+\+Atomic uint32\+\_\+t g\+\_\+rise\+\_\+tick\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_sensor\_index@{g\_sensor\_index}}
+\index{g\_sensor\_index@{g\_sensor\_index}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_sensor\_index}{g\_sensor\_index}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47} 
+const uint32\+\_\+t g\+\_\+sensor\+\_\+index\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ 0U, 1U \}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_trig\_pin@{g\_trig\_pin}}
+\index{g\_trig\_pin@{g\_trig\_pin}!hal\_pigpio.c@{hal\_pigpio.c}}
+\doxysubsubsection{\texorpdfstring{g\_trig\_pin}{g\_trig\_pin}}
+{\footnotesize\ttfamily \label{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f} 
+const uint32\+\_\+t g\+\_\+trig\+\_\+pin\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{PIN\+\_\+\+SONAR1\+\_\+\+TRIG}}, \doxymbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{PIN\+\_\+\+SONAR2\+\_\+\+TRIG}} \}\hspace{0.3cm}{\ttfamily [static]}}
+

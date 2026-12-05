@@ -1,0 +1,58 @@
+\doxysection{sensors.\+h}
+\hypertarget{sensors_8h_source}{}\label{sensors_8h_source}\index{src/pi2\_safety/sensors.h@{src/pi2\_safety/sensors.h}}
+\doxymbox{\hyperlink{sensors_8h}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ sensors.h\ -\/\ Sensor-\/Threads\ (HC-\/SR04)\ mit\ den\ Einzelpruefungen\ P1\ und\ P2.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ SENSORS\_H}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ SENSORS\_H}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{/*\ Zustand\ der\ Einzelpruefung\ eines\ Sensors\ (vorherige\ Messung\ fuer\ P2).\ */}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structsensor__check__t_ab2ef9bed6038e6a7c45e6ceb9efb34dd}{have\_prev}};}
+\DoxyCodeLine{00016\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structsensor__check__t_a06b7188c6499b34531cb5d039b7808c6}{prev\_mm}};}
+\DoxyCodeLine{00017\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structsensor__check__t_ad993938f8b41befab43026bc6607807e}{prev\_ts\_us}};}
+\DoxyCodeLine{00018\ \}\ \doxymbox{\hyperlink{structsensor__check__t}{sensor\_check\_t}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{sensors_8c_abe22a1a2876c305ad04d8d45aaf4f5d8}{sensor\_check\_init}}(\doxymbox{\hyperlink{structsensor__check__t}{sensor\_check\_t}}\ *ctx);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ Bewertet\ eine\ Messung\ nach\ P1\ (Messbereich,\ Echo\ vorhanden)\ und\ P2}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ (Abstandsaenderung\ gegenueber\ der\ vorherigen\ Messung\ desselben\ Sensors).}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ Rueckgabe\ true\ =\ gueltig,\ *out\_mm\ enthaelt\ den\ Abstand;\ sonst}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ *out\_mm\ =\ DIST\_INVALID\_MM.}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ Bezugswert\ d\_(k-\/1)\ ist\ die\ letzte\ Messung\ desselben\ Sensors,\ die\ P1}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ bestanden\ hat,\ unabhaengig\ von\ ihrem\ P2-\/Ergebnis.\ Gibt\ es\ keinen\ Bezugswert}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ (Programmstart,\ nach\ Timeout\ oder\ Bereichsfehler),\ wird\ P2\ nicht\ geprueft}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ und\ die\ Messung\ gilt\ als\ gueltig.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{sensors_8c_afdfa4b5fc26545e8c349e744ef49d88c}{sensor\_check\_sample}}(\doxymbox{\hyperlink{structsensor__check__t}{sensor\_check\_t}}\ *ctx,\ \textcolor{keywordtype}{bool}\ have\_echo,\ uint32\_t\ distance\_mm,}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint64\_t\ timestamp\_us,\ uint16\_t\ *out\_mm);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{comment}{/*\ Thread-\/Funktion;\ arg\ zeigt\ auf\ den\ Sensorindex\ (const\ uint32\_t\ *).\ */}}
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{comment}{/*\ Legt\ den\ gemeinsamen\ Startzeitpunkt\ beider\ Sensor-\/Threads\ fest\ (monotone}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ Zeit\ in\ Mikrosekunden).\ Vor\ dem\ Start\ der\ Threads\ aufrufen.\ */}}
+\DoxyCodeLine{00042\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e}{sensors\_set\_start\_time}}(uint64\_t\ start\_us);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{00045\ \textcolor{comment}{/*\ -\/-\/-\/\ Testmodus\ (TC-\/01a,\ TC-\/01b,\ TC-\/02,\ TC-\/04)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00046\ \textcolor{comment}{/*\ Ersetzt\ den\ Rohmesswert\ von\ Sensor\ idx;\ mm\ <\ 0\ hebt\ die\ Vorgabe\ auf.\ */}}
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{void}\ sensors\_test\_force(uint32\_t\ idx,\ int32\_t\ mm);}
+\DoxyCodeLine{00048\ \textcolor{comment}{/*\ Blockiert\ den\ Sensor-\/Thread\ idx\ einmalig\ fuer\ ms\ Millisekunden.\ */}}
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{void}\ sensors\_test\_block(uint32\_t\ idx,\ uint32\_t\ ms);}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SENSORS\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

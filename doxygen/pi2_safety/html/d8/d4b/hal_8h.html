@@ -1,0 +1,679 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi2 Safety: src/pi2_safety/hal.h-Dateireferenz</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi2 Safety<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d4b/hal_8h.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">hal.h-Dateireferenz</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="../../d9/d49/types_8h_source.html">types.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include-Abhängigkeitsdiagramm für hal.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d2/d1e/hal_8h__incl.png" border="0" usemap="#asrc_2pi2__safety_2hal_8h" loading="lazy" alt=""/></div>
+<map name="asrc_2pi2__safety_2hal_8h" id="asrc_2pi2__safety_2hal_8h">
+<area shape="rect" title=" " alt="" coords="71,5,206,32"/>
+<area shape="rect" title=" " alt="" coords="5,155,80,181"/>
+<area shape="poly" title=" " alt="" coords="130,31,97,81,59,143,55,140,92,79,127,35"/>
+<area shape="rect" title=" " alt="" coords="197,155,261,181"/>
+<area shape="poly" title=" " alt="" coords="149,30,185,79,219,141,214,140,180,81,148,35"/>
+<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="106,80,171,107"/>
+<area shape="poly" title=" " alt="" coords="140,30,141,65,136,64,137,35"/>
+<area shape="poly" title=" " alt="" coords="124,106,73,147,70,143,119,108"/>
+<area shape="poly" title=" " alt="" coords="155,105,205,145,199,145,153,110"/>
+<area shape="rect" title=" " alt="" coords="104,155,173,181"/>
+<area shape="poly" title=" " alt="" coords="140,105,141,140,136,138,137,109"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/ddf/hal_8h__dep__incl.png" border="0" usemap="#asrc_2pi2__safety_2hal_8hdep" loading="lazy" alt=""/></div>
+<map name="asrc_2pi2__safety_2hal_8hdep" id="asrc_2pi2__safety_2hal_8hdep">
+<area shape="rect" title=" " alt="" coords="301,5,436,32"/>
+<area shape="rect" href="../../d9/d04/hal__pigpio_8c.html" title=" " alt="" coords="5,80,130,123"/>
+<area shape="poly" title=" " alt="" coords="306,39,142,83,131,85,130,80,140,77,305,34"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html" title=" " alt="" coords="153,80,278,123"/>
+<area shape="poly" title=" " alt="" coords="334,39,256,82,254,77,329,40"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="301,80,436,123"/>
+<area shape="poly" title=" " alt="" coords="371,46,371,81,367,78,367,50"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html" title=" " alt="" coords="461,88,612,115"/>
+<area shape="poly" title=" " alt="" coords="409,36,513,88,508,88,408,42"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html" title=" " alt="" coords="636,88,800,115"/>
+<area shape="poly" title=" " alt="" coords="439,33,666,87,660,88,438,39"/>
+</map>
+</div>
+</div>
+<p><a href="../../d8/d4b/hal_8h_source.html">gehe zum Quellcode dieser Datei</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funktionen</h2></td></tr>
+<tr class="memitem:ad8dfb118f8f797c109e635bfca0e846b" id="r_ad8dfb118f8f797c109e635bfca0e846b"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ad8dfb118f8f797c109e635bfca0e846b">hal_init</a> (void)</td></tr>
+<tr class="memitem:a799244c4873dd2715df7658ced53f953" id="r_a799244c4873dd2715df7658ced53f953"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a799244c4873dd2715df7658ced53f953">hal_shutdown</a> (void)</td></tr>
+<tr class="memitem:a7518ba9ec206adda4bdaf139ac70ec44" id="r_a7518ba9ec206adda4bdaf139ac70ec44"><td class="memItemLeft">const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a7518ba9ec206adda4bdaf139ac70ec44">hal_name</a> (void)</td></tr>
+<tr class="memitem:a2c310760e2b20ed5ef66f1ef7e4ed3a2" id="r_a2c310760e2b20ed5ef66f1ef7e4ed3a2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c310760e2b20ed5ef66f1ef7e4ed3a2">hal_is_simulation</a> (void)</td></tr>
+<tr class="memitem:a1eee390c7ab5ffb75702a4ebbd0bd342" id="r_a1eee390c7ab5ffb75702a4ebbd0bd342"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a> (void)</td></tr>
+<tr class="memitem:ad3a3de502630bcff951bb053a91b3f30" id="r_ad3a3de502630bcff951bb053a91b3f30"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a> (void)</td></tr>
+<tr class="memitem:abe60ab8ad99885875927c8ed24bbf81b" id="r_abe60ab8ad99885875927c8ed24bbf81b"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a> (uint32_t duty_permille)</td></tr>
+<tr class="memitem:af6a26c05ac7003214738fed56cf9f2d1" id="r_af6a26c05ac7003214738fed56cf9f2d1"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#af6a26c05ac7003214738fed56cf9f2d1">hal_sonar_trigger</a> (uint32_t idx)</td></tr>
+<tr class="memitem:a13725409c2fb68b949fcfd0b6ba73580" id="r_a13725409c2fb68b949fcfd0b6ba73580"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a13725409c2fb68b949fcfd0b6ba73580">hal_sonar_result</a> (uint32_t idx, uint32_t *echo_us)</td></tr>
+<tr class="memitem:aa69369e8327c1e140f68fd4d15f2aac3" id="r_aa69369e8327c1e140f68fd4d15f2aac3"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a> (uint32_t idx, uint32_t distance_mm)</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
+<a id="ad8dfb118f8f797c109e635bfca0e846b" name="ad8dfb118f8f797c109e635bfca0e846b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8dfb118f8f797c109e635bfca0e846b">&#9670;&#160;</a></span>hal_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t hal_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph" id="ad8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph">
+<area shape="rect" title=" " alt="" coords="5,67,68,93"/>
+<area shape="poly" title=" " alt="" coords="8,67,3,58,7,48,18,42,37,40,56,43,68,51,63,52,55,48,36,45,20,47,11,52,8,57,13,65"/>
+<area shape="rect" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918" title=" " alt="" coords="149,29,253,56"/>
+<area shape="poly" title=" " alt="" coords="67,70,135,56,132,60,69,76"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#ad3a3de502630bcff951bb053a91b3f30" title=" " alt="" coords="116,104,286,131"/>
+<area shape="poly" title=" " alt="" coords="68,84,127,99,123,102,68,90"/>
+<area shape="poly" title=" " alt="" coords="172,28,167,21,171,11,182,5,201,3,221,5,233,14,227,14,219,10,201,8,184,10,175,15,173,20,177,29"/>
+<area shape="poly" title=" " alt="" coords="172,103,167,95,171,86,182,80,201,77,221,80,233,89,227,88,219,85,201,83,184,85,175,89,173,95,177,105"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph" id="ad8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph">
+<area shape="rect" title=" " alt="" coords="239,29,301,56"/>
+<area shape="poly" title=" " alt="" coords="289,13,283,10,270,8,258,10,251,14,250,20,253,30,248,28,244,20,247,11,256,5,270,3,286,5,295,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="103,29,191,56"/>
+<area shape="poly" title=" " alt="" coords="221,43,191,45,191,40,226,43"/>
+<area shape="poly" title=" " alt="" coords="165,14,159,10,147,8,135,10,129,14,128,20,131,30,126,28,122,20,125,11,133,5,147,3,161,5,170,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="48,15,42,10,30,8,18,10,12,14,11,20,14,28,9,29,5,20,8,11,16,5,30,3,45,5,53,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2c310760e2b20ed5ef66f1ef7e4ed3a2" name="a2c310760e2b20ed5ef66f1ef7e4ed3a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c310760e2b20ed5ef66f1ef7e4ed3a2">&#9670;&#160;</a></span>hal_is_simulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hal_is_simulation </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_cgraph" id="ad8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,127,56"/>
+<area shape="poly" title=" " alt="" coords="44,29,41,20,43,11,52,5,66,3,81,5,90,14,85,14,79,10,66,8,54,10,48,14,46,20,49,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_icgraph" id="ad8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_icgraph">
+<area shape="rect" title=" " alt="" coords="454,135,575,161"/>
+<area shape="poly" title=" " alt="" coords="541,119,532,116,514,113,497,115,488,120,486,125,491,135,486,133,481,126,484,116,496,110,514,108,534,111,546,120"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a31ca9975b38c9860de9126356bddd9b9" title=" " alt="" coords="105,29,245,56"/>
+<area shape="poly" title=" " alt="" coords="488,123,452,92,429,76,405,64,365,52,324,44,246,40,245,35,324,39,366,46,407,59,432,72,455,88,494,124"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a0288d8765b2174d9fca51783911beb79" title=" " alt="" coords="300,97,399,124"/>
+<area shape="poly" title=" " alt="" coords="436,131,399,125,399,119,441,131"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a02ef8997916808854ab1bcb34628f93b" title=" " alt="" coords="293,172,406,199"/>
+<area shape="poly" title=" " alt="" coords="441,165,407,175,406,170,436,166"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#acdd08df8a5bef171a23bfe9bb88b695c" title=" " alt="" coords="116,197,234,224"/>
+<area shape="poly" title=" " alt="" coords="486,170,449,196,406,213,362,222,316,225,234,222,234,216,316,220,361,216,405,208,447,191,481,172"/>
+<area shape="poly" title=" " alt="" coords="198,14,191,10,175,8,161,10,153,14,151,20,155,29,150,29,146,21,149,11,159,5,175,3,193,5,203,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="8,111,57,137"/>
+<area shape="poly" title=" " alt="" coords="126,65,106,77,54,112,50,108,104,72,129,61"/>
+<area shape="poly" title=" " alt="" coords="55,96,48,92,32,89,18,91,10,96,8,102,12,110,7,111,3,102,6,92,16,86,32,84,50,87,60,94"/>
+<area shape="poly" title=" " alt="" coords="376,82,368,78,349,76,333,78,323,83,321,88,326,98,321,96,316,89,319,79,331,73,350,71,369,73,381,82"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="131,111,219,137"/>
+<area shape="poly" title=" " alt="" coords="282,117,220,123,219,118,287,115"/>
+<area shape="poly" title=" " alt="" coords="114,126,58,127,57,121,117,122"/>
+<area shape="poly" title=" " alt="" coords="198,95,191,92,175,89,161,91,153,96,151,102,155,111,150,110,146,102,149,92,159,86,175,84,193,87,203,95"/>
+<area shape="poly" title=" " alt="" coords="292,167,215,141,216,135,298,166"/>
+<area shape="poly" title=" " alt="" coords="376,156,368,153,349,151,333,153,323,157,321,163,326,173,321,170,316,163,319,154,331,148,350,145,369,148,381,157"/>
+<area shape="poly" title=" " alt="" coords="136,190,55,140,57,135,140,187"/>
+<area shape="poly" title=" " alt="" coords="198,182,191,178,175,176,161,178,153,182,151,188,155,198,150,196,146,189,149,179,159,173,175,171,193,173,203,183"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad3a3de502630bcff951bb053a91b3f30" name="ad3a3de502630bcff951bb053a91b3f30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3a3de502630bcff951bb053a91b3f30">&#9670;&#160;</a></span>hal_motor_emergency_off()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hal_motor_emergency_off </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_cgraph" id="ad8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,176,56"/>
+<area shape="poly" title=" " alt="" coords="61,28,56,21,60,11,71,5,91,3,111,5,123,14,118,14,109,10,90,8,73,10,64,15,61,20,66,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_icgraph" id="ad8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_icgraph">
+<area shape="rect" title=" " alt="" coords="600,92,770,119"/>
+<area shape="poly" title=" " alt="" coords="715,76,705,73,685,71,666,73,655,77,653,83,658,93,653,90,648,83,651,74,664,67,685,65,707,68,720,77"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#ad8dfb118f8f797c109e635bfca0e846b" title=" " alt="" coords="293,104,355,131"/>
+<area shape="poly" title=" " alt="" coords="582,109,356,119,356,114,587,108"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#abe60ab8ad99885875927c8ed24bbf81b" title=" " alt="" coords="448,167,552,193"/>
+<area shape="poly" title=" " alt="" coords="638,124,536,169,534,164,633,125"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a7f38eef6eaefe511a351af8697463790" title=" " alt="" coords="466,41,534,68"/>
+<area shape="poly" title=" " alt="" coords="616,87,534,66,534,61,621,87"/>
+<area shape="poly" title=" " alt="" coords="352,88,343,85,324,83,306,85,297,89,294,95,299,104,294,103,289,95,293,86,305,80,324,77,345,80,357,89"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="107,92,196,119"/>
+<area shape="poly" title=" " alt="" coords="275,115,196,111,195,106,280,113"/>
+<area shape="poly" title=" " alt="" coords="170,77,164,73,151,71,139,73,133,77,131,83,135,92,129,91,126,83,129,74,137,68,151,65,166,68,175,77"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,129,55,156"/>
+<area shape="poly" title=" " alt="" coords="90,125,56,138,54,133,94,122"/>
+<area shape="poly" title=" " alt="" coords="49,115,43,110,30,108,18,110,12,114,10,120,13,128,8,129,5,120,7,111,16,105,30,103,45,105,54,113"/>
+<area shape="poly" title=" " alt="" coords="528,151,519,148,500,145,482,147,472,152,470,157,474,167,470,165,464,158,468,148,480,142,500,140,521,143,534,152"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="103,167,200,193"/>
+<area shape="poly" title=" " alt="" coords="432,183,200,183,200,177,433,177"/>
+<area shape="poly" title=" " alt="" coords="89,163,55,153,55,148,94,160"/>
+<area shape="poly" title=" " alt="" coords="170,151,164,148,151,145,139,147,133,152,131,158,134,167,130,165,126,158,129,149,137,142,151,140,166,143,175,152"/>
+<area shape="poly" title=" " alt="" coords="528,26,519,22,500,20,482,22,472,27,470,32,475,42,470,40,464,33,468,23,480,17,500,15,521,17,534,26"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#ae4a8742f6092a09b3714856aaed59d4e" title=" " alt="" coords="248,29,400,56"/>
+<area shape="poly" title=" " alt="" coords="448,52,401,51,400,45,453,51"/>
+<area shape="poly" title=" " alt="" coords="264,63,249,71,188,94,186,89,247,65,269,60"/>
+<area shape="poly" title=" " alt="" coords="352,14,343,10,324,8,306,10,297,15,294,20,299,30,294,28,289,21,293,11,305,5,324,3,345,5,357,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1eee390c7ab5ffb75702a4ebbd0bd342" name="a1eee390c7ab5ffb75702a4ebbd0bd342"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eee390c7ab5ffb75702a4ebbd0bd342">&#9670;&#160;</a></span>hal_motor_off()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t hal_motor_off </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_cgraph" id="ad8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,105,56"/>
+<area shape="poly" title=" " alt="" coords="37,29,34,20,36,11,43,5,55,3,67,5,75,14,70,14,65,10,55,8,45,10,40,14,39,20,42,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_icgraph" id="ad8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_icgraph">
+<area shape="rect" title=" " alt="" coords="566,155,665,181"/>
+<area shape="poly" title=" " alt="" coords="639,139,632,136,615,133,600,135,592,140,590,145,594,155,589,153,585,146,588,136,598,130,615,128,634,131,644,140"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#abe60ab8ad99885875927c8ed24bbf81b" title=" " alt="" coords="414,104,518,131"/>
+<area shape="poly" title=" " alt="" coords="557,149,508,134,508,129,562,149"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#a799244c4873dd2715df7658ced53f953" title=" " alt="" coords="415,237,517,264"/>
+<area shape="poly" title=" " alt="" coords="579,188,493,239,491,234,574,190"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="103,208,191,235"/>
+<area shape="poly" title=" " alt="" coords="547,169,407,176,323,184,240,196,188,210,186,205,238,191,322,178,406,171,552,167"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="239,320,366,347"/>
+<area shape="poly" title=" " alt="" coords="599,193,565,239,544,260,519,278,482,297,442,312,367,329,366,324,441,306,480,292,516,274,540,256,562,235,595,196"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca" title=" " alt="" coords="428,29,504,56"/>
+<area shape="poly" title=" " alt="" coords="591,142,558,107,516,70,499,59,499,54,519,66,562,103,597,143"/>
+<area shape="poly" title=" " alt="" coords="490,89,482,85,466,83,451,85,443,89,441,95,445,104,440,103,435,95,439,86,449,80,466,77,484,80,495,89"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="254,104,351,131"/>
+<area shape="poly" title=" " alt="" coords="396,118,352,120,351,115,401,116"/>
+<area shape="poly" title=" " alt="" coords="328,89,320,85,303,83,287,85,278,89,276,95,281,104,275,103,271,95,274,86,285,80,303,77,322,80,333,89"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,208,55,235"/>
+<area shape="poly" title=" " alt="" coords="237,131,173,149,104,174,74,191,50,209,46,206,71,187,102,170,171,144,241,127"/>
+<area shape="poly" title=" " alt="" coords="48,194,42,189,30,187,18,189,12,193,11,199,14,207,9,208,5,199,8,190,16,184,30,181,45,184,53,192"/>
+<area shape="poly" title=" " alt="" coords="490,222,482,218,466,216,451,218,443,222,441,228,445,238,440,236,435,229,439,219,449,213,466,211,484,213,495,222"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a1ec132c872f24f191d6206eda06ab5f8" title=" " alt="" coords="242,229,363,272"/>
+<area shape="poly" title=" " alt="" coords="397,251,363,253,363,248,402,250"/>
+<area shape="poly" title=" " alt="" coords="427,271,332,322,330,317,422,272"/>
+<area shape="poly" title=" " alt="" coords="326,214,318,210,303,208,288,210,280,214,276,220,277,230,272,228,271,219,276,211,287,205,303,203,320,205,331,214"/>
+<area shape="poly" title=" " alt="" coords="225,237,192,232,191,227,230,236"/>
+<area shape="poly" title=" " alt="" coords="85,223,56,224,54,219,89,220"/>
+<area shape="poly" title=" " alt="" coords="165,193,159,189,147,187,135,189,129,193,128,199,131,208,126,207,122,199,125,190,133,184,147,181,161,184,170,193"/>
+<area shape="poly" title=" " alt="" coords="252,316,54,234,56,229,255,311"/>
+<area shape="poly" title=" " alt="" coords="328,304,320,301,303,299,287,301,278,305,276,311,280,321,276,318,271,311,274,302,285,296,303,293,322,296,333,305"/>
+<area shape="poly" title=" " alt="" coords="419,64,335,106,332,101,423,61"/>
+<area shape="poly" title=" " alt="" coords="490,14,482,10,466,8,451,10,443,14,441,20,445,29,440,28,435,21,439,11,449,5,466,3,484,5,495,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="abe60ab8ad99885875927c8ed24bbf81b" name="abe60ab8ad99885875927c8ed24bbf81b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe60ab8ad99885875927c8ed24bbf81b">&#9670;&#160;</a></span>hal_motor_run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t hal_motor_run </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>duty_permille</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph" id="ad8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph">
+<area shape="rect" title=" " alt="" coords="5,67,109,93"/>
+<area shape="poly" title=" " alt="" coords="25,67,20,58,24,48,36,42,57,40,79,43,92,51,87,52,78,48,57,45,38,47,27,52,25,57,30,66"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#ad3a3de502630bcff951bb053a91b3f30" title=" " alt="" coords="157,29,327,56"/>
+<area shape="poly" title=" " alt="" coords="108,67,160,58,155,61,110,72"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#a1eee390c7ab5ffb75702a4ebbd0bd342" title=" " alt="" coords="192,104,292,131"/>
+<area shape="poly" title=" " alt="" coords="109,88,179,103,175,105,109,93"/>
+<area shape="poly" title=" " alt="" coords="210,28,205,21,208,11,221,5,242,3,264,5,277,14,272,14,262,10,242,8,223,10,212,15,210,20,215,30"/>
+<area shape="poly" title=" " alt="" coords="210,103,205,95,208,86,221,79,242,77,264,80,277,89,272,88,262,85,242,83,223,85,212,89,210,95,215,105"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph" id="ad8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph">
+<area shape="rect" title=" " alt="" coords="248,29,351,56"/>
+<area shape="poly" title=" " alt="" coords="323,14,316,10,300,8,285,10,277,14,275,20,278,30,274,28,269,21,272,11,283,5,300,3,318,5,328,15"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="103,29,200,56"/>
+<area shape="poly" title=" " alt="" coords="230,43,200,45,200,40,235,43"/>
+<area shape="poly" title=" " alt="" coords="170,14,164,10,151,8,139,10,133,14,131,20,134,30,130,28,126,20,129,11,137,5,151,3,166,5,175,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,12,14,10,20,13,28,8,29,5,20,7,11,16,5,30,3,45,5,54,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7518ba9ec206adda4bdaf139ac70ec44" name="a7518ba9ec206adda4bdaf139ac70ec44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7518ba9ec206adda4bdaf139ac70ec44">&#9670;&#160;</a></span>hal_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> * hal_name </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_cgraph" id="ad8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,83,56"/>
+<area shape="poly" title=" " alt="" coords="29,28,28,12,34,5,44,3,54,5,60,14,55,14,51,10,44,8,37,10,33,14,34,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph" id="ad8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph">
+<area shape="rect" title=" " alt="" coords="239,55,316,81"/>
+<area shape="poly" title=" " alt="" coords="298,39,292,36,278,33,265,35,258,40,256,46,259,55,255,53,251,46,253,37,263,30,278,28,294,31,303,40"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="103,29,191,56"/>
+<area shape="poly" title=" " alt="" coords="221,58,191,54,192,49,226,58"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,55,55,81"/>
+<area shape="poly" title=" " alt="" coords="223,71,55,71,55,65,223,65"/>
+<area shape="poly" title=" " alt="" coords="165,14,159,10,147,8,135,10,129,14,128,20,131,30,126,28,122,20,125,11,133,5,147,3,161,5,170,14"/>
+<area shape="poly" title=" " alt="" coords="85,57,55,65,54,60,90,54"/>
+<area shape="poly" title=" " alt="" coords="48,40,42,36,30,33,18,35,12,40,11,46,14,54,9,55,5,46,8,37,16,30,30,28,45,31,53,39"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a799244c4873dd2715df7658ced53f953" name="a799244c4873dd2715df7658ced53f953"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a799244c4873dd2715df7658ced53f953">&#9670;&#160;</a></span>hal_shutdown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t hal_shutdown </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph" id="ad8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,107,56"/>
+<area shape="poly" title=" " alt="" coords="30,29,26,21,29,11,39,5,56,3,74,5,85,14,80,14,72,10,56,8,41,10,33,14,31,20,35,29"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#a1eee390c7ab5ffb75702a4ebbd0bd342" title=" " alt="" coords="155,29,254,56"/>
+<area shape="poly" title=" " alt="" coords="107,40,142,42,137,43,107,45"/>
+<area shape="poly" title=" " alt="" coords="178,28,174,21,177,11,187,5,204,3,222,5,233,15,228,14,220,10,204,8,189,10,181,14,179,20,183,30"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_icgraph" id="ad8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_icgraph">
+<area shape="rect" title=" " alt="" coords="447,71,549,97"/>
+<area shape="poly" title=" " alt="" coords="524,55,516,52,498,49,482,51,473,56,471,61,475,71,470,69,466,62,469,52,480,46,498,44,517,47,529,56"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a1ec132c872f24f191d6206eda06ab5f8" title=" " alt="" coords="279,29,399,72"/>
+<area shape="poly" title=" " alt="" coords="429,70,400,66,400,61,435,70"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="104,108,231,135"/>
+<area shape="poly" title=" " alt="" coords="435,91,232,117,231,112,429,91"/>
+<area shape="poly" title=" " alt="" coords="363,13,355,10,339,8,325,10,316,14,312,20,313,30,309,27,307,19,312,11,323,5,339,3,357,5,368,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="123,33,212,60"/>
+<area shape="poly" title=" " alt="" coords="261,50,212,50,212,45,266,48"/>
+<area shape="poly" title=" " alt="" coords="189,18,182,14,167,12,154,14,146,18,145,24,148,33,143,32,139,25,142,15,152,9,167,7,184,9,194,18"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,71,56,97"/>
+<area shape="poly" title=" " alt="" coords="107,65,57,80,55,75,110,61"/>
+<area shape="poly" title=" " alt="" coords="53,56,46,52,31,49,17,51,10,56,8,62,12,70,7,71,3,62,6,53,15,46,31,44,48,47,58,55"/>
+<area shape="poly" title=" " alt="" coords="99,105,56,93,57,88,104,102"/>
+<area shape="poly" title=" " alt="" coords="189,92,182,89,167,87,154,89,146,93,145,99,148,109,143,106,139,99,142,90,152,84,167,81,184,84,194,93"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a13725409c2fb68b949fcfd0b6ba73580" name="a13725409c2fb68b949fcfd0b6ba73580"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13725409c2fb68b949fcfd0b6ba73580">&#9670;&#160;</a></span>hal_sonar_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hal_sonar_result </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>echo_us</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_cgraph" id="ad8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,122,56"/>
+<area shape="poly" title=" " alt="" coords="42,29,39,20,42,11,50,5,64,3,78,5,87,14,81,14,76,10,63,8,52,10,46,14,44,20,48,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_icgraph" id="ad8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_icgraph">
+<area shape="rect" title=" " alt="" coords="254,29,370,56"/>
+<area shape="poly" title=" " alt="" coords="337,14,329,10,312,8,296,10,287,15,285,20,289,30,285,28,280,21,283,11,294,5,312,3,331,5,343,15"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="103,29,206,56"/>
+<area shape="poly" title=" " alt="" coords="236,43,207,45,207,40,241,43"/>
+<area shape="poly" title=" " alt="" coords="174,14,168,10,154,8,142,10,135,14,134,20,137,30,132,28,128,20,131,11,140,5,154,3,170,5,179,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,9,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,55,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af6a26c05ac7003214738fed56cf9f2d1" name="af6a26c05ac7003214738fed56cf9f2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6a26c05ac7003214738fed56cf9f2d1">&#9670;&#160;</a></span>hal_sonar_trigger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t hal_sonar_trigger </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_cgraph" id="ad8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,126,56"/>
+<area shape="poly" title=" " alt="" coords="44,29,40,20,43,11,52,5,66,3,81,5,89,14,84,14,78,10,65,8,54,10,47,14,46,20,49,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_icgraph" id="ad8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_icgraph">
+<area shape="rect" title=" " alt="" coords="254,29,374,56"/>
+<area shape="poly" title=" " alt="" coords="340,14,332,10,314,8,298,10,289,15,287,20,291,30,286,28,282,21,285,11,296,5,314,3,334,5,345,15"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="103,29,206,56"/>
+<area shape="poly" title=" " alt="" coords="236,43,207,45,206,40,241,43"/>
+<area shape="poly" title=" " alt="" coords="174,14,168,10,154,8,142,10,135,14,134,20,137,30,132,28,128,20,131,11,140,5,154,3,170,5,179,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,9,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,55,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa69369e8327c1e140f68fd4d15f2aac3" name="aa69369e8327c1e140f68fd4d15f2aac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa69369e8327c1e140f68fd4d15f2aac3">&#9670;&#160;</a></span>hal_test_set_distance_mm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t hal_test_set_distance_mm </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>distance_mm</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_cgraph.png" border="0" usemap="#ad8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_cgraph" id="ad8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,183,56"/>
+<area shape="poly" title=" " alt="" coords="63,28,58,21,62,11,74,5,94,3,115,5,128,14,123,14,114,10,94,8,76,10,66,15,63,20,68,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_icgraph.png" border="0" usemap="#ad8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_icgraph" id="ad8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_icgraph">
+<area shape="rect" title=" " alt="" coords="5,29,183,56"/>
+<area shape="poly" title=" " alt="" coords="123,14,114,10,94,8,76,10,66,15,63,20,68,29,63,28,58,21,62,11,74,5,94,3,115,5,128,14"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d8/d4b/hal_8h.html">hal.h</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

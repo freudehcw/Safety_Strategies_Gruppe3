@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi1 Host: src/pi1_host/pi1_config.h Quellcode</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi1 Host<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('da/dce/pi1__config_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">pi1_config.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../da/dce/pi1__config_8h.html">gehe zur Dokumentation dieser Datei</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * pi1_config.h - Konstanten, die nur Raspberry Pi 1 betreffen. Gemeinsame</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * Werte (Takte, Timeouts, Typcodes) stehen in src/common/config.h und</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * src/common/protocol.h.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef PI1_CONFIG_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define PI1_CONFIG_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="../../db/d16/config_8h.html">config.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/* --- Kommunikation (Abschnitt 2.8, Ergaenzungen E und F im Plan) ----------- */</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a3081c062a42a4eaaa88c3ffa70377608">   15</a></span><span class="preprocessor">#define PI1_RECONNECT_PERIOD_MS      1000U </span><span class="comment">/* Abschnitt 2.8: jede Sekunde neu verbinden */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a70db530f7f48b7428072d82708b7c678">   16</a></span><span class="preprocessor">#define PI1_CONNECT_TIMEOUT_MS       5000U </span><span class="comment">/* laufenden Verbindungsaufbau abbrechen */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#ac633c12ef99b89c066bf279d3865873a">   17</a></span><span class="preprocessor">#define PI1_FIRST_STATUS_TIMEOUT_MS  1000U </span><span class="comment">/* Plan F: erste STATUS-Nachricht bleibt aus */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a77029da35f41654774df398d1aa9a711">   18</a></span><span class="preprocessor">#define PI1_LINK_TIMEOUT_MS          CFG_COMM_TIMEOUT_MS </span><span class="comment">/* 300 ms -&gt; &quot;Verbindung getrennt&quot; */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#ac66bb035b791d143e84d0e5f5e2cca20">   19</a></span><span class="preprocessor">#define PI1_ACK_TIMEOUT_MS           2000U </span><span class="comment">/* Festlegung 3: hoechstens 2 s auf ACK warten */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#acbf21b04e0da27e37d73176dfc92ebd9">   20</a></span><span class="preprocessor">#define PI1_SEND_TIMEOUT_MS          20    </span><span class="comment">/* ein Frame passt immer in den Sendepuffer */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a672fba60ca2d79b27df893002c898696">   21</a></span><span class="preprocessor">#define PI1_POLL_TIMEOUT_MS          CFG_COMM_POLL_TIMEOUT_MS </span><span class="comment">/* 50 ms */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/* --- Anzeige (Abschnitt 2.10, Festlegung 9) ---------------------------------- */</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a07f57a30aecf8bbe97e0f11ae6cb9896">   24</a></span><span class="preprocessor">#define PI1_DISPLAY_PERIOD_MS        100U  </span><span class="comment">/* ein Anzeigezyklus */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a3d27d8b50cf356c38eea94fe179e7855">   25</a></span><span class="preprocessor">#define PI1_LCD_COLS                 20U</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a31fcd66c81e871c4c555d99d238e381a">   26</a></span><span class="preprocessor">#define PI1_LCD_ROWS                 4U</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">/* --- Logging (Abschnitt 2.10, Festlegung 11) ---------------------------------- */</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a8bdc6841a4ef7830d72b0c77995eae14">   29</a></span><span class="preprocessor">#define PI1_LOG_PERIOD_MS            100U  </span><span class="comment">/* Puffer leeren */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#ad6283d221cdf2f89b6c221a58f34d079">   30</a></span><span class="preprocessor">#define PI1_LOG_FLUSH_PERIOD_MS      1000U </span><span class="comment">/* einmal pro Sekunde auf die Karte */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a45380633f260bcaf0c29c41263479bc1">   31</a></span><span class="preprocessor">#define PI1_LOG_RING_LEN             128U  </span><span class="comment">/* Eintraege je erzeugendem Thread */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a096f839d6afd74cdfc81c71e121b53c4">   32</a></span><span class="preprocessor">#define PI1_LOG_EVENT_RESERVE        32U   </span><span class="comment">/* Plaetze nur fuer Ereignisse (Vorrang) */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a48c17ddb5dedbc530cfa322e6eb39002">   33</a></span><span class="preprocessor">#define PI1_LOG_EVENT_TEXT_LEN       48U</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a9264fbc19e7cba55e7e990b9c81f4e2a">   34</a></span><span class="preprocessor">#define PI1_LOG_PATH_LEN             256U</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* --- Bedienung und Hauptprogramm -------------------------------------------- */</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#ada5278aede2009657a92a6b7e9e37f3d">   37</a></span><span class="preprocessor">#define PI1_INPUT_POLL_MS            50</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a6beaa246377870d049785227e02da21e">   38</a></span><span class="preprocessor">#define PI1_MAIN_PERIOD_MS           20U</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">/* --- Standardwerte der Kommandozeile (Festlegung 7) ------------------------- */</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a005c8459fc0a85499a4ae39a72b0aca6">   41</a></span><span class="preprocessor">#define PI1_DEFAULT_TCP_HOST         &quot;127.0.0.1&quot;</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#ace2294036f717f15d07e948c13344e9b">   42</a></span><span class="preprocessor">#define PI1_DEFAULT_TCP_PORT         5555U</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#a68a5665523b6d5691a4d69de44c9f214">   43</a></span><span class="preprocessor">#define PI1_DEFAULT_I2C_BUS          &quot;/dev/i2c-1&quot;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#add07da39cd5c783295c0a3caa81aaa17">   44</a></span><span class="preprocessor">#define PI1_DEFAULT_LCD_ADDR         0x27U</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../da/dce/pi1__config_8h.html#acde205fd162cb22a53b1dc1c568039a8">   45</a></span><span class="preprocessor">#define PI1_DEFAULT_LOG_DIR          &quot;./logs&quot;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#endif </span><span class="comment">/* PI1_CONFIG_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="../../db/d16/config_8h.html">config.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_05bdffe12e6347c445ce2281a2123cd9.html">pi1_host</a></li><li class="navelem"><a href="../../da/dce/pi1__config_8h.html">pi1_config.h</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

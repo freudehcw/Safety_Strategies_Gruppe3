@@ -1,0 +1,150 @@
+\doxysection{src/\+pi1\+\_\+host/\+ui\+\_\+lcd.h-\/\+Dateireferenz}
+\hypertarget{ui__lcd_8h}{}\label{ui__lcd_8h}\index{src/pi1\_host/ui\_lcd.h@{src/pi1\_host/ui\_lcd.h}}
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}pi1\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}shared.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für ui\+\_\+lcd.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/d25/ui__lcd_8h__incl}
+\end{center}
+\end{figure}
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=324pt]{d5/dc4/ui__lcd_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Datenstrukturen}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structdisplay__cfg__t}{display\+\_\+cfg\+\_\+t}}
+\item 
+struct \doxymbox{\hyperlink{structdisplay__input__t}{display\+\_\+input\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Makrodefinitionen}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\+\_\+\+LINE\+\_\+\+LEN}}~(\doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}} + 1U)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271}{display\+\_\+link\+\_\+ok}} (const \doxymbox{\hyperlink{structlink__status__t}{link\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}link, uint64\+\_\+t now\+\_\+us)
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c}{display\+\_\+dmin}} (uint16\+\_\+t d1\+\_\+mm, uint16\+\_\+t d2\+\_\+mm)
+\item 
+void \doxymbox{\hyperlink{ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e}{display\+\_\+format}} (const \doxymbox{\hyperlink{structdisplay__input__t}{display\+\_\+input\+\_\+t}} \texorpdfstring{$\ast$}{*}in, \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} lines\+[\doxymbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}]\+\+[\doxymbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\+\_\+\+LINE\+\_\+\+LEN}}]\+)
+\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{ui__lcd_8h_a9df191654328fea1e08024e301cb72a5}{display\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+\end{DoxyCompactItemize}
+
+
+\label{ui__lcd_8h_doc-define-members}
+\Hypertarget{ui__lcd_8h_doc-define-members}
+\doxysubsection{Makro-\/\+Dokumentation}
+\Hypertarget{ui__lcd_8h_a5680db8dba8430994b63187691a29107}\index{ui\_lcd.h@{ui\_lcd.h}!DISPLAY\_LINE\_LEN@{DISPLAY\_LINE\_LEN}}
+\index{DISPLAY\_LINE\_LEN@{DISPLAY\_LINE\_LEN}!ui\_lcd.h@{ui\_lcd.h}}
+\doxysubsubsection{\texorpdfstring{DISPLAY\_LINE\_LEN}{DISPLAY\_LINE\_LEN}}
+{\footnotesize\ttfamily \label{ui__lcd_8h_a5680db8dba8430994b63187691a29107} 
+\+\#define DISPLAY\+\_\+\+LINE\+\_\+\+LEN~(\doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}} + 1U)}
+
+
+
+\label{ui__lcd_8h_doc-func-members}
+\Hypertarget{ui__lcd_8h_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c}\index{ui\_lcd.h@{ui\_lcd.h}!display\_dmin@{display\_dmin}}
+\index{display\_dmin@{display\_dmin}!ui\_lcd.h@{ui\_lcd.h}}
+\doxysubsubsection{\texorpdfstring{display\_dmin()}{display\_dmin()}}
+{\footnotesize\ttfamily \label{ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c} 
+uint16\+\_\+t display\+\_\+dmin (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{d1\+\_\+mm}{, }\item[{uint16\+\_\+t}]{d2\+\_\+mm}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=153pt]{df/d92/ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{df/d92/ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e}\index{ui\_lcd.h@{ui\_lcd.h}!display\_format@{display\_format}}
+\index{display\_format@{display\_format}!ui\_lcd.h@{ui\_lcd.h}}
+\doxysubsubsection{\texorpdfstring{display\_format()}{display\_format()}}
+{\footnotesize\ttfamily \label{ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e} 
+void display\+\_\+format (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdisplay__input__t}{display\+\_\+input\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{lines}{\+[\+PI1\+\_\+\+LCD\+\_\+\+ROWS]\+\+[\+DISPLAY\+\_\+\+LINE\+\_\+\+LEN]}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{df/d92/ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{df/d92/ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271}\index{ui\_lcd.h@{ui\_lcd.h}!display\_link\_ok@{display\_link\_ok}}
+\index{display\_link\_ok@{display\_link\_ok}!ui\_lcd.h@{ui\_lcd.h}}
+\doxysubsubsection{\texorpdfstring{display\_link\_ok()}{display\_link\_ok()}}
+{\footnotesize\ttfamily \label{ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271} 
+bool display\+\_\+link\+\_\+ok (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structlink__status__t}{link\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{link}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=270pt]{df/d92/ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{df/d92/ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{ui__lcd_8h_a9df191654328fea1e08024e301cb72a5}\index{ui\_lcd.h@{ui\_lcd.h}!display\_thread@{display\_thread}}
+\index{display\_thread@{display\_thread}!ui\_lcd.h@{ui\_lcd.h}}
+\doxysubsubsection{\texorpdfstring{display\_thread()}{display\_thread()}}
+{\footnotesize\ttfamily \label{ui__lcd_8h_a9df191654328fea1e08024e301cb72a5} 
+void \texorpdfstring{$\ast$}{*} display\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{df/d92/ui__lcd_8h_a9df191654328fea1e08024e301cb72a5_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=232pt]{df/d92/ui__lcd_8h_a9df191654328fea1e08024e301cb72a5_icgraph}
+\end{center}
+\end{figure}

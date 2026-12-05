@@ -1,0 +1,398 @@
+\doxysection{src/\+pi2\+\_\+safety/\+bt\+\_\+server.c-\/\+Dateireferenz}
+\hypertarget{bt__server_8c}{}\label{bt__server_8c}\index{src/pi2\_safety/bt\_server.c@{src/pi2\_safety/bt\_server.c}}
+{\ttfamily \+\#include "{}bt\+\_\+server.\+h"{}}\newline
+{\ttfamily \+\#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}proto\+\_\+stream.\+h"{}}\newline
+{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
+{\ttfamily \+\#include "{}session.\+h"{}}\newline
+{\ttfamily \+\#include "{}shared.\+h"{}}\newline
+{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}transport.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für bt\+\_\+server.\+c:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d9/d98/bt__server_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Datenstrukturen}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}}
+\item 
+struct \doxymbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Makrodefinitionen}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{TCP\+\_\+\+BIND\+\_\+\+HOST}}~"{}127.\+0.\+0.\+1"{}
+\item 
+\+\#define \doxymbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}~20
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+int32\+\_\+t \doxymbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\+\_\+server\+\_\+init}} (const \doxymbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
+\item 
+void \doxymbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\+\_\+server\+\_\+close}} (void)
+\item 
+bool \doxymbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\+\_\+server\+\_\+shutdown\+\_\+acked}} (void)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\+\_\+close}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}reason)
+\item 
+static bool \doxymbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\+\_\+frame}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, uint8\+\_\+t type, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}payload, uint16\+\_\+t len)
+\item 
+static bool \doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\+\_\+status}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\+\_\+frame}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\+\_\+data}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, int32\+\_\+t timeout\+\_\+ms)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\+\_\+connection}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, int32\+\_\+t timeout\+\_\+ms)
+\item 
+static int32\+\_\+t \doxymbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\+\_\+timeout\+\_\+ms}} (const \doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\+\_\+shutdown}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \doxymbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}} \texorpdfstring{$\ast$}{*}sd, bool stop\+\_\+received)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\+\_\+periodic\+\_\+status}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\+\_\+server\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variablen}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\+\_\+listener}}
+\item 
+static atomic\+\_\+bool \doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\+\_\+shutdown\+\_\+acked}}
+\end{DoxyCompactItemize}
+
+
+\label{bt__server_8c_doc-define-members}
+\Hypertarget{bt__server_8c_doc-define-members}
+\doxysubsection{Makro-\/\+Dokumentation}
+\Hypertarget{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}\index{bt\_server.c@{bt\_server.c}!SEND\_TIMEOUT\_MS@{SEND\_TIMEOUT\_MS}}
+\index{SEND\_TIMEOUT\_MS@{SEND\_TIMEOUT\_MS}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{SEND\_TIMEOUT\_MS}{SEND\_TIMEOUT\_MS}}
+{\footnotesize\ttfamily \label{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734} 
+\+\#define SEND\+\_\+\+TIMEOUT\+\_\+\+MS~20}
+
+\Hypertarget{bt__server_8c_a2ace6c36de893e145819566931fa53f1}\index{bt\_server.c@{bt\_server.c}!TCP\_BIND\_HOST@{TCP\_BIND\_HOST}}
+\index{TCP\_BIND\_HOST@{TCP\_BIND\_HOST}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{TCP\_BIND\_HOST}{TCP\_BIND\_HOST}}
+{\footnotesize\ttfamily \label{bt__server_8c_a2ace6c36de893e145819566931fa53f1} 
+\+\#define TCP\+\_\+\+BIND\+\_\+\+HOST~"{}127.\+0.\+0.\+1"{}}
+
+
+
+\label{bt__server_8c_doc-func-members}
+\Hypertarget{bt__server_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}\index{bt\_server.c@{bt\_server.c}!accept\_connection@{accept\_connection}}
+\index{accept\_connection@{accept\_connection}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{accept\_connection()}{accept\_connection()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618} 
+void accept\+\_\+connection (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a7f767b851ce13e85f291c61d97f9b618_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a7f767b851ce13e85f291c61d97f9b618_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}\index{bt\_server.c@{bt\_server.c}!bt\_server\_close@{bt\_server\_close}}
+\index{bt\_server\_close@{bt\_server\_close}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{bt\_server\_close()}{bt\_server\_close()}}
+{\footnotesize\ttfamily \label{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4} 
+void bt\+\_\+server\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=284pt]{d3/da7/bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}\index{bt\_server.c@{bt\_server.c}!bt\_server\_init@{bt\_server\_init}}
+\index{bt\_server\_init@{bt\_server\_init}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{bt\_server\_init()}{bt\_server\_init()}}
+{\footnotesize\ttfamily \label{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914} 
+int32\+\_\+t bt\+\_\+server\+\_\+init (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=330pt]{d3/da7/bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_ac64a87114da5e680f9f1268622b86525}\index{bt\_server.c@{bt\_server.c}!bt\_server\_shutdown\_acked@{bt\_server\_shutdown\_acked}}
+\index{bt\_server\_shutdown\_acked@{bt\_server\_shutdown\_acked}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{bt\_server\_shutdown\_acked()}{bt\_server\_shutdown\_acked()}}
+{\footnotesize\ttfamily \label{bt__server_8c_ac64a87114da5e680f9f1268622b86525} 
+bool bt\+\_\+server\+\_\+shutdown\+\_\+acked (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{d3/da7/bt__server_8c_ac64a87114da5e680f9f1268622b86525_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_ac64a87114da5e680f9f1268622b86525_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}\index{bt\_server.c@{bt\_server.c}!bt\_server\_thread@{bt\_server\_thread}}
+\index{bt\_server\_thread@{bt\_server\_thread}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{bt\_server\_thread()}{bt\_server\_thread()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7} 
+void \texorpdfstring{$\ast$}{*} bt\+\_\+server\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{d3/da7/bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}\index{bt\_server.c@{bt\_server.c}!conn\_close@{conn\_close}}
+\index{conn\_close@{conn\_close}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{conn\_close()}{conn\_close()}}
+{\footnotesize\ttfamily \label{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6} 
+void conn\+\_\+close (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{reason}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=275pt]{d3/da7/bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}\index{bt\_server.c@{bt\_server.c}!handle\_frame@{handle\_frame}}
+\index{handle\_frame@{handle\_frame}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{handle\_frame()}{handle\_frame()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51} 
+void handle\+\_\+frame (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}\index{bt\_server.c@{bt\_server.c}!handle\_shutdown@{handle\_shutdown}}
+\index{handle\_shutdown@{handle\_shutdown}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{handle\_shutdown()}{handle\_shutdown()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491} 
+void handle\+\_\+shutdown (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\doxymbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sd}{, }\item[{bool}]{stop\+\_\+received}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}\index{bt\_server.c@{bt\_server.c}!receive\_data@{receive\_data}}
+\index{receive\_data@{receive\_data}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{receive\_data()}{receive\_data()}}
+{\footnotesize\ttfamily \label{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e} 
+void receive\+\_\+data (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{d3/da7/bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}\index{bt\_server.c@{bt\_server.c}!receive\_timeout\_ms@{receive\_timeout\_ms}}
+\index{receive\_timeout\_ms@{receive\_timeout\_ms}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{receive\_timeout\_ms()}{receive\_timeout\_ms()}}
+{\footnotesize\ttfamily \label{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a} 
+int32\+\_\+t receive\+\_\+timeout\+\_\+ms (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{d3/da7/bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}\index{bt\_server.c@{bt\_server.c}!send\_frame@{send\_frame}}
+\index{send\_frame@{send\_frame}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{send\_frame()}{send\_frame()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce} 
+bool send\+\_\+frame (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{uint8\+\_\+t}]{type}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{uint16\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}\index{bt\_server.c@{bt\_server.c}!send\_periodic\_status@{send\_periodic\_status}}
+\index{send\_periodic\_status@{send\_periodic\_status}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{send\_periodic\_status()}{send\_periodic\_status()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5} 
+void send\+\_\+periodic\+\_\+status (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}\index{bt\_server.c@{bt\_server.c}!send\_status@{send\_status}}
+\index{send\_status@{send\_status}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{send\_status()}{send\_status()}}
+{\footnotesize\ttfamily \label{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317} 
+bool send\+\_\+status (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{bt__server_8c_doc-var-members}
+\Hypertarget{bt__server_8c_doc-var-members}
+\doxysubsection{Variablen-\/\+Dokumentation}
+\Hypertarget{bt__server_8c_a79bccec029943fdcd340b7a829807954}\index{bt\_server.c@{bt\_server.c}!g\_listener@{g\_listener}}
+\index{g\_listener@{g\_listener}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{g\_listener}{g\_listener}}
+{\footnotesize\ttfamily \label{bt__server_8c_a79bccec029943fdcd340b7a829807954} 
+\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} g\+\_\+listener\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}\index{bt\_server.c@{bt\_server.c}!g\_shutdown\_acked@{g\_shutdown\_acked}}
+\index{g\_shutdown\_acked@{g\_shutdown\_acked}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{g\_shutdown\_acked}{g\_shutdown\_acked}}
+{\footnotesize\ttfamily \label{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90} 
+atomic\+\_\+bool g\+\_\+shutdown\+\_\+acked\hspace{0.3cm}{\ttfamily [static]}}
+

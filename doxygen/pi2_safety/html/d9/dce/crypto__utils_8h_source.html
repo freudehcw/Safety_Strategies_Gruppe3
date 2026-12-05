@@ -1,0 +1,236 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi2 Safety: src/common/crypto_utils.h Quellcode</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi2 Safety<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/dce/crypto__utils_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">crypto_utils.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d9/dce/crypto__utils_8h.html">gehe zur Dokumentation dieser Datei</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * crypto_utils.h - Absicherung der Nutzdaten eines Frames mit AES-256-GCM</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * (Designdokument Abschnitt 5.2 T1/T2, SEC-01 bis SEC-03).</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Quellen (keine eigene Implementierung kryptografischer Verfahren):</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *   - OpenSSL 3.x, https://www.openssl.org, EVP-Schnittstelle:</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *     EVP_CIPHER_CTX_new, EVP_CIPHER_CTX_free, EVP_aes_256_gcm,</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> *     EVP_EncryptInit_ex, EVP_EncryptUpdate, EVP_EncryptFinal_ex,</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *     EVP_DecryptInit_ex, EVP_DecryptUpdate, EVP_DecryptFinal_ex,</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *     EVP_CIPHER_CTX_ctrl mit EVP_CTRL_GCM_SET_IVLEN, EVP_CTRL_GCM_GET_TAG,</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *     EVP_CTRL_GCM_SET_TAG, OPENSSL_cleanse.</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *   - Verfahren: NIST SP 800-38D, &quot;Recommendation for Block Cipher Modes of</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *     Operation: Galois/Counter Mode (GCM) and GMAC&quot;, 2007.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *   - Nonce und Zufallswerte: getrandom(2), Linux man-pages.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * Nutzung: Einmal crypto_init() mit dem Schluessel aufrufen, danach</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * crypto_seal()/crypto_open() verwenden, am Ende crypto_cleanup().</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * NICHT THREADSICHER: Die beiden OpenSSL-Kontexte werden in crypto_init()</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> * einmal angelegt und danach wiederverwendet, damit im laufenden Betrieb kein</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> * Speicher reserviert wird (keine dynamische Speicherverwaltung im Betrieb).</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * Deshalb darf pro Prozess nur EIN Thread crypto_seal()/crypto_open()</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * aufrufen; bei Pi 1 und Pi 2 ist das der Kommunikations-Thread.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * crypto_random() ist davon nicht betroffen und darf ueberall verwendet werden.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * Erstfassung Claude Fable 5.2), geprueft von: &lt;Name&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#ifndef CRYPTO_UTILS_H</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#define CRYPTO_UTILS_H</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">   37</a></span><span class="preprocessor">#define CRYPTO_KEY_LEN   32U </span><span class="comment">/* AES-256: 256-Bit-Schluessel */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">   38</a></span><span class="preprocessor">#define CRYPTO_NONCE_LEN 12U </span><span class="comment">/* 96-Bit-Nonce (SEC-01) */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">   39</a></span><span class="preprocessor">#define CRYPTO_TAG_LEN   16U </span><span class="comment">/* 128-Bit-Tag (SEC-02) */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#a957681d6e22093e2ae22ab6ed8d5815b">   40</a></span><span class="preprocessor">#define CRYPTO_MAX_DATA_LEN 64U </span><span class="comment">/* Obergrenze fuer Nutzdaten je Aufruf */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">/* Rueckgabewerte von crypto_load_key_file() */</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#a671a1e6d1b09d2d9efda73c490810c80">   43</a></span><span class="preprocessor">#define CRYPTO_KEY_OK          0</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#afaf89ecba38b88fd5711118e43b5a856">   44</a></span><span class="preprocessor">#define CRYPTO_KEY_ERR_OPEN   (-1) </span><span class="comment">/* Datei fehlt oder ist nicht lesbar */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#ad0ecbcbca2f2419a234ec0236704650c">   45</a></span><span class="preprocessor">#define CRYPTO_KEY_ERR_TYPE   (-2) </span><span class="comment">/* keine regulaere Datei */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#af27bb3e2954e0de1e40cb2b5d225de58">   46</a></span><span class="preprocessor">#define CRYPTO_KEY_ERR_PERM   (-3) </span><span class="comment">/* Rechte weiter als 0600 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#a24faefaeee5201ae2812a0d0cd88b84f">   47</a></span><span class="preprocessor">#define CRYPTO_KEY_ERR_SIZE   (-4) </span><span class="comment">/* nicht genau CRYPTO_KEY_LEN Byte */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#a8a5b5a4b8e57ab35808686dc26184f2d">   48</a></span><span class="preprocessor">#define CRYPTO_KEY_ERR_READ   (-5) </span><span class="comment">/* Lesefehler */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="../../d9/dce/crypto__utils_8h.html#ace35413d836fb0cfda8cd3f17a6fc1de">   49</a></span><span class="preprocessor">#define CRYPTO_KEY_ERR_ARG    (-6) </span><span class="comment">/* ungueltiges Argument */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">/* Fuellt buf mit Zufallsbytes (getrandom). 0 = OK, -1 = Fehler. */</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>int32_t <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a46c54d49498edd12d9f7774f51ba4d23">crypto_random</a>(uint8_t *buf, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment"> * Liest den Schluessel aus einer Datei: genau CRYPTO_KEY_LEN Byte Rohdaten,</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"> * regulaere Datei, Rechte nicht weiter als 0600. Liefert CRYPTO_KEY_OK oder</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment"> * einen der Fehlercodes oben. Der Schluessel wird nie ausgegeben.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>int32_t <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69">crypto_load_key_file</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *path, uint8_t key[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>]);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">/* Kurzer Text zu einem Fehlercode von crypto_load_key_file() (fuer Meldungen). */</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *<a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a8626f68bb9d7a4a8564184e7a7e965ca">crypto_key_error_text</a>(int32_t code);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment"> * Legt die OpenSSL-Kontexte an und setzt den Schluessel. Der Aufrufer sollte</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"> * seine Kopie des Schluessels danach mit crypto_wipe() loeschen.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment"> * 0 = OK, -1 = Fehler.</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>int32_t <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46">crypto_init</a>(<span class="keyword">const</span> uint8_t key[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>]);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">/* Gibt die Kontexte frei. Danach schlagen crypto_seal()/crypto_open() fehl. */</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">/* Ueberschreibt Speicher mit Nullen (OPENSSL_cleanse), z. B. Schluesselkopien. */</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007">crypto_wipe</a>(uint8_t *buf, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment"> * Verschluesselt pt (len Bytes) nach ct und schreibt das Tag; aad wird nur</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment"> * authentifiziert. len darf 0 sein (STOP, ACK). 0 = OK, -1 = Fehler.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>int32_t <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a1d396121973b52f448edd75e32edf9d7">crypto_seal</a>(<span class="keyword">const</span> uint8_t *aad, <span class="keywordtype">size_t</span> aad_len,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                <span class="keyword">const</span> uint8_t nonce[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a>],</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                <span class="keyword">const</span> uint8_t *pt, <span class="keywordtype">size_t</span> len,</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                uint8_t *ct, uint8_t tag[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a>]);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment"> * Prueft das Tag und liefert erst danach pt (SEC-02: Inhalt erst nach</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment"> * erfolgreicher Tag-Pruefung verwenden). Bei ungueltigem Tag bleibt pt</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment"> * unveraendert. 0 = OK, -1 = Tag ungueltig oder Fehler.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>int32_t <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4">crypto_open</a>(<span class="keyword">const</span> uint8_t *aad, <span class="keywordtype">size_t</span> aad_len,</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                <span class="keyword">const</span> uint8_t nonce[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a>],</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                <span class="keyword">const</span> uint8_t *ct, <span class="keywordtype">size_t</span> len,</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                <span class="keyword">const</span> uint8_t tag[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a>],</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                uint8_t *pt);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#endif </span><span class="comment">/* CRYPTO_UTILS_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acrypto__utils_8c_html_a1d396121973b52f448edd75e32edf9d7"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a1d396121973b52f448edd75e32edf9d7">crypto_seal</a></div><div class="ttdeci">int32_t crypto_seal(const uint8_t *aad, size_t aad_len, const uint8_t nonce[CRYPTO_NONCE_LEN], const uint8_t *pt, size_t len, uint8_t *ct, uint8_t tag[CRYPTO_TAG_LEN])</div><div class="ttdef"><b>Definition</b> crypto_utils.c:224</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a46c54d49498edd12d9f7774f51ba4d23"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a46c54d49498edd12d9f7774f51ba4d23">crypto_random</a></div><div class="ttdeci">int32_t crypto_random(uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> crypto_utils.c:49</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a616ea66b2953396dd3fef3aa95f0ae9c"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a></div><div class="ttdeci">void crypto_cleanup(void)</div><div class="ttdef"><b>Definition</b> crypto_utils.c:191</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a8626f68bb9d7a4a8564184e7a7e965ca"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a8626f68bb9d7a4a8564184e7a7e965ca">crypto_key_error_text</a></div><div class="ttdeci">const char_t * crypto_key_error_text(int32_t code)</div><div class="ttdef"><b>Definition</b> crypto_utils.c:124</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a86f17e2f36f3ddd9329c32a11983ae69"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69">crypto_load_key_file</a></div><div class="ttdeci">int32_t crypto_load_key_file(const char_t *path, uint8_t key[CRYPTO_KEY_LEN])</div><div class="ttdef"><b>Definition</b> crypto_utils.c:88</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a8966612d7bbf6cd7f3251266ea152007"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007">crypto_wipe</a></div><div class="ttdeci">void crypto_wipe(uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> crypto_utils.c:154</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a983ab89e09ef6cb0a85150f09b9d2d46"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46">crypto_init</a></div><div class="ttdeci">int32_t crypto_init(const uint8_t key[CRYPTO_KEY_LEN])</div><div class="ttdef"><b>Definition</b> crypto_utils.c:163</div></div>
+<div class="ttc" id="acrypto__utils_8c_html_ae3ff36654fe5fdc3a929e64b668edef4"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4">crypto_open</a></div><div class="ttdeci">int32_t crypto_open(const uint8_t *aad, size_t aad_len, const uint8_t nonce[CRYPTO_NONCE_LEN], const uint8_t *ct, size_t len, const uint8_t tag[CRYPTO_TAG_LEN], uint8_t *pt)</div><div class="ttdef"><b>Definition</b> crypto_utils.c:259</div></div>
+<div class="ttc" id="acrypto__utils_8h_html_a7c9b2ea1fa462115d4c7f8dace4b851e"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a></div><div class="ttdeci">#define CRYPTO_KEY_LEN</div><div class="ttdef"><b>Definition</b> crypto_utils.h:37</div></div>
+<div class="ttc" id="acrypto__utils_8h_html_aad55cc7c4ff284be6615bf091ce23465"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a></div><div class="ttdeci">#define CRYPTO_NONCE_LEN</div><div class="ttdef"><b>Definition</b> crypto_utils.h:38</div></div>
+<div class="ttc" id="acrypto__utils_8h_html_ada9f78658a87d682680321aad5ba18a4"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a></div><div class="ttdeci">#define CRYPTO_TAG_LEN</div><div class="ttdef"><b>Definition</b> crypto_utils.h:39</div></div>
+<div class="ttc" id="atypes_8h_html"><div class="ttname"><a href="../../d9/d49/types_8h.html">types.h</a></div></div>
+<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> types.h:17</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../d9/dce/crypto__utils_8h.html">crypto_utils.h</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

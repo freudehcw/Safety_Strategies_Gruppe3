@@ -1,0 +1,41 @@
+\doxysection{config.\+h}
+\hypertarget{config_8h_source}{}\label{config_8h_source}\index{src/common/config.h@{src/common/config.h}}
+\doxymbox{\hyperlink{config_8h}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ config.h\ -\/\ Gemeinsame\ Konstanten\ und\ Grenzwerte\ (Pi\ 1\ und\ Pi\ 2).}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Alle\ Werte\ sind\ Design-\/Startwerte\ aus\ dem\ Designdokument\ (Abschnitt}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ "{}Zentrale\ Designparameter"{})\ und\ muessen\ am\ realen\ Aufbau\ verifiziert\ werden.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ CONFIG\_H}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ CONFIG\_H}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{/*\ -\/-\/-\/\ Kommunikation\ (H2,\ SAF-\/05)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ CFG\_HEARTBEAT\_PERIOD\_MS\ \ \ 100U\ \ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ CFG\_STATUS\_PERIOD\_MS\ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ CFG\_COMM\_TIMEOUT\_MS\ \ \ \ \ \ \ 300U\ \ }\textcolor{comment}{/*\ keine\ gueltige\ Nachricht\ -\/>\ Fehler\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ CFG\_COMM\_POLL\_TIMEOUT\_MS\ \ 50\ \ \ \ }\textcolor{comment}{/*\ poll()-\/Timeout\ Kommunikations-\/Thread\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ CFG\_RFCOMM\_CHANNEL\ \ \ \ \ \ \ \ 1U\ \ \ \ }\textcolor{comment}{/*\ fester\ RFCOMM-\/Kanal\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{/*\ -\/-\/-\/\ Kryptografie\ (SEC-\/01,\ Abschnitt\ 5.2\ T1)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ CFG\_PSK\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 32U\ \ \ }\textcolor{comment}{/*\ statischer\ 256-\/Bit-\/Pre-\/Shared-\/Key\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ CFG\_PSK\_DEFAULT\_PATH\ \ \ \ \ \ "{}/etc/ssm/psk.bin"{}\ }\textcolor{comment}{/*\ auf\ beiden\ Pis\ identisch\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{/*\ -\/-\/-\/\ Safety-\/Logik\ (SAF-\/06)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ CFG\_SAFETY\_PERIOD\_MS\ \ \ \ \ \ 50U}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{/*\ -\/-\/-\/\ Sensorplausibilitaet\ (H1,\ H3,\ SAF-\/03,\ SAF-\/04)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ CFG\_DIST\_MIN\_MM\ \ \ \ \ \ \ \ \ \ \ 20U\ \ \ }\textcolor{comment}{/*\ P1:\ 2\ cm\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ CFG\_DIST\_MAX\_MM\ \ \ \ \ \ \ \ \ \ \ 4000U\ }\textcolor{comment}{/*\ P1:\ 400\ cm\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ CFG\_MAX\_RATE\_MM\_PER\_MS\ \ \ \ 2U\ \ \ \ }\textcolor{comment}{/*\ P2:\ 0,2\ cm/ms\ =\ 2\ m/s\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_DEV\_MAX\_MM\ \ \ \ \ 50U\ \ \ }\textcolor{comment}{/*\ P3:\ 5\ cm\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_DEV\_CYCLES\ \ \ \ \ 2U\ \ \ \ }\textcolor{comment}{/*\ P3:\ aufeinanderfolgende\ Messzyklen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_MAX\_AGE\_MS\ \ \ \ \ 150U\ \ }\textcolor{comment}{/*\ P4\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CONFIG\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

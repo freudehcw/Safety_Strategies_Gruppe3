@@ -1,0 +1,991 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi1 Host: src/pi1_host/main_pi1.c-Dateireferenz</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi1 Host<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d7/d17/main__pi1_8c.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">main_pi1.c-Dateireferenz</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;pthread.h&gt;</code><br />
+<code>#include &lt;signal.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="../../df/d79/bt__client_8h_source.html">bt_client.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d9/dce/crypto__utils_8h_source.html">crypto_utils.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../de/ded/input_8h_source.html">input.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d5/d77/logging_8h_source.html">logging.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d7/d5b/options_8h_source.html">options.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../da/dce/pi1__config_8h_source.html">pi1_config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d5/dd4/time__utils_8h_source.html">time_utils.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d9/d49/types_8h_source.html">types.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../df/d92/ui__lcd_8h_source.html">ui_lcd.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include-Abhängigkeitsdiagramm für main_pi1.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d6/da6/main__pi1_8c__incl.png" border="0" usemap="#asrc_2pi1__host_2main__pi1_8c" loading="lazy" alt=""/></div>
+<map name="asrc_2pi1__host_2main__pi1_8c" id="asrc_2pi1__host_2main__pi1_8c">
+<area shape="rect" title=" " alt="" coords="546,5,705,32"/>
+<area shape="rect" title=" " alt="" coords="5,80,81,107"/>
+<area shape="poly" title=" " alt="" coords="543,27,346,48,223,63,97,82,95,77,222,57,345,42,548,24"/>
+<area shape="rect" title=" " alt="" coords="104,80,171,107"/>
+<area shape="poly" title=" " alt="" coords="543,29,384,50,187,82,185,77,383,45,548,27"/>
+<area shape="rect" title=" " alt="" coords="196,80,256,107"/>
+<area shape="poly" title=" " alt="" coords="543,32,420,53,272,82,270,77,420,48,548,30"/>
+<area shape="rect" title=" " alt="" coords="279,80,343,107"/>
+<area shape="poly" title=" " alt="" coords="563,34,359,82,357,77,567,31"/>
+<area shape="rect" title=" " alt="" coords="367,80,431,107"/>
+<area shape="poly" title=" " alt="" coords="584,34,447,80,445,75,589,31"/>
+<area shape="rect" href="../../df/d79/bt__client_8h.html" title=" " alt="" coords="506,80,588,107"/>
+<area shape="poly" title=" " alt="" coords="614,31,573,71,570,67,610,34"/>
+<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="532,229,596,256"/>
+<area shape="poly" title=" " alt="" coords="624,31,574,216,570,213,620,34"/>
+<area shape="rect" href="../../d9/dce/crypto__utils_8h.html" title=" " alt="" coords="307,155,406,181"/>
+<area shape="poly" title=" " alt="" coords="593,34,496,82,389,148,386,143,494,78,598,31"/>
+<area shape="rect" href="../../de/ded/input_8h.html" title=" " alt="" coords="653,155,713,181"/>
+<area shape="poly" title=" " alt="" coords="632,30,675,141,670,139,629,35"/>
+<area shape="rect" href="../../d5/d77/logging_8h.html" title=" " alt="" coords="925,155,998,181"/>
+<area shape="poly" title=" " alt="" coords="669,30,732,51,801,78,870,111,930,147,925,146,868,116,799,82,731,56,669,35"/>
+<area shape="rect" href="../../da/dce/pi1__config_8h.html" title=" " alt="" coords="1209,229,1301,256"/>
+<area shape="poly" title=" " alt="" coords="705,18,844,21,1010,30,1165,48,1228,61,1275,78,1311,97,1339,120,1349,133,1354,148,1353,165,1347,183,1327,207,1302,224,1300,219,1324,203,1342,180,1348,164,1348,149,1344,136,1335,123,1308,101,1273,82,1227,66,1164,53,1009,36,844,27,706,23"/>
+<area shape="rect" href="../../d7/d5b/options_8h.html" title=" " alt="" coords="714,80,788,107"/>
+<area shape="poly" title=" " alt="" coords="648,30,719,72,714,72,647,35"/>
+<area shape="rect" href="../../da/db4/shared_8h.html" title=" " alt="" coords="1261,155,1332,181"/>
+<area shape="poly" title=" " alt="" coords="705,16,839,18,996,26,1073,34,1143,45,1202,59,1244,78,1260,90,1273,106,1290,141,1285,139,1268,109,1256,94,1242,82,1200,64,1142,50,1073,39,996,32,839,23,706,22"/>
+<area shape="rect" href="../../d5/dd4/time__utils_8h.html" title=" " alt="" coords="1476,229,1564,256"/>
+<area shape="poly" title=" " alt="" coords="706,19,852,23,1029,33,1196,50,1265,63,1316,78,1373,107,1425,144,1469,183,1502,218,1497,217,1465,187,1422,149,1370,112,1314,82,1263,68,1196,56,1028,38,852,28,706,24"/>
+<area shape="rect" href="../../df/d92/ui__lcd_8h.html" title=" " alt="" coords="1164,80,1231,107"/>
+<area shape="poly" title=" " alt="" coords="706,27,1152,85,1147,87,706,33"/>
+<area shape="rect" href="../../d2/d02/transport_8h.html" title=" " alt="" coords="444,155,527,181"/>
+<area shape="poly" title=" " alt="" coords="539,106,508,145,504,141,534,109"/>
+<area shape="rect" title=" " alt="" coords="727,304,802,331"/>
+<area shape="poly" title=" " alt="" coords="481,180,471,218,471,237,478,254,493,266,516,277,577,293,648,304,714,313,709,313,647,309,576,298,514,282,490,271,474,258,466,238,466,217,477,183"/>
+<area shape="rect" title=" " alt="" coords="530,304,598,331"/>
+<area shape="poly" title=" " alt="" coords="469,181,449,199,433,217,424,236,424,245,428,255,445,274,467,288,517,309,512,308,465,293,442,278,423,257,419,246,419,235,428,214,446,195,464,183"/>
+<area shape="rect" title=" " alt="" coords="934,304,998,331"/>
+<area shape="poly" title=" " alt="" coords="488,179,498,218,508,238,522,254,543,262,581,271,690,287,920,312,915,312,690,293,580,276,541,268,519,258,503,241,493,220,485,184"/>
+<area shape="poly" title=" " alt="" coords="500,179,542,219,537,218,499,184"/>
+<area shape="poly" title=" " alt="" coords="597,253,718,298,712,298,596,258"/>
+<area shape="poly" title=" " alt="" coords="566,255,566,290,562,287,562,258"/>
+<area shape="poly" title=" " alt="" coords="597,247,921,307,915,308,597,252"/>
+<area shape="poly" title=" " alt="" coords="347,180,335,199,325,218,321,237,327,255,338,264,356,273,405,289,517,311,512,311,404,294,354,278,335,269,322,257,315,237,320,216,330,196,343,183"/>
+<area shape="poly" title=" " alt="" coords="372,179,425,217,460,237,496,253,580,273,697,289,921,313,916,313,697,294,579,278,494,259,457,242,422,222,371,184"/>
+<area shape="poly" title=" " alt="" coords="393,179,520,225,515,225,392,185"/>
+<area shape="poly" title=" " alt="" coords="688,179,700,215,719,255,745,293,740,291,714,257,695,217,685,184"/>
+<area shape="poly" title=" " alt="" coords="708,179,931,297,926,297,706,184"/>
+<area shape="poly" title=" " alt="" coords="665,181,599,223,597,219,660,183"/>
+<area shape="poly" title=" " alt="" coords="947,181,795,297,792,292,942,183"/>
+<area shape="poly" title=" " alt="" coords="930,182,614,301,612,296,925,182"/>
+<area shape="poly" title=" " alt="" coords="999,172,1025,179,1053,190,1078,206,1099,228,1104,243,1103,256,1095,268,1083,279,1050,296,1013,308,1013,303,1048,291,1080,274,1091,265,1098,254,1099,243,1094,231,1075,210,1050,194,1023,184,998,177"/>
+<area shape="poly" title=" " alt="" coords="927,176,612,235,611,230,922,176"/>
+<area shape="rect" title=" " alt="" coords="925,229,982,256"/>
+<area shape="poly" title=" " alt="" coords="962,180,959,216,955,212,958,184"/>
+<area shape="poly" title=" " alt="" coords="999,176,1197,226,1192,226,999,181"/>
+<area shape="rect" href="../../d2/d5e/protocol_8h.html" title=" " alt="" coords="1006,229,1085,256"/>
+<area shape="poly" title=" " alt="" coords="977,179,1022,220,1017,218,975,184"/>
+<area shape="rect" href="../../db/d16/config_8h.html" title=" " alt="" coords="1221,304,1289,331"/>
+<area shape="poly" title=" " alt="" coords="1257,255,1257,290,1253,287,1253,258"/>
+<area shape="poly" title=" " alt="" coords="1009,254,817,305,816,300,1003,254"/>
+<area shape="poly" title=" " alt="" coords="1009,253,995,259,784,292,614,313,614,308,783,287,995,253,1003,254"/>
+<area shape="poly" title=" " alt="" coords="1034,256,992,296,989,291,1029,257"/>
+<area shape="poly" title=" " alt="" coords="711,106,543,154,542,149,716,104"/>
+<area shape="poly" title=" " alt="" coords="754,105,765,290,760,288,750,109"/>
+<area shape="poly" title=" " alt="" coords="764,105,946,293,941,293,762,110"/>
+<area shape="poly" title=" " alt="" coords="724,106,683,130,642,157,610,187,584,219,581,214,606,184,639,153,680,125,719,108"/>
+<area shape="poly" title=" " alt="" coords="789,99,890,121,1012,152,1119,187,1212,224,1207,223,1117,192,1010,157,889,126,789,105"/>
+<area shape="poly" title=" " alt="" coords="1306,179,1322,217,1323,239,1314,258,1293,266,1247,274,1109,290,817,315,817,309,1109,284,1247,268,1291,261,1311,254,1318,238,1317,219,1303,184"/>
+<area shape="poly" title=" " alt="" coords="1317,179,1337,195,1356,215,1365,236,1364,247,1358,258,1340,268,1308,277,1214,293,1013,315,1013,310,1213,288,1307,272,1338,263,1354,254,1359,246,1360,237,1351,218,1334,199,1315,185"/>
+<area shape="poly" title=" " alt="" coords="1263,179,1100,228,1099,223,1258,180"/>
+<area shape="poly" title=" " alt="" coords="1478,253,1458,259,1208,292,1013,314,1013,309,1207,287,1457,253,1473,253"/>
+<area shape="poly" title=" " alt="" coords="1196,106,1184,139,1164,180,1136,223,1098,258,1076,269,1046,279,971,295,817,314,817,309,970,290,1045,274,1074,264,1095,254,1132,219,1160,178,1180,137,1192,109"/>
+<area shape="poly" title=" " alt="" coords="1232,98,1289,117,1319,132,1346,153,1370,178,1388,203,1393,230,1389,244,1379,258,1360,268,1326,278,1226,294,1013,315,1013,310,1225,289,1325,273,1358,263,1376,254,1384,242,1388,230,1383,205,1366,181,1343,157,1317,137,1287,122,1231,104"/>
+<area shape="poly" title=" " alt="" coords="1167,101,914,157,612,232,611,226,913,152,1161,102"/>
+<area shape="poly" title=" " alt="" coords="1204,105,1247,216,1242,213,1201,109"/>
+<area shape="poly" title=" " alt="" coords="1216,105,1270,146,1265,145,1214,110"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Datenstrukturen</h2></td></tr>
+<tr class="memitem:thread_5Fdesc_5Ft" id="r_thread_5Fdesc_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Makrodefinitionen</h2></td></tr>
+<tr class="memitem:ae4f10e3506669382a3a5b19ce7a5eb7c" id="r_ae4f10e3506669382a3a5b19ce7a5eb7c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae4f10e3506669382a3a5b19ce7a5eb7c">THREAD_COUNT</a>&#160;&#160;&#160;4U</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funktionen</h2></td></tr>
+<tr class="memitem:a3cf98bbc3ae35830ddfc097184452b2b" id="r_a3cf98bbc3ae35830ddfc097184452b2b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a3cf98bbc3ae35830ddfc097184452b2b">on_terminate</a> (int signum)</td></tr>
+<tr class="memitem:a7f38eef6eaefe511a351af8697463790" id="r_a7f38eef6eaefe511a351af8697463790"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a7f38eef6eaefe511a351af8697463790">on_fatal</a> (int signum)</td></tr>
+<tr class="memitem:ae4a8742f6092a09b3714856aaed59d4e" id="r_ae4a8742f6092a09b3714856aaed59d4e"><td class="memItemLeft">static int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ae4a8742f6092a09b3714856aaed59d4e">install_signal_handlers</a> (void)</td></tr>
+<tr class="memitem:a1c5a6e040b00fbf7f778be72031f23ab" id="r_a1c5a6e040b00fbf7f778be72031f23ab"><td class="memItemLeft">static int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a1c5a6e040b00fbf7f778be72031f23ab">mask_terminate_signals</a> (bool block)</td></tr>
+<tr class="memitem:ae56b6886b202f474c2a0455099f284bc" id="r_ae56b6886b202f474c2a0455099f284bc"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae56b6886b202f474c2a0455099f284bc">init_crypto</a> (const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *path)</td></tr>
+<tr class="memitem:ae872a2018d748fa6fe37b056c1e465c0" id="r_ae872a2018d748fa6fe37b056c1e465c0"><td class="memItemLeft">static const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae872a2018d748fa6fe37b056c1e465c0">stop_result_text</a> (uint8_t result)</td></tr>
+<tr class="memitem:ac9adf23e9668c60e307d353478aec787" id="r_ac9adf23e9668c60e307d353478aec787"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac9adf23e9668c60e307d353478aec787">main_loop</a> (void)</td></tr>
+<tr class="memitem:acfd8409b93ec31473854cea3276e0a72" id="r_acfd8409b93ec31473854cea3276e0a72"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#acfd8409b93ec31473854cea3276e0a72">start_threads</a> (<a class="el" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a> threads[<a class="el" href="#ae4f10e3506669382a3a5b19ce7a5eb7c">THREAD_COUNT</a>], bool *all_ok)</td></tr>
+<tr class="memitem:a2aacd2c945873f4a3b9661be3883c80a" id="r_a2aacd2c945873f4a3b9661be3883c80a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a> (<a class="el" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a> *t)</td></tr>
+<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627" id="r_a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variablen</h2></td></tr>
+<tr class="memitem:adf4ae317ae9d4cefe43aa85c4489f1c9" id="r_adf4ae317ae9d4cefe43aa85c4489f1c9"><td class="memItemLeft">static volatile sig_atomic_t&#160;</td><td class="memItemRight"><a class="el" href="#adf4ae317ae9d4cefe43aa85c4489f1c9">g_signal_received</a> = 0</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Makro-Dokumentation</h2>
+<a id="ae4f10e3506669382a3a5b19ce7a5eb7c" name="ae4f10e3506669382a3a5b19ce7a5eb7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4f10e3506669382a3a5b19ce7a5eb7c">&#9670;&#160;</a></span>THREAD_COUNT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define THREAD_COUNT&#160;&#160;&#160;4U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
+<a id="ae56b6886b202f474c2a0455099f284bc" name="ae56b6886b202f474c2a0455099f284bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae56b6886b202f474c2a0455099f284bc">&#9670;&#160;</a></span>init_crypto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool init_crypto </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_cgraph" id="ad7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_cgraph">
+<area shape="rect" title=" " alt="" coords="5,129,87,156"/>
+<area shape="poly" title=" " alt="" coords="18,129,13,121,16,111,28,105,46,103,66,105,77,113,72,115,64,110,46,108,29,110,20,115,18,120,23,128"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46" title=" " alt="" coords="168,29,249,56"/>
+<area shape="poly" title=" " alt="" coords="58,127,91,96,133,66,155,57,151,61,136,70,94,101,62,130"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8626f68bb9d7a4a8564184e7a7e965ca" title=" " alt="" coords="135,104,282,131"/>
+<area shape="poly" title=" " alt="" coords="86,134,121,130,117,133,88,139"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69" title=" " alt="" coords="138,229,278,256"/>
+<area shape="poly" title=" " alt="" coords="70,154,174,219,170,222,69,159"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="339,155,430,181"/>
+<area shape="poly" title=" " alt="" coords="87,143,325,161,323,166,87,148"/>
+<area shape="poly" title=" " alt="" coords="180,29,175,21,179,11,190,5,208,3,228,5,240,14,234,14,226,10,208,8,192,10,183,15,181,20,185,29"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c" title=" " alt="" coords="330,29,439,56"/>
+<area shape="poly" title=" " alt="" coords="249,40,317,42,312,44,250,45"/>
+<area shape="poly" title=" " alt="" coords="354,28,349,21,353,11,365,5,385,3,406,5,418,14,413,14,404,10,385,8,366,10,357,15,354,20,359,29"/>
+<area shape="poly" title=" " alt="" coords="180,103,175,95,179,86,190,80,208,77,228,80,240,89,234,89,226,85,208,83,192,85,183,89,181,95,185,104"/>
+<area shape="poly" title=" " alt="" coords="180,228,175,221,179,211,190,205,208,203,228,205,240,214,234,214,226,210,208,208,192,210,183,215,181,220,185,230"/>
+<area shape="poly" title=" " alt="" coords="241,226,335,188,340,187,243,231"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a02f4e14dffb59aca1c18030c5fe1f2c2" title=" " alt="" coords="342,229,427,256"/>
+<area shape="poly" title=" " alt="" coords="279,240,329,243,324,243,279,245"/>
+<area shape="poly" title=" " alt="" coords="354,153,349,146,353,136,365,130,385,128,406,131,418,140,413,139,404,136,385,133,366,135,357,140,354,145,359,155"/>
+<area shape="poly" title=" " alt="" coords="354,228,349,221,353,211,365,205,385,203,406,205,418,215,413,214,404,210,385,208,366,210,357,215,354,220,359,230"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_icgraph" id="ad7/d17/main__pi1_8c_ae56b6886b202f474c2a0455099f284bc_icgraph">
+<area shape="rect" title=" " alt="" coords="103,29,184,56"/>
+<area shape="poly" title=" " alt="" coords="161,13,155,10,143,8,132,10,126,14,125,20,128,30,123,28,119,20,122,11,130,5,143,3,157,5,166,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,11,20,15,28,9,29,6,20,8,11,17,5,30,3,44,5,52,13"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae4a8742f6092a09b3714856aaed59d4e" name="ae4a8742f6092a09b3714856aaed59d4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4a8742f6092a09b3714856aaed59d4e">&#9670;&#160;</a></span>install_signal_handlers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t install_signal_handlers </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_cgraph" id="ad7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_cgraph">
+<area shape="rect" title=" " alt="" coords="5,75,158,101"/>
+<area shape="poly" title=" " alt="" coords="51,74,47,66,50,56,62,50,82,48,102,51,115,59,109,60,101,56,81,53,64,55,54,60,52,65,57,74"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a7f38eef6eaefe511a351af8697463790" title=" " alt="" coords="220,37,288,64"/>
+<area shape="poly" title=" " alt="" coords="145,72,208,60,203,62,147,77"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3cf98bbc3ae35830ddfc097184452b2b" title=" " alt="" coords="206,112,302,139"/>
+<area shape="poly" title=" " alt="" coords="146,99,193,111,188,112,146,105"/>
+<area shape="poly" title=" " alt="" coords="224,36,219,29,223,19,235,13,254,11,274,13,287,22,281,22,273,18,254,16,236,18,227,23,225,28,229,38"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#a08e1634f6c828dda06e8791aed7026c8" title=" " alt="" coords="350,29,499,72"/>
+<area shape="poly" title=" " alt="" coords="288,48,337,50,332,51,288,53"/>
+<area shape="poly" title=" " alt="" coords="392,27,390,19,396,10,407,5,425,3,443,5,456,14,450,13,442,10,425,8,409,10,399,14,395,20,396,30"/>
+<area shape="poly" title=" " alt="" coords="224,110,219,103,223,94,235,88,254,85,274,88,287,97,281,96,273,93,254,91,236,93,227,97,225,103,229,113"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_icgraph" id="ad7/d17/main__pi1_8c_ae4a8742f6092a09b3714856aaed59d4e_icgraph">
+<area shape="rect" title=" " alt="" coords="106,29,258,56"/>
+<area shape="poly" title=" " alt="" coords="206,14,199,10,182,8,167,10,159,14,157,20,161,30,156,28,152,21,155,11,165,5,182,3,200,5,211,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="9,29,58,56"/>
+<area shape="poly" title=" " alt="" coords="88,43,59,45,59,40,93,42"/>
+<area shape="poly" title=" " alt="" coords="57,15,50,10,33,8,18,10,10,14,8,20,12,28,7,30,3,21,6,11,17,5,33,3,52,5,62,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2aacd2c945873f4a3b9661be3883c80a" name="a2aacd2c945873f4a3b9661be3883c80a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aacd2c945873f4a3b9661be3883c80a">&#9670;&#160;</a></span>join_thread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void join_thread </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a> *</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_cgraph" id="ad7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,90,56"/>
+<area shape="poly" title=" " alt="" coords="31,28,31,12,37,5,48,3,58,5,65,14,60,14,56,10,47,8,40,10,36,14,37,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_icgraph" id="ad7/d17/main__pi1_8c_a2aacd2c945873f4a3b9661be3883c80a_icgraph">
+<area shape="rect" title=" " alt="" coords="103,29,187,56"/>
+<area shape="poly" title=" " alt="" coords="162,13,157,10,145,8,134,10,128,14,126,20,129,30,124,28,121,20,123,11,131,5,145,3,159,5,168,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,11,20,14,28,9,29,6,20,8,11,17,5,30,3,44,5,53,13"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a3c04138a5bfe5d72780bb7e82a18e627" name="a3c04138a5bfe5d72780bb7e82a18e627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c04138a5bfe5d72780bb7e82a18e627">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_cgraph" id="ad7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_cgraph">
+<area shape="rect" title=" " alt="" coords="10,2028,59,2055"/>
+<area shape="poly" title=" " alt="" coords="7,2028,3,2019,6,2010,17,2004,34,2001,53,2004,64,2012,59,2014,51,2009,34,2007,19,2009,10,2013,8,2019,13,2027"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="138,453,238,480"/>
+<area shape="poly" title=" " alt="" coords="33,2028,33,1864,40,1562,48,1379,61,1185,80,987,104,793,120,707,140,622,179,492,178,497,145,624,125,708,110,794,85,987,67,1185,54,1379,45,1562,38,1864,38,2028"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c" title=" " alt="" coords="526,1941,636,1968"/>
+<area shape="poly" title=" " alt="" coords="35,2027,42,1970,56,1890,77,1814,90,1785,105,1766,147,1741,167,1736,187,1734,228,1743,271,1766,285,1778,293,1791,298,1820,302,1849,308,1862,319,1875,351,1894,400,1911,513,1940,509,1943,399,1916,349,1898,316,1879,303,1865,297,1850,293,1821,288,1793,281,1781,268,1770,226,1748,187,1739,168,1741,149,1746,109,1770,94,1788,82,1816,61,1892,47,1971,40,2028"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="136,1504,241,1531"/>
+<area shape="poly" title=" " alt="" coords="35,2028,60,1902,80,1813,105,1723,140,1623,175,1542,174,1547,145,1625,110,1725,85,1815,65,1903,41,2028"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068" title=" " alt="" coords="352,979,430,1005"/>
+<area shape="poly" title=" " alt="" coords="33,2027,38,1850,49,1561,58,1411,71,1278,86,1175,95,1140,105,1117,128,1090,155,1067,185,1048,216,1033,280,1010,339,997,335,1001,281,1015,218,1037,187,1053,158,1072,132,1094,109,1120,100,1141,91,1176,76,1278,64,1412,54,1561,43,1850,39,2028"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#ad99db367b171108cae0a072e2046cebf" title=" " alt="" coords="331,1304,451,1331"/>
+<area shape="poly" title=" " alt="" coords="33,2028,36,1921,45,1755,54,1666,66,1584,83,1516,105,1467,125,1441,149,1418,204,1380,261,1352,318,1333,315,1337,264,1357,206,1385,153,1422,129,1444,109,1469,88,1517,72,1586,59,1667,50,1755,41,1921,38,2028"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="148,1804,229,1831"/>
+<area shape="poly" title=" " alt="" coords="34,2027,39,1990,50,1941,71,1887,86,1863,105,1841,134,1825,132,1829,109,1845,91,1866,76,1890,55,1942,44,1991,39,2028"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#aecb1d3d0fe3ddcc4c08ed7f24c3d25ab" title=" " alt="" coords="132,1879,244,1905"/>
+<area shape="poly" title=" " alt="" coords="37,2027,60,1973,80,1942,105,1915,119,1908,117,1912,109,1919,84,1945,65,1975,43,2028"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#a881a5b9761fc5ce355bed9c4d9f14e9b" title=" " alt="" coords="114,1953,263,1980"/>
+<area shape="poly" title=" " alt="" coords="50,2026,76,2007,106,1990,123,1984,120,1988,108,1994,79,2012,55,2029"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#ad31949ac204ea555940b07f22f612cbd" title=" " alt="" coords="118,2028,259,2055"/>
+<area shape="poly" title=" " alt="" coords="58,2039,104,2039,100,2043,61,2043"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#a5be4c4db72f75485b5e80da33c774d12" title=" " alt="" coords="142,941,234,968"/>
+<area shape="poly" title=" " alt="" coords="33,2028,39,1836,52,1518,74,1204,88,1089,96,1049,105,1023,124,996,151,975,149,979,128,1000,109,1025,101,1050,93,1090,79,1205,58,1518,44,1836,39,2028"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e" title=" " alt="" coords="112,2103,264,2129"/>
+<area shape="poly" title=" " alt="" coords="59,2051,148,2094,143,2097,61,2056"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a" title=" " alt="" coords="146,2177,230,2204"/>
+<area shape="poly" title=" " alt="" coords="43,2053,71,2095,109,2139,148,2168,143,2170,105,2143,67,2098,44,2058"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#a25f631f4888ff15a15f8df9b7758b782" title=" " alt="" coords="150,2252,226,2279"/>
+<area shape="poly" title=" " alt="" coords="38,2052,62,2128,82,2173,109,2214,125,2229,144,2243,139,2245,122,2233,105,2218,77,2175,57,2129,39,2058"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#ac3fc6cca5817f4b90075241c6d2ac540" title=" " alt="" coords="141,2327,235,2353"/>
+<area shape="poly" title=" " alt="" coords="36,2053,43,2098,54,2159,75,2227,90,2259,109,2289,124,2304,142,2318,137,2320,120,2308,105,2292,85,2262,70,2229,49,2161,38,2099,36,2058"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#adbfca245a766867c4cb317854a8de6a1" title=" " alt="" coords="157,2401,219,2428"/>
+<area shape="poly" title=" " alt="" coords="35,2052,38,2109,46,2190,55,2235,68,2280,86,2324,109,2364,125,2381,146,2395,141,2397,122,2385,105,2367,81,2326,63,2282,50,2236,41,2191,33,2110,35,2058"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#a285c08036e1085ea7720fc48b016547d" title=" " alt="" coords="148,829,229,856"/>
+<area shape="poly" title=" " alt="" coords="33,2028,37,1815,49,1460,58,1274,70,1107,86,978,95,933,105,904,122,881,147,862,145,867,126,885,109,907,100,934,91,979,76,1108,64,1274,54,1460,43,1816,39,2028"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ac9adf23e9668c60e307d353478aec787" title=" " alt="" coords="148,1155,228,1181"/>
+<area shape="poly" title=" " alt="" coords="33,2028,37,1891,47,1668,56,1548,69,1435,85,1338,105,1267,129,1225,162,1190,160,1195,134,1228,110,1269,90,1339,74,1436,62,1549,53,1669,42,1891,39,2028"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a4c55f3abbf47538567603d141c5778f1" title=" " alt="" coords="331,1229,451,1256"/>
+<area shape="poly" title=" " alt="" coords="33,2028,34,1909,42,1720,50,1619,63,1526,81,1447,92,1415,105,1391,125,1364,148,1341,203,1304,261,1276,317,1258,314,1262,263,1281,205,1308,152,1345,129,1368,109,1393,97,1417,86,1448,68,1527,56,1620,47,1720,39,1909,38,2028"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a1c5a6e040b00fbf7f778be72031f23ab" title=" " alt="" coords="107,2476,269,2503"/>
+<area shape="poly" title=" " alt="" coords="37,2052,46,2132,60,2246,81,2360,94,2406,109,2439,123,2454,141,2467,136,2469,119,2458,105,2441,89,2408,75,2362,54,2247,41,2133,37,2058"/>
+<area shape="rect" href="../../de/dc5/options_8c.html#ab84324efe7b0cece1a8bbe76ad7beabc" title=" " alt="" coords="137,2551,239,2577"/>
+<area shape="poly" title=" " alt="" coords="36,2052,44,2145,56,2281,77,2419,92,2474,109,2513,123,2528,140,2542,135,2544,119,2532,105,2516,87,2476,72,2420,51,2282,39,2145,36,2058"/>
+<area shape="rect" href="../../de/dc5/options_8c.html#adef97e7b0573fa91d1704b8830bb525c" title=" " alt="" coords="120,2625,257,2652"/>
+<area shape="poly" title=" " alt="" coords="36,2053,42,2158,52,2316,61,2400,74,2477,90,2542,109,2588,122,2603,140,2617,135,2618,119,2607,105,2591,84,2544,68,2478,56,2400,47,2316,37,2158,36,2058"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#afa4a93385f5072aef1502a5359f9f0b0" title=" " alt="" coords="133,2700,243,2727"/>
+<area shape="poly" title=" " alt="" coords="36,2052,40,2169,49,2350,58,2446,70,2535,87,2610,109,2663,122,2678,140,2691,135,2693,119,2682,105,2665,82,2612,65,2536,52,2446,44,2350,35,2170,36,2058"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a40ffccc890dc63ab9c234bb3a2e98772" title=" " alt="" coords="146,2775,230,2801"/>
+<area shape="poly" title=" " alt="" coords="36,2052,38,2181,45,2384,54,2492,67,2593,85,2678,96,2711,109,2737,122,2752,139,2766,134,2767,119,2756,105,2740,91,2713,80,2679,61,2594,48,2493,40,2384,33,2181,35,2058"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#acfd8409b93ec31473854cea3276e0a72" title=" " alt="" coords="140,2849,237,2876"/>
+<area shape="poly" title=" " alt="" coords="36,2052,46,2205,60,2445,82,2680,95,2765,109,2812,122,2827,139,2841,134,2842,118,2831,105,2815,90,2766,76,2680,55,2445,40,2205,36,2057"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae872a2018d748fa6fe37b056c1e465c0" title=" " alt="" coords="131,2924,245,2951"/>
+<area shape="poly" title=" " alt="" coords="36,2053,45,2219,58,2483,80,2741,94,2835,101,2867,109,2887,122,2902,139,2916,134,2916,118,2906,105,2889,96,2868,88,2836,75,2742,53,2483,40,2219,36,2058"/>
+<area shape="poly" title=" " alt="" coords="161,453,157,445,160,435,171,429,188,427,207,429,218,437,213,439,205,434,188,432,173,434,164,438,162,444,166,452"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="349,229,433,256"/>
+<area shape="poly" title=" " alt="" coords="192,452,208,415,234,365,270,312,316,266,336,256,333,260,319,270,274,316,239,368,213,417,197,454"/>
+<area shape="rect" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af" title=" " alt="" coords="532,604,630,631"/>
+<area shape="poly" title=" " alt="" coords="202,478,252,522,284,545,319,564,368,583,421,596,518,612,514,615,420,602,367,588,316,569,281,549,249,526,204,483"/>
+<area shape="rect" href="../../d2/d62/transport_8c.html#a27636db38721c56e48305098d177e61e" title=" " alt="" coords="526,229,636,256"/>
+<area shape="poly" title=" " alt="" coords="188,453,197,401,218,328,235,289,256,252,283,218,316,191,345,178,375,172,407,172,438,177,498,196,547,220,542,223,496,201,437,182,406,177,376,177,346,183,319,196,287,222,260,255,239,291,223,330,202,402,194,454"/>
+<area shape="rect" href="../../de/d20/proto__stream_8c.html#a7e5069fe6e1f15877bf7fd5408c550f1" title=" " alt="" coords="324,453,458,480"/>
+<area shape="poly" title=" " alt="" coords="237,465,311,465,307,468,241,469"/>
+<area shape="rect" href="../../de/d67/session_8c.html#ae8c50eb2750e2e8eaf63363287d438b6" title=" " alt="" coords="340,29,442,56"/>
+<area shape="poly" title=" " alt="" coords="187,453,192,385,210,282,226,225,248,168,278,114,316,66,328,58,325,63,319,70,282,117,253,170,231,226,215,283,197,385,192,453"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a7b7827a2fe931107ff8718b24049a231" title=" " alt="" coords="332,829,450,856"/>
+<area shape="poly" title=" " alt="" coords="194,478,243,590,279,666,320,741,372,817,367,818,315,744,274,668,239,592,195,483"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#af24d827c7cbdbc69dbda1fd29b43c903" title=" " alt="" coords="330,104,452,131"/>
+<area shape="poly" title=" " alt="" coords="189,453,199,398,221,317,238,273,259,228,284,185,316,147,332,136,329,141,319,151,289,189,263,230,242,275,226,319,204,399,194,454"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a6a34bcb9b4b1267383055e313269dc31" title=" " alt="" coords="318,1155,464,1181"/>
+<area shape="poly" title=" " alt="" coords="193,478,272,793,292,906,302,955,320,1016,348,1084,377,1141,372,1142,343,1086,315,1018,297,956,287,907,267,794,193,483"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="334,304,448,331"/>
+<area shape="poly" title=" " alt="" coords="198,452,246,398,279,367,316,340,328,335,325,340,319,345,282,371,250,402,203,454"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a5685b219634bfcfb2097fb432e1f3c53" title=" " alt="" coords="333,528,449,555"/>
+<area shape="poly" title=" " alt="" coords="225,478,340,521,336,524,228,483"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a8af5b9a60ac76e079d726b2bcd0dc33a" title=" " alt="" coords="326,704,456,731"/>
+<area shape="poly" title=" " alt="" coords="200,478,372,691,367,693,201,483"/>
+<area shape="rect" href="../../d2/d62/transport_8c.html#a600b968216d1344d1c5311ee2767b5df" title=" " alt="" coords="343,379,439,405"/>
+<area shape="poly" title=" " alt="" coords="223,451,316,415,336,409,333,413,318,420,227,454"/>
+<area shape="poly" title=" " alt="" coords="358,229,353,221,357,211,370,205,391,203,414,205,427,213,422,215,412,210,391,208,371,210,361,215,358,220,364,228"/>
+<area shape="poly" title=" " alt="" coords="432,248,452,255,467,266,497,304,522,346,541,391,556,437,574,523,581,588,576,588,569,524,551,438,536,393,517,348,493,307,463,270,449,260,435,252"/>
+<area shape="poly" title=" " alt="" coords="432,241,512,241,508,244,435,245"/>
+<area shape="poly" title=" " alt="" coords="548,604,543,595,547,586,560,579,581,577,604,580,617,588,612,590,602,585,581,583,561,585,551,589,548,595,553,603"/>
+<area shape="poly" title=" " alt="" coords="548,229,543,221,547,211,560,205,581,203,604,205,617,213,612,215,602,210,581,208,561,210,551,215,548,220,553,228"/>
+<area shape="poly" title=" " alt="" coords="358,453,353,445,357,435,370,429,391,427,414,429,427,437,422,439,412,434,391,432,371,434,361,439,358,444,364,452"/>
+<area shape="poly" title=" " alt="" coords="358,29,353,21,357,11,370,5,391,3,414,5,427,13,422,15,412,10,391,8,371,10,361,15,358,20,364,28"/>
+<area shape="poly" title=" " alt="" coords="358,829,353,821,357,811,370,805,391,803,414,805,427,813,422,815,412,810,391,808,371,810,361,815,358,820,364,828"/>
+<area shape="poly" title=" " alt="" coords="358,104,353,95,357,86,370,79,391,77,414,80,427,88,422,90,412,85,391,83,371,85,361,89,358,95,364,103"/>
+<area shape="poly" title=" " alt="" coords="358,1155,353,1146,357,1136,370,1130,391,1128,414,1131,427,1138,422,1141,412,1136,391,1133,371,1135,361,1140,358,1145,364,1154"/>
+<area shape="poly" title=" " alt="" coords="447,329,467,341,492,369,514,401,546,470,567,536,578,589,573,589,562,537,541,472,509,404,488,372,463,345,449,334"/>
+<area shape="poly" title=" " alt="" coords="425,302,532,260,529,264,429,305"/>
+<area shape="poly" title=" " alt="" coords="358,304,353,295,357,286,370,279,391,277,414,280,427,288,422,290,412,285,391,283,371,285,361,289,358,295,364,303"/>
+<area shape="poly" title=" " alt="" coords="426,553,534,597,529,599,428,558"/>
+<area shape="poly" title=" " alt="" coords="358,528,353,519,357,510,370,503,391,501,414,504,427,512,422,514,412,509,391,507,371,509,361,513,358,519,364,527"/>
+<area shape="poly" title=" " alt="" coords="416,702,542,636,539,640,421,705"/>
+<area shape="poly" title=" " alt="" coords="358,704,353,695,357,686,370,679,391,677,414,680,427,688,422,690,412,685,391,683,371,685,361,689,358,695,364,703"/>
+<area shape="rect" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612" title=" " alt="" coords="513,917,649,944"/>
+<area shape="poly" title=" " alt="" coords="434,729,466,747,502,785,531,827,571,903,566,904,527,829,498,788,463,751,436,734"/>
+<area shape="poly" title=" " alt="" coords="548,917,543,909,547,899,560,893,581,891,604,893,617,901,612,903,602,898,581,896,561,898,551,903,548,908,553,916"/>
+<area shape="poly" title=" " alt="" coords="358,379,353,370,357,360,370,354,391,352,414,355,427,362,422,365,412,360,391,357,371,359,361,364,358,369,364,378"/>
+<area shape="poly" title=" " alt="" coords="548,1941,543,1933,547,1923,560,1917,581,1915,604,1917,617,1925,612,1927,602,1922,581,1920,561,1922,551,1927,548,1932,553,1941"/>
+<area shape="poly" title=" " alt="" coords="221,1502,246,1488,268,1471,283,1451,290,1431,298,1411,316,1391,336,1378,357,1372,395,1369,430,1365,447,1356,463,1341,482,1303,494,1250,501,1188,503,1120,504,985,505,927,510,881,540,748,572,643,570,648,545,749,515,882,511,927,509,985,509,1120,506,1188,499,1251,487,1305,467,1344,450,1361,432,1370,395,1375,358,1377,339,1383,319,1395,303,1414,295,1433,287,1454,271,1475,249,1493,226,1505"/>
+<area shape="poly" title=" " alt="" coords="191,1503,224,1377,267,1193,274,1120,279,1025,290,932,300,894,315,866,321,863,319,868,320,870,305,896,295,933,284,1025,279,1120,272,1194,230,1378,196,1504"/>
+<area shape="poly" title=" " alt="" coords="188,1503,197,1446,218,1363,235,1317,256,1272,283,1229,316,1191,322,1188,320,1192,319,1195,287,1232,261,1274,240,1319,223,1365,202,1447,194,1504"/>
+<area shape="poly" title=" " alt="" coords="195,1528,319,1840,357,1860,393,1869,428,1862,463,1839,475,1822,486,1792,507,1699,526,1575,541,1434,564,1152,578,962,579,957,569,1152,547,1434,531,1576,513,1700,491,1793,480,1824,467,1843,430,1867,393,1874,355,1865,315,1843,195,1534"/>
+<area shape="poly" title=" " alt="" coords="161,1504,157,1495,160,1486,171,1480,188,1477,207,1480,218,1488,213,1490,205,1485,188,1483,173,1485,164,1489,162,1495,166,1503"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a0b6cb637fc18ecf6adbc57c9bab07f2e" title=" " alt="" coords="338,1504,444,1531"/>
+<area shape="poly" title=" " alt="" coords="240,1515,324,1516,320,1519,243,1519"/>
+<area shape="rect" href="../../d4/d6b/lcd__console_8c.html#a63eb8fdff69c0d7d97cb85da7f9ee926" title=" " alt="" coords="327,1579,455,1605"/>
+<area shape="poly" title=" " alt="" coords="226,1529,340,1571,336,1574,228,1534"/>
+<area shape="rect" href="../../d4/d6b/lcd__console_8c.html#a4bca0196caf59c7750d4a4ba50a14739" title=" " alt="" coords="334,1653,448,1680"/>
+<area shape="poly" title=" " alt="" coords="206,1529,319,1615,359,1643,354,1645,316,1619,207,1534"/>
+<area shape="rect" href="../../d5/dd7/lcd__i2c_8c.html#ac193b2b799424913da8e0e3663e661be" title=" " alt="" coords="341,1728,441,1755"/>
+<area shape="poly" title=" " alt="" coords="197,1529,246,1602,281,1648,319,1690,355,1718,350,1720,316,1694,276,1651,242,1605,198,1534"/>
+<area shape="rect" href="../../d5/dd7/lcd__i2c_8c.html#ab79c8125c69e95596b6bbbb928d3630e" title=" " alt="" coords="348,1803,434,1829"/>
+<area shape="poly" title=" " alt="" coords="194,1529,212,1573,238,1634,274,1702,319,1765,353,1793,348,1795,315,1768,269,1705,233,1636,207,1575,194,1534"/>
+<area shape="poly" title=" " alt="" coords="190,1503,233,1345,270,1232,315,1118,343,1063,373,1016,371,1021,347,1066,320,1120,275,1234,238,1347,195,1504"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="345,1429,437,1456"/>
+<area shape="poly" title=" " alt="" coords="223,1502,316,1466,336,1460,333,1464,318,1470,227,1505"/>
+<area shape="poly" title=" " alt="" coords="196,1503,254,1420,288,1377,316,1347,336,1336,333,1340,319,1351,292,1380,258,1424,201,1505"/>
+<area shape="poly" title=" " alt="" coords="358,1504,353,1495,357,1486,370,1479,391,1477,414,1480,427,1488,422,1490,412,1485,391,1483,371,1485,361,1489,358,1495,364,1503"/>
+<area shape="poly" title=" " alt="" coords="358,1579,353,1570,357,1560,370,1554,391,1552,414,1555,427,1562,422,1564,412,1560,391,1557,371,1559,361,1564,358,1569,364,1578"/>
+<area shape="poly" title=" " alt="" coords="358,1653,353,1645,357,1635,370,1629,391,1627,414,1629,427,1637,422,1639,412,1634,391,1632,371,1634,361,1639,358,1644,364,1652"/>
+<area shape="poly" title=" " alt="" coords="358,1728,353,1719,357,1710,370,1703,391,1701,414,1704,427,1712,422,1714,412,1709,391,1707,371,1709,361,1713,358,1719,364,1727"/>
+<area shape="poly" title=" " alt="" coords="358,1803,353,1794,357,1784,370,1778,391,1776,414,1779,427,1786,422,1788,412,1784,391,1781,371,1783,361,1788,358,1793,364,1802"/>
+<area shape="poly" title=" " alt="" coords="358,979,353,970,357,960,370,954,391,952,414,955,427,962,422,965,412,960,391,957,371,959,361,964,358,969,364,978"/>
+<area shape="poly" title=" " alt="" coords="358,1429,353,1421,357,1411,370,1405,391,1403,414,1405,427,1413,422,1415,412,1410,391,1408,371,1410,361,1415,358,1420,364,1428"/>
+<area shape="poly" title=" " alt="" coords="358,1304,353,1295,357,1286,370,1279,391,1277,414,1280,427,1288,422,1290,412,1285,391,1283,371,1285,361,1289,358,1295,364,1303"/>
+<area shape="poly" title=" " alt="" coords="161,1804,157,1795,160,1786,171,1780,188,1777,207,1780,218,1788,213,1790,205,1785,188,1783,173,1785,164,1789,162,1795,166,1803"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46" title=" " alt="" coords="350,1979,432,2005"/>
+<area shape="poly" title=" " alt="" coords="228,1821,251,1828,271,1841,290,1864,298,1886,305,1909,319,1934,357,1969,352,1970,315,1938,300,1912,293,1888,285,1866,268,1845,249,1833,230,1826"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8626f68bb9d7a4a8564184e7a7e965ca" title=" " alt="" coords="317,2128,465,2155"/>
+<area shape="poly" title=" " alt="" coords="228,1819,252,1827,271,1841,293,1873,302,1903,304,1934,301,1964,297,1994,297,2025,303,2057,320,2091,332,2105,349,2119,344,2120,329,2109,315,2093,298,2059,292,2025,292,1994,296,1963,299,1934,297,1904,288,1875,267,1845,250,1831,231,1824"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69" title=" " alt="" coords="321,2053,461,2080"/>
+<area shape="poly" title=" " alt="" coords="228,1820,252,1827,271,1841,288,1863,296,1885,299,1927,301,1970,307,1992,320,2016,333,2030,350,2044,345,2046,329,2034,315,2019,302,1994,295,1971,294,1927,291,1886,283,1865,268,1845,250,1832,231,1824"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="535,2116,627,2143"/>
+<area shape="poly" title=" " alt="" coords="228,1819,252,1826,271,1841,287,1862,297,1884,304,1927,300,1969,290,2011,281,2052,279,2091,283,2110,290,2129,302,2147,319,2165,344,2180,372,2189,402,2191,433,2187,492,2170,545,2149,541,2152,494,2175,434,2192,402,2196,371,2194,342,2185,316,2169,298,2150,285,2131,278,2112,274,2092,276,2051,285,2010,294,1968,299,1927,292,1885,282,1865,267,1845,250,1831,231,1823"/>
+<area shape="poly" title=" " alt="" coords="431,1982,513,1967,509,1970,434,1986"/>
+<area shape="poly" title=" " alt="" coords="358,1979,353,1970,357,1960,370,1954,391,1952,414,1955,427,1962,422,1964,412,1960,391,1957,371,1959,361,1964,358,1969,364,1978"/>
+<area shape="poly" title=" " alt="" coords="358,2128,353,2119,357,2110,370,2103,391,2101,414,2104,427,2112,422,2114,412,2109,391,2107,371,2109,361,2113,358,2119,364,2127"/>
+<area shape="poly" title=" " alt="" coords="358,2053,353,2045,357,2035,370,2029,391,2027,414,2029,427,2037,422,2039,412,2034,391,2032,371,2034,361,2039,358,2044,364,2053"/>
+<area shape="poly" title=" " alt="" coords="433,2078,526,2109,521,2112,435,2083"/>
+<area shape="poly" title=" " alt="" coords="548,2116,543,2107,547,2098,560,2091,581,2089,604,2092,617,2100,612,2101,602,2097,581,2095,561,2097,551,2101,548,2107,553,2116"/>
+<area shape="poly" title=" " alt="" coords="161,1879,157,1870,160,1860,171,1854,188,1852,207,1855,218,1862,213,1864,205,1860,188,1857,173,1859,164,1864,162,1869,166,1878"/>
+<area shape="poly" title=" " alt="" coords="161,1953,157,1945,160,1935,171,1929,188,1927,207,1929,218,1937,213,1939,205,1934,188,1932,173,1934,164,1938,162,1944,166,1952"/>
+<area shape="poly" title=" " alt="" coords="161,2028,157,2019,160,2010,171,2004,188,2001,207,2004,218,2012,213,2014,205,2009,188,2007,173,2009,164,2013,162,2019,166,2027"/>
+<area shape="poly" title=" " alt="" coords="205,939,254,903,316,866,332,860,329,864,319,870,257,908,209,942"/>
+<area shape="poly" title=" " alt="" coords="234,961,339,981,335,984,236,965"/>
+<area shape="poly" title=" " alt="" coords="161,941,157,933,160,923,171,917,188,915,207,917,218,925,213,927,205,922,188,920,173,922,164,926,162,932,166,940"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#ae603656eb67fa8f4bdc728ab381ef456" title=" " alt="" coords="328,904,454,931"/>
+<area shape="poly" title=" " alt="" coords="233,944,314,930,311,934,237,948"/>
+<area shape="poly" title=" " alt="" coords="358,904,353,895,357,886,370,879,391,877,414,880,427,888,422,890,412,885,391,883,371,885,361,889,358,895,364,903"/>
+<area shape="poly" title=" " alt="" coords="161,2103,157,2094,160,2084,171,2078,188,2076,207,2079,218,2086,213,2088,205,2084,188,2081,173,2083,164,2088,162,2093,166,2102"/>
+<area shape="poly" title=" " alt="" coords="161,2177,157,2169,160,2159,171,2153,188,2151,207,2153,218,2161,213,2163,205,2158,188,2156,173,2158,164,2162,162,2168,166,2177"/>
+<area shape="poly" title=" " alt="" coords="161,2252,157,2243,160,2234,171,2228,188,2225,207,2228,218,2236,213,2238,205,2233,188,2231,173,2233,164,2237,162,2243,166,2251"/>
+<area shape="poly" title=" " alt="" coords="161,2327,157,2318,160,2308,171,2302,188,2300,207,2303,218,2311,213,2312,205,2308,188,2305,173,2307,164,2312,162,2317,166,2326"/>
+<area shape="poly" title=" " alt="" coords="161,2401,157,2393,160,2383,171,2377,188,2375,207,2377,218,2385,213,2387,205,2382,188,2380,173,2382,164,2386,162,2392,166,2401"/>
+<area shape="poly" title=" " alt="" coords="193,828,209,794,235,750,271,704,292,683,316,666,365,642,418,626,469,618,518,615,514,619,470,623,419,632,367,647,319,670,296,687,275,708,240,753,214,797,198,830"/>
+<area shape="poly" title=" " alt="" coords="227,841,319,841,315,844,231,845"/>
+<area shape="poly" title=" " alt="" coords="212,827,262,804,325,784,361,777,397,776,432,780,466,791,500,813,529,843,552,874,569,903,564,904,547,877,525,846,497,817,464,796,431,785,396,781,361,783,327,789,263,809,217,830"/>
+<area shape="poly" title=" " alt="" coords="161,829,157,821,160,811,171,805,188,803,207,805,218,813,213,815,205,810,188,808,173,810,164,814,162,820,166,828"/>
+<area shape="poly" title=" " alt="" coords="202,1153,251,1112,316,1068,359,1053,396,1048,429,1040,446,1031,463,1016,481,965,512,859,573,643,572,648,517,860,486,967,467,1019,449,1035,431,1045,397,1053,360,1058,319,1073,255,1116,207,1155"/>
+<area shape="poly" title=" " alt="" coords="227,1166,305,1166,301,1170,230,1170"/>
+<area shape="poly" title=" " alt="" coords="223,1152,463,1059,493,1035,519,1007,564,954,561,959,523,1011,496,1039,466,1064,227,1156"/>
+<area shape="poly" title=" " alt="" coords="196,1153,243,1092,277,1055,316,1022,340,1009,337,1014,319,1026,281,1059,247,1095,201,1155"/>
+<area shape="poly" title=" " alt="" coords="206,1179,319,1266,359,1294,354,1296,316,1270,208,1184"/>
+<area shape="poly" title=" " alt="" coords="161,1155,157,1146,160,1136,171,1130,188,1128,207,1131,218,1138,213,1141,205,1136,188,1133,173,1135,164,1140,162,1145,166,1154"/>
+<area shape="poly" title=" " alt="" coords="226,1180,340,1222,336,1225,228,1184"/>
+<area shape="poly" title=" " alt="" coords="358,1229,353,1221,357,1211,370,1205,391,1203,414,1205,427,1213,422,1215,412,1210,391,1208,371,1210,361,1215,358,1220,364,1228"/>
+<area shape="poly" title=" " alt="" coords="161,2476,157,2467,160,2458,171,2452,188,2449,207,2452,218,2460,213,2462,205,2457,188,2455,173,2457,164,2461,162,2467,166,2475"/>
+<area shape="poly" title=" " alt="" coords="161,2550,157,2542,160,2532,171,2526,188,2524,207,2527,218,2535,213,2536,205,2532,188,2529,173,2531,164,2536,162,2541,166,2550"/>
+<area shape="poly" title=" " alt="" coords="161,2625,157,2617,160,2607,171,2601,188,2599,207,2601,218,2609,213,2611,205,2606,188,2604,173,2606,164,2610,162,2616,166,2625"/>
+<area shape="poly" title=" " alt="" coords="161,2699,157,2691,160,2682,171,2676,188,2673,207,2676,218,2684,213,2685,205,2681,188,2679,173,2681,164,2685,162,2691,166,2700"/>
+<area shape="poly" title=" " alt="" coords="161,2774,157,2766,160,2756,171,2750,188,2748,207,2751,218,2759,213,2760,205,2756,188,2753,173,2755,164,2760,162,2765,166,2774"/>
+<area shape="poly" title=" " alt="" coords="161,2848,157,2841,160,2831,171,2825,188,2823,207,2825,218,2834,213,2834,205,2830,188,2828,173,2830,164,2834,162,2840,166,2849"/>
+<area shape="poly" title=" " alt="" coords="161,2922,157,2915,160,2906,171,2900,188,2897,207,2900,218,2909,213,2908,205,2905,188,2903,173,2905,164,2909,162,2915,166,2925"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_icgraph" id="ad7/d17/main__pi1_8c_a3c04138a5bfe5d72780bb7e82a18e627_icgraph">
+<area shape="rect" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="36,14,34,10,30,8,26,9,24,13,25,29,20,29,19,12,23,5,30,3,37,6,41,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac9adf23e9668c60e307d353478aec787" name="ac9adf23e9668c60e307d353478aec787"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9adf23e9668c60e307d353478aec787">&#9670;&#160;</a></span>main_loop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void main_loop </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_cgraph" id="ad7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_cgraph">
+<area shape="rect" title=" " alt="" coords="5,267,86,293"/>
+<area shape="poly" title=" " alt="" coords="17,267,13,258,16,248,27,242,46,240,65,243,76,250,72,252,63,248,45,245,29,247,20,252,18,257,22,266"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068" title=" " alt="" coords="168,104,246,131"/>
+<area shape="poly" title=" " alt="" coords="50,265,80,209,104,177,132,147,156,134,153,138,135,151,108,180,85,212,55,267"/>
+<area shape="rect" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af" title=" " alt="" coords="470,129,568,156"/>
+<area shape="poly" title=" " alt="" coords="54,265,85,227,107,207,133,191,193,173,279,159,456,144,452,148,280,164,194,178,135,196,111,211,89,230,58,267"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a4c55f3abbf47538567603d141c5778f1" title=" " alt="" coords="147,229,267,256"/>
+<area shape="poly" title=" " alt="" coords="85,269,133,258,130,262,88,273"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#ad99db367b171108cae0a072e2046cebf" title=" " alt="" coords="147,304,266,331"/>
+<area shape="poly" title=" " alt="" coords="85,287,135,299,130,302,87,292"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a6a34bcb9b4b1267383055e313269dc31" title=" " alt="" coords="134,379,280,405"/>
+<area shape="poly" title=" " alt="" coords="66,291,135,340,175,369,170,370,132,345,65,296"/>
+<area shape="rect" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612" title=" " alt="" coords="139,453,275,480"/>
+<area shape="poly" title=" " alt="" coords="54,291,86,349,109,384,136,415,170,445,165,445,132,419,105,387,82,352,53,296"/>
+<area shape="poly" title=" " alt="" coords="179,104,174,95,177,86,189,80,207,77,226,80,238,88,233,89,225,85,207,83,190,85,181,89,179,95,184,103"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#afbfc19cab005a63b5026ac6c414c3f88" title=" " alt="" coords="338,104,411,131"/>
+<area shape="poly" title=" " alt="" coords="245,115,324,116,319,119,247,120"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#a62f4f96259a6bd5dcecf2ae0f51030a5" title=" " alt="" coords="328,29,420,56"/>
+<area shape="poly" title=" " alt="" coords="237,101,331,61,327,65,240,106"/>
+<area shape="poly" title=" " alt="" coords="349,103,344,95,347,86,358,80,374,77,392,80,402,88,397,89,390,85,374,83,359,85,352,89,350,95,354,104"/>
+<area shape="poly" title=" " alt="" coords="411,121,457,131,452,132,412,126"/>
+<area shape="poly" title=" " alt="" coords="493,128,489,121,492,111,503,105,519,103,537,105,547,114,542,114,535,110,519,108,504,110,496,114,495,120,499,130"/>
+<area shape="poly" title=" " alt="" coords="348,29,344,21,347,11,358,5,374,3,392,5,402,14,397,14,390,10,374,8,359,10,352,14,350,20,354,29"/>
+<area shape="rect" href="../../d2/dbd/logging_8c.html#a1a610b0bbad32d20a7ed7faec73c4092" title=" " alt="" coords="468,29,570,56"/>
+<area shape="poly" title=" " alt="" coords="420,40,455,42,450,44,422,45"/>
+<area shape="poly" title=" " alt="" coords="493,28,489,21,492,11,503,5,519,3,537,5,547,14,542,14,535,10,519,8,504,10,496,14,495,20,499,29"/>
+<area shape="poly" title=" " alt="" coords="179,229,174,221,177,211,189,205,207,203,226,205,238,214,233,215,225,210,207,208,190,210,181,215,179,220,184,229"/>
+<area shape="poly" title=" " alt="" coords="179,303,174,295,177,286,189,280,207,277,226,280,238,288,233,289,225,285,207,283,190,285,181,289,179,295,184,304"/>
+<area shape="poly" title=" " alt="" coords="179,378,174,370,177,360,189,354,207,352,226,355,238,363,233,363,225,360,207,357,190,359,181,364,179,369,184,379"/>
+<area shape="poly" title=" " alt="" coords="179,452,174,445,177,435,189,429,207,427,226,429,238,438,233,438,225,434,207,432,190,434,181,439,179,444,184,454"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_icgraph" id="ad7/d17/main__pi1_8c_ac9adf23e9668c60e307d353478aec787_icgraph">
+<area shape="rect" title=" " alt="" coords="103,29,183,56"/>
+<area shape="poly" title=" " alt="" coords="160,13,154,10,143,8,132,10,126,14,124,20,127,30,122,28,119,20,121,11,130,5,143,3,157,5,165,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,12,20,15,28,9,29,6,20,9,11,17,5,30,3,44,5,52,13"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1c5a6e040b00fbf7f778be72031f23ab" name="a1c5a6e040b00fbf7f778be72031f23ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c5a6e040b00fbf7f778be72031f23ab">&#9670;&#160;</a></span>mask_terminate_signals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t mask_terminate_signals </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>block</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_cgraph" id="ad7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,168,56"/>
+<area shape="poly" title=" " alt="" coords="58,28,53,21,57,11,68,5,87,3,106,5,118,14,113,14,104,10,86,8,70,10,61,15,59,20,63,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_icgraph" id="ad7/d17/main__pi1_8c_a1c5a6e040b00fbf7f778be72031f23ab_icgraph">
+<area shape="rect" title=" " alt="" coords="107,29,269,56"/>
+<area shape="poly" title=" " alt="" coords="213,14,205,10,188,8,173,10,164,14,162,20,166,30,161,28,157,21,160,11,171,5,188,3,207,5,218,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="10,29,59,56"/>
+<area shape="poly" title=" " alt="" coords="89,43,60,45,59,40,94,42"/>
+<area shape="poly" title=" " alt="" coords="59,15,51,10,34,8,19,10,10,14,8,20,13,28,7,30,3,21,6,11,17,5,34,3,53,5,64,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7f38eef6eaefe511a351af8697463790" name="a7f38eef6eaefe511a351af8697463790"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f38eef6eaefe511a351af8697463790">&#9670;&#160;</a></span>on_fatal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void on_fatal </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>signum</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_cgraph" id="ad7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_cgraph">
+<area shape="rect" title=" " alt="" coords="5,37,73,64"/>
+<area shape="poly" title=" " alt="" coords="12,38,7,29,10,19,21,13,39,11,58,13,69,22,64,23,56,18,39,16,23,18,14,23,12,28,17,36"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#a08e1634f6c828dda06e8791aed7026c8" title=" " alt="" coords="121,29,270,72"/>
+<area shape="poly" title=" " alt="" coords="73,48,107,50,102,51,74,53"/>
+<area shape="poly" title=" " alt="" coords="165,27,164,19,169,11,179,5,195,3,213,5,224,14,219,13,211,10,195,8,181,10,172,14,169,20,170,30"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_icgraph" id="ad7/d17/main__pi1_8c_a7f38eef6eaefe511a351af8697463790_icgraph">
+<area shape="rect" title=" " alt="" coords="306,29,374,56"/>
+<area shape="poly" title=" " alt="" coords="365,14,357,10,340,8,324,10,315,15,313,20,317,30,313,28,308,21,311,11,322,5,340,3,359,5,371,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e" title=" " alt="" coords="106,29,258,56"/>
+<area shape="poly" title=" " alt="" coords="288,43,259,45,259,40,293,43"/>
+<area shape="poly" title=" " alt="" coords="206,14,199,10,182,8,167,10,159,14,157,20,161,30,156,28,152,21,155,11,165,5,182,3,200,5,211,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="9,29,58,56"/>
+<area shape="poly" title=" " alt="" coords="88,43,59,45,59,40,93,42"/>
+<area shape="poly" title=" " alt="" coords="57,15,50,10,33,8,18,10,10,14,8,20,12,28,7,30,3,21,6,11,17,5,33,3,52,5,62,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a3cf98bbc3ae35830ddfc097184452b2b" name="a3cf98bbc3ae35830ddfc097184452b2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cf98bbc3ae35830ddfc097184452b2b">&#9670;&#160;</a></span>on_terminate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void on_terminate </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>signum</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_cgraph" id="ad7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,102,56"/>
+<area shape="poly" title=" " alt="" coords="36,29,33,20,35,11,42,5,54,3,66,5,73,14,68,14,63,10,53,8,44,10,39,14,38,20,41,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_icgraph" id="ad7/d17/main__pi1_8c_a3cf98bbc3ae35830ddfc097184452b2b_icgraph">
+<area shape="rect" title=" " alt="" coords="306,29,403,56"/>
+<area shape="poly" title=" " alt="" coords="382,14,374,10,355,8,337,10,327,15,325,20,330,30,325,28,320,21,323,11,335,5,355,3,375,5,388,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e" title=" " alt="" coords="106,29,258,56"/>
+<area shape="poly" title=" " alt="" coords="288,43,259,45,259,40,294,43"/>
+<area shape="poly" title=" " alt="" coords="206,14,199,10,182,8,167,10,159,14,157,20,161,30,156,28,152,21,155,11,165,5,182,3,200,5,211,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="9,29,58,56"/>
+<area shape="poly" title=" " alt="" coords="88,43,59,45,59,40,93,42"/>
+<area shape="poly" title=" " alt="" coords="57,15,50,10,33,8,18,10,10,14,8,20,12,28,7,30,3,21,6,11,17,5,33,3,52,5,62,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="acfd8409b93ec31473854cea3276e0a72" name="acfd8409b93ec31473854cea3276e0a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfd8409b93ec31473854cea3276e0a72">&#9670;&#160;</a></span>start_threads()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void start_threads </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a></td>          <td class="paramname"><span class="paramname"><em>threads</em></span>[THREAD_COUNT], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>all_ok</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_cgraph" id="ad7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,103,56"/>
+<area shape="poly" title=" " alt="" coords="36,29,33,20,35,11,42,5,54,3,66,5,74,14,68,14,64,10,54,8,45,10,40,14,38,20,41,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_icgraph" id="ad7/d17/main__pi1_8c_acfd8409b93ec31473854cea3276e0a72_icgraph">
+<area shape="rect" title=" " alt="" coords="103,29,200,56"/>
+<area shape="poly" title=" " alt="" coords="170,14,164,10,151,8,139,10,133,14,131,20,134,30,130,28,126,20,129,11,137,5,151,3,166,5,175,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,12,14,10,20,13,28,8,29,5,20,7,11,16,5,30,3,45,5,54,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae872a2018d748fa6fe37b056c1e465c0" name="ae872a2018d748fa6fe37b056c1e465c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae872a2018d748fa6fe37b056c1e465c0">&#9670;&#160;</a></span>stop_result_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> * stop_result_text </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>result</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_cgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_cgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_cgraph" id="ad7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,120,56"/>
+<area shape="poly" title=" " alt="" coords="42,29,38,20,41,11,49,5,63,3,77,5,85,14,80,14,74,10,62,8,51,10,45,14,44,20,47,29"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_icgraph.png" border="0" usemap="#ad7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_icgraph" loading="lazy" alt=""/></div>
+<map name="ad7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_icgraph" id="ad7/d17/main__pi1_8c_ae872a2018d748fa6fe37b056c1e465c0_icgraph">
+<area shape="rect" title=" " alt="" coords="103,29,217,56"/>
+<area shape="poly" title=" " alt="" coords="180,14,174,10,160,8,147,10,140,14,138,20,142,30,137,28,133,21,136,11,145,5,160,3,176,5,185,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="50,15,44,10,30,8,17,10,10,14,8,20,12,28,7,30,3,21,6,11,15,5,30,3,46,5,56,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variablen-Dokumentation</h2>
+<a id="adf4ae317ae9d4cefe43aa85c4489f1c9" name="adf4ae317ae9d4cefe43aa85c4489f1c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf4ae317ae9d4cefe43aa85c4489f1c9">&#9670;&#160;</a></span>g_signal_received</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile sig_atomic_t g_signal_received = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_05bdffe12e6347c445ce2281a2123cd9.html">pi1_host</a></li><li class="navelem"><a href="../../d7/d17/main__pi1_8c.html">main_pi1.c</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

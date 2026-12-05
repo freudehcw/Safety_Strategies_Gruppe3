@@ -1,0 +1,10 @@
+var safety__logic_8c =
+[
+    [ "safety_config_valid", "d5/dec/safety__logic_8c.html#af29713bcbf973c9b7adb964b6cd5faf7", null ],
+    [ "safety_ctx_init", "d5/dec/safety__logic_8c.html#a5ee4e23b42db05ab7e2705a74940a3a6", null ],
+    [ "safety_distance_mm", "d5/dec/safety__logic_8c.html#a073e661a52050b4b7e957b920eb361ea", null ],
+    [ "safety_evaluate", "d5/dec/safety__logic_8c.html#aa476607a0c65ed15b7ddee1e84418549", null ],
+    [ "safety_motor_up_to_date", "d5/dec/safety__logic_8c.html#a13743afa26a23a9ed79907a3211bab78", null ],
+    [ "safety_thread", "d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169", null ],
+    [ "update_cross_check", "d5/dec/safety__logic_8c.html#ac997193d1ea871c647507daaff5eaf6f", null ]
+];
