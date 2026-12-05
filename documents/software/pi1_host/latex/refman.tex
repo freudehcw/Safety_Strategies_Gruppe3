@@ -1,3 +1,4 @@
+% Latex header for doxygen 1.14.0
   % Handle batch mode
   % to overcome problems with too many open files
   \let\mypdfximage\pdfximage\def\pdfximage{\immediate\mypdfximage}
@@ -12,7 +13,7 @@
     \pdfminorversion=7
   \fi
   % Set document class depending on configuration
-  \documentclass[twoside]{book}
+  \documentclass[oneside]{book}
   %% moved from doxygen.sty due to workaround for LaTex 2019 version and unmaintained tabu package
   \usepackage{ifthen}
   \ifx\requestedLaTeXdate\undefined
@@ -112,22 +113,24 @@
   \newcommand\hrulefilll{\leavevmode\leaders\hrule\hskip 0pt plus 1filll\kern\z@}
   \makeatother
   % Headers & footers
-  \usepackage{fancyhdr}
-  \pagestyle{fancyplain}
-  \renewcommand{\footrulewidth}{0.4pt}
-  \fancypagestyle{fancyplain}{
+\usepackage{fancyhdr}
+  \setlength{\headheight}{15pt}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \fancypagestyle{fancy}{
     \fancyhf{}
-    \fancyhead[LE, RO]{\bfseries\thepage}
-    \fancyhead[LO]{\bfseries\rightmark}
-    \fancyhead[RE]{\bfseries\leftmark}
-    \fancyfoot[LO, RE]{\bfseries\scriptsize Erzeugt von Doxygen }
+    \lhead{Software Dokumentation -- SSM-Demonstrator}
+    \rhead{Gruppe 3}
+    \cfoot{\thepage}
   }
   \fancypagestyle{plain}{
     \fancyhf{}
-    \fancyfoot[LO, RE]{\bfseries\scriptsize Erzeugt von Doxygen }
-    \renewcommand{\headrulewidth}{0pt}
+    \lhead{Software Dokumentation -- SSM-Demonstrator}
+    \rhead{Gruppe 3}
+    \cfoot{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
   }
-  \pagestyle{fancyplain}
+  \pagestyle{fancy}
   \renewcommand{\chaptermark}[1]{%
     \markboth{#1}{}%
   }
@@ -217,15 +220,32 @@
                 pdfencoding=unicode
                }
   \pagenumbering{alph}
-  \begin{titlepage}
-  \vspace*{7cm}
-  \begin{center}%
-  {\Large Pi1 Host}\\
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{picture}(50,50)
+    \put(-70,40){\hbox{\includegraphics{../../../designdoc-safety/images/Header.png}}}
+  \end{picture}
+  \vspace*{2cm}
+  \begin{center}
+    {\LARGE\bfseries Pi1 Host\par}
+    \vspace{0.5cm}
+    {\Large Geschwindigkeitsabhängiges Schutzsystem\par}
+    \vspace{0.25cm}
+    {\large Safety-\/ und Security-\/\+Demonstrator mit rotierendem Aktor\par}
+    \vfill
   [1ex]\large 1 \\
   \vspace*{1cm}
   {\large Erzeugt von Doxygen 1.14.0}\\
+    {\large\textbf{Gruppe 3}\par}
+    \vspace{0.7cm}
+    Author 1 \\
+    Author 2 \\
+    \vfill
+    {\large FH Campus Wien\par}
+    \vspace{0.3cm}
+    {\large Stand: \today\par}
   \end{center}
-  \end{titlepage}
+\end{titlepage}
   \clearemptydoublepage
   \pagenumbering{roman}
   \tableofcontents
