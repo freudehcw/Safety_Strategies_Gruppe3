@@ -113,13 +113,58 @@ static int32_t connect_tcp(transport_t *t, const transport_cfg_t *cfg)
     return result;
 }
 
+#ifdef HAVE_BLUEZ
+/*
+ * Fuellt eine RFCOMM-Adresse. bt_addr leer = BDADDR_ANY (Server: alle lokalen
+ * Adapter). 0 = OK, -1 = ungueltig.
+ * Quelle: BlueZ-Socket-API (bluetooth/bluetooth.h: str2ba, bdaddr_t;
+ * bluetooth/rfcomm.h: struct sockaddr_rc, BTPROTO_RFCOMM).
+ */
+static int32_t make_rfcomm_addr(const transport_cfg_t *cfg, struct sockaddr_rc *addr)
+{
+    int32_t result = -1;
+
+    (void)memset(addr, 0, sizeof(*addr)); /* rc_bdaddr = 00:00:00:00:00:00 = BDADDR_ANY */
+    addr->rc_family = AF_BLUETOOTH;
+    addr->rc_channel = cfg->rfcomm_channel;
+    if ((cfg->rfcomm_channel >= 1U) && (cfg->rfcomm_channel <= 30U)) {
+        if (cfg->bt_addr[0] == '\0') {
+            result = 0;
+        } else if (str2ba(cfg->bt_addr, &addr->rc_bdaddr) == 0) {
+            result = 0;
+        } else {
+            /* ungueltige Adresse */
+        }
+    }
+    return result;
+}
+#endif
+
 static int32_t connect_rfcomm(transport_t *t, const transport_cfg_t *cfg)
 {
     int32_t result = TRANSPORT_ERR;
 
-    /* Meilenstein 8: wird umgesetzt, sobald der Raspberry Pi verbunden ist. */
+#ifdef HAVE_BLUEZ
+    struct sockaddr_rc addr;
+
+    /* Ziel muss angegeben sein (BDADDR_ANY ist nur fuer den Server sinnvoll). */
+    if ((cfg->bt_addr[0] != '\0') && (make_rfcomm_addr(cfg, &addr) == 0)) {
+        t->fd = socket(AF_BLUETOOTH, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, BTPROTO_RFCOMM);
+        if (t->fd >= 0) {
+            /* Wie bei TCP: nicht blockierend, Abschluss mit transport_connect_poll(). */
+            if (connect(t->fd, (const struct sockaddr *)&addr, (socklen_t)sizeof(addr)) == 0) {
+                result = TRANSPORT_OK;
+            } else if (errno == EINPROGRESS) {
+                result = TRANSPORT_PENDING;
+            } else {
+                transport_close(t);
+            }
+        }
+    }
+#else
     (void)t;
-    (void)cfg;
+    (void)cfg; /* ohne BlueZ gebaut: nur TCP verfuegbar */
+#endif
     return result;
 }
 
@@ -196,10 +241,29 @@ static int32_t listen_tcp(transport_t *l, const transport_cfg_t *cfg)
 
 static int32_t listen_rfcomm(transport_t *l, const transport_cfg_t *cfg)
 {
-    /* Meilenstein 8: wird umgesetzt, sobald der Raspberry Pi verbunden ist. */
+    int32_t result = TRANSPORT_ERR;
+
+#ifdef HAVE_BLUEZ
+    struct sockaddr_rc addr;
+
+    if (make_rfcomm_addr(cfg, &addr) == 0) {
+        l->fd = socket(AF_BLUETOOTH, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, BTPROTO_RFCOMM);
+        if (l->fd >= 0) {
+            /* Ein Client (Pi 1): Warteschlange 1. Kein SDP-Eintrag noetig, weil
+             * der Kanal fest vereinbart ist (CFG_RFCOMM_CHANNEL). */
+            if ((bind(l->fd, (const struct sockaddr *)&addr, (socklen_t)sizeof(addr)) == 0) &&
+                (listen(l->fd, 1) == 0)) {
+                result = TRANSPORT_OK;
+            } else {
+                transport_close(l);
+            }
+        }
+    }
+#else
     (void)l;
-    (void)cfg;
-    return TRANSPORT_ERR;
+    (void)cfg; /* ohne BlueZ gebaut: nur TCP verfuegbar */
+#endif
+    return result;
 }
 
 int32_t transport_listen(transport_t *listener, const transport_cfg_t *cfg)
