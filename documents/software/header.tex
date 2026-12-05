@@ -18,7 +18,7 @@
 
   % Set document class depending on configuration
 %%BEGIN COMPACT_LATEX
-  \documentclass[twoside]{article}
+  \documentclass[oneside]{article}
 %%END COMPACT_LATEX
 %%BEGIN !COMPACT_LATEX
   \documentclass[oneside]{book}
@@ -144,14 +144,14 @@
 
   \fancypagestyle{fancy}{
     \fancyhf{}
-    \lhead{Software Dokumentation -- SSM-Demonstrator}
+    \lhead{Software Dokumentation -- $projectname}
     \rhead{Gruppe 3}
     \cfoot{\thepage}
   }
 
   \fancypagestyle{plain}{
     \fancyhf{}
-    \lhead{Software Dokumentation -- SSM-Demonstrator}
+    \lhead{Software Dokumentation -- $projectname}
     \rhead{Gruppe 3}
     \cfoot{\thepage}
     \renewcommand{\headrulewidth}{0.4pt}
@@ -275,9 +275,6 @@
     {\large $projectbrief\par}
 
     \vfill
-%%BEGIN PROJECT_NUMBER
-  [1ex]\large $projectnumber \\
-%%END PROJECT_NUMBER
   \vspace*{1cm}
   {\large $generatedby Doxygen $doxygenversion}\\
 %%BEGIN TIMESTAMP
@@ -287,8 +284,10 @@
 
     {\large\textbf{Gruppe 3}\par}
     \vspace{0.7cm}
-    Author 1 \\
-    Author 2 \\
+    Andreas Günter Kostecka\\
+    Jonas Gök\\
+    Loïc Thill\\
+    David Freudenthaler
 
     \vfill
 
@@ -300,13 +299,12 @@
 %%BEGIN !COMPACT_LATEX
   \clearemptydoublepage
 %%END !COMPACT_LATEX
-  \pagenumbering{roman}
+  \pagenumbering{arabic}
 
   \tableofcontents
 %%BEGIN !COMPACT_LATEX
   \clearemptydoublepage
 %%END !COMPACT_LATEX
-  \pagenumbering{arabic}
 
 %%BEGIN PDF_HYPERLINKS
 %%BEGIN USE_PDFLATEX
