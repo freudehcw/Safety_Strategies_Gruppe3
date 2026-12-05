@@ -1,0 +1,368 @@
+\doxysection{src/pi2\+\_\+safety/shared.c-\/\+Dateireferenz}
+\hypertarget{shared_8c}{}\label{shared_8c}\index{src/pi2\_safety/shared.c@{src/pi2\_safety/shared.c}}
+{\ttfamily \#include "{}shared.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$pthread.\+h$>$}\newline
+{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+Include-\/\+Abhängigkeitsdiagramm für shared.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{df/d13/shared_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+static int32\+\_\+t \mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\+\_\+mutex}} (pthread\+\_\+mutex\+\_\+t \texorpdfstring{$\ast$}{*}mutex)
+\item 
+int32\+\_\+t \mbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{shared\+\_\+init}} (void)
+\item 
+void \mbox{\hyperlink{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\+\_\+sensor\+\_\+write}} (uint32\+\_\+t idx, const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+\item 
+void \mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\+\_\+sensor\+\_\+read}} (uint32\+\_\+t idx, \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+\item 
+void \mbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\+\_\+comm\+\_\+write}} (const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+\item 
+void \mbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{shared\+\_\+comm\+\_\+read}} (\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+\item 
+void \mbox{\hyperlink{shared_8c_a7df21bef4385e77060711271c69a8dc0}{shared\+\_\+state\+\_\+write}} (const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+\item 
+void \mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\+\_\+state\+\_\+read}} (\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+\item 
+bool \mbox{\hyperlink{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}{shared\+\_\+state\+\_\+wait}} (uint32\+\_\+t last\+\_\+generation, uint64\+\_\+t deadline\+\_\+us, \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+\item 
+void \mbox{\hyperlink{shared_8c_a5f699b46a972a8d33e2b97adcf055484}{shared\+\_\+motor\+\_\+write}} (const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+\item 
+void \mbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{shared\+\_\+motor\+\_\+read}} (\mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+\item 
+void \mbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\+\_\+request\+\_\+stop}} (void)
+\item 
+bool \mbox{\hyperlink{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\+\_\+stop\+\_\+requested}} (void)
+\item 
+void \mbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{shared\+\_\+set\+\_\+running}} (bool running)
+\item 
+bool \mbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{shared\+\_\+running}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variablen}
+\begin{DoxyCompactItemize}
+\item 
+static pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\+\_\+sensor\+\_\+mutex}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}
+\item 
+static \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\+\_\+sensor}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}
+\item 
+static pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\+\_\+comm\+\_\+mutex}}
+\item 
+static \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\+\_\+comm}}
+\item 
+static pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\+\_\+state\+\_\+mutex}}
+\item 
+static pthread\+\_\+cond\+\_\+t \mbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\+\_\+state\+\_\+cond}}
+\item 
+static \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\+\_\+state}}
+\item 
+static pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\+\_\+motor\+\_\+mutex}}
+\item 
+static \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\+\_\+motor}}
+\item 
+static atomic\+\_\+bool \mbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\+\_\+stop\+\_\+requested}}
+\item 
+static atomic\+\_\+bool \mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\+\_\+running}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{shared_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{shared_8c_aef56fbf3055f3f83bc98c8354025c468}\index{shared.c@{shared.c}!init\_mutex@{init\_mutex}}
+\index{init\_mutex@{init\_mutex}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{init\_mutex()}{init\_mutex()}}
+{\footnotesize\ttfamily \label{shared_8c_aef56fbf3055f3f83bc98c8354025c468} 
+int32\+\_\+t init\+\_\+mutex (\begin{DoxyParamCaption}\item[{pthread\+\_\+mutex\+\_\+t \texorpdfstring{$\ast$}{*}}]{mutex}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_aef56fbf3055f3f83bc98c8354025c468_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a2abb6e7b0dab0d80cc031356416228df}\index{shared.c@{shared.c}!shared\_comm\_read@{shared\_comm\_read}}
+\index{shared\_comm\_read@{shared\_comm\_read}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_comm\_read()}{shared\_comm\_read()}}
+{\footnotesize\ttfamily \label{shared_8c_a2abb6e7b0dab0d80cc031356416228df} 
+void shared\+\_\+comm\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a2abb6e7b0dab0d80cc031356416228df_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}\index{shared.c@{shared.c}!shared\_comm\_write@{shared\_comm\_write}}
+\index{shared\_comm\_write@{shared\_comm\_write}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_comm\_write()}{shared\_comm\_write()}}
+{\footnotesize\ttfamily \label{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a} 
+void shared\+\_\+comm\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}\index{shared.c@{shared.c}!shared\_init@{shared\_init}}
+\index{shared\_init@{shared\_init}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_init()}{shared\_init()}}
+{\footnotesize\ttfamily \label{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772} 
+int32\+\_\+t shared\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=255pt]{d1/d8c/shared_8c_a40ffccc890dc63ab9c234bb3a2e98772_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{d1/d8c/shared_8c_a40ffccc890dc63ab9c234bb3a2e98772_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a95cc72819e3c924523a8ac407e02b0af}\index{shared.c@{shared.c}!shared\_motor\_read@{shared\_motor\_read}}
+\index{shared\_motor\_read@{shared\_motor\_read}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_motor\_read()}{shared\_motor\_read()}}
+{\footnotesize\ttfamily \label{shared_8c_a95cc72819e3c924523a8ac407e02b0af} 
+void shared\+\_\+motor\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a95cc72819e3c924523a8ac407e02b0af_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a5f699b46a972a8d33e2b97adcf055484}\index{shared.c@{shared.c}!shared\_motor\_write@{shared\_motor\_write}}
+\index{shared\_motor\_write@{shared\_motor\_write}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_motor\_write()}{shared\_motor\_write()}}
+{\footnotesize\ttfamily \label{shared_8c_a5f699b46a972a8d33e2b97adcf055484} 
+void shared\+\_\+motor\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a5f699b46a972a8d33e2b97adcf055484_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}\index{shared.c@{shared.c}!shared\_request\_stop@{shared\_request\_stop}}
+\index{shared\_request\_stop@{shared\_request\_stop}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_request\_stop()}{shared\_request\_stop()}}
+{\footnotesize\ttfamily \label{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff} 
+void shared\+\_\+request\+\_\+stop (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}\index{shared.c@{shared.c}!shared\_running@{shared\_running}}
+\index{shared\_running@{shared\_running}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_running()}{shared\_running()}}
+{\footnotesize\ttfamily \label{shared_8c_a811ea7ef37e60bef3d02f6bd83268134} 
+bool shared\+\_\+running (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a811ea7ef37e60bef3d02f6bd83268134_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}\index{shared.c@{shared.c}!shared\_sensor\_read@{shared\_sensor\_read}}
+\index{shared\_sensor\_read@{shared\_sensor\_read}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_sensor\_read()}{shared\_sensor\_read()}}
+{\footnotesize\ttfamily \label{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90} 
+void shared\+\_\+sensor\+\_\+read (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{\mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191}\index{shared.c@{shared.c}!shared\_sensor\_write@{shared\_sensor\_write}}
+\index{shared\_sensor\_write@{shared\_sensor\_write}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_sensor\_write()}{shared\_sensor\_write()}}
+{\footnotesize\ttfamily \label{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191} 
+void shared\+\_\+sensor\+\_\+write (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}\index{shared.c@{shared.c}!shared\_set\_running@{shared\_set\_running}}
+\index{shared\_set\_running@{shared\_set\_running}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_set\_running()}{shared\_set\_running()}}
+{\footnotesize\ttfamily \label{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd} 
+void shared\+\_\+set\+\_\+running (\begin{DoxyParamCaption}\item[{bool}]{running}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a8d0000febb04a57d0bb146e6fe7202cd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_afca9c79b735589207892c30d8e711c33}\index{shared.c@{shared.c}!shared\_state\_read@{shared\_state\_read}}
+\index{shared\_state\_read@{shared\_state\_read}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_state\_read()}{shared\_state\_read()}}
+{\footnotesize\ttfamily \label{shared_8c_afca9c79b735589207892c30d8e711c33} 
+void shared\+\_\+state\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_afca9c79b735589207892c30d8e711c33_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}\index{shared.c@{shared.c}!shared\_state\_wait@{shared\_state\_wait}}
+\index{shared\_state\_wait@{shared\_state\_wait}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_state\_wait()}{shared\_state\_wait()}}
+{\footnotesize\ttfamily \label{shared_8c_ac5686f0234ef0182fe3a6df3e74db656} 
+bool shared\+\_\+state\+\_\+wait (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{uint64\+\_\+t}]{deadline\+\_\+us}{, }\item[{\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_ac5686f0234ef0182fe3a6df3e74db656_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a7df21bef4385e77060711271c69a8dc0}\index{shared.c@{shared.c}!shared\_state\_write@{shared\_state\_write}}
+\index{shared\_state\_write@{shared\_state\_write}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_state\_write()}{shared\_state\_write()}}
+{\footnotesize\ttfamily \label{shared_8c_a7df21bef4385e77060711271c69a8dc0} 
+void shared\+\_\+state\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a7df21bef4385e77060711271c69a8dc0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df}\index{shared.c@{shared.c}!shared\_stop\_requested@{shared\_stop\_requested}}
+\index{shared\_stop\_requested@{shared\_stop\_requested}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{shared\_stop\_requested()}{shared\_stop\_requested()}}
+{\footnotesize\ttfamily \label{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df} 
+bool shared\+\_\+stop\+\_\+requested (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d8c/shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{shared_8c_doc-var-members}
+\doxysubsection{Variablen-\/\+Dokumentation}
+\Hypertarget{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}\index{shared.c@{shared.c}!g\_comm@{g\_comm}}
+\index{g\_comm@{g\_comm}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_comm}{g\_comm}}
+{\footnotesize\ttfamily \label{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03} 
+\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} g\+\_\+comm\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}\index{shared.c@{shared.c}!g\_comm\_mutex@{g\_comm\_mutex}}
+\index{g\_comm\_mutex@{g\_comm\_mutex}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_comm\_mutex}{g\_comm\_mutex}}
+{\footnotesize\ttfamily \label{shared_8c_a60695f466d63b4235c2aadeadee6f8fc} 
+pthread\+\_\+mutex\+\_\+t g\+\_\+comm\+\_\+mutex\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}\index{shared.c@{shared.c}!g\_motor@{g\_motor}}
+\index{g\_motor@{g\_motor}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_motor}{g\_motor}}
+{\footnotesize\ttfamily \label{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101} 
+\mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} g\+\_\+motor\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_aaa67dc078a12249cbb4febce5208db79}\index{shared.c@{shared.c}!g\_motor\_mutex@{g\_motor\_mutex}}
+\index{g\_motor\_mutex@{g\_motor\_mutex}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_motor\_mutex}{g\_motor\_mutex}}
+{\footnotesize\ttfamily \label{shared_8c_aaa67dc078a12249cbb4febce5208db79} 
+pthread\+\_\+mutex\+\_\+t g\+\_\+motor\+\_\+mutex\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a9c69930c0df193bba410919d3cd4f8db}\index{shared.c@{shared.c}!g\_running@{g\_running}}
+\index{g\_running@{g\_running}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_running}{g\_running}}
+{\footnotesize\ttfamily \label{shared_8c_a9c69930c0df193bba410919d3cd4f8db} 
+atomic\+\_\+bool g\+\_\+running\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a74a443c07f299719dc398267b4a94dad}\index{shared.c@{shared.c}!g\_sensor@{g\_sensor}}
+\index{g\_sensor@{g\_sensor}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_sensor}{g\_sensor}}
+{\footnotesize\ttfamily \label{shared_8c_a74a443c07f299719dc398267b4a94dad} 
+\mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} g\+\_\+sensor\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a1113d08b4fe2951a070f3146de83173c}\index{shared.c@{shared.c}!g\_sensor\_mutex@{g\_sensor\_mutex}}
+\index{g\_sensor\_mutex@{g\_sensor\_mutex}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_sensor\_mutex}{g\_sensor\_mutex}}
+{\footnotesize\ttfamily \label{shared_8c_a1113d08b4fe2951a070f3146de83173c} 
+pthread\+\_\+mutex\+\_\+t g\+\_\+sensor\+\_\+mutex\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a71be016550d8398c395b2f24643fb973}\index{shared.c@{shared.c}!g\_state@{g\_state}}
+\index{g\_state@{g\_state}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_state}{g\_state}}
+{\footnotesize\ttfamily \label{shared_8c_a71be016550d8398c395b2f24643fb973} 
+\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} g\+\_\+state\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_aa854eb049a8682db70af8f18701d0ac1}\index{shared.c@{shared.c}!g\_state\_cond@{g\_state\_cond}}
+\index{g\_state\_cond@{g\_state\_cond}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_state\_cond}{g\_state\_cond}}
+{\footnotesize\ttfamily \label{shared_8c_aa854eb049a8682db70af8f18701d0ac1} 
+pthread\+\_\+cond\+\_\+t g\+\_\+state\+\_\+cond\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a76a89fb42a40982c2c88645077eee110}\index{shared.c@{shared.c}!g\_state\_mutex@{g\_state\_mutex}}
+\index{g\_state\_mutex@{g\_state\_mutex}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_state\_mutex}{g\_state\_mutex}}
+{\footnotesize\ttfamily \label{shared_8c_a76a89fb42a40982c2c88645077eee110} 
+pthread\+\_\+mutex\+\_\+t g\+\_\+state\+\_\+mutex\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{shared_8c_a89d621328765cf07ad066554cbf20fa0}\index{shared.c@{shared.c}!g\_stop\_requested@{g\_stop\_requested}}
+\index{g\_stop\_requested@{g\_stop\_requested}!shared.c@{shared.c}}
+\doxysubsubsection{\texorpdfstring{g\_stop\_requested}{g\_stop\_requested}}
+{\footnotesize\ttfamily \label{shared_8c_a89d621328765cf07ad066554cbf20fa0} 
+atomic\+\_\+bool g\+\_\+stop\+\_\+requested\hspace{0.3cm}{\ttfamily [static]}}
+

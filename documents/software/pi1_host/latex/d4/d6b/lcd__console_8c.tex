@@ -1,0 +1,161 @@
+\doxysection{src/pi1\+\_\+host/lcd\+\_\+console.c-\/\+Dateireferenz}
+\hypertarget{lcd__console_8c}{}\label{lcd__console_8c}\index{src/pi1\_host/lcd\_console.c@{src/pi1\_host/lcd\_console.c}}
+{\ttfamily \#include "{}lcd\+\_\+backend.\+h"{}}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$sys/ioctl.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include "{}pi1\+\_\+config.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für lcd\+\_\+console.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dd/d77/lcd__console_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Makrodefinitionen}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0}{CONSOLE\+\_\+\+OUT\+\_\+\+LEN}}~(5U + (\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}) + 9U + 1U)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739}{lcd\+\_\+console\+\_\+init}} (void)
+\item 
+int32\+\_\+t \mbox{\hyperlink{lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4}{lcd\+\_\+console\+\_\+write\+\_\+line}} (uint8\+\_\+t row, const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text)
+\item 
+static void \mbox{\hyperlink{lcd__console_8c_ac21a98ffb401aa3de925292cad42b450}{trimmed}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}in, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
+\item 
+void \mbox{\hyperlink{lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8}{lcd\+\_\+console\+\_\+refresh}} (void)
+\item 
+void \mbox{\hyperlink{lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926}{lcd\+\_\+console\+\_\+close}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variablen}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{lcd__console_8c_affe46c540237fb9b40ab13eb2b6e1fb0}{g\+\_\+is\+\_\+tty}} = false
+\item 
+static bool \mbox{\hyperlink{lcd__console_8c_a63f4d49ca2cf592e0a5de447ee5e9e43}{g\+\_\+changed}} = false
+\item 
+static \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \mbox{\hyperlink{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975}{g\+\_\+lines}} \mbox{[}\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}\mbox{]}\mbox{[}\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}+1U\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{lcd__console_8c_doc-define-members}
+\doxysubsection{Makro-\/\+Dokumentation}
+\Hypertarget{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0}\index{lcd\_console.c@{lcd\_console.c}!CONSOLE\_OUT\_LEN@{CONSOLE\_OUT\_LEN}}
+\index{CONSOLE\_OUT\_LEN@{CONSOLE\_OUT\_LEN}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{CONSOLE\_OUT\_LEN}{CONSOLE\_OUT\_LEN}}
+{\footnotesize\ttfamily \label{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0} 
+\#define CONSOLE\+\_\+\+OUT\+\_\+\+LEN~(5U + (\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}) + 9U + 1U)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{lcd__console_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926}\index{lcd\_console.c@{lcd\_console.c}!lcd\_console\_close@{lcd\_console\_close}}
+\index{lcd\_console\_close@{lcd\_console\_close}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{lcd\_console\_close()}{lcd\_console\_close()}}
+{\footnotesize\ttfamily \label{lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926} 
+void lcd\+\_\+console\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739}\index{lcd\_console.c@{lcd\_console.c}!lcd\_console\_init@{lcd\_console\_init}}
+\index{lcd\_console\_init@{lcd\_console\_init}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{lcd\_console\_init()}{lcd\_console\_init()}}
+{\footnotesize\ttfamily \label{lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739} 
+void lcd\+\_\+console\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8}\index{lcd\_console.c@{lcd\_console.c}!lcd\_console\_refresh@{lcd\_console\_refresh}}
+\index{lcd\_console\_refresh@{lcd\_console\_refresh}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{lcd\_console\_refresh()}{lcd\_console\_refresh()}}
+{\footnotesize\ttfamily \label{lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8} 
+void lcd\+\_\+console\+\_\+refresh (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=287pt]{d4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4}\index{lcd\_console.c@{lcd\_console.c}!lcd\_console\_write\_line@{lcd\_console\_write\_line}}
+\index{lcd\_console\_write\_line@{lcd\_console\_write\_line}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{lcd\_console\_write\_line()}{lcd\_console\_write\_line()}}
+{\footnotesize\ttfamily \label{lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4} 
+int32\+\_\+t lcd\+\_\+console\+\_\+write\+\_\+line (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{row}{, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{lcd__console_8c_ac21a98ffb401aa3de925292cad42b450}\index{lcd\_console.c@{lcd\_console.c}!trimmed@{trimmed}}
+\index{trimmed@{trimmed}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{trimmed()}{trimmed()}}
+{\footnotesize\ttfamily \label{lcd__console_8c_ac21a98ffb401aa3de925292cad42b450} 
+void trimmed (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{lcd__console_8c_doc-var-members}
+\doxysubsection{Variablen-\/\+Dokumentation}
+\Hypertarget{lcd__console_8c_a63f4d49ca2cf592e0a5de447ee5e9e43}\index{lcd\_console.c@{lcd\_console.c}!g\_changed@{g\_changed}}
+\index{g\_changed@{g\_changed}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{g\_changed}{g\_changed}}
+{\footnotesize\ttfamily \label{lcd__console_8c_a63f4d49ca2cf592e0a5de447ee5e9e43} 
+bool g\+\_\+changed = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{lcd__console_8c_affe46c540237fb9b40ab13eb2b6e1fb0}\index{lcd\_console.c@{lcd\_console.c}!g\_is\_tty@{g\_is\_tty}}
+\index{g\_is\_tty@{g\_is\_tty}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{g\_is\_tty}{g\_is\_tty}}
+{\footnotesize\ttfamily \label{lcd__console_8c_affe46c540237fb9b40ab13eb2b6e1fb0} 
+bool g\+\_\+is\+\_\+tty = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975}\index{lcd\_console.c@{lcd\_console.c}!g\_lines@{g\_lines}}
+\index{g\_lines@{g\_lines}!lcd\_console.c@{lcd\_console.c}}
+\doxysubsubsection{\texorpdfstring{g\_lines}{g\_lines}}
+{\footnotesize\ttfamily \label{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975} 
+\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} g\+\_\+lines\mbox{[}\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}\mbox{]}\mbox{[}\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}+1U\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+

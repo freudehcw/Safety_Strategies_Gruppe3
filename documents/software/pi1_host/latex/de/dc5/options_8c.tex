@@ -1,0 +1,168 @@
+\doxysection{src/pi1\+\_\+host/options.c-\/\+Dateireferenz}
+\hypertarget{options_8c}{}\label{options_8c}\index{src/pi1\_host/options.c@{src/pi1\_host/options.c}}
+{\ttfamily \#include "{}options.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}config.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für options.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{de/d7f/options_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Makrodefinitionen}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{options_8c_a1a22c8aea5fa6c6834bc64756d239ae4}{PORT\+\_\+\+MAX}}~65535L
+\item 
+\#define \mbox{\hyperlink{options_8c_a7e3a1f1e427655301ab40a87f7cec6eb}{CHANNEL\+\_\+\+MAX}}~30L   /\texorpdfstring{$\ast$}{*} RFCOMM-\/Kanaele 1-\/30 \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{options_8c_a4babc711cce4e8fb1727872f25aff758}{I2\+C\+\_\+\+ADDR\+\_\+\+MAX}}~0x77L /\texorpdfstring{$\ast$}{*} 7-\/Bit-\/Adressen 0x03-\/0x77 \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{options_8c_a1d623f10436743f082148c5a9eea02fa}{I2\+C\+\_\+\+ADDR\+\_\+\+MIN}}~0x03L
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{options_8c_a7eace5d959fc3b8ef06988deef54df70}{parse\+\_\+number}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text, int64\+\_\+t min, int64\+\_\+t max, int64\+\_\+t \texorpdfstring{$\ast$}{*}value)
+\item 
+static bool \mbox{\hyperlink{options_8c_accae5826fe4f780c9833f688429eb998}{copy\+\_\+text}} (\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}dst, size\+\_\+t cap, const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text)
+\item 
+static bool \mbox{\hyperlink{options_8c_a372149f37c79d8cf3a6c52aeaa89422d}{bt\+\_\+addr\+\_\+valid}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text)
+\item 
+void \mbox{\hyperlink{options_8c_ad2f516107524d48414d3ddcb18353299}{options\+\_\+defaults}} (\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}opt)
+\item 
+int32\+\_\+t \mbox{\hyperlink{options_8c_ab84324efe7b0cece1a8bbe76ad7beabc}{options\+\_\+parse}} (int32\+\_\+t argc, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const argv\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}opt, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+cap)
+\item 
+void \mbox{\hyperlink{options_8c_adef97e7b0573fa91d1704b8830bb525c}{options\+\_\+print\+\_\+usage}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}prog)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{options_8c_doc-define-members}
+\doxysubsection{Makro-\/\+Dokumentation}
+\Hypertarget{options_8c_a7e3a1f1e427655301ab40a87f7cec6eb}\index{options.c@{options.c}!CHANNEL\_MAX@{CHANNEL\_MAX}}
+\index{CHANNEL\_MAX@{CHANNEL\_MAX}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{CHANNEL\_MAX}{CHANNEL\_MAX}}
+{\footnotesize\ttfamily \label{options_8c_a7e3a1f1e427655301ab40a87f7cec6eb} 
+\#define CHANNEL\+\_\+\+MAX~30L   /\texorpdfstring{$\ast$}{*} RFCOMM-\/Kanaele 1-\/30 \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{options_8c_a4babc711cce4e8fb1727872f25aff758}\index{options.c@{options.c}!I2C\_ADDR\_MAX@{I2C\_ADDR\_MAX}}
+\index{I2C\_ADDR\_MAX@{I2C\_ADDR\_MAX}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{I2C\_ADDR\_MAX}{I2C\_ADDR\_MAX}}
+{\footnotesize\ttfamily \label{options_8c_a4babc711cce4e8fb1727872f25aff758} 
+\#define I2\+C\+\_\+\+ADDR\+\_\+\+MAX~0x77L /\texorpdfstring{$\ast$}{*} 7-\/Bit-\/Adressen 0x03-\/0x77 \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{options_8c_a1d623f10436743f082148c5a9eea02fa}\index{options.c@{options.c}!I2C\_ADDR\_MIN@{I2C\_ADDR\_MIN}}
+\index{I2C\_ADDR\_MIN@{I2C\_ADDR\_MIN}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{I2C\_ADDR\_MIN}{I2C\_ADDR\_MIN}}
+{\footnotesize\ttfamily \label{options_8c_a1d623f10436743f082148c5a9eea02fa} 
+\#define I2\+C\+\_\+\+ADDR\+\_\+\+MIN~0x03L}
+
+\Hypertarget{options_8c_a1a22c8aea5fa6c6834bc64756d239ae4}\index{options.c@{options.c}!PORT\_MAX@{PORT\_MAX}}
+\index{PORT\_MAX@{PORT\_MAX}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{PORT\_MAX}{PORT\_MAX}}
+{\footnotesize\ttfamily \label{options_8c_a1a22c8aea5fa6c6834bc64756d239ae4} 
+\#define PORT\+\_\+\+MAX~65535L}
+
+
+
+\label{doc-func-members}
+\Hypertarget{options_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{options_8c_a372149f37c79d8cf3a6c52aeaa89422d}\index{options.c@{options.c}!bt\_addr\_valid@{bt\_addr\_valid}}
+\index{bt\_addr\_valid@{bt\_addr\_valid}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{bt\_addr\_valid()}{bt\_addr\_valid()}}
+{\footnotesize\ttfamily \label{options_8c_a372149f37c79d8cf3a6c52aeaa89422d} 
+bool bt\+\_\+addr\+\_\+valid (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{de/dc5/options_8c_a372149f37c79d8cf3a6c52aeaa89422d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8c_accae5826fe4f780c9833f688429eb998}\index{options.c@{options.c}!copy\_text@{copy\_text}}
+\index{copy\_text@{copy\_text}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{copy\_text()}{copy\_text()}}
+{\footnotesize\ttfamily \label{options_8c_accae5826fe4f780c9833f688429eb998} 
+bool copy\+\_\+text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{dst}{, }\item[{size\+\_\+t}]{cap}{, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=341pt]{de/dc5/options_8c_accae5826fe4f780c9833f688429eb998_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8c_ad2f516107524d48414d3ddcb18353299}\index{options.c@{options.c}!options\_defaults@{options\_defaults}}
+\index{options\_defaults@{options\_defaults}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{options\_defaults()}{options\_defaults()}}
+{\footnotesize\ttfamily \label{options_8c_ad2f516107524d48414d3ddcb18353299} 
+void options\+\_\+defaults (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{opt}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{de/dc5/options_8c_ad2f516107524d48414d3ddcb18353299_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8c_ab84324efe7b0cece1a8bbe76ad7beabc}\index{options.c@{options.c}!options\_parse@{options\_parse}}
+\index{options\_parse@{options\_parse}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{options\_parse()}{options\_parse()}}
+{\footnotesize\ttfamily \label{options_8c_ab84324efe7b0cece1a8bbe76ad7beabc} 
+int32\+\_\+t options\+\_\+parse (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{argc}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const}]{argv}{\mbox{[}$\,$\mbox{]}, }\item[{\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{opt}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+cap}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=297pt]{de/dc5/options_8c_ab84324efe7b0cece1a8bbe76ad7beabc_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=241pt]{de/dc5/options_8c_ab84324efe7b0cece1a8bbe76ad7beabc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8c_adef97e7b0573fa91d1704b8830bb525c}\index{options.c@{options.c}!options\_print\_usage@{options\_print\_usage}}
+\index{options\_print\_usage@{options\_print\_usage}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{options\_print\_usage()}{options\_print\_usage()}}
+{\footnotesize\ttfamily \label{options_8c_adef97e7b0573fa91d1704b8830bb525c} 
+void options\+\_\+print\+\_\+usage (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{prog}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=271pt]{de/dc5/options_8c_adef97e7b0573fa91d1704b8830bb525c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8c_a7eace5d959fc3b8ef06988deef54df70}\index{options.c@{options.c}!parse\_number@{parse\_number}}
+\index{parse\_number@{parse\_number}!options.c@{options.c}}
+\doxysubsubsection{\texorpdfstring{parse\_number()}{parse\_number()}}
+{\footnotesize\ttfamily \label{options_8c_a7eace5d959fc3b8ef06988deef54df70} 
+bool parse\+\_\+number (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{int64\+\_\+t}]{min}{, }\item[{int64\+\_\+t}]{max}{, }\item[{int64\+\_\+t \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{de/dc5/options_8c_a7eace5d959fc3b8ef06988deef54df70_icgraph}
+\end{center}
+\end{figure}

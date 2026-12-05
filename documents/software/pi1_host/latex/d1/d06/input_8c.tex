@@ -1,0 +1,174 @@
+\doxysection{src/pi1\+\_\+host/input.c-\/\+Dateireferenz}
+\hypertarget{input_8c}{}\label{input_8c}\index{src/pi1\_host/input.c@{src/pi1\_host/input.c}}
+{\ttfamily \#include "{}input.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$poll.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$termios.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include "{}logging.\+h"{}}\newline
+{\ttfamily \#include "{}pi1\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}names.\+h"{}}\newline
+{\ttfamily \#include "{}protocol.\+h"{}}\newline
+{\ttfamily \#include "{}shared.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für input.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{da/d22/input_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+int32\+\_\+t \mbox{\hyperlink{input_8c_ad31949ac204ea555940b07f22f612cbd}{input\+\_\+terminal\+\_\+setup}} (void)
+\item 
+void \mbox{\hyperlink{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b}{input\+\_\+terminal\+\_\+restore}} (void)
+\item 
+void \mbox{\hyperlink{input_8c_a08e1634f6c828dda06e8791aed7026c8}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal}} (void)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{input_8c_ae603656eb67fa8f4bdc728ab381ef456}{input\+\_\+decode\+\_\+key}} (\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} key)
+\item 
+void \mbox{\hyperlink{input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab}{input\+\_\+print\+\_\+help}} (void)
+\item 
+static int32\+\_\+t \mbox{\hyperlink{input_8c_a5c198db1475c086f31f2c4560ebe68b6}{read\+\_\+key}} (\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}key)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{input_8c_a5be4c4db72f75485b5e80da33c774d12}{input\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variablen}
+\begin{DoxyCompactItemize}
+\item 
+static struct termios \mbox{\hyperlink{input_8c_ad0c29df0fa04c622f5c0110443feae8d}{g\+\_\+saved\+\_\+termios}}
+\item 
+static volatile bool \mbox{\hyperlink{input_8c_a4d2baea17b954c6d69aca7f46f1c3f3d}{g\+\_\+termios\+\_\+saved}} = false
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{input_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{input_8c_ae603656eb67fa8f4bdc728ab381ef456}\index{input.c@{input.c}!input\_decode\_key@{input\_decode\_key}}
+\index{input\_decode\_key@{input\_decode\_key}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{input\_decode\_key()}{input\_decode\_key()}}
+{\footnotesize\ttfamily \label{input_8c_ae603656eb67fa8f4bdc728ab381ef456} 
+uint8\+\_\+t input\+\_\+decode\+\_\+key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{key}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d06/input_8c_ae603656eb67fa8f4bdc728ab381ef456_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab}\index{input.c@{input.c}!input\_print\_help@{input\_print\_help}}
+\index{input\_print\_help@{input\_print\_help}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{input\_print\_help()}{input\_print\_help()}}
+{\footnotesize\ttfamily \label{input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab} 
+void input\+\_\+print\+\_\+help (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=252pt]{d1/d06/input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b}\index{input.c@{input.c}!input\_terminal\_restore@{input\_terminal\_restore}}
+\index{input\_terminal\_restore@{input\_terminal\_restore}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{input\_terminal\_restore()}{input\_terminal\_restore()}}
+{\footnotesize\ttfamily \label{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b} 
+void input\+\_\+terminal\+\_\+restore (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=284pt]{d1/d06/input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{input_8c_a08e1634f6c828dda06e8791aed7026c8}\index{input.c@{input.c}!input\_terminal\_restore\_from\_signal@{input\_terminal\_restore\_from\_signal}}
+\index{input\_terminal\_restore\_from\_signal@{input\_terminal\_restore\_from\_signal}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{input\_terminal\_restore\_from\_signal()}{input\_terminal\_restore\_from\_signal()}}
+{\footnotesize\ttfamily \label{input_8c_a08e1634f6c828dda06e8791aed7026c8} 
+void input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d06/input_8c_a08e1634f6c828dda06e8791aed7026c8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{input_8c_ad31949ac204ea555940b07f22f612cbd}\index{input.c@{input.c}!input\_terminal\_setup@{input\_terminal\_setup}}
+\index{input\_terminal\_setup@{input\_terminal\_setup}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{input\_terminal\_setup()}{input\_terminal\_setup()}}
+{\footnotesize\ttfamily \label{input_8c_ad31949ac204ea555940b07f22f612cbd} 
+int32\+\_\+t input\+\_\+terminal\+\_\+setup (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=276pt]{d1/d06/input_8c_ad31949ac204ea555940b07f22f612cbd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{input_8c_a5be4c4db72f75485b5e80da33c774d12}\index{input.c@{input.c}!input\_thread@{input\_thread}}
+\index{input\_thread@{input\_thread}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{input\_thread()}{input\_thread()}}
+{\footnotesize\ttfamily \label{input_8c_a5be4c4db72f75485b5e80da33c774d12} 
+void \texorpdfstring{$\ast$}{*} input\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d06/input_8c_a5be4c4db72f75485b5e80da33c774d12_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{d1/d06/input_8c_a5be4c4db72f75485b5e80da33c774d12_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{input_8c_a5c198db1475c086f31f2c4560ebe68b6}\index{input.c@{input.c}!read\_key@{read\_key}}
+\index{read\_key@{read\_key}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{read\_key()}{read\_key()}}
+{\footnotesize\ttfamily \label{input_8c_a5c198db1475c086f31f2c4560ebe68b6} 
+int32\+\_\+t read\+\_\+key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{d1/d06/input_8c_a5c198db1475c086f31f2c4560ebe68b6_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{input_8c_doc-var-members}
+\doxysubsection{Variablen-\/\+Dokumentation}
+\Hypertarget{input_8c_ad0c29df0fa04c622f5c0110443feae8d}\index{input.c@{input.c}!g\_saved\_termios@{g\_saved\_termios}}
+\index{g\_saved\_termios@{g\_saved\_termios}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{g\_saved\_termios}{g\_saved\_termios}}
+{\footnotesize\ttfamily \label{input_8c_ad0c29df0fa04c622f5c0110443feae8d} 
+struct termios g\+\_\+saved\+\_\+termios\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{input_8c_a4d2baea17b954c6d69aca7f46f1c3f3d}\index{input.c@{input.c}!g\_termios\_saved@{g\_termios\_saved}}
+\index{g\_termios\_saved@{g\_termios\_saved}!input.c@{input.c}}
+\doxysubsubsection{\texorpdfstring{g\_termios\_saved}{g\_termios\_saved}}
+{\footnotesize\ttfamily \label{input_8c_a4d2baea17b954c6d69aca7f46f1c3f3d} 
+volatile bool g\+\_\+termios\+\_\+saved = false\hspace{0.3cm}{\ttfamily [static]}}
+

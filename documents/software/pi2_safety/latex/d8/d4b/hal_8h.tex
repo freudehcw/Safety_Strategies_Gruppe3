@@ -1,0 +1,205 @@
+\doxysection{src/pi2\+\_\+safety/hal.h-\/\+Dateireferenz}
+\hypertarget{hal_8h}{}\label{hal_8h}\index{src/pi2\_safety/hal.h@{src/pi2\_safety/hal.h}}
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für hal.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{d2/d1e/hal_8h__incl}
+\end{center}
+\end{figure}
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d9/ddf/hal_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+int32\+\_\+t \mbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\+\_\+init}} (void)
+\item 
+int32\+\_\+t \mbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\+\_\+shutdown}} (void)
+\item 
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\+\_\+name}} (void)
+\item 
+bool \mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\+\_\+is\+\_\+simulation}} (void)
+\item 
+int32\+\_\+t \mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\+\_\+motor\+\_\+off}} (void)
+\item 
+void \mbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\+\_\+motor\+\_\+emergency\+\_\+off}} (void)
+\item 
+int32\+\_\+t \mbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\+\_\+motor\+\_\+run}} (uint32\+\_\+t duty\+\_\+permille)
+\item 
+int32\+\_\+t \mbox{\hyperlink{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}{hal\+\_\+sonar\+\_\+trigger}} (uint32\+\_\+t idx)
+\item 
+bool \mbox{\hyperlink{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}{hal\+\_\+sonar\+\_\+result}} (uint32\+\_\+t idx, uint32\+\_\+t \texorpdfstring{$\ast$}{*}echo\+\_\+us)
+\item 
+int32\+\_\+t \mbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm}} (uint32\+\_\+t idx, uint32\+\_\+t distance\+\_\+mm)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{hal_8h_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}\index{hal.h@{hal.h}!hal\_init@{hal\_init}}
+\index{hal\_init@{hal\_init}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_init()}{hal\_init()}}
+{\footnotesize\ttfamily \label{hal_8h_ad8dfb118f8f797c109e635bfca0e846b} 
+int32\+\_\+t hal\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=318pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}\index{hal.h@{hal.h}!hal\_is\_simulation@{hal\_is\_simulation}}
+\index{hal\_is\_simulation@{hal\_is\_simulation}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_is\_simulation()}{hal\_is\_simulation()}}
+{\footnotesize\ttfamily \label{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2} 
+bool hal\+\_\+is\+\_\+simulation (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_ad3a3de502630bcff951bb053a91b3f30}\index{hal.h@{hal.h}!hal\_motor\_emergency\_off@{hal\_motor\_emergency\_off}}
+\index{hal\_motor\_emergency\_off@{hal\_motor\_emergency\_off}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_motor\_emergency\_off()}{hal\_motor\_emergency\_off()}}
+{\footnotesize\ttfamily \label{hal_8h_ad3a3de502630bcff951bb053a91b3f30} 
+void hal\+\_\+motor\+\_\+emergency\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}\index{hal.h@{hal.h}!hal\_motor\_off@{hal\_motor\_off}}
+\index{hal\_motor\_off@{hal\_motor\_off}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_motor\_off()}{hal\_motor\_off()}}
+{\footnotesize\ttfamily \label{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342} 
+int32\+\_\+t hal\+\_\+motor\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}\index{hal.h@{hal.h}!hal\_motor\_run@{hal\_motor\_run}}
+\index{hal\_motor\_run@{hal\_motor\_run}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_motor\_run()}{hal\_motor\_run()}}
+{\footnotesize\ttfamily \label{hal_8h_abe60ab8ad99885875927c8ed24bbf81b} 
+int32\+\_\+t hal\+\_\+motor\+\_\+run (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{duty\+\_\+permille}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=347pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}\index{hal.h@{hal.h}!hal\_name@{hal\_name}}
+\index{hal\_name@{hal\_name}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_name()}{hal\_name()}}
+{\footnotesize\ttfamily \label{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44} 
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=330pt]{d8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_a799244c4873dd2715df7658ced53f953}\index{hal.h@{hal.h}!hal\_shutdown@{hal\_shutdown}}
+\index{hal\_shutdown@{hal\_shutdown}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_shutdown()}{hal\_shutdown()}}
+{\footnotesize\ttfamily \label{hal_8h_a799244c4873dd2715df7658ced53f953} 
+int32\+\_\+t hal\+\_\+shutdown (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=284pt]{d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}\index{hal.h@{hal.h}!hal\_sonar\_result@{hal\_sonar\_result}}
+\index{hal\_sonar\_result@{hal\_sonar\_result}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_sonar\_result()}{hal\_sonar\_result()}}
+{\footnotesize\ttfamily \label{hal_8h_a13725409c2fb68b949fcfd0b6ba73580} 
+bool hal\+\_\+sonar\+\_\+result (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{echo\+\_\+us}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}\index{hal.h@{hal.h}!hal\_sonar\_trigger@{hal\_sonar\_trigger}}
+\index{hal\_sonar\_trigger@{hal\_sonar\_trigger}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_sonar\_trigger()}{hal\_sonar\_trigger()}}
+{\footnotesize\ttfamily \label{hal_8h_af6a26c05ac7003214738fed56cf9f2d1} 
+int32\+\_\+t hal\+\_\+sonar\+\_\+trigger (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}\index{hal.h@{hal.h}!hal\_test\_set\_distance\_mm@{hal\_test\_set\_distance\_mm}}
+\index{hal\_test\_set\_distance\_mm@{hal\_test\_set\_distance\_mm}!hal.h@{hal.h}}
+\doxysubsubsection{\texorpdfstring{hal\_test\_set\_distance\_mm()}{hal\_test\_set\_distance\_mm()}}
+{\footnotesize\ttfamily \label{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3} 
+int32\+\_\+t hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{}\end{DoxyParamCaption})}
+

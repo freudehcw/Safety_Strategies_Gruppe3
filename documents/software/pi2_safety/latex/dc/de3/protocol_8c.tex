@@ -1,0 +1,229 @@
+\doxysection{src/common/protocol.c-\/\+Dateireferenz}
+\hypertarget{protocol_8c}{}\label{protocol_8c}\index{src/common/protocol.c@{src/common/protocol.c}}
+{\ttfamily \#include "{}protocol.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}crypto\+\_\+utils.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für protocol.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=296pt]{da/dda/protocol_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{protocol_8c_a4c24c04a1ac03701bc882d51e0e02468}{put\+\_\+u16}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}p, uint16\+\_\+t v)
+\item 
+static void \mbox{\hyperlink{protocol_8c_a8bbad1b7fce58815a7be2985527db3e2}{put\+\_\+u32}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}p, uint32\+\_\+t v)
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{protocol_8c_a46660cf72765945eeec4fd1f1012ef44}{get\+\_\+u16}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}p)
+\item 
+static uint32\+\_\+t \mbox{\hyperlink{protocol_8c_aa407882216751f021024cfcce8e0333d}{get\+\_\+u32}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}p)
+\item 
+int32\+\_\+t \mbox{\hyperlink{protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88}{proto\+\_\+payload\+\_\+len}} (uint8\+\_\+t type)
+\item 
+int32\+\_\+t \mbox{\hyperlink{protocol_8c_a7ee725022e6ac7b43a812a0961a10fef}{proto\+\_\+peek}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t \texorpdfstring{$\ast$}{*}total\+\_\+len)
+\item 
+int32\+\_\+t \mbox{\hyperlink{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b}{proto\+\_\+encode}} (const \mbox{\hyperlink{structproto__frame__t}{proto\+\_\+frame\+\_\+t}} \texorpdfstring{$\ast$}{*}frame, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, size\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+len)
+\item 
+int32\+\_\+t \mbox{\hyperlink{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb}{proto\+\_\+decode}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len, \mbox{\hyperlink{structproto__frame__t}{proto\+\_\+frame\+\_\+t}} \texorpdfstring{$\ast$}{*}frame)
+\item 
+bool \mbox{\hyperlink{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\+\_\+level\+\_\+valid}} (uint8\+\_\+t level)
+\item 
+void \mbox{\hyperlink{protocol_8c_a15e16ce2322f9e627fd6914e57936492}{proto\+\_\+status\+\_\+pack}} (const \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status, uint8\+\_\+t payload\mbox{[}\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\+\_\+\+STATUS\+\_\+\+LEN}}\mbox{]})
+\item 
+int32\+\_\+t \mbox{\hyperlink{protocol_8c_a77211f2a6049be96c62e5849b74f7ae8}{proto\+\_\+status\+\_\+unpack}} (const uint8\+\_\+t payload\mbox{[}\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\+\_\+\+STATUS\+\_\+\+LEN}}\mbox{]}, \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{protocol_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{protocol_8c_a46660cf72765945eeec4fd1f1012ef44}\index{protocol.c@{protocol.c}!get\_u16@{get\_u16}}
+\index{get\_u16@{get\_u16}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{get\_u16()}{get\_u16()}}
+{\footnotesize\ttfamily \label{protocol_8c_a46660cf72765945eeec4fd1f1012ef44} 
+uint16\+\_\+t get\+\_\+u16 (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_aa407882216751f021024cfcce8e0333d}\index{protocol.c@{protocol.c}!get\_u32@{get\_u32}}
+\index{get\_u32@{get\_u32}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{get\_u32()}{get\_u32()}}
+{\footnotesize\ttfamily \label{protocol_8c_aa407882216751f021024cfcce8e0333d} 
+uint32\+\_\+t get\+\_\+u32 (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb}\index{protocol.c@{protocol.c}!proto\_decode@{proto\_decode}}
+\index{proto\_decode@{proto\_decode}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_decode()}{proto\_decode()}}
+{\footnotesize\ttfamily \label{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb} 
+int32\+\_\+t proto\+\_\+decode (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{, }\item[{\mbox{\hyperlink{structproto__frame__t}{proto\+\_\+frame\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{frame}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b}\index{protocol.c@{protocol.c}!proto\_encode@{proto\_encode}}
+\index{proto\_encode@{proto\_encode}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_encode()}{proto\_encode()}}
+{\footnotesize\ttfamily \label{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b} 
+int32\+\_\+t proto\+\_\+encode (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structproto__frame__t}{proto\+\_\+frame\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{frame}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+len}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc}\index{protocol.c@{protocol.c}!proto\_level\_valid@{proto\_level\_valid}}
+\index{proto\_level\_valid@{proto\_level\_valid}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_level\_valid()}{proto\_level\_valid()}}
+{\footnotesize\ttfamily \label{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc} 
+bool proto\+\_\+level\+\_\+valid (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88}\index{protocol.c@{protocol.c}!proto\_payload\_len@{proto\_payload\_len}}
+\index{proto\_payload\_len@{proto\_payload\_len}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_payload\_len()}{proto\_payload\_len()}}
+{\footnotesize\ttfamily \label{protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88} 
+int32\+\_\+t proto\+\_\+payload\+\_\+len (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{type}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a7ee725022e6ac7b43a812a0961a10fef}\index{protocol.c@{protocol.c}!proto\_peek@{proto\_peek}}
+\index{proto\_peek@{proto\_peek}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_peek()}{proto\_peek()}}
+{\footnotesize\ttfamily \label{protocol_8c_a7ee725022e6ac7b43a812a0961a10fef} 
+int32\+\_\+t proto\+\_\+peek (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{total\+\_\+len}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=293pt]{dc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a15e16ce2322f9e627fd6914e57936492}\index{protocol.c@{protocol.c}!proto\_status\_pack@{proto\_status\_pack}}
+\index{proto\_status\_pack@{proto\_status\_pack}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_status\_pack()}{proto\_status\_pack()}}
+{\footnotesize\ttfamily \label{protocol_8c_a15e16ce2322f9e627fd6914e57936492} 
+void proto\+\_\+status\+\_\+pack (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{, }\item[{uint8\+\_\+t}]{payload}{\mbox{[}\+PROTO\+\_\+\+STATUS\+\_\+\+LEN\mbox{]}}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=276pt]{dc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a77211f2a6049be96c62e5849b74f7ae8}\index{protocol.c@{protocol.c}!proto\_status\_unpack@{proto\_status\_unpack}}
+\index{proto\_status\_unpack@{proto\_status\_unpack}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{proto\_status\_unpack()}{proto\_status\_unpack()}}
+{\footnotesize\ttfamily \label{protocol_8c_a77211f2a6049be96c62e5849b74f7ae8} 
+int32\+\_\+t proto\+\_\+status\+\_\+unpack (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t}]{payload}{\mbox{[}\+PROTO\+\_\+\+STATUS\+\_\+\+LEN\mbox{]}, }\item[{\mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{dc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a4c24c04a1ac03701bc882d51e0e02468}\index{protocol.c@{protocol.c}!put\_u16@{put\_u16}}
+\index{put\_u16@{put\_u16}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{put\_u16()}{put\_u16()}}
+{\footnotesize\ttfamily \label{protocol_8c_a4c24c04a1ac03701bc882d51e0e02468} 
+void put\+\_\+u16 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{p}{, }\item[{uint16\+\_\+t}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{protocol_8c_a8bbad1b7fce58815a7be2985527db3e2}\index{protocol.c@{protocol.c}!put\_u32@{put\_u32}}
+\index{put\_u32@{put\_u32}!protocol.c@{protocol.c}}
+\doxysubsubsection{\texorpdfstring{put\_u32()}{put\_u32()}}
+{\footnotesize\ttfamily \label{protocol_8c_a8bbad1b7fce58815a7be2985527db3e2} 
+void put\+\_\+u32 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{p}{, }\item[{uint32\+\_\+t}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{dc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_icgraph}
+\end{center}
+\end{figure}

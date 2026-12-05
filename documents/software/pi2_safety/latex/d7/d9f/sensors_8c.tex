@@ -1,0 +1,115 @@
+\doxysection{src/pi2\+\_\+safety/sensors.c-\/\+Dateireferenz}
+\hypertarget{sensors_8c}{}\label{sensors_8c}\index{src/pi2\_safety/sensors.c@{src/pi2\_safety/sensors.c}}
+{\ttfamily \#include "{}sensors.\+h"{}}\newline
+{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include "{}config.\+h"{}}\newline
+{\ttfamily \#include "{}hal.\+h"{}}\newline
+{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}protocol.\+h"{}}\newline
+{\ttfamily \#include "{}shared.\+h"{}}\newline
+{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für sensors.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d0/d0c/sensors_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{sensors_8c_abe22a1a2876c305ad04d8d45aaf4f5d8}{sensor\+\_\+check\+\_\+init}} (\mbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx)
+\item 
+bool \mbox{\hyperlink{sensors_8c_afdfa4b5fc26545e8c349e744ef49d88c}{sensor\+\_\+check\+\_\+sample}} (\mbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, bool have\+\_\+echo, uint32\+\_\+t distance\+\_\+mm, uint64\+\_\+t timestamp\+\_\+us, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+mm)
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+\item 
+void \mbox{\hyperlink{sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e}{sensors\+\_\+set\+\_\+start\+\_\+time}} (uint64\+\_\+t start\+\_\+us)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variablen}
+\begin{DoxyCompactItemize}
+\item 
+static \+\_\+\+Atomic uint64\+\_\+t \mbox{\hyperlink{sensors_8c_a603ced4a828204350c7089fc9e220525}{g\+\_\+start\+\_\+us}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{sensors_8c_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{sensors_8c_abe22a1a2876c305ad04d8d45aaf4f5d8}\index{sensors.c@{sensors.c}!sensor\_check\_init@{sensor\_check\_init}}
+\index{sensor\_check\_init@{sensor\_check\_init}!sensors.c@{sensors.c}}
+\doxysubsubsection{\texorpdfstring{sensor\_check\_init()}{sensor\_check\_init()}}
+{\footnotesize\ttfamily \label{sensors_8c_abe22a1a2876c305ad04d8d45aaf4f5d8} 
+void sensor\+\_\+check\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d7/d9f/sensors_8c_abe22a1a2876c305ad04d8d45aaf4f5d8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{sensors_8c_afdfa4b5fc26545e8c349e744ef49d88c}\index{sensors.c@{sensors.c}!sensor\_check\_sample@{sensor\_check\_sample}}
+\index{sensor\_check\_sample@{sensor\_check\_sample}!sensors.c@{sensors.c}}
+\doxysubsubsection{\texorpdfstring{sensor\_check\_sample()}{sensor\_check\_sample()}}
+{\footnotesize\ttfamily \label{sensors_8c_afdfa4b5fc26545e8c349e744ef49d88c} 
+bool sensor\+\_\+check\+\_\+sample (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{bool}]{have\+\_\+echo}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{, }\item[{uint64\+\_\+t}]{timestamp\+\_\+us}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+mm}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d7/d9f/sensors_8c_afdfa4b5fc26545e8c349e744ef49d88c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}\index{sensors.c@{sensors.c}!sensor\_thread@{sensor\_thread}}
+\index{sensor\_thread@{sensor\_thread}!sensors.c@{sensors.c}}
+\doxysubsubsection{\texorpdfstring{sensor\_thread()}{sensor\_thread()}}
+{\footnotesize\ttfamily \label{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7} 
+void \texorpdfstring{$\ast$}{*} sensor\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=324pt]{d7/d9f/sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{d7/d9f/sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e}\index{sensors.c@{sensors.c}!sensors\_set\_start\_time@{sensors\_set\_start\_time}}
+\index{sensors\_set\_start\_time@{sensors\_set\_start\_time}!sensors.c@{sensors.c}}
+\doxysubsubsection{\texorpdfstring{sensors\_set\_start\_time()}{sensors\_set\_start\_time()}}
+{\footnotesize\ttfamily \label{sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e} 
+void sensors\+\_\+set\+\_\+start\+\_\+time (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{start\+\_\+us}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d7/d9f/sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{sensors_8c_doc-var-members}
+\doxysubsection{Variablen-\/\+Dokumentation}
+\Hypertarget{sensors_8c_a603ced4a828204350c7089fc9e220525}\index{sensors.c@{sensors.c}!g\_start\_us@{g\_start\_us}}
+\index{g\_start\_us@{g\_start\_us}!sensors.c@{sensors.c}}
+\doxysubsubsection{\texorpdfstring{g\_start\_us}{g\_start\_us}}
+{\footnotesize\ttfamily \label{sensors_8c_a603ced4a828204350c7089fc9e220525} 
+\+\_\+\+Atomic uint64\+\_\+t g\+\_\+start\+\_\+us\hspace{0.3cm}{\ttfamily [static]}}
+

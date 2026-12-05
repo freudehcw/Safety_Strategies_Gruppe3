@@ -1,0 +1,5 @@
+@INCLUDE               = documents/software/Doxyfile
+
+PROJECT_NAME           = "Pi1 Host"
+OUTPUT_DIRECTORY       = documents/software/pi1_host
+INPUT                  = src/common src/pi1_host

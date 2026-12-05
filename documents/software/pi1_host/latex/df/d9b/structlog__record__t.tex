@@ -1,0 +1,93 @@
+\doxysection{log\+\_\+record\+\_\+t Strukturreferenz}
+\hypertarget{structlog__record__t}{}\label{structlog__record__t}\index{log\_record\_t@{log\_record\_t}}
+
+
+{\ttfamily \#include $<$logging.\+h$>$}
+
+
+
+Zusammengehörigkeiten von log\+\_\+record\+\_\+t\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{d3/d30/structlog__record__t__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Datenfelder}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}
+\item 
+bool \mbox{\hyperlink{structlog__record__t_af4ed94290ec05086897ef34eb633b8a7}{urgent}}
+\item 
+struct timespec \mbox{\hyperlink{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}{wall}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structlog__record__t_af0aedd0bb201dd47f89269d75f33a034}{mono\+\_\+ms}}
+\item 
+\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}} \mbox{[}\mbox{\hyperlink{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN}}\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}{level\+\_\+req}}
+\item 
+bool \mbox{\hyperlink{structlog__record__t_ac78226d33294893a972823235367c3fd}{has\+\_\+status}}
+\item 
+\mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-variable-members}
+\Hypertarget{structlog__record__t_doc-variable-members}
+\doxysubsection{Dokumentation der Felder}
+\Hypertarget{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}\index{log\_record\_t@{log\_record\_t}!event@{event}}
+\index{event@{event}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{event}{event}}
+{\footnotesize\ttfamily \label{structlog__record__t_a61768e7faf66d5f84ba7064156350c73} 
+\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} log\+\_\+record\+\_\+t\+::event\mbox{[}\mbox{\hyperlink{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN}}\mbox{]}}
+
+\Hypertarget{structlog__record__t_ac78226d33294893a972823235367c3fd}\index{log\_record\_t@{log\_record\_t}!has\_status@{has\_status}}
+\index{has\_status@{has\_status}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{has\_status}{has\_status}}
+{\footnotesize\ttfamily \label{structlog__record__t_ac78226d33294893a972823235367c3fd} 
+bool log\+\_\+record\+\_\+t\+::has\+\_\+status}
+
+\Hypertarget{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}\index{log\_record\_t@{log\_record\_t}!level\_req@{level\_req}}
+\index{level\_req@{level\_req}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{level\_req}{level\_req}}
+{\footnotesize\ttfamily \label{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a} 
+uint8\+\_\+t log\+\_\+record\+\_\+t\+::level\+\_\+req}
+
+\Hypertarget{structlog__record__t_af0aedd0bb201dd47f89269d75f33a034}\index{log\_record\_t@{log\_record\_t}!mono\_ms@{mono\_ms}}
+\index{mono\_ms@{mono\_ms}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{mono\_ms}{mono\_ms}}
+{\footnotesize\ttfamily \label{structlog__record__t_af0aedd0bb201dd47f89269d75f33a034} 
+uint64\+\_\+t log\+\_\+record\+\_\+t\+::mono\+\_\+ms}
+
+\Hypertarget{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}\index{log\_record\_t@{log\_record\_t}!status@{status}}
+\index{status@{status}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{status}{status}}
+{\footnotesize\ttfamily \label{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f} 
+\mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} log\+\_\+record\+\_\+t\+::status}
+
+\Hypertarget{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}\index{log\_record\_t@{log\_record\_t}!type@{type}}
+\index{type@{type}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily \label{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c} 
+uint8\+\_\+t log\+\_\+record\+\_\+t\+::type}
+
+\Hypertarget{structlog__record__t_af4ed94290ec05086897ef34eb633b8a7}\index{log\_record\_t@{log\_record\_t}!urgent@{urgent}}
+\index{urgent@{urgent}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{urgent}{urgent}}
+{\footnotesize\ttfamily \label{structlog__record__t_af4ed94290ec05086897ef34eb633b8a7} 
+bool log\+\_\+record\+\_\+t\+::urgent}
+
+\Hypertarget{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}\index{log\_record\_t@{log\_record\_t}!wall@{wall}}
+\index{wall@{wall}!log\_record\_t@{log\_record\_t}}
+\doxysubsubsection{\texorpdfstring{wall}{wall}}
+{\footnotesize\ttfamily \label{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9} 
+struct timespec log\+\_\+record\+\_\+t\+::wall}
+
+
+
+Die Dokumentation für diese Struktur wurde erzeugt aufgrund der Datei\+:\begin{DoxyCompactItemize}
+\item 
+src/pi1\+\_\+host/\mbox{\hyperlink{logging_8h}{logging.\+h}}\end{DoxyCompactItemize}

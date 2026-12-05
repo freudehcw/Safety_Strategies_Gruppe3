@@ -1,0 +1,108 @@
+\doxysection{src/pi1\+\_\+host/options.h-\/\+Dateireferenz}
+\hypertarget{options_8h}{}\label{options_8h}\index{src/pi1\_host/options.h@{src/pi1\_host/options.h}}
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}pi1\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}transport.\+h"{}}\newline
+{\ttfamily \#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für options.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{df/d2c/options_8h__incl}
+\end{center}
+\end{figure}
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d1/d25/options_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Datenstrukturen}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structoptions__t}{options\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Makrodefinitionen}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\+\_\+\+PATH\+\_\+\+LEN}}~256U
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{options_8h_ad2f516107524d48414d3ddcb18353299}{options\+\_\+defaults}} (\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}opt)
+\item 
+int32\+\_\+t \mbox{\hyperlink{options_8h_ab84324efe7b0cece1a8bbe76ad7beabc}{options\+\_\+parse}} (int32\+\_\+t argc, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const argv\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}opt, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+cap)
+\item 
+void \mbox{\hyperlink{options_8h_adef97e7b0573fa91d1704b8830bb525c}{options\+\_\+print\+\_\+usage}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}prog)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{options_8h_doc-define-members}
+\doxysubsection{Makro-\/\+Dokumentation}
+\Hypertarget{options_8h_a52882bfc9bb9418f3ccf198d5023babc}\index{options.h@{options.h}!OPTIONS\_PATH\_LEN@{OPTIONS\_PATH\_LEN}}
+\index{OPTIONS\_PATH\_LEN@{OPTIONS\_PATH\_LEN}!options.h@{options.h}}
+\doxysubsubsection{\texorpdfstring{OPTIONS\_PATH\_LEN}{OPTIONS\_PATH\_LEN}}
+{\footnotesize\ttfamily \label{options_8h_a52882bfc9bb9418f3ccf198d5023babc} 
+\#define OPTIONS\+\_\+\+PATH\+\_\+\+LEN~256U}
+
+
+
+\label{doc-func-members}
+\Hypertarget{options_8h_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{options_8h_ad2f516107524d48414d3ddcb18353299}\index{options.h@{options.h}!options\_defaults@{options\_defaults}}
+\index{options\_defaults@{options\_defaults}!options.h@{options.h}}
+\doxysubsubsection{\texorpdfstring{options\_defaults()}{options\_defaults()}}
+{\footnotesize\ttfamily \label{options_8h_ad2f516107524d48414d3ddcb18353299} 
+void options\+\_\+defaults (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{opt}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d7/d5b/options_8h_ad2f516107524d48414d3ddcb18353299_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8h_ab84324efe7b0cece1a8bbe76ad7beabc}\index{options.h@{options.h}!options\_parse@{options\_parse}}
+\index{options\_parse@{options\_parse}!options.h@{options.h}}
+\doxysubsubsection{\texorpdfstring{options\_parse()}{options\_parse()}}
+{\footnotesize\ttfamily \label{options_8h_ab84324efe7b0cece1a8bbe76ad7beabc} 
+int32\+\_\+t options\+\_\+parse (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{argc}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const}]{argv}{\mbox{[}$\,$\mbox{]}, }\item[{\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{opt}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+cap}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=297pt]{d7/d5b/options_8h_ab84324efe7b0cece1a8bbe76ad7beabc_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=241pt]{d7/d5b/options_8h_ab84324efe7b0cece1a8bbe76ad7beabc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{options_8h_adef97e7b0573fa91d1704b8830bb525c}\index{options.h@{options.h}!options\_print\_usage@{options\_print\_usage}}
+\index{options\_print\_usage@{options\_print\_usage}!options.h@{options.h}}
+\doxysubsubsection{\texorpdfstring{options\_print\_usage()}{options\_print\_usage()}}
+{\footnotesize\ttfamily \label{options_8h_adef97e7b0573fa91d1704b8830bb525c} 
+void options\+\_\+print\+\_\+usage (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{prog}{}\end{DoxyParamCaption})}
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=271pt]{d7/d5b/options_8h_adef97e7b0573fa91d1704b8830bb525c_icgraph}
+\end{center}
+\end{figure}
