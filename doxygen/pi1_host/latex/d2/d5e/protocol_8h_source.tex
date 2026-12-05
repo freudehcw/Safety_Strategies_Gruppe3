@@ -1,6 +1,6 @@
 \doxysection{protocol.\+h}
 \hypertarget{protocol_8h_source}{}\label{protocol_8h_source}\index{src/common/protocol.h@{src/common/protocol.h}}
-\doxymbox{\hyperlink{protocol_8h}{gehe zur Dokumentation dieser Datei}}
+\mbox{\hyperlink{protocol_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00002\ \textcolor{comment}{\ *\ protocol.h\ -\/\ Nachrichtenformat\ zwischen\ Pi\ 1\ und\ Pi\ 2\ (Designdokument,}}
@@ -64,23 +64,23 @@
 \DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ PROTO\_STATUS\_LEN\ \ \ \ 7U}}
 \DoxyCodeLine{00061\ }
 \DoxyCodeLine{00062\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00063\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}};}
-\DoxyCodeLine{00064\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{len}};}
-\DoxyCodeLine{00065\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}};}
-\DoxyCodeLine{00066\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}};}
-\DoxyCodeLine{00067\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[\doxymbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{PROTO\_MAX\_PAYLOAD}}];}
-\DoxyCodeLine{00068\ \}\ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}};}
+\DoxyCodeLine{00063\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}};}
+\DoxyCodeLine{00064\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{len}};}
+\DoxyCodeLine{00065\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}};}
+\DoxyCodeLine{00066\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}};}
+\DoxyCodeLine{00067\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[\mbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{PROTO\_MAX\_PAYLOAD}}];}
+\DoxyCodeLine{00068\ \}\ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}};}
 \DoxyCodeLine{00069\ }
 \DoxyCodeLine{00070\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00071\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}};}
-\DoxyCodeLine{00072\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}};}
-\DoxyCodeLine{00073\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}};}
-\DoxyCodeLine{00074\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}};}
-\DoxyCodeLine{00075\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}};}
-\DoxyCodeLine{00076\ \}\ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}};}
+\DoxyCodeLine{00071\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}};}
+\DoxyCodeLine{00072\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}};}
+\DoxyCodeLine{00073\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}};}
+\DoxyCodeLine{00074\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}};}
+\DoxyCodeLine{00075\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}};}
+\DoxyCodeLine{00076\ \}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}};}
 \DoxyCodeLine{00077\ }
 \DoxyCodeLine{00078\ \textcolor{comment}{/*\ Nutzdatenlaenge\ fuer\ einen\ Typ;\ -\/1\ bei\ unbekanntem\ Typ.\ */}}
-\DoxyCodeLine{00079\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88}{proto\_payload\_len}}(uint8\_t\ type);}
+\DoxyCodeLine{00079\ int32\_t\ \mbox{\hyperlink{protocol_8h_a2d2b67d7cbe49df3b0e4a5c8c55cae88}{proto\_payload\_len}}(uint8\_t\ type);}
 \DoxyCodeLine{00080\ }
 \DoxyCodeLine{00081\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00082\ \textcolor{comment}{\ *\ Prueft\ Typ\ und\ Laenge\ aus\ den\ ersten\ 3\ Bytes\ eines\ Frames.\ Der\ Aufrufer}}
@@ -88,19 +88,19 @@
 \DoxyCodeLine{00084\ \textcolor{comment}{\ *\ 0\ =\ OK\ (total\_len\ =\ Gesamtlaenge\ des\ Frames),\ -\/1\ =\ unbekannter\ Typ\ oder}}
 \DoxyCodeLine{00085\ \textcolor{comment}{\ *\ falsche\ Laenge\ (Datenstrom\ nicht\ mehr\ synchron\ -\/>\ Verbindung\ abbauen).}}
 \DoxyCodeLine{00086\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00087\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a7ee725022e6ac7b43a812a0961a10fef}{proto\_peek}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ *total\_len);}
+\DoxyCodeLine{00087\ int32\_t\ \mbox{\hyperlink{protocol_8h_a7ee725022e6ac7b43a812a0961a10fef}{proto\_peek}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ *total\_len);}
 \DoxyCodeLine{00088\ }
 \DoxyCodeLine{00089\ \textcolor{comment}{/*\ Serialisiert\ und\ schuetzt\ einen\ Frame.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{00090\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b}{proto\_encode}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame,\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *out\_len);}
+\DoxyCodeLine{00090\ int32\_t\ \mbox{\hyperlink{protocol_8h_a0e86ddc1b63373a28feda355e0276c7b}{proto\_encode}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame,\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *out\_len);}
 \DoxyCodeLine{00091\ }
 \DoxyCodeLine{00092\ \textcolor{comment}{/*\ Prueft\ Format\ und\ Tag\ eines\ vollstaendigen\ Frames.\ 0\ =\ OK,\ -\/1\ =\ verwerfen.\ */}}
-\DoxyCodeLine{00093\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb}{proto\_decode}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len,\ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame);}
+\DoxyCodeLine{00093\ int32\_t\ \mbox{\hyperlink{protocol_8h_a7247ecb608e1ddb50e40d1bc225832bb}{proto\_decode}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len,\ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame);}
 \DoxyCodeLine{00094\ }
-\DoxyCodeLine{00095\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\_level\_valid}}(uint8\_t\ level);\ \textcolor{comment}{/*\ LOW,\ MEDIUM\ oder\ HIGH\ */}}
+\DoxyCodeLine{00095\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{protocol_8h_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\_level\_valid}}(uint8\_t\ level);\ \textcolor{comment}{/*\ LOW,\ MEDIUM\ oder\ HIGH\ */}}
 \DoxyCodeLine{00096\ }
-\DoxyCodeLine{00097\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{protocol_8c_a15e16ce2322f9e627fd6914e57936492}{proto\_status\_pack}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status,\ uint8\_t\ payload[\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}]);}
+\DoxyCodeLine{00097\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{protocol_8h_a15e16ce2322f9e627fd6914e57936492}{proto\_status\_pack}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status,\ uint8\_t\ payload[\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}]);}
 \DoxyCodeLine{00098\ \textcolor{comment}{/*\ 0\ =\ OK,\ -\/1\ =\ Wert\ ausserhalb\ des\ definierten\ Bereichs.\ */}}
-\DoxyCodeLine{00099\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a77211f2a6049be96c62e5849b74f7ae8}{proto\_status\_unpack}}(\textcolor{keyword}{const}\ uint8\_t\ payload[\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}],\ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status);}
+\DoxyCodeLine{00099\ int32\_t\ \mbox{\hyperlink{protocol_8h_a77211f2a6049be96c62e5849b74f7ae8}{proto\_status\_unpack}}(\textcolor{keyword}{const}\ uint8\_t\ payload[\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}],\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status);}
 \DoxyCodeLine{00100\ }
 \DoxyCodeLine{00101\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PROTOCOL\_H\ */}\textcolor{preprocessor}{}}
 

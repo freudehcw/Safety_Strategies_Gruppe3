@@ -1,15 +1,15 @@
-\doxysection{src/\+pi2\+\_\+safety/\+motor.c-\/\+Dateireferenz}
+\doxysection{src/pi2\+\_\+safety/motor.c-\/\+Dateireferenz}
 \hypertarget{motor_8c}{}\label{motor_8c}\index{src/pi2\_safety/motor.c@{src/pi2\_safety/motor.c}}
-{\ttfamily \+\#include "{}motor.\+h"{}}\newline
-{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
-{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
-{\ttfamily \+\#include "{}hal.\+h"{}}\newline
-{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
-{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
-{\ttfamily \+\#include "{}shared.\+h"{}}\newline
-{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für motor.\+c:
+{\ttfamily \#include "{}motor.\+h"{}}\newline
+{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include "{}hal.\+h"{}}\newline
+{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}protocol.\+h"{}}\newline
+{\ttfamily \#include "{}shared.\+h"{}}\newline
+{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für motor.\+c\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -20,24 +20,24 @@ Include-\/\+Abhängigkeitsdiagramm für motor.\+c:
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-static uint8\+\_\+t \doxymbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\+\_\+off}} (void)
+static uint8\+\_\+t \mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\+\_\+off}} (void)
 \item 
-static void \doxymbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{report\+\_\+status}} (uint8\+\_\+t applied, uint32\+\_\+t generation)
+static void \mbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{report\+\_\+status}} (uint8\+\_\+t applied, uint32\+\_\+t generation)
 \item 
-uint32\+\_\+t \doxymbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\+\_\+off\+\_\+failures}} (void)
+uint32\+\_\+t \mbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\+\_\+off\+\_\+failures}} (void)
 \item 
-uint32\+\_\+t \doxymbox{\hyperlink{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}{motor\+\_\+duty\+\_\+permille}} (uint8\+\_\+t level)
+uint32\+\_\+t \mbox{\hyperlink{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}{motor\+\_\+duty\+\_\+permille}} (uint8\+\_\+t level)
 \item 
-void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{motor\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{motor\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static \+\_\+\+Atomic uint32\+\_\+t \doxymbox{\hyperlink{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}{g\+\_\+off\+\_\+failures}}
+static \+\_\+\+Atomic uint32\+\_\+t \mbox{\hyperlink{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}{g\+\_\+off\+\_\+failures}}
 \end{DoxyCompactItemize}
 
 
-\label{motor_8c_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{motor_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}\index{motor.c@{motor.c}!motor\_duty\_permille@{motor\_duty\_permille}}
@@ -46,15 +46,7 @@ static \+\_\+\+Atomic uint32\+\_\+t \doxymbox{\hyperlink{motor_8c_a813d2f2926f5c
 {\footnotesize\ttfamily \label{motor_8c_a53cc440c8c22ea82016c872d3e4ad060} 
 uint32\+\_\+t motor\+\_\+duty\+\_\+permille (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=184pt]{d6/de4/motor_8c_a53cc440c8c22ea82016c872d3e4ad060_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -68,20 +60,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{motor_8c_a1588976649de03e8bf465f5d10b495ca} 
 uint8\+\_\+t motor\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=247pt]{d6/de4/motor_8c_a1588976649de03e8bf465f5d10b495ca_cgraph}
+\includegraphics[width=264pt]{d6/de4/motor_8c_a1588976649de03e8bf465f5d10b495ca_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=319pt]{d6/de4/motor_8c_a1588976649de03e8bf465f5d10b495ca_icgraph}
+\includegraphics[width=339pt]{d6/de4/motor_8c_a1588976649de03e8bf465f5d10b495ca_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{motor_8c_aa38a5144346732dd86bc6a05e72e1018}\index{motor.c@{motor.c}!motor\_off\_failures@{motor\_off\_failures}}
@@ -90,15 +82,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{motor_8c_aa38a5144346732dd86bc6a05e72e1018} 
 uint32\+\_\+t motor\+\_\+off\+\_\+failures (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=173pt]{d6/de4/motor_8c_aa38a5144346732dd86bc6a05e72e1018_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -112,7 +96,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4} 
 void \texorpdfstring{$\ast$}{*} motor\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -120,12 +104,12 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d6/de4/motor_8c_ad48a5c4576d350a4db400b890d2fc0e4_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=226pt]{d6/de4/motor_8c_ad48a5c4576d350a4db400b890d2fc0e4_icgraph}
+\includegraphics[width=239pt]{d6/de4/motor_8c_ad48a5c4576d350a4db400b890d2fc0e4_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}\index{motor.c@{motor.c}!report\_status@{report\_status}}
@@ -134,25 +118,25 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e} 
 void report\+\_\+status (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{applied}{, }\item[{uint32\+\_\+t}]{generation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=291pt]{d6/de4/motor_8c_afb9e3aee3d78fe341843a1219f87dd0e_cgraph}
+\includegraphics[width=310pt]{d6/de4/motor_8c_afb9e3aee3d78fe341843a1219f87dd0e_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=335pt]{d6/de4/motor_8c_afb9e3aee3d78fe341843a1219f87dd0e_icgraph}
+\includegraphics[width=350pt]{d6/de4/motor_8c_afb9e3aee3d78fe341843a1219f87dd0e_icgraph}
 \end{center}
 \end{figure}
 
 
-\label{motor_8c_doc-var-members}
+\label{doc-var-members}
 \Hypertarget{motor_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}\index{motor.c@{motor.c}!g\_off\_failures@{g\_off\_failures}}

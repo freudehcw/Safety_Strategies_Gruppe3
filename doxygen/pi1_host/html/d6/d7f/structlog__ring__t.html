@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: log_ring_t Strukturreferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d6/d7f/structlog__ring__t.html','../../',''); });
+$(function(){initNavTree('d6/d7f/structlog__ring__t.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -119,21 +99,21 @@ Zusammengehörigkeiten von log_ring_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/d7d/structlog__ring__t__coll__graph.png" border="0" usemap="#alog__ring__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="alog__ring__t_coll__map" id="alog__ring__t_coll__map">
-<area shape="rect" title=" " alt="" coords="5,501,121,635"/>
-<area shape="rect" href="../../df/d9b/structlog__record__t.html" title=" " alt="" coords="19,232,107,429"/>
-<area shape="poly" title=" " alt="" coords="64,427,66,484,61,484,63,432"/>
-<area shape="rect" href="../../d4/daf/structproto__status__t.html" title=" " alt="" coords="16,5,110,160"/>
-<area shape="poly" title=" " alt="" coords="64,157,66,215,61,215,63,163"/>
+<area shape="rect" title=" " alt="" coords="5,519,136,659"/>
+<area shape="rect" href="../../df/d9b/structlog__record__t.html" title=" " alt="" coords="22,240,119,446"/>
+<area shape="poly" title=" " alt="" coords="72,444,73,503,68,502,70,449"/>
+<area shape="rect" href="../../d4/daf/structproto__status__t.html" title=" " alt="" coords="19,5,123,167"/>
+<area shape="poly" title=" " alt="" coords="71,164,73,223,68,223,71,170"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Datenfelder</h2></td></tr>
-<tr class="memitem:a6b0cba3b36c386fa6d31c98c3b2580a7" id="r_a6b0cba3b36c386fa6d31c98c3b2580a7"><td class="memItemLeft"><a class="el" href="../../df/d9b/structlog__record__t.html">log_record_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6b0cba3b36c386fa6d31c98c3b2580a7">items</a> [<a class="el" href="../../da/dce/pi1__config_8h.html#a45380633f260bcaf0c29c41263479bc1">PI1_LOG_RING_LEN</a>]</td></tr>
-<tr class="memitem:a9bcf3f71b5a340ba2fb8fda21f7c8810" id="r_a9bcf3f71b5a340ba2fb8fda21f7c8810"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a9bcf3f71b5a340ba2fb8fda21f7c8810">head</a></td></tr>
-<tr class="memitem:a05c540dc15e221c2722794a565e09305" id="r_a05c540dc15e221c2722794a565e09305"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a05c540dc15e221c2722794a565e09305">count</a></td></tr>
-<tr class="memitem:a7652bb0791aaaeead4367e01ef44bddf" id="r_a7652bb0791aaaeead4367e01ef44bddf"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7652bb0791aaaeead4367e01ef44bddf">dropped_meas</a></td></tr>
-<tr class="memitem:a7dbd9e0d22d0eecc1c80eee2cae4bc4a" id="r_a7dbd9e0d22d0eecc1c80eee2cae4bc4a"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7dbd9e0d22d0eecc1c80eee2cae4bc4a">dropped_events</a></td></tr>
+<tr class="memitem:a6b0cba3b36c386fa6d31c98c3b2580a7" id="r_a6b0cba3b36c386fa6d31c98c3b2580a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../df/d9b/structlog__record__t.html">log_record_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b0cba3b36c386fa6d31c98c3b2580a7">items</a> [<a class="el" href="../../da/dce/pi1__config_8h.html#a45380633f260bcaf0c29c41263479bc1">PI1_LOG_RING_LEN</a>]</td></tr>
+<tr class="memitem:a9bcf3f71b5a340ba2fb8fda21f7c8810" id="r_a9bcf3f71b5a340ba2fb8fda21f7c8810"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bcf3f71b5a340ba2fb8fda21f7c8810">head</a></td></tr>
+<tr class="memitem:a05c540dc15e221c2722794a565e09305" id="r_a05c540dc15e221c2722794a565e09305"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05c540dc15e221c2722794a565e09305">count</a></td></tr>
+<tr class="memitem:a7652bb0791aaaeead4367e01ef44bddf" id="r_a7652bb0791aaaeead4367e01ef44bddf"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7652bb0791aaaeead4367e01ef44bddf">dropped_meas</a></td></tr>
+<tr class="memitem:a7dbd9e0d22d0eecc1c80eee2cae4bc4a" id="r_a7dbd9e0d22d0eecc1c80eee2cae4bc4a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7dbd9e0d22d0eecc1c80eee2cae4bc4a">dropped_events</a></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentation der Felder</h2>
 <a id="a05c540dc15e221c2722794a565e09305" name="a05c540dc15e221c2722794a565e09305"></a>
@@ -223,7 +203,7 @@ Datenfelder</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d6/d7f/structlog__ring__t.html">log_ring_t</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

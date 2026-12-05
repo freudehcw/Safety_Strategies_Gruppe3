@@ -12,7 +12,7 @@ var bt__client_8c =
     [ "begin_stop", "d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01", null ],
     [ "comm_log", "d5/de6/bt__client_8c.html#afd1e90f7bd0dd1338d1b3cb05ebeac8d", null ],
     [ "comm_thread", "d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b", null ],
-    [ "connect_failed", "d5/de6/bt__client_8c.html#ae8677b4a996a3a59948ef1ec598d544f", null ],
+    [ "connect_failed", "d5/de6/bt__client_8c.html#aba3d3f158f1ba2c50fca96cd5142ff50", null ],
     [ "discard", "d5/de6/bt__client_8c.html#ab3a5550a14b8d7241ff55ef40e63453d", null ],
     [ "disconnect", "d5/de6/bt__client_8c.html#a3b0e3294dcc263c991d347bc8df6df73", null ],
     [ "handle_first_frame", "d5/de6/bt__client_8c.html#af1d08c6414435adebe54aba2f820a367", null ],

@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/watchdog.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/da3/watchdog_8h_source.html','../../',''); });
+$(function(){initNavTree('d9/da3/watchdog_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -131,23 +111,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/da3/watchdo
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">/* Oeffnet den Watchdog und setzt den Timeout. 0 = OK, -1 = Fehler (Geraet</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * fehlt, keine Rechte oder bereits von systemd belegt). */</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>int32_t <a class="code hl_function" href="../../d6/d88/watchdog_8c.html#ae79447c3022419cacc52a58e027a4e47">watchdog_open</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>int32_t <a class="code hl_function" href="../../d9/da3/watchdog_8h.html#ae79447c3022419cacc52a58e027a4e47">watchdog_open</a>(<span class="keywordtype">void</span>);</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/* true, wenn der Watchdog geoeffnet ist und bedient werden muss. */</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d6/d88/watchdog_8c.html#aa9c4a0091b303c998c2d7335b21b915c">watchdog_is_open</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d9/da3/watchdog_8h.html#aa9c4a0091b303c998c2d7335b21b915c">watchdog_is_open</a>(<span class="keywordtype">void</span>);</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">/* Bedient den Watchdog. 0 = OK, -1 = Fehler oder nicht geoeffnet. */</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>int32_t <a class="code hl_function" href="../../d6/d88/watchdog_8c.html#a6c4967257576f930ebf02ea2b0927ee1">watchdog_kick</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>int32_t <a class="code hl_function" href="../../d9/da3/watchdog_8h.html#a6c4967257576f930ebf02ea2b0927ee1">watchdog_kick</a>(<span class="keywordtype">void</span>);</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">/* Schliesst den Watchdog ordnungsgemaess (&quot;Magic Close&quot;); er loest danach</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * nicht mehr aus. 0 = OK, -1 = Fehler. */</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>int32_t <a class="code hl_function" href="../../d6/d88/watchdog_8c.html#a8e0451624d8ac88eecf1c7d23b3e674a">watchdog_close</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>int32_t <a class="code hl_function" href="../../d9/da3/watchdog_8h.html#a8e0451624d8ac88eecf1c7d23b3e674a">watchdog_close</a>(<span class="keywordtype">void</span>);</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#endif </span><span class="comment">/* WATCHDOG_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="awatchdog_8c_html_a6c4967257576f930ebf02ea2b0927ee1"><div class="ttname"><a href="../../d6/d88/watchdog_8c.html#a6c4967257576f930ebf02ea2b0927ee1">watchdog_kick</a></div><div class="ttdeci">int32_t watchdog_kick(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:60</div></div>
-<div class="ttc" id="awatchdog_8c_html_a8e0451624d8ac88eecf1c7d23b3e674a"><div class="ttname"><a href="../../d6/d88/watchdog_8c.html#a8e0451624d8ac88eecf1c7d23b3e674a">watchdog_close</a></div><div class="ttdeci">int32_t watchdog_close(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:71</div></div>
-<div class="ttc" id="awatchdog_8c_html_aa9c4a0091b303c998c2d7335b21b915c"><div class="ttname"><a href="../../d6/d88/watchdog_8c.html#aa9c4a0091b303c998c2d7335b21b915c">watchdog_is_open</a></div><div class="ttdeci">bool watchdog_is_open(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:55</div></div>
-<div class="ttc" id="awatchdog_8c_html_ae79447c3022419cacc52a58e027a4e47"><div class="ttname"><a href="../../d6/d88/watchdog_8c.html#ae79447c3022419cacc52a58e027a4e47">watchdog_open</a></div><div class="ttdeci">int32_t watchdog_open(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:26</div></div>
+<div class="ttc" id="awatchdog_8h_html_a6c4967257576f930ebf02ea2b0927ee1"><div class="ttname"><a href="../../d9/da3/watchdog_8h.html#a6c4967257576f930ebf02ea2b0927ee1">watchdog_kick</a></div><div class="ttdeci">int32_t watchdog_kick(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:60</div></div>
+<div class="ttc" id="awatchdog_8h_html_a8e0451624d8ac88eecf1c7d23b3e674a"><div class="ttname"><a href="../../d9/da3/watchdog_8h.html#a8e0451624d8ac88eecf1c7d23b3e674a">watchdog_close</a></div><div class="ttdeci">int32_t watchdog_close(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:71</div></div>
+<div class="ttc" id="awatchdog_8h_html_aa9c4a0091b303c998c2d7335b21b915c"><div class="ttname"><a href="../../d9/da3/watchdog_8h.html#aa9c4a0091b303c998c2d7335b21b915c">watchdog_is_open</a></div><div class="ttdeci">bool watchdog_is_open(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:55</div></div>
+<div class="ttc" id="awatchdog_8h_html_ae79447c3022419cacc52a58e027a4e47"><div class="ttname"><a href="../../d9/da3/watchdog_8h.html#ae79447c3022419cacc52a58e027a4e47">watchdog_open</a></div><div class="ttdeci">int32_t watchdog_open(void)</div><div class="ttdef"><b>Definition</b> watchdog.c:26</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -155,7 +135,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/da3/watchdo
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d9/da3/watchdog_8h.html">watchdog.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

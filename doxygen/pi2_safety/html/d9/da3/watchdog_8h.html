@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/watchdog.h-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/da3/watchdog_8h.html','../../',''); });
+$(function(){initNavTree('d9/da3/watchdog_8h.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -119,11 +99,11 @@ Include-Abhängigkeitsdiagramm für watchdog.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d5e/watchdog_8h__incl.png" border="0" usemap="#asrc_2pi2__safety_2watchdog_8h" loading="lazy" alt=""/></div>
 <map name="asrc_2pi2__safety_2watchdog_8h" id="asrc_2pi2__safety_2watchdog_8h">
-<area shape="rect" title=" " alt="" coords="5,5,180,32"/>
-<area shape="rect" title=" " alt="" coords="9,80,83,107"/>
-<area shape="poly" title=" " alt="" coords="87,31,64,69,60,65,82,34"/>
-<area shape="rect" title=" " alt="" coords="107,80,171,107"/>
-<area shape="poly" title=" " alt="" coords="102,30,126,67,120,67,99,35"/>
+<area shape="rect" title=" " alt="" coords="5,5,197,33"/>
+<area shape="rect" title=" " alt="" coords="11,81,92,109"/>
+<area shape="poly" title=" " alt="" coords="94,32,71,70,67,66,90,35"/>
+<area shape="rect" title=" " alt="" coords="116,81,187,109"/>
+<area shape="poly" title=" " alt="" coords="111,31,137,68,131,68,109,36"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -131,13 +111,13 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div
 <div class="dyncontent">
 <div class="center"><img src="../../d0/de8/watchdog_8h__dep__incl.png" border="0" usemap="#asrc_2pi2__safety_2watchdog_8hdep" loading="lazy" alt=""/></div>
 <map name="asrc_2pi2__safety_2watchdog_8hdep" id="asrc_2pi2__safety_2watchdog_8hdep">
-<area shape="rect" title=" " alt="" coords="150,5,324,32"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="5,80,141,123"/>
-<area shape="poly" title=" " alt="" coords="200,38,116,82,114,77,195,40"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html" title=" " alt="" coords="165,80,309,123"/>
-<area shape="poly" title=" " alt="" coords="239,46,239,81,235,78,235,50"/>
-<area shape="rect" href="../../d6/d88/watchdog_8c.html" title=" " alt="" coords="332,88,507,115"/>
-<area shape="poly" title=" " alt="" coords="280,36,394,87,389,88,279,41"/>
+<area shape="rect" title=" " alt="" coords="162,5,353,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="5,81,155,126"/>
+<area shape="poly" title=" " alt="" coords="218,39,128,83,126,78,212,41"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html" title=" " alt="" coords="179,81,336,126"/>
+<area shape="poly" title=" " alt="" coords="259,47,260,82,255,79,256,51"/>
+<area shape="rect" href="../../d6/d88/watchdog_8c.html" title=" " alt="" coords="360,90,550,117"/>
+<area shape="poly" title=" " alt="" coords="303,37,426,89,420,89,302,42"/>
 </map>
 </div>
 </div>
@@ -145,10 +125,10 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:ae79447c3022419cacc52a58e027a4e47" id="r_ae79447c3022419cacc52a58e027a4e47"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ae79447c3022419cacc52a58e027a4e47">watchdog_open</a> (void)</td></tr>
-<tr class="memitem:aa9c4a0091b303c998c2d7335b21b915c" id="r_aa9c4a0091b303c998c2d7335b21b915c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa9c4a0091b303c998c2d7335b21b915c">watchdog_is_open</a> (void)</td></tr>
-<tr class="memitem:a6c4967257576f930ebf02ea2b0927ee1" id="r_a6c4967257576f930ebf02ea2b0927ee1"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a6c4967257576f930ebf02ea2b0927ee1">watchdog_kick</a> (void)</td></tr>
-<tr class="memitem:a8e0451624d8ac88eecf1c7d23b3e674a" id="r_a8e0451624d8ac88eecf1c7d23b3e674a"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a8e0451624d8ac88eecf1c7d23b3e674a">watchdog_close</a> (void)</td></tr>
+<tr class="memitem:ae79447c3022419cacc52a58e027a4e47" id="r_ae79447c3022419cacc52a58e027a4e47"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae79447c3022419cacc52a58e027a4e47">watchdog_open</a> (void)</td></tr>
+<tr class="memitem:aa9c4a0091b303c998c2d7335b21b915c" id="r_aa9c4a0091b303c998c2d7335b21b915c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9c4a0091b303c998c2d7335b21b915c">watchdog_is_open</a> (void)</td></tr>
+<tr class="memitem:a6c4967257576f930ebf02ea2b0927ee1" id="r_a6c4967257576f930ebf02ea2b0927ee1"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c4967257576f930ebf02ea2b0927ee1">watchdog_kick</a> (void)</td></tr>
+<tr class="memitem:a8e0451624d8ac88eecf1c7d23b3e674a" id="r_a8e0451624d8ac88eecf1c7d23b3e674a"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e0451624d8ac88eecf1c7d23b3e674a">watchdog_close</a> (void)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
 <a id="a8e0451624d8ac88eecf1c7d23b3e674a" name="a8e0451624d8ac88eecf1c7d23b3e674a"></a>
@@ -166,27 +146,15 @@ Funktionen</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_cgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_cgraph" loading="lazy" alt=""/></div>
-<map name="ad9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_cgraph" id="ad9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,121,56"/>
-<area shape="poly" title=" " alt="" coords="42,29,39,20,41,11,50,5,63,3,77,5,86,14,80,14,75,10,63,8,52,10,46,14,44,20,47,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_icgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_icgraph" loading="lazy" alt=""/></div>
 <map name="ad9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_icgraph" id="ad9/da3/watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a_icgraph">
-<area shape="rect" title=" " alt="" coords="279,29,394,56"/>
-<area shape="poly" title=" " alt="" coords="364,14,355,10,337,8,319,10,310,15,308,20,312,30,307,28,302,21,306,11,318,5,337,3,357,5,369,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="104,29,231,56"/>
-<area shape="poly" title=" " alt="" coords="261,43,232,45,232,40,266,43"/>
-<area shape="poly" title=" " alt="" coords="189,14,182,10,167,8,154,10,146,14,145,20,148,30,143,28,139,21,142,11,152,5,167,3,184,5,194,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,29,56,56"/>
-<area shape="poly" title=" " alt="" coords="85,43,56,45,56,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="53,15,46,10,31,8,17,10,10,14,8,20,12,28,7,30,3,21,6,11,15,5,31,3,48,5,58,14"/>
+<area shape="rect" title=" " alt="" coords="295,5,420,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="108,5,247,33"/>
+<area shape="poly" title=" " alt="" coords="277,19,248,22,247,17,282,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -207,27 +175,15 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_cgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_cgraph" loading="lazy" alt=""/></div>
-<map name="ad9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_cgraph" id="ad9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,135,56"/>
-<area shape="poly" title=" " alt="" coords="47,28,43,21,46,11,55,5,70,3,86,5,96,14,90,14,84,10,70,8,57,10,50,14,48,20,52,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_icgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_icgraph" loading="lazy" alt=""/></div>
 <map name="ad9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_icgraph" id="ad9/da3/watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c_icgraph">
-<area shape="rect" title=" " alt="" coords="251,29,380,56"/>
-<area shape="poly" title=" " alt="" coords="342,14,334,10,316,8,299,10,290,15,288,20,292,30,287,28,283,21,286,11,297,5,316,3,335,5,347,15"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="103,29,203,56"/>
-<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
-<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
+<area shape="rect" title=" " alt="" coords="267,5,408,33"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="108,5,219,33"/>
+<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -248,27 +204,15 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_cgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_cgraph" loading="lazy" alt=""/></div>
-<map name="ad9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_cgraph" id="ad9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,114,56"/>
-<area shape="poly" title=" " alt="" coords="40,29,37,20,39,11,47,5,60,3,73,5,81,14,76,14,71,10,59,8,49,10,43,14,42,20,45,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_icgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_icgraph" loading="lazy" alt=""/></div>
 <map name="ad9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_icgraph" id="ad9/da3/watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1_icgraph">
-<area shape="rect" title=" " alt="" coords="251,29,359,56"/>
-<area shape="poly" title=" " alt="" coords="329,14,322,10,305,8,290,10,281,14,279,20,283,30,279,28,274,21,277,11,288,5,305,3,324,5,335,15"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="103,29,203,56"/>
-<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
-<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
+<area shape="rect" title=" " alt="" coords="267,5,385,33"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="108,5,219,33"/>
+<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -289,30 +233,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_cgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_cgraph" loading="lazy" alt=""/></div>
-<map name="ad9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_cgraph" id="ad9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,118,56"/>
-<area shape="poly" title=" " alt="" coords="41,29,38,20,40,11,48,5,62,3,75,5,84,14,78,14,73,10,61,8,50,10,45,14,43,20,46,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_icgraph.png" border="0" usemap="#ad9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_icgraph" loading="lazy" alt=""/></div>
 <map name="ad9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_icgraph" id="ad9/da3/watchdog_8h_ae79447c3022419cacc52a58e027a4e47_icgraph">
-<area shape="rect" title=" " alt="" coords="399,29,512,56"/>
-<area shape="poly" title=" " alt="" coords="481,13,473,10,455,8,439,10,430,15,428,20,432,30,428,28,423,21,426,11,437,5,456,3,475,5,486,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a02ef8997916808854ab1bcb34628f93b" title=" " alt="" coords="239,29,351,56"/>
-<area shape="poly" title=" " alt="" coords="381,43,352,45,352,40,387,43"/>
-<area shape="poly" title=" " alt="" coords="319,14,311,10,295,8,280,10,272,14,270,20,274,30,269,28,265,21,268,11,278,5,295,3,313,5,324,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="103,29,191,56"/>
-<area shape="poly" title=" " alt="" coords="220,43,191,45,191,40,226,43"/>
-<area shape="poly" title=" " alt="" coords="165,14,159,10,147,8,135,10,129,14,128,20,131,30,126,28,122,20,125,11,133,5,147,3,161,5,170,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="48,15,42,10,30,8,18,10,12,14,11,20,14,28,9,29,5,20,8,11,16,5,30,3,45,5,53,14"/>
+<area shape="rect" title=" " alt="" coords="424,5,548,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a02ef8997916808854ab1bcb34628f93b" title=" " alt="" coords="253,5,376,33"/>
+<area shape="poly" title=" " alt="" coords="406,19,377,22,377,17,411,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="108,5,205,33"/>
+<area shape="poly" title=" " alt="" coords="235,19,205,22,205,17,240,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,94,18"/>
 </map>
 </div>
 
@@ -332,7 +263,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d9/da3/watchdog_8h.html">watchdog.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

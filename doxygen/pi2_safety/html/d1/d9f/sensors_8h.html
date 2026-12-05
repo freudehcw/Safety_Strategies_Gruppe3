@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/sensors.h-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/d9f/sensors_8h.html','../../',''); });
+$(function(){initNavTree('d1/d9f/sensors_8h.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -119,11 +99,11 @@ Include-Abhängigkeitsdiagramm für sensors.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d85/sensors_8h__incl.png" border="0" usemap="#asrc_2pi2__safety_2sensors_8h" loading="lazy" alt=""/></div>
 <map name="asrc_2pi2__safety_2sensors_8h" id="asrc_2pi2__safety_2sensors_8h">
-<area shape="rect" title=" " alt="" coords="7,5,171,32"/>
-<area shape="rect" title=" " alt="" coords="5,80,80,107"/>
-<area shape="poly" title=" " alt="" coords="83,31,61,69,57,65,79,34"/>
-<area shape="rect" title=" " alt="" coords="104,80,168,107"/>
-<area shape="poly" title=" " alt="" coords="99,30,122,67,117,67,96,35"/>
+<area shape="rect" title=" " alt="" coords="6,5,184,33"/>
+<area shape="rect" title=" " alt="" coords="5,81,87,109"/>
+<area shape="poly" title=" " alt="" coords="89,32,65,70,61,66,84,35"/>
+<area shape="rect" title=" " alt="" coords="111,81,181,109"/>
+<area shape="poly" title=" " alt="" coords="106,31,131,68,126,68,103,36"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -131,11 +111,11 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div
 <div class="dyncontent">
 <div class="center"><img src="../../d7/d0b/sensors_8h__dep__incl.png" border="0" usemap="#asrc_2pi2__safety_2sensors_8hdep" loading="lazy" alt=""/></div>
 <map name="asrc_2pi2__safety_2sensors_8hdep" id="asrc_2pi2__safety_2sensors_8hdep">
-<area shape="rect" title=" " alt="" coords="78,5,242,32"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="5,80,141,123"/>
-<area shape="poly" title=" " alt="" coords="137,42,97,82,94,77,133,44"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html" title=" " alt="" coords="164,88,328,115"/>
-<area shape="poly" title=" " alt="" coords="185,40,236,88,231,88,183,45"/>
+<area shape="rect" title=" " alt="" coords="84,5,262,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="5,81,155,126"/>
+<area shape="poly" title=" " alt="" coords="150,42,106,82,103,78,145,45"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html" title=" " alt="" coords="179,90,357,117"/>
+<area shape="poly" title=" " alt="" coords="201,41,256,89,250,89,199,46"/>
 </map>
 </div>
 </div>
@@ -143,14 +123,14 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Datenstrukturen</h2></td></tr>
-<tr class="memitem:sensor_5Fcheck_5Ft" id="r_sensor_5Fcheck_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a></td></tr>
+<tr class="memitem:sensor_5Fcheck_5Ft" id="r_sensor_5Fcheck_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:abe22a1a2876c305ad04d8d45aaf4f5d8" id="r_abe22a1a2876c305ad04d8d45aaf4f5d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a> (<a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx)</td></tr>
-<tr class="memitem:afdfa4b5fc26545e8c349e744ef49d88c" id="r_afdfa4b5fc26545e8c349e744ef49d88c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afdfa4b5fc26545e8c349e744ef49d88c">sensor_check_sample</a> (<a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx, bool have_echo, uint32_t distance_mm, uint64_t timestamp_us, uint16_t *out_mm)</td></tr>
-<tr class="memitem:a3b85c62e160bc8fd2a5517edd1dda3e7" id="r_a3b85c62e160bc8fd2a5517edd1dda3e7"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a3b85c62e160bc8fd2a5517edd1dda3e7">sensor_thread</a> (void *arg)</td></tr>
-<tr class="memitem:ac366789ab6c02a0dce5bc7b319d27d8e" id="r_ac366789ab6c02a0dce5bc7b319d27d8e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac366789ab6c02a0dce5bc7b319d27d8e">sensors_set_start_time</a> (uint64_t start_us)</td></tr>
+<tr class="memitem:abe22a1a2876c305ad04d8d45aaf4f5d8" id="r_abe22a1a2876c305ad04d8d45aaf4f5d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a> (<a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx)</td></tr>
+<tr class="memitem:afdfa4b5fc26545e8c349e744ef49d88c" id="r_afdfa4b5fc26545e8c349e744ef49d88c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdfa4b5fc26545e8c349e744ef49d88c">sensor_check_sample</a> (<a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx, bool have_echo, uint32_t distance_mm, uint64_t timestamp_us, uint16_t *out_mm)</td></tr>
+<tr class="memitem:a3b85c62e160bc8fd2a5517edd1dda3e7" id="r_a3b85c62e160bc8fd2a5517edd1dda3e7"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b85c62e160bc8fd2a5517edd1dda3e7">sensor_thread</a> (void *arg)</td></tr>
+<tr class="memitem:ac366789ab6c02a0dce5bc7b319d27d8e" id="r_ac366789ab6c02a0dce5bc7b319d27d8e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac366789ab6c02a0dce5bc7b319d27d8e">sensors_set_start_time</a> (uint64_t start_us)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
 <a id="abe22a1a2876c305ad04d8d45aaf4f5d8" name="abe22a1a2876c305ad04d8d45aaf4f5d8"></a>
@@ -168,27 +148,15 @@ Funktionen</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_cgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_cgraph" id="ad1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,132,56"/>
-<area shape="poly" title=" " alt="" coords="46,29,42,21,45,11,54,5,69,3,84,5,93,14,88,14,82,10,68,8,56,10,49,14,48,20,51,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_icgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_icgraph" loading="lazy" alt=""/></div>
 <map name="ad1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_icgraph" id="ad1/d9f/sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8_icgraph">
-<area shape="rect" title=" " alt="" coords="254,29,380,56"/>
-<area shape="poly" title=" " alt="" coords="343,14,335,10,317,8,300,10,291,15,289,20,294,30,289,28,284,21,287,11,299,5,317,3,337,5,349,15"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="103,29,206,56"/>
-<area shape="poly" title=" " alt="" coords="236,43,206,45,206,40,241,43"/>
-<area shape="poly" title=" " alt="" coords="174,14,168,10,154,8,142,10,135,14,134,20,137,30,132,28,128,20,131,11,140,5,154,3,170,5,179,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
-<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,9,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="269,5,406,33"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="108,5,221,33"/>
+<area shape="poly" title=" " alt="" coords="251,19,221,22,221,17,256,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -228,27 +196,15 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_cgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_cgraph" id="ad1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,157,56"/>
-<area shape="poly" title=" " alt="" coords="54,28,50,21,53,11,64,5,81,3,99,5,110,14,105,14,98,10,81,8,66,10,57,14,55,20,60,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_icgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_icgraph" loading="lazy" alt=""/></div>
 <map name="ad1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_icgraph" id="ad1/d9f/sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c_icgraph">
-<area shape="rect" title=" " alt="" coords="254,29,405,56"/>
-<area shape="poly" title=" " alt="" coords="358,14,349,10,330,8,312,10,302,15,300,20,304,30,299,28,294,21,298,11,310,5,330,3,351,5,363,15"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="103,29,206,56"/>
-<area shape="poly" title=" " alt="" coords="236,43,207,45,207,40,241,43"/>
-<area shape="poly" title=" " alt="" coords="174,14,168,10,154,8,142,10,135,14,134,20,137,30,132,28,128,20,131,11,140,5,154,3,170,5,179,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
-<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,9,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="269,5,433,33"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="108,5,221,33"/>
+<area shape="poly" title=" " alt="" coords="251,19,221,22,221,17,256,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -273,32 +229,23 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph" loading="lazy" alt=""/></div>
 <map name="ad1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph" id="ad1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,291,109,317"/>
-<area shape="poly" title=" " alt="" coords="27,291,22,282,25,272,37,266,57,264,78,267,90,274,86,277,76,272,57,269,39,271,29,276,27,281,32,290"/>
-<area shape="rect" href="../../d5/d37/hal__sim_8c.html#a13725409c2fb68b949fcfd0b6ba73580" title=" " alt="" coords="174,29,290,56"/>
-<area shape="poly" title=" " alt="" coords="58,290,66,247,83,187,111,123,131,93,155,66,163,62,160,67,159,70,135,96,116,125,88,189,71,248,63,291"/>
-<area shape="rect" href="../../d5/d37/hal__sim_8c.html#af6a26c05ac7003214738fed56cf9f2d1" title=" " alt="" coords="172,104,292,131"/>
-<area shape="poly" title=" " alt="" coords="61,289,73,259,93,219,120,177,155,141,164,137,161,141,158,145,124,180,97,221,78,261,66,291"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html#abe22a1a2876c305ad04d8d45aaf4f5d8" title=" " alt="" coords="169,179,296,205"/>
-<area shape="poly" title=" " alt="" coords="68,289,105,252,155,215,169,210,165,214,158,220,109,256,73,292"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html#afdfa4b5fc26545e8c349e744ef49d88c" title=" " alt="" coords="157,253,308,280"/>
-<area shape="poly" title=" " alt="" coords="108,291,153,282,150,286,111,295"/>
-<area shape="rect" href="../../d1/d8c/shared_8c.html#a811ea7ef37e60bef3d02f6bd83268134" title=" " alt="" coords="178,328,287,355"/>
-<area shape="poly" title=" " alt="" coords="108,312,165,325,161,328,110,318"/>
-<area shape="rect" href="../../d1/d8c/shared_8c.html#ac3bfdd7cf5c440acd79cb5f4ce7c1191" title=" " alt="" coords="162,403,303,429"/>
-<area shape="poly" title=" " alt="" coords="80,315,199,393,195,395,80,321"/>
-<area shape="rect" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af" title=" " alt="" coords="183,477,282,504"/>
-<area shape="poly" title=" " alt="" coords="66,315,104,373,129,407,158,439,195,469,190,469,155,443,125,411,99,376,66,320"/>
-<area shape="rect" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612" title=" " alt="" coords="164,552,300,579"/>
-<area shape="poly" title=" " alt="" coords="62,315,76,354,95,406,123,462,159,514,192,544,187,543,155,518,118,465,90,408,71,356,62,321"/>
-<area shape="poly" title=" " alt="" coords="202,29,197,21,201,11,213,5,232,3,253,5,266,13,261,15,252,10,232,8,214,10,204,15,202,20,207,29"/>
-<area shape="poly" title=" " alt="" coords="202,104,197,95,201,86,213,79,232,77,253,80,266,88,261,90,252,85,232,83,214,85,204,89,202,95,207,103"/>
-<area shape="poly" title=" " alt="" coords="202,178,197,170,201,160,213,154,232,152,253,155,266,163,261,164,252,160,232,157,214,159,204,164,202,169,207,178"/>
-<area shape="poly" title=" " alt="" coords="202,253,197,245,201,235,213,229,232,227,253,229,266,237,261,239,252,234,232,232,214,234,204,239,202,244,207,253"/>
-<area shape="poly" title=" " alt="" coords="202,327,197,319,201,310,213,303,232,301,253,304,266,312,261,313,252,309,232,307,214,309,204,313,202,319,207,328"/>
-<area shape="poly" title=" " alt="" coords="202,402,197,394,201,384,213,378,232,376,253,379,266,387,261,388,252,384,232,381,214,383,204,388,202,393,207,403"/>
-<area shape="poly" title=" " alt="" coords="202,476,197,469,201,459,213,453,232,451,253,453,266,462,261,462,252,458,232,456,214,458,204,463,202,468,207,478"/>
-<area shape="poly" title=" " alt="" coords="202,550,197,543,201,534,213,527,232,525,253,528,266,537,261,536,252,533,232,531,214,533,204,537,202,543,207,553"/>
+<area shape="rect" title=" " alt="" coords="5,188,119,216"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#a13725409c2fb68b949fcfd0b6ba73580" title=" " alt="" coords="185,5,313,33"/>
+<area shape="poly" title=" " alt="" coords="67,186,101,118,130,78,165,44,176,38,173,42,168,48,134,82,106,121,71,189"/>
+<area shape="rect" href="../../d5/d37/hal__sim_8c.html#af6a26c05ac7003214738fed56cf9f2d1" title=" " alt="" coords="182,57,316,85"/>
+<area shape="poly" title=" " alt="" coords="72,186,110,142,136,117,165,96,180,90,176,93,168,100,139,121,114,145,76,189"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#abe22a1a2876c305ad04d8d45aaf4f5d8" title=" " alt="" coords="180,109,318,137"/>
+<area shape="poly" title=" " alt="" coords="88,185,166,147,188,141,184,144,168,152,91,190"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#afdfa4b5fc26545e8c349e744ef49d88c" title=" " alt="" coords="167,161,331,189"/>
+<area shape="poly" title=" " alt="" coords="118,191,153,187,149,191,120,196"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#a811ea7ef37e60bef3d02f6bd83268134" title=" " alt="" coords="188,213,310,241"/>
+<area shape="poly" title=" " alt="" coords="118,207,175,216,171,218,120,212"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#ac3bfdd7cf5c440acd79cb5f4ce7c1191" title=" " alt="" coords="171,265,326,293"/>
+<area shape="poly" title=" " alt="" coords="90,214,168,250,188,259,183,260,166,255,90,219"/>
+<area shape="rect" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af" title=" " alt="" coords="195,317,302,345"/>
+<area shape="poly" title=" " alt="" coords="74,214,114,258,140,282,168,302,183,312,178,312,165,307,136,286,110,261,74,219"/>
+<area shape="rect" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612" title=" " alt="" coords="173,369,324,397"/>
+<area shape="poly" title=" " alt="" coords="70,214,106,282,134,321,168,354,177,362,172,361,165,359,130,324,101,285,68,219"/>
 </map>
 </div>
 <div class="dynheader">
@@ -306,11 +253,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_icgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_icgraph" loading="lazy" alt=""/></div>
 <map name="ad1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_icgraph" id="ad1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_icgraph">
-<area shape="rect" title=" " alt="" coords="103,29,206,56"/>
-<area shape="poly" title=" " alt="" coords="174,14,168,10,154,8,142,10,135,14,134,20,137,30,132,28,128,20,131,11,140,5,154,3,170,5,179,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
-<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,9,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="108,5,221,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -331,27 +276,15 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_cgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_cgraph" id="ad1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,163,56"/>
-<area shape="poly" title=" " alt="" coords="56,28,52,21,55,11,66,5,84,3,103,5,114,14,109,14,101,10,84,8,68,10,59,15,57,20,62,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_icgraph.png" border="0" usemap="#ad1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_icgraph" loading="lazy" alt=""/></div>
 <map name="ad1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_icgraph" id="ad1/d9f/sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e_icgraph">
-<area shape="rect" title=" " alt="" coords="268,29,425,56"/>
-<area shape="poly" title=" " alt="" coords="377,14,367,10,347,8,328,10,317,15,315,20,320,30,315,28,309,21,313,11,326,5,347,3,369,5,382,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#acdd08df8a5bef171a23bfe9bb88b695c" title=" " alt="" coords="103,29,220,56"/>
-<area shape="poly" title=" " alt="" coords="250,43,221,45,221,40,255,43"/>
-<area shape="poly" title=" " alt="" coords="182,14,176,10,161,8,148,10,141,14,140,20,143,30,138,28,134,21,137,11,146,5,162,3,178,5,187,15"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,43,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="51,15,44,10,30,8,17,10,10,14,8,20,12,28,7,30,3,21,6,11,15,5,30,3,46,5,56,14"/>
+<area shape="rect" title=" " alt="" coords="286,5,458,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#acdd08df8a5bef171a23bfe9bb88b695c" title=" " alt="" coords="108,5,238,33"/>
+<area shape="poly" title=" " alt="" coords="268,19,239,22,239,17,273,19"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,94,18"/>
 </map>
 </div>
 
@@ -371,7 +304,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d1/d9f/sensors_8h.html">sensors.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

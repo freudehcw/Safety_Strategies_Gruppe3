@@ -13,6 +13,14 @@
   \fi
   % Set document class depending on configuration
   \documentclass[twoside]{book}
+  %% moved from doxygen.sty due to workaround for LaTex 2019 version and unmaintained tabu package
+  \usepackage{ifthen}
+  \ifx\requestedLaTeXdate\undefined
+    \usepackage{array}
+  \else
+    \usepackage{array}[=2016-10-06]
+  \fi
+  %%
   % Packages required by doxygen
   \makeatletter
   \providecommand\IfFormatAtLeastTF{\@ifl@t@r\fmtversion}
@@ -215,7 +223,7 @@
   {\Large Pi1 Host}\\
   [1ex]\large 1 \\
   \vspace*{1cm}
-  {\large Erzeugt von Doxygen 1.18.0}\\
+  {\large Erzeugt von Doxygen 1.14.0}\\
   \end{center}
   \end{titlepage}
   \clearemptydoublepage
@@ -226,16 +234,10 @@
   % re-enable anchors again
   \hypersetup{pageanchor=true}
 %--- Begin generated contents ---
-\chapter{Verzeichnishierarchie}
-\input{dirs}
 \chapter{Datenstruktur-\/\+Verzeichnis}
 \input{annotated}
 \chapter{Datei-\/\+Verzeichnis}
 \input{files}
-\chapter{Verzeichnisdokumentation}
-\input{dir_fdedb0aba14d44ce9d99bc100e026e6a}
-\input{dir_05bdffe12e6347c445ce2281a2123cd9}
-\input{dir_68267d1309a1af8e8297ef4c3efbcdba}
 \chapter{Datenstruktur-\/\+Dokumentation}
 \input{d2/deb/structapp__ctrl__t}
 \input{d6/d0a/structcomm__cfg__t}

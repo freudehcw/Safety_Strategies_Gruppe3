@@ -1,6 +1,6 @@
 \doxysection{input.\+h}
 \hypertarget{input_8h_source}{}\label{input_8h_source}\index{src/pi1\_host/input.h@{src/pi1\_host/input.h}}
-\doxymbox{\hyperlink{input_8h}{gehe zur Dokumentation dieser Datei}}
+\mbox{\hyperlink{input_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00002\ \textcolor{comment}{\ *\ input.h\ -\/\ Bedienung\ von\ Pi\ 1\ ueber\ die\ Tastatur\ im\ Terminal}}
@@ -20,34 +20,34 @@
 \DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
 \DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00018\ }
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
 \DoxyCodeLine{00020\ }
 \DoxyCodeLine{00021\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00022\ \textcolor{comment}{\ *\ Schaltet\ stdin\ in\ den\ nicht-\/kanonischen\ Modus,\ falls\ es\ ein\ Terminal\ ist.}}
 \DoxyCodeLine{00023\ \textcolor{comment}{\ *\ Ist\ stdin\ kein\ Terminal\ (z.\ B.\ Tasten\ per\ Pipe\ im\ Test),\ wird\ nichts}}
 \DoxyCodeLine{00024\ \textcolor{comment}{\ *\ umgeschaltet.\ 0\ =\ OK,\ -\/1\ =\ Fehler.}}
 \DoxyCodeLine{00025\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00026\ int32\_t\ \doxymbox{\hyperlink{input_8c_ad31949ac204ea555940b07f22f612cbd}{input\_terminal\_setup}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00026\ int32\_t\ \mbox{\hyperlink{input_8h_ad31949ac204ea555940b07f22f612cbd}{input\_terminal\_setup}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00027\ }
 \DoxyCodeLine{00028\ \textcolor{comment}{/*\ Stellt\ den\ gesicherten\ Terminalzustand\ wieder\ her\ (mehrfach\ aufrufbar).\ */}}
-\DoxyCodeLine{00029\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b}{input\_terminal\_restore}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00029\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{input_8h_a881a5b9761fc5ce355bed9c4d9f14e9b}{input\_terminal\_restore}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00030\ }
 \DoxyCodeLine{00031\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00032\ \textcolor{comment}{\ *\ Wie\ input\_terminal\_restore(),\ aber\ nur\ mit\ async-\/signal-\/sicheren\ Aufrufen}}
 \DoxyCodeLine{00033\ \textcolor{comment}{\ *\ (tcsetattr).\ Fuer\ Handler\ von\ Absturzsignalen.}}
 \DoxyCodeLine{00034\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00035\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{input_8c_a08e1634f6c828dda06e8791aed7026c8}{input\_terminal\_restore\_from\_signal}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{input_8h_a08e1634f6c828dda06e8791aed7026c8}{input\_terminal\_restore\_from\_signal}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00036\ }
 \DoxyCodeLine{00037\ \textcolor{comment}{/*\ Wertet\ eine\ Taste\ aus.\ Liefert\ die\ Stufe\ (LEVEL\_*),\ 'q'\ fuer\ Programmende}}
 \DoxyCodeLine{00038\ \textcolor{comment}{\ *\ oder\ 0\ fuer\ eine\ unbekannte\ Taste.\ Reine\ Funktion\ (Unit-\/Test).\ */}}
-\DoxyCodeLine{00039\ uint8\_t\ \doxymbox{\hyperlink{input_8c_ae603656eb67fa8f4bdc728ab381ef456}{input\_decode\_key}}(\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ key);}
+\DoxyCodeLine{00039\ uint8\_t\ \mbox{\hyperlink{input_8h_ae603656eb67fa8f4bdc728ab381ef456}{input\_decode\_key}}(\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ key);}
 \DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ INPUT\_KEY\_QUIT\ ((uint8\_t)'q')}}
 \DoxyCodeLine{00041\ }
 \DoxyCodeLine{00042\ \textcolor{comment}{/*\ Gibt\ die\ Tastenhilfe\ aus.\ */}}
-\DoxyCodeLine{00043\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab}{input\_print\_help}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00043\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{input_8h_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab}{input\_print\_help}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00044\ }
 \DoxyCodeLine{00045\ \textcolor{comment}{/*\ Eingabe-\/Thread;\ einziger\ Schreiber\ von\ operator\_cmd.\ */}}
-\DoxyCodeLine{00046\ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{input_8c_a5be4c4db72f75485b5e80da33c774d12}{input\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{00046\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{input_8h_a5be4c4db72f75485b5e80da33c774d12}{input\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
 \DoxyCodeLine{00047\ }
 \DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_INPUT\_H\ */}\textcolor{preprocessor}{}}
 

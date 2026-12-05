@@ -1,6 +1,6 @@
 \doxysection{transport.\+h}
 \hypertarget{transport_8h_source}{}\label{transport_8h_source}\index{src/common/transport.h@{src/common/transport.h}}
-\doxymbox{\hyperlink{transport_8h}{gehe zur Dokumentation dieser Datei}}
+\mbox{\hyperlink{transport_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00002\ \textcolor{comment}{\ *\ transport.h\ -\/\ Austauschbare\ Uebertragung:\ RFCOMM\ (Betrieb)\ oder\ TCP\ (Test}}
@@ -26,7 +26,7 @@
 \DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
 \DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
 \DoxyCodeLine{00026\ }
 \DoxyCodeLine{00027\ \textcolor{comment}{/*\ Uebertragungsart\ */}}
 \DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ TRANSPORT\_KIND\_TCP\ \ \ \ 1U}}
@@ -42,26 +42,26 @@
 \DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ TRANSPORT\_CLOSED\ \ \ \ \ (-\/2)\ }\textcolor{comment}{/*\ Gegenseite\ hat\ die\ Verbindung\ geschlossen\ */}\textcolor{preprocessor}{}}
 \DoxyCodeLine{00039\ }
 \DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00041\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structtransport__cfg__t_a0cf2145458680fafa5aa6deb33917531}{kind}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ TRANSPORT\_KIND\_TCP\ oder\ \_RFCOMM\ */}}
-\DoxyCodeLine{00042\ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \doxymbox{\hyperlink{structtransport__cfg__t_a4017a1e1c66a093e7fbb2070c4563681}{host}}[\doxymbox{\hyperlink{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582}{TRANSPORT\_HOST\_LEN}}];\ \ \ \ \ \textcolor{comment}{/*\ TCP:\ Adresse\ (Client:\ Ziel,\ Server:\ Bind-\/Adresse)\ */}}
-\DoxyCodeLine{00043\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structtransport__cfg__t_a410c3f956e3213d774dc570e4c63f577}{tcp\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ TCP:\ Port\ */}}
-\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \doxymbox{\hyperlink{structtransport__cfg__t_a68901139697d02c042cc184bd71816f9}{bt\_addr}}[\doxymbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\_BTADDR\_LEN}}];\ \textcolor{comment}{/*\ RFCOMM-\/Client:\ Adresse\ des\ Servers\ */}}
-\DoxyCodeLine{00045\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structtransport__cfg__t_a5e5560db9ef8bf12e027f5787ce0ef78}{rfcomm\_channel}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ RFCOMM:\ Kanal\ (Standard\ CFG\_RFCOMM\_CHANNEL)\ */}}
-\DoxyCodeLine{00046\ \}\ \doxymbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}};}
+\DoxyCodeLine{00041\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structtransport__cfg__t_a0cf2145458680fafa5aa6deb33917531}{kind}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ TRANSPORT\_KIND\_TCP\ oder\ \_RFCOMM\ */}}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \mbox{\hyperlink{structtransport__cfg__t_a4017a1e1c66a093e7fbb2070c4563681}{host}}[\mbox{\hyperlink{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582}{TRANSPORT\_HOST\_LEN}}];\ \ \ \ \ \textcolor{comment}{/*\ TCP:\ Adresse\ (Client:\ Ziel,\ Server:\ Bind-\/Adresse)\ */}}
+\DoxyCodeLine{00043\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structtransport__cfg__t_a410c3f956e3213d774dc570e4c63f577}{tcp\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ TCP:\ Port\ */}}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \mbox{\hyperlink{structtransport__cfg__t_a68901139697d02c042cc184bd71816f9}{bt\_addr}}[\mbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\_BTADDR\_LEN}}];\ \textcolor{comment}{/*\ RFCOMM-\/Client:\ Adresse\ des\ Servers\ */}}
+\DoxyCodeLine{00045\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structtransport__cfg__t_a5e5560db9ef8bf12e027f5787ce0ef78}{rfcomm\_channel}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ RFCOMM:\ Kanal\ (Standard\ CFG\_RFCOMM\_CHANNEL)\ */}}
+\DoxyCodeLine{00046\ \}\ \mbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}};}
 \DoxyCodeLine{00047\ }
 \DoxyCodeLine{00048\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00049\ \ \ \ \ int32\_t\ \doxymbox{\hyperlink{structtransport__t_a039995349e36e2b30d261d2065f5d51f}{fd}};\ \ \ \textcolor{comment}{/*\ -\/1\ =\ nicht\ offen\ */}}
-\DoxyCodeLine{00050\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structtransport__t_a1bf86eafe7744a0047eca951fbf61d88}{kind}};}
-\DoxyCodeLine{00051\ \}\ \doxymbox{\hyperlink{structtransport__t}{transport\_t}};}
+\DoxyCodeLine{00049\ \ \ \ \ int32\_t\ \mbox{\hyperlink{structtransport__t_a039995349e36e2b30d261d2065f5d51f}{fd}};\ \ \ \textcolor{comment}{/*\ -\/1\ =\ nicht\ offen\ */}}
+\DoxyCodeLine{00050\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structtransport__t_a1bf86eafe7744a0047eca951fbf61d88}{kind}};}
+\DoxyCodeLine{00051\ \}\ \mbox{\hyperlink{structtransport__t}{transport\_t}};}
 \DoxyCodeLine{00052\ }
 \DoxyCodeLine{00053\ \textcolor{comment}{/*\ Markiert\ t\ als\ geschlossen\ (fd\ =\ -\/1).\ Vor\ der\ ersten\ Verwendung\ aufrufen.\ */}}
-\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{transport_8c_a600b968216d1344d1c5311ee2767b5df}{transport\_init}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t);}
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{transport_8h_a600b968216d1344d1c5311ee2767b5df}{transport\_init}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t);}
 \DoxyCodeLine{00055\ }
 \DoxyCodeLine{00056\ \textcolor{comment}{/*\ true,\ wenn\ t\ einen\ offenen\ Socket\ hat.\ */}}
-\DoxyCodeLine{00057\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t);}
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{transport_8h_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t);}
 \DoxyCodeLine{00058\ }
 \DoxyCodeLine{00059\ \textcolor{comment}{/*\ Schliesst\ den\ Socket\ (falls\ offen).\ */}}
-\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{transport_8c_a27636db38721c56e48305098d177e61e}{transport\_close}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t);}
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{transport_8h_a27636db38721c56e48305098d177e61e}{transport\_close}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t);}
 \DoxyCodeLine{00061\ }
 \DoxyCodeLine{00062\ \textcolor{comment}{/*\ -\/-\/-\/\ Client\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
 \DoxyCodeLine{00063\ }
@@ -70,25 +70,25 @@
 \DoxyCodeLine{00066\ \textcolor{comment}{\ *\ verbunden,\ TRANSPORT\_PENDING\ =\ laeuft,\ weiter\ mit\ transport\_connect\_poll(),}}
 \DoxyCodeLine{00067\ \textcolor{comment}{\ *\ TRANSPORT\_ERR\ =\ fehlgeschlagen.}}
 \DoxyCodeLine{00068\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00069\ int32\_t\ \doxymbox{\hyperlink{transport_8c_a3bc13fdcbc9528fedf518857d0fb5b36}{transport\_connect\_start}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ *cfg);}
+\DoxyCodeLine{00069\ int32\_t\ \mbox{\hyperlink{transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36}{transport\_connect\_start}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ *cfg);}
 \DoxyCodeLine{00070\ }
 \DoxyCodeLine{00071\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00072\ \textcolor{comment}{\ *\ Wartet\ hoechstens\ timeout\_ms\ auf\ den\ Abschluss\ des\ Verbindungsaufbaus.}}
 \DoxyCodeLine{00073\ \textcolor{comment}{\ *\ TRANSPORT\_OK\ =\ verbunden,\ TRANSPORT\_PENDING\ =\ laeuft\ noch,}}
 \DoxyCodeLine{00074\ \textcolor{comment}{\ *\ TRANSPORT\_ERR\ =\ fehlgeschlagen\ (Socket\ geschlossen).}}
 \DoxyCodeLine{00075\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00076\ int32\_t\ \doxymbox{\hyperlink{transport_8c_a5e5c020275ff7e9f4c612c3b2d3684ab}{transport\_connect\_poll}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ int32\_t\ timeout\_ms);}
+\DoxyCodeLine{00076\ int32\_t\ \mbox{\hyperlink{transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab}{transport\_connect\_poll}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ int32\_t\ timeout\_ms);}
 \DoxyCodeLine{00077\ }
 \DoxyCodeLine{00078\ \textcolor{comment}{/*\ -\/-\/-\/\ Server\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
 \DoxyCodeLine{00079\ }
 \DoxyCodeLine{00080\ \textcolor{comment}{/*\ Oeffnet\ einen\ lauschenden\ Socket.\ TRANSPORT\_OK\ oder\ TRANSPORT\_ERR.\ */}}
-\DoxyCodeLine{00081\ int32\_t\ \doxymbox{\hyperlink{transport_8c_aa03405a486d8a54a74cc69b1a8bf3c6d}{transport\_listen}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *listener,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ *cfg);}
+\DoxyCodeLine{00081\ int32\_t\ \mbox{\hyperlink{transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d}{transport\_listen}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *listener,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ *cfg);}
 \DoxyCodeLine{00082\ }
 \DoxyCodeLine{00083\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00084\ \textcolor{comment}{\ *\ Wartet\ hoechstens\ timeout\_ms\ auf\ eine\ Verbindung.\ TRANSPORT\_OK\ =\ conn\ ist}}
 \DoxyCodeLine{00085\ \textcolor{comment}{\ *\ verbunden,\ TRANSPORT\_PENDING\ =\ keine\ Verbindung,\ TRANSPORT\_ERR\ =\ Fehler.}}
 \DoxyCodeLine{00086\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00087\ int32\_t\ \doxymbox{\hyperlink{transport_8c_ae8128ea567895ddbeefa3b0f71db772f}{transport\_accept}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *listener,\ \doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *conn,\ int32\_t\ timeout\_ms);}
+\DoxyCodeLine{00087\ int32\_t\ \mbox{\hyperlink{transport_8h_ae8128ea567895ddbeefa3b0f71db772f}{transport\_accept}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *listener,\ \mbox{\hyperlink{structtransport__t}{transport\_t}}\ *conn,\ int32\_t\ timeout\_ms);}
 \DoxyCodeLine{00088\ }
 \DoxyCodeLine{00089\ \textcolor{comment}{/*\ -\/-\/-\/\ Senden\ und\ Empfangen\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
 \DoxyCodeLine{00090\ }
@@ -98,13 +98,13 @@
 \DoxyCodeLine{00094\ \textcolor{comment}{\ *\ moeglicherweise\ nur\ teilweise\ gesendet:\ Der\ Aufrufer\ muss\ die\ Verbindung}}
 \DoxyCodeLine{00095\ \textcolor{comment}{\ *\ abbauen,\ weil\ der\ Datenstrom\ nicht\ mehr\ synchron\ ist.}}
 \DoxyCodeLine{00096\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00097\ int32\_t\ \doxymbox{\hyperlink{transport_8c_ae8fbef754b9f4e04f7e5cad13a140ad7}{transport\_send}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ \textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len,\ int32\_t\ timeout\_ms);}
+\DoxyCodeLine{00097\ int32\_t\ \mbox{\hyperlink{transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7}{transport\_send}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ \textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len,\ int32\_t\ timeout\_ms);}
 \DoxyCodeLine{00098\ }
 \DoxyCodeLine{00099\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00100\ \textcolor{comment}{\ *\ Wartet\ hoechstens\ timeout\_ms\ auf\ Daten\ und\ liest\ hoechstens\ cap\ Bytes.}}
 \DoxyCodeLine{00101\ \textcolor{comment}{\ *\ TRANSPORT\_OK\ (got\ =\ Anzahl,\ 0\ bei\ Timeout),\ TRANSPORT\_CLOSED\ oder\ TRANSPORT\_ERR.}}
 \DoxyCodeLine{00102\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00103\ int32\_t\ \doxymbox{\hyperlink{transport_8c_a5d7303e873b6681c5abad5ff1a0a29ab}{transport\_recv}}(\doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *got,\ int32\_t\ timeout\_ms);}
+\DoxyCodeLine{00103\ int32\_t\ \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{transport\_recv}}(\mbox{\hyperlink{structtransport__t}{transport\_t}}\ *t,\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *got,\ int32\_t\ timeout\_ms);}
 \DoxyCodeLine{00104\ }
 \DoxyCodeLine{00105\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ TRANSPORT\_H\ */}\textcolor{preprocessor}{}}
 

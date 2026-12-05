@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: connection_t Strukturreferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d3/d5f/structconnection__t.html','../../',''); });
+$(function(){initNavTree('d3/d5f/structconnection__t.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -117,23 +97,23 @@ Zusammengehörigkeiten von connection_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/d1a/structconnection__t__coll__graph.png" border="0" usemap="#aconnection__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aconnection__t_coll__map" id="aconnection__t_coll__map">
-<area shape="rect" title=" " alt="" coords="90,211,204,301"/>
-<area shape="rect" href="../../d3/d4e/structtransport__t.html" title=" " alt="" coords="5,27,78,117"/>
-<area shape="poly" title=" " alt="" coords="67,115,108,185,114,196,109,196,103,188,65,120"/>
-<area shape="rect" href="../../dd/db0/structsession__t.html" title=" " alt="" coords="102,5,192,139"/>
-<area shape="poly" title=" " alt="" coords="149,136,150,195,144,193,145,140"/>
-<area shape="rect" href="../../db/d35/structproto__stream__t.html" title=" " alt="" coords="217,27,314,117"/>
-<area shape="poly" title=" " alt="" coords="252,115,236,153,216,188,207,200,204,196,211,185,231,151,248,119"/>
+<area shape="rect" title=" " alt="" coords="100,218,225,312"/>
+<area shape="rect" href="../../d3/d4e/structtransport__t.html" title=" " alt="" coords="5,28,87,122"/>
+<area shape="poly" title=" " alt="" coords="72,119,116,192,123,204,117,203,112,195,70,124"/>
+<area shape="rect" href="../../dd/db0/structsession__t.html" title=" " alt="" coords="112,5,213,145"/>
+<area shape="poly" title=" " alt="" coords="164,142,165,201,160,200,161,147"/>
+<area shape="rect" href="../../db/d35/structproto__stream__t.html" title=" " alt="" coords="237,28,346,122"/>
+<area shape="poly" title=" " alt="" coords="276,120,260,159,238,195,228,207,225,203,233,192,255,157,272,124"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Datenfelder</h2></td></tr>
-<tr class="memitem:a011fd004bcd57eca08dbc1d20a960db3" id="r_a011fd004bcd57eca08dbc1d20a960db3"><td class="memItemLeft"><a class="el" href="../../d3/d4e/structtransport__t.html">transport_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a011fd004bcd57eca08dbc1d20a960db3">link</a></td></tr>
-<tr class="memitem:ac39fcac913e4ffe0c92fc03b5c424e86" id="r_ac39fcac913e4ffe0c92fc03b5c424e86"><td class="memItemLeft"><a class="el" href="../../dd/db0/structsession__t.html">session_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac39fcac913e4ffe0c92fc03b5c424e86">session</a></td></tr>
-<tr class="memitem:a789aeb17ca58c6c2c47acbff43a68cb4" id="r_a789aeb17ca58c6c2c47acbff43a68cb4"><td class="memItemLeft"><a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a789aeb17ca58c6c2c47acbff43a68cb4">stream</a></td></tr>
-<tr class="memitem:aff39b8848c139723453cffd04f1b0c8f" id="r_aff39b8848c139723453cffd04f1b0c8f"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aff39b8848c139723453cffd04f1b0c8f">discarded</a></td></tr>
-<tr class="memitem:aa59c487b92805ec1de61cbaf2297fac0" id="r_aa59c487b92805ec1de61cbaf2297fac0"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#aa59c487b92805ec1de61cbaf2297fac0">next_status_us</a></td></tr>
+<tr class="memitem:a011fd004bcd57eca08dbc1d20a960db3" id="r_a011fd004bcd57eca08dbc1d20a960db3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/d4e/structtransport__t.html">transport_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a011fd004bcd57eca08dbc1d20a960db3">link</a></td></tr>
+<tr class="memitem:ac39fcac913e4ffe0c92fc03b5c424e86" id="r_ac39fcac913e4ffe0c92fc03b5c424e86"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dd/db0/structsession__t.html">session_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac39fcac913e4ffe0c92fc03b5c424e86">session</a></td></tr>
+<tr class="memitem:a789aeb17ca58c6c2c47acbff43a68cb4" id="r_a789aeb17ca58c6c2c47acbff43a68cb4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a789aeb17ca58c6c2c47acbff43a68cb4">stream</a></td></tr>
+<tr class="memitem:aff39b8848c139723453cffd04f1b0c8f" id="r_aff39b8848c139723453cffd04f1b0c8f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff39b8848c139723453cffd04f1b0c8f">discarded</a></td></tr>
+<tr class="memitem:aa59c487b92805ec1de61cbaf2297fac0" id="r_aa59c487b92805ec1de61cbaf2297fac0"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa59c487b92805ec1de61cbaf2297fac0">next_status_us</a></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentation der Felder</h2>
 <a id="aff39b8848c139723453cffd04f1b0c8f" name="aff39b8848c139723453cffd04f1b0c8f"></a>
@@ -223,7 +203,7 @@ Datenfelder</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d3/d5f/structconnection__t.html">connection_t</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

@@ -1,6 +1,6 @@
 \doxysection{shared.\+h}
 \hypertarget{shared_8h_source}{}\label{shared_8h_source}\index{src/pi1\_host/shared.h@{src/pi1\_host/shared.h}}
-\doxymbox{\hyperlink{shared_8h}{gehe zur Dokumentation dieser Datei}}
+\mbox{\hyperlink{shared_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00002\ \textcolor{comment}{\ *\ shared.h\ -\/\ Gemeinsame\ Datensaetze\ der\ Threads\ von\ Pi\ 1}}
@@ -26,20 +26,20 @@
 \DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
 \DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
 \DoxyCodeLine{00026\ }
 \DoxyCodeLine{00027\ \textcolor{comment}{/*\ Bedienereingaben\ (Festlegung\ 1\ und\ 2).\ */}}
 \DoxyCodeLine{00028\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structoperator__cmd__t_a6b7fd39097804b184ba7cd25cea42bbb}{level\_chosen}};\ \textcolor{comment}{/*\ false\ bis\ zur\ ersten\ Wahl:\ dann\ KEIN\ Heartbeat\ */}}
-\DoxyCodeLine{00030\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structoperator__cmd__t_aeab24d8b7f52df04d81b65347d2c679b}{level}};\ \ \ \ \ \textcolor{comment}{/*\ LEVEL\_LOW,\ LEVEL\_MEDIUM\ oder\ LEVEL\_HIGH\ */}}
-\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structoperator__cmd__t_a85f7b4ea5b2aa778f4166e81d7deb34d}{quit}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Taste\ q\ */}}
-\DoxyCodeLine{00032\ \}\ \doxymbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}};}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structoperator__cmd__t_a6b7fd39097804b184ba7cd25cea42bbb}{level\_chosen}};\ \textcolor{comment}{/*\ false\ bis\ zur\ ersten\ Wahl:\ dann\ KEIN\ Heartbeat\ */}}
+\DoxyCodeLine{00030\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structoperator__cmd__t_aeab24d8b7f52df04d81b65347d2c679b}{level}};\ \ \ \ \ \textcolor{comment}{/*\ LEVEL\_LOW,\ LEVEL\_MEDIUM\ oder\ LEVEL\_HIGH\ */}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structoperator__cmd__t_a85f7b4ea5b2aa778f4166e81d7deb34d}{quit}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Taste\ q\ */}}
+\DoxyCodeLine{00032\ \}\ \mbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}};}
 \DoxyCodeLine{00033\ }
 \DoxyCodeLine{00034\ \textcolor{comment}{/*\ Steuerung\ des\ Programmablaufs\ durch\ main.\ */}}
 \DoxyCodeLine{00035\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structapp__ctrl__t_ae0bd9471144b33babfffe00e5a6eb282}{shutdown}};\ \ \ \ \ \textcolor{comment}{/*\ Programmende\ angefordert:\ comm\ sendet\ STOP\ */}}
-\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structapp__ctrl__t_a5357fb47f54208a848d86fa6e0ad3182}{stop\_threads}};\ \textcolor{comment}{/*\ input,\ display\ und\ logging\ sollen\ enden\ */}}
-\DoxyCodeLine{00038\ \}\ \doxymbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}};}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structapp__ctrl__t_ae0bd9471144b33babfffe00e5a6eb282}{shutdown}};\ \ \ \ \ \textcolor{comment}{/*\ Programmende\ angefordert:\ comm\ sendet\ STOP\ */}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structapp__ctrl__t_a5357fb47f54208a848d86fa6e0ad3182}{stop\_threads}};\ \textcolor{comment}{/*\ input,\ display\ und\ logging\ sollen\ enden\ */}}
+\DoxyCodeLine{00038\ \}\ \mbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}};}
 \DoxyCodeLine{00039\ }
 \DoxyCodeLine{00040\ \textcolor{comment}{/*\ Ergebnis\ des\ kontrollierten\ Beendens\ (Abschnitt\ 2.11).\ */}}
 \DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ STOP\_RESULT\_NONE\ \ \ \ \ \ \ \ \ 0U\ }\textcolor{comment}{/*\ noch\ kein\ Programmende\ */}\textcolor{preprocessor}{}}
@@ -49,27 +49,27 @@
 \DoxyCodeLine{00045\ }
 \DoxyCodeLine{00046\ \textcolor{comment}{/*\ Zustand\ der\ Verbindung\ und\ letzter\ gueltiger\ STATUS.\ */}}
 \DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structlink__status__t_a7624f3f288381e09ce12d9f1823554e6}{online}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Session\ aufgebaut\ (erste\ STATUS-\/Nachricht\ empfangen)\ */}}
-\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structlink__status__t_a7c1bf89cfd195c79c4d45cfd5494703e}{have\_status}};\ \ \ \ \ \ \ \ \textcolor{comment}{/*\ mindestens\ ein\ gueltiger\ STATUS\ in\ dieser\ Verbindung\ */}}
-\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ \doxymbox{\hyperlink{structlink__status__t_a26a058600f958eb2120f4f1b0911575a}{status}};\ \ \ \textcolor{comment}{/*\ letzter\ gueltiger\ STATUS\ */}}
-\DoxyCodeLine{00051\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structlink__status__t_a0b48cb919930de702257bbf64ba218c0}{last\_status\_us}};\ \textcolor{comment}{/*\ CLOCK\_MONOTONIC\ beim\ Empfang\ des\ letzten\ gueltigen\ STATUS\ */}}
-\DoxyCodeLine{00052\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structlink__status__t_acf075d049b4064025f9619ccccb05e91}{session\_id}};}
-\DoxyCodeLine{00053\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlink__status__t_a675deb7dedb4e32e41cfb5d4fcb7b4c4}{stop\_result}};\ \ \ \ \ \textcolor{comment}{/*\ STOP\_RESULT\_*\ */}}
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structlink__status__t_afb6d4ea175c08983fa2ccf9041c896da}{comm\_finished}};\ \ \ \ \ \ \textcolor{comment}{/*\ Kommunikations-\/Thread\ hat\ seine\ Arbeit\ beendet\ */}}
-\DoxyCodeLine{00055\ \}\ \doxymbox{\hyperlink{structlink__status__t}{link\_status\_t}};}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structlink__status__t_a7624f3f288381e09ce12d9f1823554e6}{online}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Session\ aufgebaut\ (erste\ STATUS-\/Nachricht\ empfangen)\ */}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structlink__status__t_a7c1bf89cfd195c79c4d45cfd5494703e}{have\_status}};\ \ \ \ \ \ \ \ \textcolor{comment}{/*\ mindestens\ ein\ gueltiger\ STATUS\ in\ dieser\ Verbindung\ */}}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ \mbox{\hyperlink{structlink__status__t_a26a058600f958eb2120f4f1b0911575a}{status}};\ \ \ \textcolor{comment}{/*\ letzter\ gueltiger\ STATUS\ */}}
+\DoxyCodeLine{00051\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structlink__status__t_a0b48cb919930de702257bbf64ba218c0}{last\_status\_us}};\ \textcolor{comment}{/*\ CLOCK\_MONOTONIC\ beim\ Empfang\ des\ letzten\ gueltigen\ STATUS\ */}}
+\DoxyCodeLine{00052\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structlink__status__t_acf075d049b4064025f9619ccccb05e91}{session\_id}};}
+\DoxyCodeLine{00053\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structlink__status__t_a675deb7dedb4e32e41cfb5d4fcb7b4c4}{stop\_result}};\ \ \ \ \ \textcolor{comment}{/*\ STOP\_RESULT\_*\ */}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structlink__status__t_afb6d4ea175c08983fa2ccf9041c896da}{comm\_finished}};\ \ \ \ \ \ \textcolor{comment}{/*\ Kommunikations-\/Thread\ hat\ seine\ Arbeit\ beendet\ */}}
+\DoxyCodeLine{00055\ \}\ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}};}
 \DoxyCodeLine{00056\ }
 \DoxyCodeLine{00057\ \textcolor{comment}{/*\ Legt\ die\ Mutexe\ an.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{00058\ int32\_t\ \doxymbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_afa4a93385f5072aef1502a5359f9f0b0}{shared\_destroy}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00058\ int32\_t\ \mbox{\hyperlink{shared_8h_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_afa4a93385f5072aef1502a5359f9f0b0}{shared\_destroy}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00060\ }
-\DoxyCodeLine{00061\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_aad788b9fb471b9dca38bd0ef7dc1b092}{shared\_operator\_write}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}}\ *cmd);}
-\DoxyCodeLine{00062\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a6a34bcb9b4b1267383055e313269dc31}{shared\_operator\_read}}(\doxymbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}}\ *cmd);}
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_aad788b9fb471b9dca38bd0ef7dc1b092}{shared\_operator\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}}\ *cmd);}
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a6a34bcb9b4b1267383055e313269dc31}{shared\_operator\_read}}(\mbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}}\ *cmd);}
 \DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a4c55f3abbf47538567603d141c5778f1}{shared\_ctrl\_write}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ *ctrl);}
-\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a7b7827a2fe931107ff8718b24049a231}{shared\_ctrl\_read}}(\doxymbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ *ctrl);}
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a4c55f3abbf47538567603d141c5778f1}{shared\_ctrl\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ *ctrl);}
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a7b7827a2fe931107ff8718b24049a231}{shared\_ctrl\_read}}(\mbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ *ctrl);}
 \DoxyCodeLine{00066\ }
-\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_af24d827c7cbdbc69dbda1fd29b43c903}{shared\_link\_write}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link);}
-\DoxyCodeLine{00068\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_ad99db367b171108cae0a072e2046cebf}{shared\_link\_read}}(\doxymbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link);}
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_af24d827c7cbdbc69dbda1fd29b43c903}{shared\_link\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link);}
+\DoxyCodeLine{00068\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_ad99db367b171108cae0a072e2046cebf}{shared\_link\_read}}(\mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link);}
 \DoxyCodeLine{00069\ }
 \DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_SHARED\_H\ */}\textcolor{preprocessor}{}}
 

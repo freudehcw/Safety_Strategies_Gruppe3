@@ -1,6 +1,7 @@
 var structcomm__t =
 [
     [ "cfg", "d6/d76/structcomm__t.html#aaca59260207f88029586a4ba90e63fcd", null ],
+    [ "connect_fail_err", "d6/d76/structcomm__t.html#aa002fcba864cb7d89805d22a9f53dca0", null ],
     [ "connect_fail_logged", "d6/d76/structcomm__t.html#a7945ac8a2742c8905d830544c26b623d", null ],
     [ "hb_running", "d6/d76/structcomm__t.html#a3a4947054306eda6ac28c0624b1542eb", null ],
     [ "link", "d6/d76/structcomm__t.html#ac798b174a7b4d75e053f8442ddeab678", null ],

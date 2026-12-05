@@ -1,28 +1,28 @@
-\doxysection{src/\+common/\+time\+\_\+utils.c-\/\+Dateireferenz}
+\doxysection{src/common/time\+\_\+utils.c-\/\+Dateireferenz}
 \hypertarget{time__utils_8c}{}\label{time__utils_8c}\index{src/common/time\_utils.c@{src/common/time\_utils.c}}
-{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
-{\ttfamily \+\#include $<$errno.\+h$>$}\newline
-{\ttfamily \+\#include $<$time.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für time\+\_\+utils.\+c:
+{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+Include-\/\+Abhängigkeitsdiagramm für time\+\_\+utils.\+c\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=272pt]{df/d7a/time__utils_8c__incl}
+\includegraphics[width=288pt]{df/d7a/time__utils_8c__incl}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-uint64\+\_\+t \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\+\_\+now\+\_\+us}} (void)
+uint64\+\_\+t \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\+\_\+now\+\_\+us}} (void)
 \item 
-void \doxymbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\+\_\+sleep\+\_\+until\+\_\+us}} (uint64\+\_\+t deadline\+\_\+us)
+void \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\+\_\+sleep\+\_\+until\+\_\+us}} (uint64\+\_\+t deadline\+\_\+us)
 \item 
-uint64\+\_\+t \doxymbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\+\_\+age\+\_\+us}} (uint64\+\_\+t now\+\_\+us, uint64\+\_\+t timestamp\+\_\+us)
+uint64\+\_\+t \mbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\+\_\+age\+\_\+us}} (uint64\+\_\+t now\+\_\+us, uint64\+\_\+t timestamp\+\_\+us)
 \end{DoxyCompactItemize}
 
 
-\label{time__utils_8c_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{time__utils_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{time__utils_8c_abe384e7d55aec1fe1443299339b17212}\index{time\_utils.c@{time\_utils.c}!time\_age\_us@{time\_age\_us}}
@@ -31,15 +31,7 @@ uint64\+\_\+t \doxymbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17
 {\footnotesize\ttfamily \label{time__utils_8c_abe384e7d55aec1fe1443299339b17212} 
 uint64\+\_\+t time\+\_\+age\+\_\+us (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{uint64\+\_\+t}]{timestamp\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=152pt]{da/d6e/time__utils_8c_abe384e7d55aec1fe1443299339b17212_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -53,15 +45,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{time__utils_8c_a27282b6455f997c30e5de4c113d200af} 
 uint64\+\_\+t time\+\_\+now\+\_\+us (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=154pt]{da/d6e/time__utils_8c_a27282b6455f997c30e5de4c113d200af_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -75,15 +59,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{time__utils_8c_a95dae4686123ee026a0234409a940612} 
 void time\+\_\+sleep\+\_\+until\+\_\+us (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{deadline\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=182pt]{da/d6e/time__utils_8c_a95dae4686123ee026a0234409a940612_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}

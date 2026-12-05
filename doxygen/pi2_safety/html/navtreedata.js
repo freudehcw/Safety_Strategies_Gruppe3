@@ -53,6 +53,6 @@ var NAVTREEINDEX =
 "de/d20/proto__stream_8c.html#a7e5069fe6e1f15877bf7fd5408c550f1"
 ];
 
-const SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';
-const SYNCOFFMSG = 'Klicken um Panelsynchronisation einzuschalten';
-const LISTOFALLMEMBERS = 'Aufstellung aller Elemente';
+var SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';
+var SYNCOFFMSG = 'Klicken um Panelsynchronisation einzuschalten';
+var LISTOFALLMEMBERS = 'Aufstellung aller Elemente';

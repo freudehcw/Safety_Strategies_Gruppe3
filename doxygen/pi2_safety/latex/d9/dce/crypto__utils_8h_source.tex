@@ -1,6 +1,6 @@
 \doxysection{crypto\+\_\+utils.\+h}
 \hypertarget{crypto__utils_8h_source}{}\label{crypto__utils_8h_source}\index{src/common/crypto\_utils.h@{src/common/crypto\_utils.h}}
-\doxymbox{\hyperlink{crypto__utils_8h}{gehe zur Dokumentation dieser Datei}}
+\mbox{\hyperlink{crypto__utils_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00002\ \textcolor{comment}{\ *\ crypto\_utils.h\ -\/\ Absicherung\ der\ Nutzdaten\ eines\ Frames\ mit\ AES-\/256-\/GCM}}
@@ -36,7 +36,7 @@
 \DoxyCodeLine{00032\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
 \DoxyCodeLine{00033\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00034\ }
-\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
 \DoxyCodeLine{00036\ }
 \DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_LEN\ \ \ 32U\ }\textcolor{comment}{/*\ AES-\/256:\ 256-\/Bit-\/Schluessel\ */}\textcolor{preprocessor}{}}
 \DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ CRYPTO\_NONCE\_LEN\ 12U\ }\textcolor{comment}{/*\ 96-\/Bit-\/Nonce\ (SEC-\/01)\ */}\textcolor{preprocessor}{}}
@@ -53,49 +53,49 @@
 \DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_ARG\ \ \ \ (-\/6)\ }\textcolor{comment}{/*\ ungueltiges\ Argument\ */}\textcolor{preprocessor}{}}
 \DoxyCodeLine{00050\ }
 \DoxyCodeLine{00051\ \textcolor{comment}{/*\ Fuellt\ buf\ mit\ Zufallsbytes\ (getrandom).\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{00052\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23}{crypto\_random}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{00052\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a46c54d49498edd12d9f7774f51ba4d23}{crypto\_random}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
 \DoxyCodeLine{00053\ }
 \DoxyCodeLine{00054\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00055\ \textcolor{comment}{\ *\ Liest\ den\ Schluessel\ aus\ einer\ Datei:\ genau\ CRYPTO\_KEY\_LEN\ Byte\ Rohdaten,}}
 \DoxyCodeLine{00056\ \textcolor{comment}{\ *\ regulaere\ Datei,\ Rechte\ nicht\ weiter\ als\ 0600.\ Liefert\ CRYPTO\_KEY\_OK\ oder}}
 \DoxyCodeLine{00057\ \textcolor{comment}{\ *\ einen\ der\ Fehlercodes\ oben.\ Der\ Schluessel\ wird\ nie\ ausgegeben.}}
 \DoxyCodeLine{00058\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00059\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\_load\_key\_file}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *path,\ uint8\_t\ key[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
+\DoxyCodeLine{00059\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\_load\_key\_file}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *path,\ uint8\_t\ key[\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
 \DoxyCodeLine{00060\ }
 \DoxyCodeLine{00061\ \textcolor{comment}{/*\ Kurzer\ Text\ zu\ einem\ Fehlercode\ von\ crypto\_load\_key\_file()\ (fuer\ Meldungen).\ */}}
-\DoxyCodeLine{00062\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\_key\_error\_text}}(int32\_t\ code);}
+\DoxyCodeLine{00062\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{crypto__utils_8h_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\_key\_error\_text}}(int32\_t\ code);}
 \DoxyCodeLine{00063\ }
 \DoxyCodeLine{00064\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00065\ \textcolor{comment}{\ *\ Legt\ die\ OpenSSL-\/Kontexte\ an\ und\ setzt\ den\ Schluessel.\ Der\ Aufrufer\ sollte}}
 \DoxyCodeLine{00066\ \textcolor{comment}{\ *\ seine\ Kopie\ des\ Schluessels\ danach\ mit\ crypto\_wipe()\ loeschen.}}
 \DoxyCodeLine{00067\ \textcolor{comment}{\ *\ 0\ =\ OK,\ -\/1\ =\ Fehler.}}
 \DoxyCodeLine{00068\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00069\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\_init}}(\textcolor{keyword}{const}\ uint8\_t\ key[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
+\DoxyCodeLine{00069\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\_init}}(\textcolor{keyword}{const}\ uint8\_t\ key[\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
 \DoxyCodeLine{00070\ }
 \DoxyCodeLine{00071\ \textcolor{comment}{/*\ Gibt\ die\ Kontexte\ frei.\ Danach\ schlagen\ crypto\_seal()/crypto\_open()\ fehl.\ */}}
-\DoxyCodeLine{00072\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00072\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{crypto__utils_8h_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00073\ }
 \DoxyCodeLine{00074\ \textcolor{comment}{/*\ Ueberschreibt\ Speicher\ mit\ Nullen\ (OPENSSL\_cleanse),\ z.\ B.\ Schluesselkopien.\ */}}
-\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007}{crypto\_wipe}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{crypto__utils_8h_a8966612d7bbf6cd7f3251266ea152007}{crypto\_wipe}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
 \DoxyCodeLine{00076\ }
 \DoxyCodeLine{00077\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00078\ \textcolor{comment}{\ *\ Verschluesselt\ pt\ (len\ Bytes)\ nach\ ct\ und\ schreibt\ das\ Tag;\ aad\ wird\ nur}}
 \DoxyCodeLine{00079\ \textcolor{comment}{\ *\ authentifiziert.\ len\ darf\ 0\ sein\ (STOP,\ ACK).\ 0\ =\ OK,\ -\/1\ =\ Fehler.}}
 \DoxyCodeLine{00080\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00081\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7}{crypto\_seal}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
-\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
+\DoxyCodeLine{00081\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a1d396121973b52f448edd75e32edf9d7}{crypto\_seal}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
 \DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *pt,\ \textcolor{keywordtype}{size\_t}\ len,}
-\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *ct,\ uint8\_t\ tag[\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}]);}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *ct,\ uint8\_t\ tag[\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}]);}
 \DoxyCodeLine{00085\ }
 \DoxyCodeLine{00086\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00087\ \textcolor{comment}{\ *\ Prueft\ das\ Tag\ und\ liefert\ erst\ danach\ pt\ (SEC-\/02:\ Inhalt\ erst\ nach}}
 \DoxyCodeLine{00088\ \textcolor{comment}{\ *\ erfolgreicher\ Tag-\/Pruefung\ verwenden).\ Bei\ ungueltigem\ Tag\ bleibt\ pt}}
 \DoxyCodeLine{00089\ \textcolor{comment}{\ *\ unveraendert.\ 0\ =\ OK,\ -\/1\ =\ Tag\ ungueltig\ oder\ Fehler.}}
 \DoxyCodeLine{00090\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00091\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4}{crypto\_open}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
-\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
+\DoxyCodeLine{00091\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_ae3ff36654fe5fdc3a929e64b668edef4}{crypto\_open}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
 \DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *ct,\ \textcolor{keywordtype}{size\_t}\ len,}
-\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ tag[\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}],}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ tag[\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}],}
 \DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *pt);}
 \DoxyCodeLine{00096\ }
 \DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CRYPTO\_UTILS\_H\ */}\textcolor{preprocessor}{}}

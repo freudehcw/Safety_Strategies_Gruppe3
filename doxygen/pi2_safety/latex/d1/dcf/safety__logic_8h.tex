@@ -1,49 +1,49 @@
-\doxysection{src/\+pi2\+\_\+safety/\+safety\+\_\+logic.h-\/\+Dateireferenz}
+\doxysection{src/pi2\+\_\+safety/safety\+\_\+logic.h-\/\+Dateireferenz}
 \hypertarget{safety__logic_8h}{}\label{safety__logic_8h}\index{src/pi2\_safety/safety\_logic.h@{src/pi2\_safety/safety\_logic.h}}
-{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
-{\ttfamily \+\#include "{}shared.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+h:
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}shared.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+h\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=288pt]{dc/d58/safety__logic_8h__incl}
+\includegraphics[width=305pt]{dc/d58/safety__logic_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=308pt]{df/de3/safety__logic_8h__dep__incl}
+\includegraphics[width=328pt]{df/de3/safety__logic_8h__dep__incl}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Datenstrukturen}
 \begin{DoxyCompactItemize}
 \item 
-struct \doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}}
+struct \mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}}
 \item 
-struct \doxymbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}}
+struct \mbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6}{safety\+\_\+ctx\+\_\+init}} (\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx)
+void \mbox{\hyperlink{safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6}{safety\+\_\+ctx\+\_\+init}} (\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx)
 \item 
-uint16\+\_\+t \doxymbox{\hyperlink{safety__logic_8h_a073e661a52050b4b7e957b920eb361ea}{safety\+\_\+distance\+\_\+mm}} (uint8\+\_\+t level)
+uint16\+\_\+t \mbox{\hyperlink{safety__logic_8h_a073e661a52050b4b7e957b920eb361ea}{safety\+\_\+distance\+\_\+mm}} (uint8\+\_\+t level)
 \item 
-bool \doxymbox{\hyperlink{safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7}{safety\+\_\+config\+\_\+valid}} (void)
+bool \mbox{\hyperlink{safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7}{safety\+\_\+config\+\_\+valid}} (void)
 \item 
-void \doxymbox{\hyperlink{safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549}{safety\+\_\+evaluate}} (\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} sensors\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\+, const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, bool local\+\_\+stop, uint64\+\_\+t now\+\_\+us, \doxymbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}decision)
+void \mbox{\hyperlink{safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549}{safety\+\_\+evaluate}} (\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} sensors\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}, const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, bool local\+\_\+stop, uint64\+\_\+t now\+\_\+us, \mbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}decision)
 \item 
-bool \doxymbox{\hyperlink{safety__logic_8h_a13743afa26a23a9ed79907a3211bab78}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date}} (uint32\+\_\+t last\+\_\+generation, const \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+bool \mbox{\hyperlink{safety__logic_8h_a13743afa26a23a9ed79907a3211bab78}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date}} (uint32\+\_\+t last\+\_\+generation, const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
 \item 
-void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{safety__logic_8h_adc6557ace421f8189e17368be0fee169}{safety\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{safety__logic_8h_adc6557ace421f8189e17368be0fee169}{safety\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
 \end{DoxyCompactItemize}
 
 
-\label{safety__logic_8h_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{safety__logic_8h_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7}\index{safety\_logic.h@{safety\_logic.h}!safety\_config\_valid@{safety\_config\_valid}}
@@ -52,15 +52,15 @@ void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{safety__logic_8h_adc6557ace
 {\footnotesize\ttfamily \label{safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7} 
 bool safety\+\_\+config\+\_\+valid (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=323pt]{d1/dcf/safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7_cgraph}
+\includegraphics[width=345pt]{d1/dcf/safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -72,22 +72,14 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{safety\_ctx\_init@{safety\_ctx\_init}!safety\_logic.h@{safety\_logic.h}}
 \doxysubsubsection{\texorpdfstring{safety\_ctx\_init()}{safety\_ctx\_init()}}
 {\footnotesize\ttfamily \label{safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6} 
-void safety\+\_\+ctx\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
+void safety\+\_\+ctx\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=160pt]{d1/dcf/safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=344pt]{d1/dcf/safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6_icgraph}
+\includegraphics[width=350pt]{d1/dcf/safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{safety__logic_8h_a073e661a52050b4b7e957b920eb361ea}\index{safety\_logic.h@{safety\_logic.h}!safety\_distance\_mm@{safety\_distance\_mm}}
@@ -96,15 +88,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{safety__logic_8h_a073e661a52050b4b7e957b920eb361ea} 
 uint16\+\_\+t safety\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=187pt]{d1/dcf/safety__logic_8h_a073e661a52050b4b7e957b920eb361ea_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -116,39 +100,31 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{safety\_evaluate@{safety\_evaluate}!safety\_logic.h@{safety\_logic.h}}
 \doxysubsubsection{\texorpdfstring{safety\_evaluate()}{safety\_evaluate()}}
 {\footnotesize\ttfamily \label{safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549} 
-void safety\+\_\+evaluate (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\+[\+SENSOR\+\_\+\+COUNT], }\item[{const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{bool}]{local\+\_\+stop}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{\doxymbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{decision}{}\end{DoxyParamCaption})}
+void safety\+\_\+evaluate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\mbox{[}\+SENSOR\+\_\+\+COUNT\mbox{]}, }\item[{const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{bool}]{local\+\_\+stop}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{\mbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{decision}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=308pt]{d1/dcf/safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549_cgraph}
+\includegraphics[width=329pt]{d1/dcf/safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=349pt]{d1/dcf/safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549_icgraph}
+\includegraphics[width=350pt]{d1/dcf/safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{safety__logic_8h_a13743afa26a23a9ed79907a3211bab78}\index{safety\_logic.h@{safety\_logic.h}!safety\_motor\_up\_to\_date@{safety\_motor\_up\_to\_date}}
 \index{safety\_motor\_up\_to\_date@{safety\_motor\_up\_to\_date}!safety\_logic.h@{safety\_logic.h}}
 \doxysubsubsection{\texorpdfstring{safety\_motor\_up\_to\_date()}{safety\_motor\_up\_to\_date()}}
 {\footnotesize\ttfamily \label{safety__logic_8h_a13743afa26a23a9ed79907a3211bab78} 
-bool safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{const \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+bool safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=206pt]{d1/dcf/safety__logic_8h_a13743afa26a23a9ed79907a3211bab78_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -162,19 +138,19 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{safety__logic_8h_adc6557ace421f8189e17368be0fee169} 
 void \texorpdfstring{$\ast$}{*} safety\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[height=550pt]{d1/dcf/safety__logic_8h_adc6557ace421f8189e17368be0fee169_cgraph}
+\includegraphics[width=350pt]{d1/dcf/safety__logic_8h_adc6557ace421f8189e17368be0fee169_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=228pt]{d1/dcf/safety__logic_8h_adc6557ace421f8189e17368be0fee169_icgraph}
+\includegraphics[width=240pt]{d1/dcf/safety__logic_8h_adc6557ace421f8189e17368be0fee169_icgraph}
 \end{center}
 \end{figure}

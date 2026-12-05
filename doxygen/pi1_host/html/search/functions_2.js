@@ -2,7 +2,7 @@ var searchData=
 [
   ['comm_5flog_0',['comm_log',['../d5/de6/bt__client_8c.html#afd1e90f7bd0dd1338d1b3cb05ebeac8d',1,'bt_client.c']]],
   ['comm_5fthread_1',['comm_thread',['../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b',1,'comm_thread(void *arg):&#160;bt_client.c'],['../df/d79/bt__client_8h.html#a37e0ba3f2ec411cd88f01a3625e2ce5b',1,'comm_thread(void *arg):&#160;bt_client.c']]],
-  ['connect_5ffailed_2',['connect_failed',['../d5/de6/bt__client_8c.html#ae8677b4a996a3a59948ef1ec598d544f',1,'bt_client.c']]],
+  ['connect_5ffailed_2',['connect_failed',['../d5/de6/bt__client_8c.html#aba3d3f158f1ba2c50fca96cd5142ff50',1,'bt_client.c']]],
   ['connect_5frfcomm_3',['connect_rfcomm',['../d2/d62/transport_8c.html#a82932919cd72c2a408159ef36e84ce6b',1,'transport.c']]],
   ['connect_5ftcp_4',['connect_tcp',['../d2/d62/transport_8c.html#adba49b71549bdb8b62235457ec8c2367',1,'transport.c']]],
   ['copy_5ftext_5',['copy_text',['../de/dc5/options_8c.html#accae5826fe4f780c9833f688429eb998',1,'options.c']]],

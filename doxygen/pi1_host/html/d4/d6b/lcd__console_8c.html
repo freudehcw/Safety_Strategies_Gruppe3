@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/pi1_host/lcd_console.c-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d4/d6b/lcd__console_8c.html','../../',''); });
+$(function(){initNavTree('d4/d6b/lcd__console_8c.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -124,51 +104,51 @@ Include-Abhängigkeitsdiagramm für lcd_console.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d77/lcd__console_8c__incl.png" border="0" usemap="#asrc_2pi1__host_2lcd__console_8c" loading="lazy" alt=""/></div>
 <map name="asrc_2pi1__host_2lcd__console_8c" id="asrc_2pi1__host_2lcd__console_8c">
-<area shape="rect" title=" " alt="" coords="288,5,464,32"/>
-<area shape="rect" href="../../d0/dbf/lcd__backend_8h.html" title=" " alt="" coords="76,80,181,107"/>
-<area shape="poly" title=" " alt="" coords="331,34,187,78,185,73,335,31"/>
-<area shape="rect" title=" " alt="" coords="187,229,261,256"/>
-<area shape="poly" title=" " alt="" coords="318,34,282,53,264,66,249,82,233,113,224,149,222,184,223,215,218,212,217,184,219,148,228,112,245,78,260,62,279,48,323,31"/>
-<area shape="rect" title=" " alt="" coords="259,80,320,107"/>
-<area shape="poly" title=" " alt="" coords="363,31,318,72,314,68,359,34"/>
-<area shape="rect" title=" " alt="" coords="344,80,408,107"/>
-<area shape="poly" title=" " alt="" coords="378,30,379,66,374,63,375,35"/>
-<area shape="rect" title=" " alt="" coords="433,80,514,107"/>
-<area shape="poly" title=" " alt="" coords="394,30,447,71,442,71,393,35"/>
-<area shape="rect" title=" " alt="" coords="538,80,606,107"/>
-<area shape="poly" title=" " alt="" coords="410,30,527,74,521,75,410,35"/>
-<area shape="rect" href="../../da/dce/pi1__config_8h.html" title=" " alt="" coords="630,80,722,107"/>
-<area shape="poly" title=" " alt="" coords="429,30,618,77,613,78,429,35"/>
-<area shape="rect" title=" " alt="" coords="5,229,70,256"/>
-<area shape="poly" title=" " alt="" coords="120,105,86,156,53,216,48,214,82,153,117,109"/>
-<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="96,155,160,181"/>
-<area shape="poly" title=" " alt="" coords="129,105,131,140,126,138,127,110"/>
-<area shape="poly" title=" " alt="" coords="115,181,66,222,63,218,110,183"/>
-<area shape="poly" title=" " alt="" coords="146,179,198,219,193,220,144,184"/>
-<area shape="rect" title=" " alt="" coords="94,229,162,256"/>
-<area shape="poly" title=" " alt="" coords="130,180,131,215,126,213,126,184"/>
-<area shape="rect" href="../../db/d16/config_8h.html" title=" " alt="" coords="642,155,710,181"/>
-<area shape="poly" title=" " alt="" coords="678,105,678,141,674,137,674,109"/>
+<area shape="rect" title=" " alt="" coords="301,5,492,33"/>
+<area shape="rect" href="../../d0/dbf/lcd__backend_8h.html" title=" " alt="" coords="80,81,193,109"/>
+<area shape="poly" title=" " alt="" coords="348,35,199,79,197,74,352,32"/>
+<area shape="rect" title=" " alt="" coords="197,232,278,260"/>
+<area shape="poly" title=" " alt="" coords="331,35,294,54,276,67,261,83,245,115,237,151,235,186,236,218,231,215,229,186,231,150,240,113,257,79,273,63,292,49,336,32"/>
+<area shape="rect" title=" " alt="" coords="272,81,337,109"/>
+<area shape="poly" title=" " alt="" coords="382,32,334,74,331,69,378,35"/>
+<area shape="rect" title=" " alt="" coords="361,81,432,109"/>
+<area shape="poly" title=" " alt="" coords="398,31,399,67,394,64,395,36"/>
+<area shape="rect" title=" " alt="" coords="456,81,543,109"/>
+<area shape="poly" title=" " alt="" coords="415,31,471,72,466,72,414,36"/>
+<area shape="rect" title=" " alt="" coords="566,81,640,109"/>
+<area shape="poly" title=" " alt="" coords="434,31,554,75,549,76,433,36"/>
+<area shape="rect" href="../../da/dce/pi1__config_8h.html" title=" " alt="" coords="664,81,764,109"/>
+<area shape="poly" title=" " alt="" coords="454,31,651,78,646,79,454,36"/>
+<area shape="rect" title=" " alt="" coords="5,232,76,260"/>
+<area shape="poly" title=" " alt="" coords="127,107,92,158,56,220,52,217,88,155,124,111"/>
+<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="102,157,171,184"/>
+<area shape="poly" title=" " alt="" coords="138,107,139,142,134,140,135,112"/>
+<area shape="poly" title=" " alt="" coords="122,184,71,225,68,221,117,186"/>
+<area shape="poly" title=" " alt="" coords="155,182,210,223,205,223,154,187"/>
+<area shape="rect" title=" " alt="" coords="100,232,173,260"/>
+<area shape="poly" title=" " alt="" coords="138,183,139,218,134,215,135,187"/>
+<area shape="rect" href="../../db/d16/config_8h.html" title=" " alt="" coords="677,157,750,184"/>
+<area shape="poly" title=" " alt="" coords="716,107,716,143,712,139,712,111"/>
 </map>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Makrodefinitionen</h2></td></tr>
-<tr class="memitem:ad7ae43fe83073c1eef30a838583abdd0" id="r_ad7ae43fe83073c1eef30a838583abdd0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad7ae43fe83073c1eef30a838583abdd0">CONSOLE_OUT_LEN</a>&#160;&#160;&#160;(5U + (<a class="el" href="../../da/dce/pi1__config_8h.html#a31fcd66c81e871c4c555d99d238e381a">PI1_LCD_ROWS</a> * <a class="el" href="../../da/dce/pi1__config_8h.html#a3d27d8b50cf356c38eea94fe179e7855">PI1_LCD_COLS</a>) + 9U + 1U)</td></tr>
+<tr class="memitem:ad7ae43fe83073c1eef30a838583abdd0" id="r_ad7ae43fe83073c1eef30a838583abdd0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7ae43fe83073c1eef30a838583abdd0">CONSOLE_OUT_LEN</a>&#160;&#160;&#160;(5U + (<a class="el" href="../../da/dce/pi1__config_8h.html#a31fcd66c81e871c4c555d99d238e381a">PI1_LCD_ROWS</a> * <a class="el" href="../../da/dce/pi1__config_8h.html#a3d27d8b50cf356c38eea94fe179e7855">PI1_LCD_COLS</a>) + 9U + 1U)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:a4bca0196caf59c7750d4a4ba50a14739" id="r_a4bca0196caf59c7750d4a4ba50a14739"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4bca0196caf59c7750d4a4ba50a14739">lcd_console_init</a> (void)</td></tr>
-<tr class="memitem:a33f65ecbc7eb7ea3fb1e379aa88aa7c4" id="r_a33f65ecbc7eb7ea3fb1e379aa88aa7c4"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a33f65ecbc7eb7ea3fb1e379aa88aa7c4">lcd_console_write_line</a> (uint8_t row, const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *text)</td></tr>
-<tr class="memitem:ac21a98ffb401aa3de925292cad42b450" id="r_ac21a98ffb401aa3de925292cad42b450"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac21a98ffb401aa3de925292cad42b450">trimmed</a> (const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *in, <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *out, size_t cap)</td></tr>
-<tr class="memitem:a85b2a7ce5def4dfd7d74e9ca478c84c8" id="r_a85b2a7ce5def4dfd7d74e9ca478c84c8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a85b2a7ce5def4dfd7d74e9ca478c84c8">lcd_console_refresh</a> (void)</td></tr>
-<tr class="memitem:a63eb8fdff69c0d7d97cb85da7f9ee926" id="r_a63eb8fdff69c0d7d97cb85da7f9ee926"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63eb8fdff69c0d7d97cb85da7f9ee926">lcd_console_close</a> (void)</td></tr>
+<tr class="memitem:a4bca0196caf59c7750d4a4ba50a14739" id="r_a4bca0196caf59c7750d4a4ba50a14739"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bca0196caf59c7750d4a4ba50a14739">lcd_console_init</a> (void)</td></tr>
+<tr class="memitem:a33f65ecbc7eb7ea3fb1e379aa88aa7c4" id="r_a33f65ecbc7eb7ea3fb1e379aa88aa7c4"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33f65ecbc7eb7ea3fb1e379aa88aa7c4">lcd_console_write_line</a> (uint8_t row, const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *text)</td></tr>
+<tr class="memitem:ac21a98ffb401aa3de925292cad42b450" id="r_ac21a98ffb401aa3de925292cad42b450"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac21a98ffb401aa3de925292cad42b450">trimmed</a> (const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *in, <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *out, size_t cap)</td></tr>
+<tr class="memitem:a85b2a7ce5def4dfd7d74e9ca478c84c8" id="r_a85b2a7ce5def4dfd7d74e9ca478c84c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85b2a7ce5def4dfd7d74e9ca478c84c8">lcd_console_refresh</a> (void)</td></tr>
+<tr class="memitem:a63eb8fdff69c0d7d97cb85da7f9ee926" id="r_a63eb8fdff69c0d7d97cb85da7f9ee926"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63eb8fdff69c0d7d97cb85da7f9ee926">lcd_console_close</a> (void)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variablen</h2></td></tr>
-<tr class="memitem:affe46c540237fb9b40ab13eb2b6e1fb0" id="r_affe46c540237fb9b40ab13eb2b6e1fb0"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#affe46c540237fb9b40ab13eb2b6e1fb0">g_is_tty</a> = false</td></tr>
-<tr class="memitem:a63f4d49ca2cf592e0a5de447ee5e9e43" id="r_a63f4d49ca2cf592e0a5de447ee5e9e43"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a63f4d49ca2cf592e0a5de447ee5e9e43">g_changed</a> = false</td></tr>
-<tr class="memitem:a870eec0c9c574a13f1dc7fa32b5db975" id="r_a870eec0c9c574a13f1dc7fa32b5db975"><td class="memItemLeft">static <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a870eec0c9c574a13f1dc7fa32b5db975">g_lines</a> [<a class="el" href="../../da/dce/pi1__config_8h.html#a31fcd66c81e871c4c555d99d238e381a">PI1_LCD_ROWS</a>][<a class="el" href="../../da/dce/pi1__config_8h.html#a3d27d8b50cf356c38eea94fe179e7855">PI1_LCD_COLS</a>+1U]</td></tr>
+<tr class="memitem:affe46c540237fb9b40ab13eb2b6e1fb0" id="r_affe46c540237fb9b40ab13eb2b6e1fb0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affe46c540237fb9b40ab13eb2b6e1fb0">g_is_tty</a> = false</td></tr>
+<tr class="memitem:a63f4d49ca2cf592e0a5de447ee5e9e43" id="r_a63f4d49ca2cf592e0a5de447ee5e9e43"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63f4d49ca2cf592e0a5de447ee5e9e43">g_changed</a> = false</td></tr>
+<tr class="memitem:a870eec0c9c574a13f1dc7fa32b5db975" id="r_a870eec0c9c574a13f1dc7fa32b5db975"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a870eec0c9c574a13f1dc7fa32b5db975">g_lines</a> [<a class="el" href="../../da/dce/pi1__config_8h.html#a31fcd66c81e871c4c555d99d238e381a">PI1_LCD_ROWS</a>][<a class="el" href="../../da/dce/pi1__config_8h.html#a3d27d8b50cf356c38eea94fe179e7855">PI1_LCD_COLS</a>+1U]</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Makro-Dokumentation</h2>
 <a id="ad7ae43fe83073c1eef30a838583abdd0" name="ad7ae43fe83073c1eef30a838583abdd0"></a>
@@ -201,27 +181,15 @@ Variablen</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_cgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_cgraph" loading="lazy" alt=""/></div>
-<map name="ad4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_cgraph" id="ad4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,134,56"/>
-<area shape="poly" title=" " alt="" coords="46,28,43,21,46,11,55,5,70,3,85,5,95,14,90,14,83,10,69,8,57,10,50,14,48,20,52,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_icgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_icgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_icgraph" id="ad4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_icgraph">
-<area shape="rect" title=" " alt="" coords="256,29,384,56"/>
-<area shape="poly" title=" " alt="" coords="347,14,338,10,320,8,303,10,294,15,292,20,296,30,292,28,287,21,290,11,302,5,320,3,340,5,352,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="103,29,208,56"/>
-<area shape="poly" title=" " alt="" coords="238,43,208,45,208,40,243,43"/>
-<area shape="poly" title=" " alt="" coords="175,14,169,10,155,8,143,10,136,14,135,20,138,30,133,28,129,21,132,11,141,5,155,3,171,5,180,15"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="50,15,43,10,30,8,17,10,11,14,9,20,13,28,7,29,4,21,7,11,16,5,30,3,46,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="273,5,411,33"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="108,5,225,33"/>
+<area shape="poly" title=" " alt="" coords="255,19,226,22,225,17,260,19"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -242,27 +210,15 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_cgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_cgraph" loading="lazy" alt=""/></div>
-<map name="ad4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_cgraph" id="ad4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,120,56"/>
-<area shape="poly" title=" " alt="" coords="42,29,38,20,41,11,49,5,63,3,77,5,85,14,80,14,74,10,62,8,51,10,45,14,44,20,47,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_icgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_icgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_icgraph" id="ad4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_icgraph">
-<area shape="rect" title=" " alt="" coords="256,29,370,56"/>
-<area shape="poly" title=" " alt="" coords="338,14,330,10,313,8,297,10,288,15,286,20,290,30,286,28,281,21,284,11,295,5,313,3,332,5,344,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="103,29,208,56"/>
-<area shape="poly" title=" " alt="" coords="238,43,208,45,208,40,243,43"/>
-<area shape="poly" title=" " alt="" coords="175,14,169,10,155,8,143,10,136,14,135,20,138,30,133,28,129,21,132,11,141,5,155,3,171,5,180,15"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="50,15,43,10,30,8,17,10,11,14,9,20,13,28,7,29,4,21,7,11,16,5,30,3,46,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="273,5,398,33"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="108,5,225,33"/>
+<area shape="poly" title=" " alt="" coords="255,19,225,22,225,17,260,19"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -287,11 +243,9 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph" id="ad4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,143,56"/>
-<area shape="poly" title=" " alt="" coords="47,29,43,21,46,11,57,5,74,3,92,5,103,14,98,14,90,10,74,8,59,10,50,14,48,20,53,29"/>
-<area shape="rect" href="../../d4/d6b/lcd__console_8c.html#ac21a98ffb401aa3de925292cad42b450" title=" " alt="" coords="191,29,259,56"/>
-<area shape="poly" title=" " alt="" coords="143,40,178,42,173,43,143,45"/>
-<area shape="poly" title=" " alt="" coords="198,28,194,21,197,11,208,5,225,3,243,5,254,15,249,14,241,10,225,8,209,10,201,14,199,20,203,30"/>
+<area shape="rect" title=" " alt="" coords="5,5,156,33"/>
+<area shape="rect" href="../../d4/d6b/lcd__console_8c.html#ac21a98ffb401aa3de925292cad42b450" title=" " alt="" coords="204,5,281,33"/>
+<area shape="poly" title=" " alt="" coords="156,17,191,19,186,19,156,22"/>
 </map>
 </div>
 <div class="dynheader">
@@ -299,17 +253,13 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_icgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_icgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_icgraph" id="ad4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_icgraph">
-<area shape="rect" title=" " alt="" coords="395,29,533,56"/>
-<area shape="poly" title=" " alt="" coords="490,13,482,10,464,8,447,10,438,15,436,20,441,30,436,28,431,21,434,11,446,5,464,3,484,5,495,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="256,29,347,56"/>
-<area shape="poly" title=" " alt="" coords="377,43,348,45,348,40,383,43"/>
-<area shape="poly" title=" " alt="" coords="325,14,318,10,302,8,287,10,279,14,277,20,281,30,276,28,272,21,275,11,285,5,302,3,320,5,330,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="103,29,208,56"/>
-<area shape="poly" title=" " alt="" coords="238,43,208,45,208,40,243,43"/>
-<area shape="poly" title=" " alt="" coords="175,14,169,10,155,8,143,10,136,14,135,20,138,30,133,28,129,21,132,11,141,5,155,3,171,5,180,15"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="50,15,43,10,30,8,17,10,11,14,9,20,13,28,7,29,4,21,7,11,16,5,30,3,46,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="422,5,573,33"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="273,5,374,33"/>
+<area shape="poly" title=" " alt="" coords="404,19,375,22,374,17,410,19"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="108,5,225,33"/>
+<area shape="poly" title=" " alt="" coords="255,19,226,22,225,17,260,19"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -334,30 +284,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_cgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_cgraph" loading="lazy" alt=""/></div>
-<map name="ad4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_cgraph" id="ad4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,158,56"/>
-<area shape="poly" title=" " alt="" coords="55,28,50,21,54,11,64,5,82,3,100,5,111,14,106,14,98,10,81,8,66,10,58,14,56,20,60,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_icgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_icgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_icgraph" id="ad4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_icgraph">
-<area shape="rect" title=" " alt="" coords="395,29,548,56"/>
-<area shape="poly" title=" " alt="" coords="499,14,490,10,471,8,454,10,445,15,442,20,447,30,442,28,437,21,441,11,452,5,472,3,492,5,504,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="256,29,347,56"/>
-<area shape="poly" title=" " alt="" coords="377,43,348,45,348,40,382,43"/>
-<area shape="poly" title=" " alt="" coords="325,14,318,10,302,8,287,10,279,14,277,20,281,30,276,28,272,21,275,11,285,5,302,3,320,5,330,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="103,29,208,56"/>
-<area shape="poly" title=" " alt="" coords="238,43,208,45,208,40,243,43"/>
-<area shape="poly" title=" " alt="" coords="175,14,169,10,155,8,143,10,136,14,135,20,138,30,133,28,129,21,132,11,141,5,155,3,171,5,180,15"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="50,15,43,10,30,8,17,10,11,14,9,20,13,28,7,29,4,21,7,11,16,5,30,3,46,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="422,5,591,33"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="273,5,374,33"/>
+<area shape="poly" title=" " alt="" coords="404,19,375,22,375,17,410,19"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="108,5,225,33"/>
+<area shape="poly" title=" " alt="" coords="255,19,226,22,225,17,260,19"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -395,33 +332,19 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 </table>
 </div><div class="memdoc">
 <div class="dynheader">
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_cgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_cgraph" loading="lazy" alt=""/></div>
-<map name="ad4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_cgraph" id="ad4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,74,56"/>
-<area shape="poly" title=" " alt="" coords="26,28,25,12,31,5,40,3,49,5,54,14,49,14,46,10,39,8,34,10,30,14,31,29"/>
-</map>
-</div>
-<div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_icgraph.png" border="0" usemap="#ad4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_icgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_icgraph" id="ad4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_icgraph">
-<area shape="rect" title=" " alt="" coords="581,29,649,56"/>
-<area shape="poly" title=" " alt="" coords="639,13,631,10,615,8,599,10,591,14,589,20,593,30,589,28,584,21,587,11,598,5,615,3,633,5,644,15"/>
-<area shape="rect" href="../../d4/d6b/lcd__console_8c.html#a85b2a7ce5def4dfd7d74e9ca478c84c8" title=" " alt="" coords="395,29,533,56"/>
-<area shape="poly" title=" " alt="" coords="562,43,533,45,533,40,568,43"/>
-<area shape="poly" title=" " alt="" coords="488,13,480,10,464,8,449,10,440,14,438,20,442,30,438,28,433,21,436,11,447,5,464,3,482,5,493,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="256,29,347,56"/>
-<area shape="poly" title=" " alt="" coords="377,43,348,45,348,40,383,43"/>
-<area shape="poly" title=" " alt="" coords="325,14,318,10,302,8,287,10,279,14,277,20,281,30,276,28,272,21,275,11,285,5,302,3,320,5,330,15"/>
-<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="103,29,208,56"/>
-<area shape="poly" title=" " alt="" coords="238,43,208,45,208,40,243,43"/>
-<area shape="poly" title=" " alt="" coords="175,14,169,10,155,8,143,10,136,14,135,20,138,30,133,28,129,21,132,11,141,5,155,3,171,5,180,15"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
-<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
-<area shape="poly" title=" " alt="" coords="50,15,43,10,30,8,17,10,11,14,9,20,13,28,7,29,4,21,7,11,16,5,30,3,46,5,55,14"/>
+<area shape="rect" title=" " alt="" coords="621,5,698,33"/>
+<area shape="rect" href="../../d4/d6b/lcd__console_8c.html#a85b2a7ce5def4dfd7d74e9ca478c84c8" title=" " alt="" coords="422,5,573,33"/>
+<area shape="poly" title=" " alt="" coords="603,19,573,22,573,17,608,19"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#ab16b81fb99fbd5b2e85898a8a14eac81" title=" " alt="" coords="273,5,374,33"/>
+<area shape="poly" title=" " alt="" coords="404,19,375,22,374,17,410,19"/>
+<area shape="rect" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5" title=" " alt="" coords="108,5,225,33"/>
+<area shape="poly" title=" " alt="" coords="255,19,226,22,225,17,260,19"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
 </map>
 </div>
 
@@ -508,7 +431,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_05bdffe12e6347c445ce2281a2123cd9.html">pi1_host</a></li><li class="navelem"><a href="../../d4/d6b/lcd__console_8c.html">lcd_console.c</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

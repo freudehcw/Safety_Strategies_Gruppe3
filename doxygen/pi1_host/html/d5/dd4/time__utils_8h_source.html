@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/common/time_utils.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d5/dd4/time__utils_8h_source.html','../../',''); });
+$(function(){initNavTree('d5/dd4/time__utils_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -127,22 +107,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d5/dd4/time__u
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">   13</a></span><span class="preprocessor">#define TIME_US_PER_MS ((uint64_t)1000U)</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">/* Aktuelle monotone Zeit in Mikrosekunden; 0 bei Fehler. */</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>uint64_t <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>uint64_t <a class="code hl_function" href="../../d5/dd4/time__utils_8h.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>(<span class="keywordtype">void</span>);</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">/* Schlaeft bis zum absoluten monotonen Zeitpunkt (Mikrosekunden). */</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a>(uint64_t deadline_us);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dd4/time__utils_8h.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a>(uint64_t deadline_us);</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">/*</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * Alter eines Zeitstempels. Liegt der Zeitstempel in der Zukunft oder ist</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * eine der Zeiten 0 (Fehler/nie gesetzt), wird UINT64_MAX geliefert, damit</span></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * der Aufrufer die Daten als veraltet behandelt (sichere Seite).</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>uint64_t <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#abe384e7d55aec1fe1443299339b17212">time_age_us</a>(uint64_t now_us, uint64_t timestamp_us);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>uint64_t <a class="code hl_function" href="../../d5/dd4/time__utils_8h.html#abe384e7d55aec1fe1443299339b17212">time_age_us</a>(uint64_t now_us, uint64_t timestamp_us);</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#endif </span><span class="comment">/* TIME_UTILS_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="atime__utils_8c_html_a27282b6455f997c30e5de4c113d200af"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a></div><div class="ttdeci">uint64_t time_now_us(void)</div><div class="ttdef"><b>Definition</b> time_utils.c:13</div></div>
-<div class="ttc" id="atime__utils_8c_html_a95dae4686123ee026a0234409a940612"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a></div><div class="ttdeci">void time_sleep_until_us(uint64_t deadline_us)</div><div class="ttdef"><b>Definition</b> time_utils.c:24</div></div>
-<div class="ttc" id="atime__utils_8c_html_abe384e7d55aec1fe1443299339b17212"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#abe384e7d55aec1fe1443299339b17212">time_age_us</a></div><div class="ttdeci">uint64_t time_age_us(uint64_t now_us, uint64_t timestamp_us)</div><div class="ttdef"><b>Definition</b> time_utils.c:37</div></div>
+<div class="ttc" id="atime__utils_8h_html_a27282b6455f997c30e5de4c113d200af"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a></div><div class="ttdeci">uint64_t time_now_us(void)</div><div class="ttdef"><b>Definition</b> time_utils.c:13</div></div>
+<div class="ttc" id="atime__utils_8h_html_a95dae4686123ee026a0234409a940612"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a></div><div class="ttdeci">void time_sleep_until_us(uint64_t deadline_us)</div><div class="ttdef"><b>Definition</b> time_utils.c:24</div></div>
+<div class="ttc" id="atime__utils_8h_html_abe384e7d55aec1fe1443299339b17212"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html#abe384e7d55aec1fe1443299339b17212">time_age_us</a></div><div class="ttdeci">uint64_t time_age_us(uint64_t now_us, uint64_t timestamp_us)</div><div class="ttdef"><b>Definition</b> time_utils.c:37</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -150,7 +130,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d5/dd4/time__u
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../d5/dd4/time__utils_8h.html">time_utils.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

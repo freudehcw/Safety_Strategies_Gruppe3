@@ -1,6 +1,6 @@
 \doxysection{hal.\+h}
 \hypertarget{hal_8h_source}{}\label{hal_8h_source}\index{src/pi2\_safety/hal.h@{src/pi2\_safety/hal.h}}
-\doxymbox{\hyperlink{hal_8h}{gehe zur Dokumentation dieser Datei}}
+\mbox{\hyperlink{hal_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{00002\ \textcolor{comment}{\ *\ hal.h\ -\/\ Hardware-\/Abstraktion\ fuer\ Pi\ 2\ (HC-\/SR04\ und\ TB6612FNG).}}
@@ -18,32 +18,32 @@
 \DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
 \DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00016\ }
-\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
 \DoxyCodeLine{00018\ }
 \DoxyCodeLine{00019\ \textcolor{comment}{/*\ Initialisiert\ die\ Hardware;\ der\ Motor\ ist\ danach\ AUS.\ 0\ =\ OK.\ */}}
-\DoxyCodeLine{00020\ int32\_t\ \doxymbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00020\ int32\_t\ \mbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\_init}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00021\ \textcolor{comment}{/*\ Gibt\ die\ Hardware\ frei;\ der\ Motor\ ist\ danach\ AUS.\ 0\ =\ OK.\ */}}
-\DoxyCodeLine{00022\ int32\_t\ \doxymbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00023\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00022\ int32\_t\ \mbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00023\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00024\ \textcolor{comment}{/*\ true\ bei\ simulierter\ Hardware\ (dann\ wird\ kein\ Hardware-\/Watchdog\ verwendet).\ */}}
-\DoxyCodeLine{00025\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00026\ }
 \DoxyCodeLine{00027\ \textcolor{comment}{/*\ Sicherer\ Zustand\ (SAF-\/01):\ STBY\ =\ LOW\ ("{}Enable\ =\ OFF"{})\ und\ PWM\ =\ 0.}}
 \DoxyCodeLine{00028\ \textcolor{comment}{\ *\ 0\ =\ OK,\ -\/1\ =\ mindestens\ ein\ Ausgang\ konnte\ nicht\ gesetzt\ werden.\ */}}
-\DoxyCodeLine{00029\ int32\_t\ \doxymbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00029\ int32\_t\ \mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00030\ \textcolor{comment}{/*\ Nur\ STBY\ =\ LOW;\ darf\ aus\ einem\ Signal-\/Handler\ aufgerufen\ werden.\ */}}
-\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\_motor\_emergency\_off}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\_motor\_emergency\_off}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{00032\ \textcolor{comment}{/*\ Motor\ mit\ Tastverhaeltnis\ in\ Promille\ (1..1000)\ ansteuern.\ 0\ =\ OK.\ */}}
-\DoxyCodeLine{00033\ int32\_t\ \doxymbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\_motor\_run}}(uint32\_t\ duty\_permille);}
+\DoxyCodeLine{00033\ int32\_t\ \mbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\_motor\_run}}(uint32\_t\ duty\_permille);}
 \DoxyCodeLine{00034\ }
 \DoxyCodeLine{00035\ \textcolor{comment}{/*\ Loest\ eine\ Messung\ an\ Sensor\ idx\ aus.\ 0\ =\ OK.\ */}}
-\DoxyCodeLine{00036\ int32\_t\ \doxymbox{\hyperlink{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}{hal\_sonar\_trigger}}(uint32\_t\ idx);}
+\DoxyCodeLine{00036\ int32\_t\ \mbox{\hyperlink{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}{hal\_sonar\_trigger}}(uint32\_t\ idx);}
 \DoxyCodeLine{00037\ \textcolor{comment}{/*\ Echo-\/Dauer\ der\ letzten\ Messung;\ false,\ wenn\ (noch)\ kein\ Echo\ vorliegt.\ */}}
-\DoxyCodeLine{00038\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}{hal\_sonar\_result}}(uint32\_t\ idx,\ uint32\_t\ *echo\_us);}
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}{hal\_sonar\_result}}(uint32\_t\ idx,\ uint32\_t\ *echo\_us);}
 \DoxyCodeLine{00039\ }
 \DoxyCodeLine{00040\ \textcolor{comment}{/*\ Nur\ Simulation:\ simulierten\ Abstand\ setzen\ (0\ =\ kein\ Echo).\ 0\ =\ OK,}}
 \DoxyCodeLine{00041\ \textcolor{comment}{\ *\ -\/1\ =\ von\ dieser\ HAL\ nicht\ unterstuetzt.\ */}}
-\DoxyCodeLine{00042\ int32\_t\ \doxymbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\_test\_set\_distance\_mm}}(uint32\_t\ idx,\ uint32\_t\ distance\_mm);}
+\DoxyCodeLine{00042\ int32\_t\ \mbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\_test\_set\_distance\_mm}}(uint32\_t\ idx,\ uint32\_t\ distance\_mm);}
 \DoxyCodeLine{00043\ }
 \DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ HAL\_H\ */}\textcolor{preprocessor}{}}
 

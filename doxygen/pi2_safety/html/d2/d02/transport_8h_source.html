@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/common/transport.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transport_8h_source.html','../../',''); });
+$(function(){initNavTree('d2/d02/transport_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -169,13 +149,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transpo
 </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">/* Markiert t als geschlossen (fd = -1). Vor der ersten Verwendung aufrufen. */</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d02/transport_8h.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">/* true, wenn t einen offenen Socket hat. */</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d2/d02/transport_8h.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">/* Schliesst den Socket (falls offen). */</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a27636db38721c56e48305098d177e61e">transport_close</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d02/transport_8h.html#a27636db38721c56e48305098d177e61e">transport_close</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">/* --- Client ---------------------------------------------------------------- */</span></div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
@@ -184,25 +164,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transpo
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"> * verbunden, TRANSPORT_PENDING = laeuft, weiter mit transport_connect_poll(),</span></div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment"> * TRANSPORT_ERR = fehlgeschlagen.</span></div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">/*</span></div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment"> * Wartet hoechstens timeout_ms auf den Abschluss des Verbindungsaufbaus.</span></div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment"> * TRANSPORT_OK = verbunden, TRANSPORT_PENDING = laeuft noch,</span></div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment"> * TRANSPORT_ERR = fehlgeschlagen (Socket geschlossen).</span></div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, int32_t timeout_ms);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, int32_t timeout_ms);</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">/* --- Server ---------------------------------------------------------------- */</span></div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">/* Oeffnet einen lauschenden Socket. TRANSPORT_OK oder TRANSPORT_ERR. */</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">/*</span></div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> * Wartet hoechstens timeout_ms auf eine Verbindung. TRANSPORT_OK = conn ist</span></div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment"> * verbunden, TRANSPORT_PENDING = keine Verbindung, TRANSPORT_ERR = Fehler.</span></div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *conn, int32_t timeout_ms);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *conn, int32_t timeout_ms);</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">/* --- Senden und Empfangen -------------------------------------------------- */</span></div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
@@ -212,13 +192,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transpo
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment"> * moeglicherweise nur teilweise gesendet: Der Aufrufer muss die Verbindung</span></div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment"> * abbauen, weil der Datenstrom nicht mehr synchron ist.</span></div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> len, int32_t timeout_ms);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> len, int32_t timeout_ms);</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment">/*</span></div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment"> * Wartet hoechstens timeout_ms auf Daten und liest hoechstens cap Bytes.</span></div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> * TRANSPORT_OK (got = Anzahl, 0 bei Timeout), TRANSPORT_CLOSED oder TRANSPORT_ERR.</span></div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, uint8_t *buf, <span class="keywordtype">size_t</span> cap, <span class="keywordtype">size_t</span> *got, int32_t timeout_ms);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, uint8_t *buf, <span class="keywordtype">size_t</span> cap, <span class="keywordtype">size_t</span> *got, int32_t timeout_ms);</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="preprocessor">#endif </span><span class="comment">/* TRANSPORT_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="astructtransport__cfg__t_html"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a></div><div class="ttdef"><b>Definition</b> transport.h:40</div></div>
@@ -230,17 +210,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transpo
 <div class="ttc" id="astructtransport__t_html"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html">transport_t</a></div><div class="ttdef"><b>Definition</b> transport.h:48</div></div>
 <div class="ttc" id="astructtransport__t_html_a039995349e36e2b30d261d2065f5d51f"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">transport_t::fd</a></div><div class="ttdeci">int32_t fd</div><div class="ttdef"><b>Definition</b> transport.h:49</div></div>
 <div class="ttc" id="astructtransport__t_html_a1bf86eafe7744a0047eca951fbf61d88"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">transport_t::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdef"><b>Definition</b> transport.h:50</div></div>
-<div class="ttc" id="atransport_8c_html_a27636db38721c56e48305098d177e61e"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a27636db38721c56e48305098d177e61e">transport_close</a></div><div class="ttdeci">void transport_close(transport_t *t)</div><div class="ttdef"><b>Definition</b> transport.c:47</div></div>
-<div class="ttc" id="atransport_8c_html_a3bc13fdcbc9528fedf518857d0fb5b36"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a></div><div class="ttdeci">int32_t transport_connect_start(transport_t *t, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> transport.c:126</div></div>
-<div class="ttc" id="atransport_8c_html_a562265bd82f2d44aca36b489745948cb"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a></div><div class="ttdeci">bool transport_is_open(const transport_t *t)</div><div class="ttdef"><b>Definition</b> transport.c:42</div></div>
-<div class="ttc" id="atransport_8c_html_a5d7303e873b6681c5abad5ff1a0a29ab"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a></div><div class="ttdeci">int32_t transport_recv(transport_t *t, uint8_t *buf, size_t cap, size_t *got, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:290</div></div>
-<div class="ttc" id="atransport_8c_html_a5e5c020275ff7e9f4c612c3b2d3684ab"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a></div><div class="ttdeci">int32_t transport_connect_poll(transport_t *t, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:144</div></div>
-<div class="ttc" id="atransport_8c_html_a600b968216d1344d1c5311ee2767b5df"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a></div><div class="ttdeci">void transport_init(transport_t *t)</div><div class="ttdef"><b>Definition</b> transport.c:34</div></div>
-<div class="ttc" id="atransport_8c_html_aa03405a486d8a54a74cc69b1a8bf3c6d"><div class="ttname"><a href="../../d2/d62/transport_8c.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a></div><div class="ttdeci">int32_t transport_listen(transport_t *listener, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> transport.c:205</div></div>
-<div class="ttc" id="atransport_8c_html_ae8128ea567895ddbeefa3b0f71db772f"><div class="ttname"><a href="../../d2/d62/transport_8c.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a></div><div class="ttdeci">int32_t transport_accept(transport_t *listener, transport_t *conn, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:223</div></div>
-<div class="ttc" id="atransport_8c_html_ae8fbef754b9f4e04f7e5cad13a140ad7"><div class="ttname"><a href="../../d2/d62/transport_8c.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a></div><div class="ttdeci">int32_t transport_send(transport_t *t, const uint8_t *buf, size_t len, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:255</div></div>
+<div class="ttc" id="atransport_8h_html_a27636db38721c56e48305098d177e61e"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a27636db38721c56e48305098d177e61e">transport_close</a></div><div class="ttdeci">void transport_close(transport_t *t)</div><div class="ttdef"><b>Definition</b> transport.c:47</div></div>
+<div class="ttc" id="atransport_8h_html_a3bc13fdcbc9528fedf518857d0fb5b36"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a></div><div class="ttdeci">int32_t transport_connect_start(transport_t *t, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> transport.c:171</div></div>
+<div class="ttc" id="atransport_8h_html_a562265bd82f2d44aca36b489745948cb"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a></div><div class="ttdeci">bool transport_is_open(const transport_t *t)</div><div class="ttdef"><b>Definition</b> transport.c:42</div></div>
+<div class="ttc" id="atransport_8h_html_a5d7303e873b6681c5abad5ff1a0a29ab"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a></div><div class="ttdeci">int32_t transport_recv(transport_t *t, uint8_t *buf, size_t cap, size_t *got, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:358</div></div>
+<div class="ttc" id="atransport_8h_html_a5e5c020275ff7e9f4c612c3b2d3684ab"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a></div><div class="ttdeci">int32_t transport_connect_poll(transport_t *t, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:189</div></div>
+<div class="ttc" id="atransport_8h_html_a600b968216d1344d1c5311ee2767b5df"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a></div><div class="ttdeci">void transport_init(transport_t *t)</div><div class="ttdef"><b>Definition</b> transport.c:34</div></div>
+<div class="ttc" id="atransport_8h_html_aa03405a486d8a54a74cc69b1a8bf3c6d"><div class="ttname"><a href="../../d2/d02/transport_8h.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a></div><div class="ttdeci">int32_t transport_listen(transport_t *listener, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> transport.c:273</div></div>
 <div class="ttc" id="atransport_8h_html_ab302271a414a0cab830163d5748062f3"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a></div><div class="ttdeci">#define TRANSPORT_BTADDR_LEN</div><div class="ttdef"><b>Definition</b> transport.h:32</div></div>
 <div class="ttc" id="atransport_8h_html_ac0b928558b9b1e6a8df7b17f1e4b7582"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">TRANSPORT_HOST_LEN</a></div><div class="ttdeci">#define TRANSPORT_HOST_LEN</div><div class="ttdef"><b>Definition</b> transport.h:31</div></div>
+<div class="ttc" id="atransport_8h_html_ae8128ea567895ddbeefa3b0f71db772f"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a></div><div class="ttdeci">int32_t transport_accept(transport_t *listener, transport_t *conn, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:291</div></div>
+<div class="ttc" id="atransport_8h_html_ae8fbef754b9f4e04f7e5cad13a140ad7"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a></div><div class="ttdeci">int32_t transport_send(transport_t *t, const uint8_t *buf, size_t len, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> transport.c:323</div></div>
 <div class="ttc" id="atypes_8h_html"><div class="ttname"><a href="../../d9/d49/types_8h.html">types.h</a></div></div>
 <div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> types.h:17</div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -250,7 +230,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transpo
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../d2/d02/transport_8h.html">transport.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>

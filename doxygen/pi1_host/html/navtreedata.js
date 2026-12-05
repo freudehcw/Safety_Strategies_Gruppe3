@@ -50,9 +50,9 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01",
-"de/dc5/options_8c.html#ad2f516107524d48414d3ddcb18353299"
+"de/dc5/options_8c.html#accae5826fe4f780c9833f688429eb998"
 ];
 
-const SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';
-const SYNCOFFMSG = 'Klicken um Panelsynchronisation einzuschalten';
-const LISTOFALLMEMBERS = 'Aufstellung aller Elemente';
+var SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';
+var SYNCOFFMSG = 'Klicken um Panelsynchronisation einzuschalten';
+var LISTOFALLMEMBERS = 'Aufstellung aller Elemente';

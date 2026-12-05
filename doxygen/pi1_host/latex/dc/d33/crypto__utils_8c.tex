@@ -1,16 +1,16 @@
-\doxysection{src/\+common/\+crypto\+\_\+utils.c-\/\+Dateireferenz}
+\doxysection{src/common/crypto\+\_\+utils.c-\/\+Dateireferenz}
 \hypertarget{crypto__utils_8c}{}\label{crypto__utils_8c}\index{src/common/crypto\_utils.c@{src/common/crypto\_utils.c}}
-{\ttfamily \+\#include "{}crypto\+\_\+utils.\+h"{}}\newline
-{\ttfamily \+\#include $<$errno.\+h$>$}\newline
-{\ttfamily \+\#include $<$fcntl.\+h$>$}\newline
-{\ttfamily \+\#include $<$string.\+h$>$}\newline
-{\ttfamily \+\#include $<$sys/\+random.\+h$>$}\newline
-{\ttfamily \+\#include $<$sys/\+stat.\+h$>$}\newline
-{\ttfamily \+\#include $<$sys/\+types.\+h$>$}\newline
-{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
-{\ttfamily \+\#include $<$openssl/\+crypto.\+h$>$}\newline
-{\ttfamily \+\#include $<$openssl/\+evp.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für crypto\+\_\+utils.\+c:
+{\ttfamily \#include "{}crypto\+\_\+utils.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$sys/random.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$sys/types.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$openssl/crypto.\+h$>$}\newline
+{\ttfamily \#include $<$openssl/evp.\+h$>$}\newline
+Include-\/\+Abhängigkeitsdiagramm für crypto\+\_\+utils.\+c\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -21,36 +21,36 @@ Include-\/\+Abhängigkeitsdiagramm für crypto\+\_\+utils.\+c:
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23}{crypto\+\_\+random}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+int32\+\_\+t \mbox{\hyperlink{crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23}{crypto\+\_\+random}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
 \item 
-static int32\+\_\+t \doxymbox{\hyperlink{crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2}{read\+\_\+exact}} (int32\+\_\+t fd, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+static int32\+\_\+t \mbox{\hyperlink{crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2}{read\+\_\+exact}} (int32\+\_\+t fd, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\+\_\+load\+\_\+key\+\_\+file}} (const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}path, uint8\+\_\+t key\+[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\+\_\+\+KEY\+\_\+\+LEN}}]\+)
+int32\+\_\+t \mbox{\hyperlink{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\+\_\+load\+\_\+key\+\_\+file}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}path, uint8\+\_\+t key\mbox{[}\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\+\_\+\+KEY\+\_\+\+LEN}}\mbox{]})
 \item 
-const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\+\_\+key\+\_\+error\+\_\+text}} (int32\+\_\+t code)
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\+\_\+key\+\_\+error\+\_\+text}} (int32\+\_\+t code)
 \item 
-void \doxymbox{\hyperlink{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007}{crypto\+\_\+wipe}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+void \mbox{\hyperlink{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007}{crypto\+\_\+wipe}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\+\_\+init}} (const uint8\+\_\+t key\+[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\+\_\+\+KEY\+\_\+\+LEN}}]\+)
+int32\+\_\+t \mbox{\hyperlink{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\+\_\+init}} (const uint8\+\_\+t key\mbox{[}\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\+\_\+\+KEY\+\_\+\+LEN}}\mbox{]})
 \item 
-void \doxymbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\+\_\+cleanup}} (void)
+void \mbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\+\_\+cleanup}} (void)
 \item 
-static bool \doxymbox{\hyperlink{crypto__utils_8c_a511d24f322d2060ca141889d0b240798}{args\+\_\+valid}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}aad, size\+\_\+t aad\+\_\+len, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}nonce, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}in, size\+\_\+t len, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}tag)
+static bool \mbox{\hyperlink{crypto__utils_8c_a511d24f322d2060ca141889d0b240798}{args\+\_\+valid}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}aad, size\+\_\+t aad\+\_\+len, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}nonce, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}in, size\+\_\+t len, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}tag)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7}{crypto\+\_\+seal}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}aad, size\+\_\+t aad\+\_\+len, const uint8\+\_\+t nonce\+[\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\+\_\+\+NONCE\+\_\+\+LEN}}]\+, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}pt, size\+\_\+t len, uint8\+\_\+t \texorpdfstring{$\ast$}{*}ct, uint8\+\_\+t tag\+[\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\+\_\+\+TAG\+\_\+\+LEN}}]\+)
+int32\+\_\+t \mbox{\hyperlink{crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7}{crypto\+\_\+seal}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}aad, size\+\_\+t aad\+\_\+len, const uint8\+\_\+t nonce\mbox{[}\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\+\_\+\+NONCE\+\_\+\+LEN}}\mbox{]}, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}pt, size\+\_\+t len, uint8\+\_\+t \texorpdfstring{$\ast$}{*}ct, uint8\+\_\+t tag\mbox{[}\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\+\_\+\+TAG\+\_\+\+LEN}}\mbox{]})
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4}{crypto\+\_\+open}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}aad, size\+\_\+t aad\+\_\+len, const uint8\+\_\+t nonce\+[\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\+\_\+\+NONCE\+\_\+\+LEN}}]\+, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}ct, size\+\_\+t len, const uint8\+\_\+t tag\+[\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\+\_\+\+TAG\+\_\+\+LEN}}]\+, uint8\+\_\+t \texorpdfstring{$\ast$}{*}pt)
+int32\+\_\+t \mbox{\hyperlink{crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4}{crypto\+\_\+open}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}aad, size\+\_\+t aad\+\_\+len, const uint8\+\_\+t nonce\mbox{[}\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\+\_\+\+NONCE\+\_\+\+LEN}}\mbox{]}, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}ct, size\+\_\+t len, const uint8\+\_\+t tag\mbox{[}\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\+\_\+\+TAG\+\_\+\+LEN}}\mbox{]}, uint8\+\_\+t \texorpdfstring{$\ast$}{*}pt)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static EVP\+\_\+\+CIPHER\+\_\+\+CTX \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{crypto__utils_8c_a107d1de4d347f33a5a3bd390cca1cdf8}{g\+\_\+enc\+\_\+ctx}} = NULL
+static EVP\+\_\+\+CIPHER\+\_\+\+CTX \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{crypto__utils_8c_a107d1de4d347f33a5a3bd390cca1cdf8}{g\+\_\+enc\+\_\+ctx}} = NULL
 \item 
-static EVP\+\_\+\+CIPHER\+\_\+\+CTX \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{crypto__utils_8c_ae6a57c5b16bdc8405992ad021243ac48}{g\+\_\+dec\+\_\+ctx}} = NULL
+static EVP\+\_\+\+CIPHER\+\_\+\+CTX \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{crypto__utils_8c_ae6a57c5b16bdc8405992ad021243ac48}{g\+\_\+dec\+\_\+ctx}} = NULL
 \end{DoxyCompactItemize}
 
 
-\label{crypto__utils_8c_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{crypto__utils_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{crypto__utils_8c_a511d24f322d2060ca141889d0b240798}\index{crypto\_utils.c@{crypto\_utils.c}!args\_valid@{args\_valid}}
@@ -59,15 +59,7 @@ static EVP\+\_\+\+CIPHER\+\_\+\+CTX \texorpdfstring{$\ast$}{*} \doxymbox{\hyperl
 {\footnotesize\ttfamily \label{crypto__utils_8c_a511d24f322d2060ca141889d0b240798} 
 bool args\+\_\+valid (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{aad}{, }\item[{size\+\_\+t}]{aad\+\_\+len}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{nonce}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{size\+\_\+t}]{len}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{tag}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=140pt]{dc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -81,15 +73,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c} 
 void crypto\+\_\+cleanup (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=162pt]{dc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -101,39 +85,31 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{crypto\_init@{crypto\_init}!crypto\_utils.c@{crypto\_utils.c}}
 \doxysubsubsection{\texorpdfstring{crypto\_init()}{crypto\_init()}}
 {\footnotesize\ttfamily \label{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46} 
-int32\+\_\+t crypto\+\_\+init (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t}]{key}{\+[\+CRYPTO\+\_\+\+KEY\+\_\+\+LEN]}\end{DoxyParamCaption})}
+int32\+\_\+t crypto\+\_\+init (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t}]{key}{\mbox{[}\+CRYPTO\+\_\+\+KEY\+\_\+\+LEN\mbox{]}}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=259pt]{dc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_cgraph}
+\includegraphics[width=274pt]{dc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=311pt]{dc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_icgraph}
+\includegraphics[width=328pt]{dc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}\index{crypto\_utils.c@{crypto\_utils.c}!crypto\_key\_error\_text@{crypto\_key\_error\_text}}
 \index{crypto\_key\_error\_text@{crypto\_key\_error\_text}!crypto\_utils.c@{crypto\_utils.c}}
 \doxysubsubsection{\texorpdfstring{crypto\_key\_error\_text()}{crypto\_key\_error\_text()}}
 {\footnotesize\ttfamily \label{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca} 
-const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} crypto\+\_\+key\+\_\+error\+\_\+text (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{code}{}\end{DoxyParamCaption})}
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} crypto\+\_\+key\+\_\+error\+\_\+text (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{code}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=191pt]{dc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -145,17 +121,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{crypto\_load\_key\_file@{crypto\_load\_key\_file}!crypto\_utils.c@{crypto\_utils.c}}
 \doxysubsubsection{\texorpdfstring{crypto\_load\_key\_file()}{crypto\_load\_key\_file()}}
 {\footnotesize\ttfamily \label{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69} 
-int32\+\_\+t crypto\+\_\+load\+\_\+key\+\_\+file (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{uint8\+\_\+t}]{key}{\+[\+CRYPTO\+\_\+\+KEY\+\_\+\+LEN]}\end{DoxyParamCaption})}
+int32\+\_\+t crypto\+\_\+load\+\_\+key\+\_\+file (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{uint8\+\_\+t}]{key}{\mbox{[}\+CRYPTO\+\_\+\+KEY\+\_\+\+LEN\mbox{]}}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=290pt]{dc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_cgraph}
+\includegraphics[width=308pt]{dc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -167,17 +143,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{crypto\_open@{crypto\_open}!crypto\_utils.c@{crypto\_utils.c}}
 \doxysubsubsection{\texorpdfstring{crypto\_open()}{crypto\_open()}}
 {\footnotesize\ttfamily \label{crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4} 
-int32\+\_\+t crypto\+\_\+open (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{aad}{, }\item[{size\+\_\+t}]{aad\+\_\+len}{, }\item[{const uint8\+\_\+t}]{nonce}{\+[\+CRYPTO\+\_\+\+NONCE\+\_\+\+LEN], }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{ct}{, }\item[{size\+\_\+t}]{len}{, }\item[{const uint8\+\_\+t}]{tag}{\+[\+CRYPTO\+\_\+\+TAG\+\_\+\+LEN], }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{pt}{}\end{DoxyParamCaption})}
+int32\+\_\+t crypto\+\_\+open (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{aad}{, }\item[{size\+\_\+t}]{aad\+\_\+len}{, }\item[{const uint8\+\_\+t}]{nonce}{\mbox{[}\+CRYPTO\+\_\+\+NONCE\+\_\+\+LEN\mbox{]}, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{ct}{, }\item[{size\+\_\+t}]{len}{, }\item[{const uint8\+\_\+t}]{tag}{\mbox{[}\+CRYPTO\+\_\+\+TAG\+\_\+\+LEN\mbox{]}, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{pt}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=254pt]{dc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_cgraph}
+\includegraphics[width=267pt]{dc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -191,15 +167,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23} 
 int32\+\_\+t crypto\+\_\+random (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=161pt]{dc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -211,17 +179,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{crypto\_seal@{crypto\_seal}!crypto\_utils.c@{crypto\_utils.c}}
 \doxysubsubsection{\texorpdfstring{crypto\_seal()}{crypto\_seal()}}
 {\footnotesize\ttfamily \label{crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7} 
-int32\+\_\+t crypto\+\_\+seal (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{aad}{, }\item[{size\+\_\+t}]{aad\+\_\+len}{, }\item[{const uint8\+\_\+t}]{nonce}{\+[\+CRYPTO\+\_\+\+NONCE\+\_\+\+LEN], }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{pt}{, }\item[{size\+\_\+t}]{len}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{ct}{, }\item[{uint8\+\_\+t}]{tag}{\+[\+CRYPTO\+\_\+\+TAG\+\_\+\+LEN]}\end{DoxyParamCaption})}
+int32\+\_\+t crypto\+\_\+seal (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{aad}{, }\item[{size\+\_\+t}]{aad\+\_\+len}{, }\item[{const uint8\+\_\+t}]{nonce}{\mbox{[}\+CRYPTO\+\_\+\+NONCE\+\_\+\+LEN\mbox{]}, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{pt}{, }\item[{size\+\_\+t}]{len}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{ct}{, }\item[{uint8\+\_\+t}]{tag}{\mbox{[}\+CRYPTO\+\_\+\+TAG\+\_\+\+LEN\mbox{]}}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=243pt]{dc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_cgraph}
+\includegraphics[width=255pt]{dc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -235,15 +203,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007} 
 void crypto\+\_\+wipe (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=149pt]{dc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -257,15 +217,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2} 
 int32\+\_\+t read\+\_\+exact (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{fd}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=144pt]{dc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -275,7 +227,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \end{figure}
 
 
-\label{crypto__utils_8c_doc-var-members}
+\label{doc-var-members}
 \Hypertarget{crypto__utils_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{crypto__utils_8c_ae6a57c5b16bdc8405992ad021243ac48}\index{crypto\_utils.c@{crypto\_utils.c}!g\_dec\_ctx@{g\_dec\_ctx}}

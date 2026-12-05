@@ -1,17 +1,17 @@
-\doxysection{src/\+pi2\+\_\+safety/\+shared.h-\/\+Dateireferenz}
+\doxysection{src/pi2\+\_\+safety/shared.h-\/\+Dateireferenz}
 \hypertarget{shared_8h}{}\label{shared_8h}\index{src/pi2\_safety/shared.h@{src/pi2\_safety/shared.h}}
-{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
-{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für shared.\+h:
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für shared.\+h\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=288pt]{d0/d75/shared_8h__incl}
+\includegraphics[width=305pt]{d0/d75/shared_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -22,81 +22,73 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
 \doxysubsubsection*{Datenstrukturen}
 \begin{DoxyCompactItemize}
 \item 
-struct \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}
+struct \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}
 \item 
-struct \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}}
+struct \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}}
 \item 
-struct \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}}
+struct \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}}
 \item 
-struct \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}}
+struct \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\+\#define \doxymbox{\hyperlink{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}{MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN}}~0x\+FFU
+\#define \mbox{\hyperlink{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}{MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN}}~0x\+FFU /\texorpdfstring{$\ast$}{*} Motor AUS konnte nicht gesetzt werden \texorpdfstring{$\ast$}{*}/
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{shared_8h_a40ffccc890dc63ab9c234bb3a2e98772}{shared\+\_\+init}} (void)
+int32\+\_\+t \mbox{\hyperlink{shared_8h_a40ffccc890dc63ab9c234bb3a2e98772}{shared\+\_\+init}} (void)
 \item 
-void \doxymbox{\hyperlink{shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\+\_\+sensor\+\_\+write}} (uint32\+\_\+t idx, const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+void \mbox{\hyperlink{shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\+\_\+sensor\+\_\+write}} (uint32\+\_\+t idx, const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\+\_\+sensor\+\_\+read}} (uint32\+\_\+t idx, \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+void \mbox{\hyperlink{shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\+\_\+sensor\+\_\+read}} (uint32\+\_\+t idx, \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\+\_\+comm\+\_\+write}} (const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+void \mbox{\hyperlink{shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\+\_\+comm\+\_\+write}} (const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a2abb6e7b0dab0d80cc031356416228df}{shared\+\_\+comm\+\_\+read}} (\doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
+void \mbox{\hyperlink{shared_8h_a2abb6e7b0dab0d80cc031356416228df}{shared\+\_\+comm\+\_\+read}} (\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}data)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a7df21bef4385e77060711271c69a8dc0}{shared\+\_\+state\+\_\+write}} (const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+void \mbox{\hyperlink{shared_8h_a7df21bef4385e77060711271c69a8dc0}{shared\+\_\+state\+\_\+write}} (const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
 \item 
-void \doxymbox{\hyperlink{shared_8h_afca9c79b735589207892c30d8e711c33}{shared\+\_\+state\+\_\+read}} (\doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+void \mbox{\hyperlink{shared_8h_afca9c79b735589207892c30d8e711c33}{shared\+\_\+state\+\_\+read}} (\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
 \item 
-bool \doxymbox{\hyperlink{shared_8h_ac5686f0234ef0182fe3a6df3e74db656}{shared\+\_\+state\+\_\+wait}} (uint32\+\_\+t last\+\_\+generation, uint64\+\_\+t deadline\+\_\+us, \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+bool \mbox{\hyperlink{shared_8h_ac5686f0234ef0182fe3a6df3e74db656}{shared\+\_\+state\+\_\+wait}} (uint32\+\_\+t last\+\_\+generation, uint64\+\_\+t deadline\+\_\+us, \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a5f699b46a972a8d33e2b97adcf055484}{shared\+\_\+motor\+\_\+write}} (const \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+void \mbox{\hyperlink{shared_8h_a5f699b46a972a8d33e2b97adcf055484}{shared\+\_\+motor\+\_\+write}} (const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a95cc72819e3c924523a8ac407e02b0af}{shared\+\_\+motor\+\_\+read}} (\doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+void \mbox{\hyperlink{shared_8h_a95cc72819e3c924523a8ac407e02b0af}{shared\+\_\+motor\+\_\+read}} (\mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\+\_\+request\+\_\+stop}} (void)
+void \mbox{\hyperlink{shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\+\_\+request\+\_\+stop}} (void)
 \item 
-bool \doxymbox{\hyperlink{shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\+\_\+stop\+\_\+requested}} (void)
+bool \mbox{\hyperlink{shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\+\_\+stop\+\_\+requested}} (void)
 \item 
-void \doxymbox{\hyperlink{shared_8h_a8d0000febb04a57d0bb146e6fe7202cd}{shared\+\_\+set\+\_\+running}} (bool running)
+void \mbox{\hyperlink{shared_8h_a8d0000febb04a57d0bb146e6fe7202cd}{shared\+\_\+set\+\_\+running}} (bool running)
 \item 
-bool \doxymbox{\hyperlink{shared_8h_a811ea7ef37e60bef3d02f6bd83268134}{shared\+\_\+running}} (void)
+bool \mbox{\hyperlink{shared_8h_a811ea7ef37e60bef3d02f6bd83268134}{shared\+\_\+running}} (void)
 \end{DoxyCompactItemize}
 
 
-\label{shared_8h_doc-define-members}
+\label{doc-define-members}
 \Hypertarget{shared_8h_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}\index{shared.h@{shared.h}!MOTOR\_LEVEL\_UNKNOWN@{MOTOR\_LEVEL\_UNKNOWN}}
 \index{MOTOR\_LEVEL\_UNKNOWN@{MOTOR\_LEVEL\_UNKNOWN}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{MOTOR\_LEVEL\_UNKNOWN}{MOTOR\_LEVEL\_UNKNOWN}}
 {\footnotesize\ttfamily \label{shared_8h_a68ef6fcdabe85d7571816b91933a72f5} 
-\+\#define MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN~0x\+FFU}
+\#define MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN~0x\+FFU /\texorpdfstring{$\ast$}{*} Motor AUS konnte nicht gesetzt werden \texorpdfstring{$\ast$}{*}/}
 
 
 
-\label{shared_8h_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{shared_8h_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{shared_8h_a2abb6e7b0dab0d80cc031356416228df}\index{shared.h@{shared.h}!shared\_comm\_read@{shared\_comm\_read}}
 \index{shared\_comm\_read@{shared\_comm\_read}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_comm\_read()}{shared\_comm\_read()}}
 {\footnotesize\ttfamily \label{shared_8h_a2abb6e7b0dab0d80cc031356416228df} 
-void shared\+\_\+comm\+\_\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+void shared\+\_\+comm\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=182pt]{da/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -108,17 +100,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_comm\_write@{shared\_comm\_write}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_comm\_write()}{shared\_comm\_write()}}
 {\footnotesize\ttfamily \label{shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a} 
-void shared\+\_\+comm\+\_\+write (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+void shared\+\_\+comm\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=184pt]{da/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -132,37 +116,29 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{shared_8h_a40ffccc890dc63ab9c234bb3a2e98772} 
 int32\+\_\+t shared\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=240pt]{da/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_cgraph}
+\includegraphics[width=255pt]{da/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=319pt]{da/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_icgraph}
+\includegraphics[width=336pt]{da/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{shared_8h_a95cc72819e3c924523a8ac407e02b0af}\index{shared.h@{shared.h}!shared\_motor\_read@{shared\_motor\_read}}
 \index{shared\_motor\_read@{shared\_motor\_read}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_motor\_read()}{shared\_motor\_read()}}
 {\footnotesize\ttfamily \label{shared_8h_a95cc72819e3c924523a8ac407e02b0af} 
-void shared\+\_\+motor\+\_\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+void shared\+\_\+motor\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=179pt]{da/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -174,17 +150,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_motor\_write@{shared\_motor\_write}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_motor\_write()}{shared\_motor\_write()}}
 {\footnotesize\ttfamily \label{shared_8h_a5f699b46a972a8d33e2b97adcf055484} 
-void shared\+\_\+motor\+\_\+write (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+void shared\+\_\+motor\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=182pt]{da/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -198,15 +166,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff} 
 void shared\+\_\+request\+\_\+stop (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=187pt]{da/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -220,15 +180,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{shared_8h_a811ea7ef37e60bef3d02f6bd83268134} 
 bool shared\+\_\+running (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=162pt]{da/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -240,17 +192,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_sensor\_read@{shared\_sensor\_read}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_sensor\_read()}{shared\_sensor\_read()}}
 {\footnotesize\ttfamily \label{shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90} 
-void shared\+\_\+sensor\+\_\+read (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{\doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+void shared\+\_\+sensor\+\_\+read (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{\mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=184pt]{da/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -262,17 +206,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_sensor\_write@{shared\_sensor\_write}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_sensor\_write()}{shared\_sensor\_write()}}
 {\footnotesize\ttfamily \label{shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191} 
-void shared\+\_\+sensor\+\_\+write (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+void shared\+\_\+sensor\+\_\+write (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=186pt]{da/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -286,15 +222,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{shared_8h_a8d0000febb04a57d0bb146e6fe7202cd} 
 void shared\+\_\+set\+\_\+running (\begin{DoxyParamCaption}\item[{bool}]{running}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=181pt]{da/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -306,17 +234,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_state\_read@{shared\_state\_read}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_state\_read()}{shared\_state\_read()}}
 {\footnotesize\ttfamily \label{shared_8h_afca9c79b735589207892c30d8e711c33} 
-void shared\+\_\+state\+\_\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+void shared\+\_\+state\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=176pt]{da/db4/shared_8h_afca9c79b735589207892c30d8e711c33_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -328,17 +248,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_state\_wait@{shared\_state\_wait}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_state\_wait()}{shared\_state\_wait()}}
 {\footnotesize\ttfamily \label{shared_8h_ac5686f0234ef0182fe3a6df3e74db656} 
-bool shared\+\_\+state\+\_\+wait (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{uint64\+\_\+t}]{deadline\+\_\+us}{, }\item[{\doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+bool shared\+\_\+state\+\_\+wait (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{uint64\+\_\+t}]{deadline\+\_\+us}{, }\item[{\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=176pt]{da/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -350,17 +262,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{shared\_state\_write@{shared\_state\_write}!shared.h@{shared.h}}
 \doxysubsubsection{\texorpdfstring{shared\_state\_write()}{shared\_state\_write()}}
 {\footnotesize\ttfamily \label{shared_8h_a7df21bef4385e77060711271c69a8dc0} 
-void shared\+\_\+state\+\_\+write (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+void shared\+\_\+state\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=179pt]{da/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -374,15 +278,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df} 
 bool shared\+\_\+stop\+\_\+requested (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=197pt]{da/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}

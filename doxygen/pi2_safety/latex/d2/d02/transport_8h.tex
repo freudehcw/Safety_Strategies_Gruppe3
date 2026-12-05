@@ -1,145 +1,145 @@
-\doxysection{src/\+common/\+transport.h-\/\+Dateireferenz}
+\doxysection{src/common/transport.h-\/\+Dateireferenz}
 \hypertarget{transport_8h}{}\label{transport_8h}\index{src/common/transport.h@{src/common/transport.h}}
-{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
-{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
-{\ttfamily \+\#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für transport.\+h:
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für transport.\+h\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=272pt]{da/d53/transport_8h__incl}
+\includegraphics[width=285pt]{da/d53/transport_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=346pt]{d3/d4e/transport_8h__dep__incl}
+\includegraphics[width=350pt]{d3/d4e/transport_8h__dep__incl}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Datenstrukturen}
 \begin{DoxyCompactItemize}
 \item 
-struct \doxymbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}}
+struct \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}}
 \item 
-struct \doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}}
+struct \mbox{\hyperlink{structtransport__t}{transport\+\_\+t}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}~1U
+\#define \mbox{\hyperlink{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}~1U
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}}~2U
+\#define \mbox{\hyperlink{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}}~2U
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582}{TRANSPORT\+\_\+\+HOST\+\_\+\+LEN}}~64U
+\#define \mbox{\hyperlink{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582}{TRANSPORT\+\_\+\+HOST\+\_\+\+LEN}}~64U /\texorpdfstring{$\ast$}{*} IPv4-\/Adresse als Text, inkl. \textquotesingle{}\textbackslash{}0\textquotesingle{} \texorpdfstring{$\ast$}{*}/
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN}}~18U
+\#define \mbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN}}~18U /\texorpdfstring{$\ast$}{*} "{}AA\+:\+BB\+:\+CC\+:\+DD\+:\+EE\+:\+FF"{} inkl. \textquotesingle{}\textbackslash{}0\textquotesingle{} \texorpdfstring{$\ast$}{*}/
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\+\_\+\+OK}}~0
+\#define \mbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\+\_\+\+OK}}~0
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_aa31347a33d3ee8b3d7b3d4183ad9fa07}{TRANSPORT\+\_\+\+PENDING}}~1
+\#define \mbox{\hyperlink{transport_8h_aa31347a33d3ee8b3d7b3d4183ad9fa07}{TRANSPORT\+\_\+\+PENDING}}~1  /\texorpdfstring{$\ast$}{*} Verbindungsaufbau laeuft noch / nichts angenommen \texorpdfstring{$\ast$}{*}/
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e}{TRANSPORT\+\_\+\+ERR}}~(-\/1)
+\#define \mbox{\hyperlink{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e}{TRANSPORT\+\_\+\+ERR}}~(-\/1) /\texorpdfstring{$\ast$}{*} Fehler; Verbindung ist geschlossen \texorpdfstring{$\ast$}{*}/
 \item 
-\+\#define \doxymbox{\hyperlink{transport_8h_afb8398951132d18dd585e89e3e88b350}{TRANSPORT\+\_\+\+CLOSED}}~(-\/2)
+\#define \mbox{\hyperlink{transport_8h_afb8398951132d18dd585e89e3e88b350}{TRANSPORT\+\_\+\+CLOSED}}~(-\/2) /\texorpdfstring{$\ast$}{*} Gegenseite hat die Verbindung geschlossen \texorpdfstring{$\ast$}{*}/
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{transport_8h_a600b968216d1344d1c5311ee2767b5df}{transport\+\_\+init}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t)
+void \mbox{\hyperlink{transport_8h_a600b968216d1344d1c5311ee2767b5df}{transport\+\_\+init}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t)
 \item 
-bool \doxymbox{\hyperlink{transport_8h_a562265bd82f2d44aca36b489745948cb}{transport\+\_\+is\+\_\+open}} (const \doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t)
+bool \mbox{\hyperlink{transport_8h_a562265bd82f2d44aca36b489745948cb}{transport\+\_\+is\+\_\+open}} (const \mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t)
 \item 
-void \doxymbox{\hyperlink{transport_8h_a27636db38721c56e48305098d177e61e}{transport\+\_\+close}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t)
+void \mbox{\hyperlink{transport_8h_a27636db38721c56e48305098d177e61e}{transport\+\_\+close}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36}{transport\+\_\+connect\+\_\+start}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, const \doxymbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
+int32\+\_\+t \mbox{\hyperlink{transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36}{transport\+\_\+connect\+\_\+start}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, const \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab}{transport\+\_\+connect\+\_\+poll}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, int32\+\_\+t timeout\+\_\+ms)
+int32\+\_\+t \mbox{\hyperlink{transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab}{transport\+\_\+connect\+\_\+poll}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, int32\+\_\+t timeout\+\_\+ms)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d}{transport\+\_\+listen}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}listener, const \doxymbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
+int32\+\_\+t \mbox{\hyperlink{transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d}{transport\+\_\+listen}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}listener, const \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{transport_8h_ae8128ea567895ddbeefa3b0f71db772f}{transport\+\_\+accept}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}listener, \doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, int32\+\_\+t timeout\+\_\+ms)
+int32\+\_\+t \mbox{\hyperlink{transport_8h_ae8128ea567895ddbeefa3b0f71db772f}{transport\+\_\+accept}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}listener, \mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, int32\+\_\+t timeout\+\_\+ms)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7}{transport\+\_\+send}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len, int32\+\_\+t timeout\+\_\+ms)
+int32\+\_\+t \mbox{\hyperlink{transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7}{transport\+\_\+send}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len, int32\+\_\+t timeout\+\_\+ms)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{transport\+\_\+recv}} (\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, size\+\_\+t \texorpdfstring{$\ast$}{*}got, int32\+\_\+t timeout\+\_\+ms)
+int32\+\_\+t \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{transport\+\_\+recv}} (\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}t, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, size\+\_\+t \texorpdfstring{$\ast$}{*}got, int32\+\_\+t timeout\+\_\+ms)
 \end{DoxyCompactItemize}
 
 
-\label{transport_8h_doc-define-members}
+\label{doc-define-members}
 \Hypertarget{transport_8h_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{transport_8h_ab302271a414a0cab830163d5748062f3}\index{transport.h@{transport.h}!TRANSPORT\_BTADDR\_LEN@{TRANSPORT\_BTADDR\_LEN}}
 \index{TRANSPORT\_BTADDR\_LEN@{TRANSPORT\_BTADDR\_LEN}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_BTADDR\_LEN}{TRANSPORT\_BTADDR\_LEN}}
 {\footnotesize\ttfamily \label{transport_8h_ab302271a414a0cab830163d5748062f3} 
-\+\#define TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN~18U}
+\#define TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN~18U /\texorpdfstring{$\ast$}{*} "{}AA\+:\+BB\+:\+CC\+:\+DD\+:\+EE\+:\+FF"{} inkl. \textquotesingle{}\textbackslash{}0\textquotesingle{} \texorpdfstring{$\ast$}{*}/}
 
 \Hypertarget{transport_8h_afb8398951132d18dd585e89e3e88b350}\index{transport.h@{transport.h}!TRANSPORT\_CLOSED@{TRANSPORT\_CLOSED}}
 \index{TRANSPORT\_CLOSED@{TRANSPORT\_CLOSED}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_CLOSED}{TRANSPORT\_CLOSED}}
 {\footnotesize\ttfamily \label{transport_8h_afb8398951132d18dd585e89e3e88b350} 
-\+\#define TRANSPORT\+\_\+\+CLOSED~(-\/2)}
+\#define TRANSPORT\+\_\+\+CLOSED~(-\/2) /\texorpdfstring{$\ast$}{*} Gegenseite hat die Verbindung geschlossen \texorpdfstring{$\ast$}{*}/}
 
 \Hypertarget{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e}\index{transport.h@{transport.h}!TRANSPORT\_ERR@{TRANSPORT\_ERR}}
 \index{TRANSPORT\_ERR@{TRANSPORT\_ERR}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_ERR}{TRANSPORT\_ERR}}
 {\footnotesize\ttfamily \label{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e} 
-\+\#define TRANSPORT\+\_\+\+ERR~(-\/1)}
+\#define TRANSPORT\+\_\+\+ERR~(-\/1) /\texorpdfstring{$\ast$}{*} Fehler; Verbindung ist geschlossen \texorpdfstring{$\ast$}{*}/}
 
 \Hypertarget{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582}\index{transport.h@{transport.h}!TRANSPORT\_HOST\_LEN@{TRANSPORT\_HOST\_LEN}}
 \index{TRANSPORT\_HOST\_LEN@{TRANSPORT\_HOST\_LEN}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_HOST\_LEN}{TRANSPORT\_HOST\_LEN}}
 {\footnotesize\ttfamily \label{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582} 
-\+\#define TRANSPORT\+\_\+\+HOST\+\_\+\+LEN~64U}
+\#define TRANSPORT\+\_\+\+HOST\+\_\+\+LEN~64U /\texorpdfstring{$\ast$}{*} IPv4-\/Adresse als Text, inkl. \textquotesingle{}\textbackslash{}0\textquotesingle{} \texorpdfstring{$\ast$}{*}/}
 
 \Hypertarget{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f}\index{transport.h@{transport.h}!TRANSPORT\_KIND\_RFCOMM@{TRANSPORT\_KIND\_RFCOMM}}
 \index{TRANSPORT\_KIND\_RFCOMM@{TRANSPORT\_KIND\_RFCOMM}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_KIND\_RFCOMM}{TRANSPORT\_KIND\_RFCOMM}}
 {\footnotesize\ttfamily \label{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f} 
-\+\#define TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM~2U}
+\#define TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM~2U}
 
 \Hypertarget{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8}\index{transport.h@{transport.h}!TRANSPORT\_KIND\_TCP@{TRANSPORT\_KIND\_TCP}}
 \index{TRANSPORT\_KIND\_TCP@{TRANSPORT\_KIND\_TCP}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_KIND\_TCP}{TRANSPORT\_KIND\_TCP}}
 {\footnotesize\ttfamily \label{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8} 
-\+\#define TRANSPORT\+\_\+\+KIND\+\_\+\+TCP~1U}
+\#define TRANSPORT\+\_\+\+KIND\+\_\+\+TCP~1U}
 
 \Hypertarget{transport_8h_a1482736ea3259a0988b54f13221ab663}\index{transport.h@{transport.h}!TRANSPORT\_OK@{TRANSPORT\_OK}}
 \index{TRANSPORT\_OK@{TRANSPORT\_OK}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_OK}{TRANSPORT\_OK}}
 {\footnotesize\ttfamily \label{transport_8h_a1482736ea3259a0988b54f13221ab663} 
-\+\#define TRANSPORT\+\_\+\+OK~0}
+\#define TRANSPORT\+\_\+\+OK~0}
 
 \Hypertarget{transport_8h_aa31347a33d3ee8b3d7b3d4183ad9fa07}\index{transport.h@{transport.h}!TRANSPORT\_PENDING@{TRANSPORT\_PENDING}}
 \index{TRANSPORT\_PENDING@{TRANSPORT\_PENDING}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_PENDING}{TRANSPORT\_PENDING}}
 {\footnotesize\ttfamily \label{transport_8h_aa31347a33d3ee8b3d7b3d4183ad9fa07} 
-\+\#define TRANSPORT\+\_\+\+PENDING~1}
+\#define TRANSPORT\+\_\+\+PENDING~1  /\texorpdfstring{$\ast$}{*} Verbindungsaufbau laeuft noch / nichts angenommen \texorpdfstring{$\ast$}{*}/}
 
 
 
-\label{transport_8h_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{transport_8h_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{transport_8h_ae8128ea567895ddbeefa3b0f71db772f}\index{transport.h@{transport.h}!transport\_accept@{transport\_accept}}
 \index{transport\_accept@{transport\_accept}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_accept()}{transport\_accept()}}
 {\footnotesize\ttfamily \label{transport_8h_ae8128ea567895ddbeefa3b0f71db772f} 
-int32\+\_\+t transport\+\_\+accept (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{listener}{, }\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
+int32\+\_\+t transport\+\_\+accept (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{listener}{, }\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=298pt]{d2/d02/transport_8h_ae8128ea567895ddbeefa3b0f71db772f_cgraph}
+\includegraphics[width=317pt]{d2/d02/transport_8h_ae8128ea567895ddbeefa3b0f71db772f_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -151,17 +151,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{transport\_close@{transport\_close}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_close()}{transport\_close()}}
 {\footnotesize\ttfamily \label{transport_8h_a27636db38721c56e48305098d177e61e} 
-void transport\+\_\+close (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+void transport\+\_\+close (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=163pt]{d2/d02/transport_8h_a27636db38721c56e48305098d177e61e_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -173,31 +165,23 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{transport\_connect\_poll@{transport\_connect\_poll}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_connect\_poll()}{transport\_connect\_poll()}}
 {\footnotesize\ttfamily \label{transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab} 
-int32\+\_\+t transport\+\_\+connect\+\_\+poll (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
+int32\+\_\+t transport\+\_\+connect\+\_\+poll (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=324pt]{d2/d02/transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=194pt]{d2/d02/transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab_icgraph}
+\includegraphics[width=346pt]{d2/d02/transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36}\index{transport.h@{transport.h}!transport\_connect\_start@{transport\_connect\_start}}
 \index{transport\_connect\_start@{transport\_connect\_start}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_connect\_start()}{transport\_connect\_start()}}
 {\footnotesize\ttfamily \label{transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36} 
-int32\+\_\+t transport\+\_\+connect\+\_\+start (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{const \doxymbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
+int32\+\_\+t transport\+\_\+connect\+\_\+start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{const \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -205,29 +189,13 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/d02/transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=199pt]{d2/d02/transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36_icgraph}
-\end{center}
-\end{figure}
 \Hypertarget{transport_8h_a600b968216d1344d1c5311ee2767b5df}\index{transport.h@{transport.h}!transport\_init@{transport\_init}}
 \index{transport\_init@{transport\_init}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_init()}{transport\_init()}}
 {\footnotesize\ttfamily \label{transport_8h_a600b968216d1344d1c5311ee2767b5df} 
-void transport\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+void transport\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=152pt]{d2/d02/transport_8h_a600b968216d1344d1c5311ee2767b5df_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -239,17 +207,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{transport\_is\_open@{transport\_is\_open}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_is\_open()}{transport\_is\_open()}}
 {\footnotesize\ttfamily \label{transport_8h_a562265bd82f2d44aca36b489745948cb} 
-bool transport\+\_\+is\+\_\+open (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+bool transport\+\_\+is\+\_\+open (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=173pt]{d2/d02/transport_8h_a562265bd82f2d44aca36b489745948cb_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -261,9 +221,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{transport\_listen@{transport\_listen}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_listen()}{transport\_listen()}}
 {\footnotesize\ttfamily \label{transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d} 
-int32\+\_\+t transport\+\_\+listen (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{listener}{, }\item[{const \doxymbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
+int32\+\_\+t transport\+\_\+listen (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{listener}{, }\item[{const \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -271,7 +231,7 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/d02/transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -283,17 +243,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{transport\_recv@{transport\_recv}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_recv()}{transport\_recv()}}
 {\footnotesize\ttfamily \label{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab} 
-int32\+\_\+t transport\+\_\+recv (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{got}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
+int32\+\_\+t transport\+\_\+recv (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{got}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=288pt]{d2/d02/transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab_cgraph}
+\includegraphics[width=306pt]{d2/d02/transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -305,17 +265,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{transport\_send@{transport\_send}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{transport\_send()}{transport\_send()}}
 {\footnotesize\ttfamily \label{transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7} 
-int32\+\_\+t transport\+\_\+send (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
+int32\+\_\+t transport\+\_\+send (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=290pt]{d2/d02/transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7_cgraph}
+\includegraphics[width=308pt]{d2/d02/transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}

@@ -1,16 +1,16 @@
-\doxysection{src/\+pi1\+\_\+host/\+logging.c-\/\+Dateireferenz}
+\doxysection{src/pi1\+\_\+host/logging.c-\/\+Dateireferenz}
 \hypertarget{logging_8c}{}\label{logging_8c}\index{src/pi1\_host/logging.c@{src/pi1\_host/logging.c}}
-{\ttfamily \+\#include "{}logging.\+h"{}}\newline
-{\ttfamily \+\#include $<$errno.\+h$>$}\newline
-{\ttfamily \+\#include $<$pthread.\+h$>$}\newline
-{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
-{\ttfamily \+\#include $<$string.\+h$>$}\newline
-{\ttfamily \+\#include $<$sys/\+stat.\+h$>$}\newline
-{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
-{\ttfamily \+\#include "{}names.\+h"{}}\newline
-{\ttfamily \+\#include "{}shared.\+h"{}}\newline
-{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für logging.\+c:
+{\ttfamily \#include "{}logging.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$pthread.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include "{}names.\+h"{}}\newline
+{\ttfamily \#include "{}shared.\+h"{}}\newline
+{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für logging.\+c\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -21,94 +21,94 @@ Include-\/\+Abhängigkeitsdiagramm für logging.\+c:
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\+\#define \doxymbox{\hyperlink{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16}{LOG\+\_\+\+LINE\+\_\+\+LEN}}~256U
+\#define \mbox{\hyperlink{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16}{LOG\+\_\+\+LINE\+\_\+\+LEN}}~256U
 \item 
-\+\#define \doxymbox{\hyperlink{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3}{LOG\+\_\+\+BATCH\+\_\+\+LEN}}~32U
+\#define \mbox{\hyperlink{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3}{LOG\+\_\+\+BATCH\+\_\+\+LEN}}~32U          /\texorpdfstring{$\ast$}{*} Eintraege je Puffer und Durchgang \texorpdfstring{$\ast$}{*}/
 \item 
-\+\#define \doxymbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\+\_\+\+STDIO\+\_\+\+BUF}}~(32U \texorpdfstring{$\ast$}{*} 1024U)
+\#define \mbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\+\_\+\+STDIO\+\_\+\+BUF}}~(32U \texorpdfstring{$\ast$}{*} 1024U) /\texorpdfstring{$\ast$}{*} statischer Puffer fuer stdio \texorpdfstring{$\ast$}{*}/
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{logging_8c_a960c3a1d8702f1405552c65f8c47a4ea}{log\+\_\+ring\+\_\+reset}} (\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}ring)
+void \mbox{\hyperlink{logging_8c_a960c3a1d8702f1405552c65f8c47a4ea}{log\+\_\+ring\+\_\+reset}} (\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}ring)
 \item 
-bool \doxymbox{\hyperlink{logging_8c_a1a610b0bbad32d20a7ed7faec73c4092}{log\+\_\+ring\+\_\+push}} (\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}ring, const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
+bool \mbox{\hyperlink{logging_8c_a1a610b0bbad32d20a7ed7faec73c4092}{log\+\_\+ring\+\_\+push}} (\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}ring, const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
 \item 
-bool \doxymbox{\hyperlink{logging_8c_a9808746483517f98535915113c9b7cf9}{log\+\_\+ring\+\_\+pop}} (\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}ring, \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
+bool \mbox{\hyperlink{logging_8c_a9808746483517f98535915113c9b7cf9}{log\+\_\+ring\+\_\+pop}} (\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}ring, \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4}{log\+\_\+format\+\_\+header}} (\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
+int32\+\_\+t \mbox{\hyperlink{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4}{log\+\_\+format\+\_\+header}} (\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}{format\+\_\+distance}} (uint16\+\_\+t d\+\_\+mm, \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
+static void \mbox{\hyperlink{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}{format\+\_\+distance}} (uint16\+\_\+t d\+\_\+mm, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_a67bbcba0e867a62b4d519f382898ff6b}{sanitize}} (const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}in, \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
+static void \mbox{\hyperlink{logging_8c_a67bbcba0e867a62b4d519f382898ff6b}{sanitize}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}in, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{logging_8c_a928e796d4b989c16398cd1b41e8d92f4}{log\+\_\+format\+\_\+row}} (const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec, \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
+int32\+\_\+t \mbox{\hyperlink{logging_8c_a928e796d4b989c16398cd1b41e8d92f4}{log\+\_\+format\+\_\+row}} (const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{fill\+\_\+times}} (\doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
+static void \mbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{fill\+\_\+times}} (\mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}{push\+\_\+record}} (uint8\+\_\+t src, const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
+static void \mbox{\hyperlink{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}{push\+\_\+record}} (uint8\+\_\+t src, const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
 \item 
-void \doxymbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{log\+\_\+event}} (uint8\+\_\+t src, const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text, bool urgent, uint8\+\_\+t level\+\_\+req, const \doxymbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+void \mbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{log\+\_\+event}} (uint8\+\_\+t src, const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text, bool urgent, uint8\+\_\+t level\+\_\+req, const \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
 \item 
-void \doxymbox{\hyperlink{logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3}{log\+\_\+measurement}} (uint8\+\_\+t src, uint8\+\_\+t level\+\_\+req, const \doxymbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+void \mbox{\hyperlink{logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3}{log\+\_\+measurement}} (uint8\+\_\+t src, uint8\+\_\+t level\+\_\+req, const \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{logging_8c_adbfca245a766867c4cb317854a8de6a1}{log\+\_\+init}} (const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}dir)
+int32\+\_\+t \mbox{\hyperlink{logging_8c_adbfca245a766867c4cb317854a8de6a1}{log\+\_\+init}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}dir)
 \item 
-const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{logging_8c_ac3fc6cca5817f4b90075241c6d2ac540}{log\+\_\+file\+\_\+path}} (void)
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{logging_8c_ac3fc6cca5817f4b90075241c6d2ac540}{log\+\_\+file\+\_\+path}} (void)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{file\+\_\+failed}} (const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}what)
+static void \mbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{file\+\_\+failed}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}what)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_a1e3a843af39cc2e77da47909aad241d8}{write\+\_\+record}} (const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
+static void \mbox{\hyperlink{logging_8c_a1e3a843af39cc2e77da47909aad241d8}{write\+\_\+record}} (const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}rec)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_a9957ea1236c106f97e2eaeb434e143d1}{flush\+\_\+to\+\_\+card}} (void)
+static void \mbox{\hyperlink{logging_8c_a9957ea1236c106f97e2eaeb434e143d1}{flush\+\_\+to\+\_\+card}} (void)
 \item 
-static void \doxymbox{\hyperlink{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9}{drain\+\_\+once}} (bool \texorpdfstring{$\ast$}{*}urgent, bool \texorpdfstring{$\ast$}{*}more)
+static void \mbox{\hyperlink{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9}{drain\+\_\+once}} (bool \texorpdfstring{$\ast$}{*}urgent, bool \texorpdfstring{$\ast$}{*}more)
 \item 
-void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{logging_8c_a285c08036e1085ea7720fc48b016547d}{log\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{logging_8c_a285c08036e1085ea7720fc48b016547d}{log\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
 \item 
-void \doxymbox{\hyperlink{logging_8c_a25f631f4888ff15a15f8df9b7758b782}{log\+\_\+close}} (void)
+void \mbox{\hyperlink{logging_8c_a25f631f4888ff15a15f8df9b7758b782}{log\+\_\+close}} (void)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static \doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \doxymbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\+\_\+rings}} \+[\doxymbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}]
+static \mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\+\_\+rings}} \mbox{[}\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}\mbox{]}
 \item 
-static pthread\+\_\+mutex\+\_\+t \doxymbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\+\_\+ring\+\_\+mutex}} \+[\doxymbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}]
+static pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\+\_\+ring\+\_\+mutex}} \mbox{[}\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}\mbox{]}
 \item 
-static bool \doxymbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\+\_\+rings\+\_\+ready}} = false
+static bool \mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\+\_\+rings\+\_\+ready}} = false
 \item 
-static FILE \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\+\_\+file}} = NULL
+static FILE \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\+\_\+file}} = NULL
 \item 
-static \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \doxymbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\+\_\+path}} \+[\doxymbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN}}] = "{}"{}
+static \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\+\_\+path}} \mbox{[}\mbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN}}\mbox{]} = "{}"{}
 \item 
-static char \doxymbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{g\+\_\+stdio\+\_\+buf}} \+[\doxymbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\+\_\+\+STDIO\+\_\+\+BUF}}]
+static char \mbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{g\+\_\+stdio\+\_\+buf}} \mbox{[}\mbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\+\_\+\+STDIO\+\_\+\+BUF}}\mbox{]}
 \end{DoxyCompactItemize}
 
 
-\label{logging_8c_doc-define-members}
+\label{doc-define-members}
 \Hypertarget{logging_8c_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3}\index{logging.c@{logging.c}!LOG\_BATCH\_LEN@{LOG\_BATCH\_LEN}}
 \index{LOG\_BATCH\_LEN@{LOG\_BATCH\_LEN}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{LOG\_BATCH\_LEN}{LOG\_BATCH\_LEN}}
 {\footnotesize\ttfamily \label{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3} 
-\+\#define LOG\+\_\+\+BATCH\+\_\+\+LEN~32U}
+\#define LOG\+\_\+\+BATCH\+\_\+\+LEN~32U          /\texorpdfstring{$\ast$}{*} Eintraege je Puffer und Durchgang \texorpdfstring{$\ast$}{*}/}
 
 \Hypertarget{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16}\index{logging.c@{logging.c}!LOG\_LINE\_LEN@{LOG\_LINE\_LEN}}
 \index{LOG\_LINE\_LEN@{LOG\_LINE\_LEN}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{LOG\_LINE\_LEN}{LOG\_LINE\_LEN}}
 {\footnotesize\ttfamily \label{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16} 
-\+\#define LOG\+\_\+\+LINE\+\_\+\+LEN~256U}
+\#define LOG\+\_\+\+LINE\+\_\+\+LEN~256U}
 
 \Hypertarget{logging_8c_afa336aecf8e0723533630512babbfdc3}\index{logging.c@{logging.c}!LOG\_STDIO\_BUF@{LOG\_STDIO\_BUF}}
 \index{LOG\_STDIO\_BUF@{LOG\_STDIO\_BUF}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{LOG\_STDIO\_BUF}{LOG\_STDIO\_BUF}}
 {\footnotesize\ttfamily \label{logging_8c_afa336aecf8e0723533630512babbfdc3} 
-\+\#define LOG\+\_\+\+STDIO\+\_\+\+BUF~(32U \texorpdfstring{$\ast$}{*} 1024U)}
+\#define LOG\+\_\+\+STDIO\+\_\+\+BUF~(32U \texorpdfstring{$\ast$}{*} 1024U) /\texorpdfstring{$\ast$}{*} statischer Puffer fuer stdio \texorpdfstring{$\ast$}{*}/}
 
 
 
-\label{logging_8c_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{logging_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9}\index{logging.c@{logging.c}!drain\_once@{drain\_once}}
@@ -117,7 +117,7 @@ static char \doxymbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{g
 {\footnotesize\ttfamily \label{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9} 
 void drain\+\_\+once (\begin{DoxyParamCaption}\item[{bool \texorpdfstring{$\ast$}{*}}]{urgent}{, }\item[{bool \texorpdfstring{$\ast$}{*}}]{more}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -125,29 +125,21 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/dbd/logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=313pt]{d2/dbd/logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9_icgraph}
+\includegraphics[width=330pt]{d2/dbd/logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_a1c895e460826cc1b6f904493a78068bb}\index{logging.c@{logging.c}!file\_failed@{file\_failed}}
 \index{file\_failed@{file\_failed}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{file\_failed()}{file\_failed()}}
 {\footnotesize\ttfamily \label{logging_8c_a1c895e460826cc1b6f904493a78068bb} 
-void file\+\_\+failed (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{what}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void file\+\_\+failed (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{what}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=137pt]{d2/dbd/logging_8c_a1c895e460826cc1b6f904493a78068bb_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -159,17 +151,17 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{fill\_times@{fill\_times}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{fill\_times()}{fill\_times()}}
 {\footnotesize\ttfamily \label{logging_8c_afbfc19cab005a63b5026ac6c414c3f88} 
-void fill\+\_\+times (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void fill\+\_\+times (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=245pt]{d2/dbd/logging_8c_afbfc19cab005a63b5026ac6c414c3f88_cgraph}
+\includegraphics[width=258pt]{d2/dbd/logging_8c_afbfc19cab005a63b5026ac6c414c3f88_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -183,37 +175,29 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{logging_8c_a9957ea1236c106f97e2eaeb434e143d1} 
 void flush\+\_\+to\+\_\+card (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=248pt]{d2/dbd/logging_8c_a9957ea1236c106f97e2eaeb434e143d1_cgraph}
+\includegraphics[width=262pt]{d2/dbd/logging_8c_a9957ea1236c106f97e2eaeb434e143d1_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=325pt]{d2/dbd/logging_8c_a9957ea1236c106f97e2eaeb434e143d1_icgraph}
+\includegraphics[width=342pt]{d2/dbd/logging_8c_a9957ea1236c106f97e2eaeb434e143d1_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}\index{logging.c@{logging.c}!format\_distance@{format\_distance}}
 \index{format\_distance@{format\_distance}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{format\_distance()}{format\_distance()}}
 {\footnotesize\ttfamily \label{logging_8c_a1ce4a20905bfaf0a987e479062c16b06} 
-void format\+\_\+distance (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{d\+\_\+mm}{, }\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void format\+\_\+distance (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{d\+\_\+mm}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=166pt]{d2/dbd/logging_8c_a1ce4a20905bfaf0a987e479062c16b06_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -227,29 +211,29 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{logging_8c_a25f631f4888ff15a15f8df9b7758b782} 
 void log\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=341pt]{d2/dbd/logging_8c_a25f631f4888ff15a15f8df9b7758b782_cgraph}
+\includegraphics[width=350pt]{d2/dbd/logging_8c_a25f631f4888ff15a15f8df9b7758b782_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=210pt]{d2/dbd/logging_8c_a25f631f4888ff15a15f8df9b7758b782_icgraph}
+\includegraphics[width=219pt]{d2/dbd/logging_8c_a25f631f4888ff15a15f8df9b7758b782_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_aa83ae5de0e094a46d334648e42323068}\index{logging.c@{logging.c}!log\_event@{log\_event}}
 \index{log\_event@{log\_event}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_event()}{log\_event()}}
 {\footnotesize\ttfamily \label{logging_8c_aa83ae5de0e094a46d334648e42323068} 
-void log\+\_\+event (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{src}{, }\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{bool}]{urgent}{, }\item[{uint8\+\_\+t}]{level\+\_\+req}{, }\item[{const \doxymbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+void log\+\_\+event (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{src}{, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{bool}]{urgent}{, }\item[{uint8\+\_\+t}]{level\+\_\+req}{, }\item[{const \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -257,7 +241,7 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/dbd/logging_8c_aa83ae5de0e094a46d334648e42323068_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -269,61 +253,45 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{log\_file\_path@{log\_file\_path}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_file\_path()}{log\_file\_path()}}
 {\footnotesize\ttfamily \label{logging_8c_ac3fc6cca5817f4b90075241c6d2ac540} 
-const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} log\+\_\+file\+\_\+path (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} log\+\_\+file\+\_\+path (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=151pt]{d2/dbd/logging_8c_ac3fc6cca5817f4b90075241c6d2ac540_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=224pt]{d2/dbd/logging_8c_ac3fc6cca5817f4b90075241c6d2ac540_icgraph}
+\includegraphics[width=236pt]{d2/dbd/logging_8c_ac3fc6cca5817f4b90075241c6d2ac540_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4}\index{logging.c@{logging.c}!log\_format\_header@{log\_format\_header}}
 \index{log\_format\_header@{log\_format\_header}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_format\_header()}{log\_format\_header()}}
 {\footnotesize\ttfamily \label{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4} 
-int32\+\_\+t log\+\_\+format\+\_\+header (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
+int32\+\_\+t log\+\_\+format\+\_\+header (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=176pt]{d2/dbd/logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=332pt]{d2/dbd/logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4_icgraph}
+\includegraphics[width=350pt]{d2/dbd/logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_a928e796d4b989c16398cd1b41e8d92f4}\index{logging.c@{logging.c}!log\_format\_row@{log\_format\_row}}
 \index{log\_format\_row@{log\_format\_row}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_format\_row()}{log\_format\_row()}}
 {\footnotesize\ttfamily \label{logging_8c_a928e796d4b989c16398cd1b41e8d92f4} 
-int32\+\_\+t log\+\_\+format\+\_\+row (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{, }\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
+int32\+\_\+t log\+\_\+format\+\_\+row (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=285pt]{d2/dbd/logging_8c_a928e796d4b989c16398cd1b41e8d92f4_cgraph}
+\includegraphics[width=304pt]{d2/dbd/logging_8c_a928e796d4b989c16398cd1b41e8d92f4_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -335,31 +303,31 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{log\_init@{log\_init}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_init()}{log\_init()}}
 {\footnotesize\ttfamily \label{logging_8c_adbfca245a766867c4cb317854a8de6a1} 
-int32\+\_\+t log\+\_\+init (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{dir}{}\end{DoxyParamCaption})}
+int32\+\_\+t log\+\_\+init (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{dir}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=259pt]{d2/dbd/logging_8c_adbfca245a766867c4cb317854a8de6a1_cgraph}
+\includegraphics[width=276pt]{d2/dbd/logging_8c_adbfca245a766867c4cb317854a8de6a1_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=200pt]{d2/dbd/logging_8c_adbfca245a766867c4cb317854a8de6a1_icgraph}
+\includegraphics[width=209pt]{d2/dbd/logging_8c_adbfca245a766867c4cb317854a8de6a1_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3}\index{logging.c@{logging.c}!log\_measurement@{log\_measurement}}
 \index{log\_measurement@{log\_measurement}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_measurement()}{log\_measurement()}}
 {\footnotesize\ttfamily \label{logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3} 
-void log\+\_\+measurement (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{src}{, }\item[{uint8\+\_\+t}]{level\+\_\+req}{, }\item[{const \doxymbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+void log\+\_\+measurement (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{src}{, }\item[{uint8\+\_\+t}]{level\+\_\+req}{, }\item[{const \mbox{\hyperlink{structproto__status__t}{proto\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -367,7 +335,7 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/dbd/logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -379,17 +347,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{log\_ring\_pop@{log\_ring\_pop}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_ring\_pop()}{log\_ring\_pop()}}
 {\footnotesize\ttfamily \label{logging_8c_a9808746483517f98535915113c9b7cf9} 
-bool log\+\_\+ring\+\_\+pop (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ring}{, }\item[{\doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})}
+bool log\+\_\+ring\+\_\+pop (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ring}{, }\item[{\mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=151pt]{d2/dbd/logging_8c_a9808746483517f98535915113c9b7cf9_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -401,17 +361,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{log\_ring\_push@{log\_ring\_push}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_ring\_push()}{log\_ring\_push()}}
 {\footnotesize\ttfamily \label{logging_8c_a1a610b0bbad32d20a7ed7faec73c4092} 
-bool log\+\_\+ring\+\_\+push (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ring}{, }\item[{const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})}
+bool log\+\_\+ring\+\_\+push (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ring}{, }\item[{const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=156pt]{d2/dbd/logging_8c_a1a610b0bbad32d20a7ed7faec73c4092_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -423,22 +375,14 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{log\_ring\_reset@{log\_ring\_reset}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{log\_ring\_reset()}{log\_ring\_reset()}}
 {\footnotesize\ttfamily \label{logging_8c_a960c3a1d8702f1405552c65f8c47a4ea} 
-void log\+\_\+ring\+\_\+reset (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ring}{}\end{DoxyParamCaption})}
+void log\+\_\+ring\+\_\+reset (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ring}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=157pt]{d2/dbd/logging_8c_a960c3a1d8702f1405552c65f8c47a4ea_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=313pt]{d2/dbd/logging_8c_a960c3a1d8702f1405552c65f8c47a4ea_icgraph}
+\includegraphics[width=330pt]{d2/dbd/logging_8c_a960c3a1d8702f1405552c65f8c47a4ea_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_a285c08036e1085ea7720fc48b016547d}\index{logging.c@{logging.c}!log\_thread@{log\_thread}}
@@ -447,7 +391,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{logging_8c_a285c08036e1085ea7720fc48b016547d} 
 void \texorpdfstring{$\ast$}{*} log\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -455,29 +399,29 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/dbd/logging_8c_a285c08036e1085ea7720fc48b016547d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=214pt]{d2/dbd/logging_8c_a285c08036e1085ea7720fc48b016547d_icgraph}
+\includegraphics[width=225pt]{d2/dbd/logging_8c_a285c08036e1085ea7720fc48b016547d_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}\index{logging.c@{logging.c}!push\_record@{push\_record}}
 \index{push\_record@{push\_record}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{push\_record()}{push\_record()}}
 {\footnotesize\ttfamily \label{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5} 
-void push\+\_\+record (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{src}{, }\item[{const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void push\+\_\+record (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{src}{, }\item[{const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=261pt]{d2/dbd/logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5_cgraph}
+\includegraphics[width=275pt]{d2/dbd/logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -489,17 +433,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{sanitize@{sanitize}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{sanitize()}{sanitize()}}
 {\footnotesize\ttfamily \label{logging_8c_a67bbcba0e867a62b4d519f382898ff6b} 
-void sanitize (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void sanitize (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=130pt]{d2/dbd/logging_8c_a67bbcba0e867a62b4d519f382898ff6b_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -511,9 +447,9 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \index{write\_record@{write\_record}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{write\_record()}{write\_record()}}
 {\footnotesize\ttfamily \label{logging_8c_a1e3a843af39cc2e77da47909aad241d8} 
-void write\+\_\+record (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void write\+\_\+record (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structlog__record__t}{log\+\_\+record\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{rec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -521,7 +457,7 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
 \includegraphics[width=350pt]{d2/dbd/logging_8c_a1e3a843af39cc2e77da47909aad241d8_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -531,7 +467,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 \end{figure}
 
 
-\label{logging_8c_doc-var-members}
+\label{doc-var-members}
 \Hypertarget{logging_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}\index{logging.c@{logging.c}!g\_file@{g\_file}}
@@ -544,19 +480,19 @@ FILE\texorpdfstring{$\ast$}{*} g\+\_\+file = NULL\hspace{0.3cm}{\ttfamily [stati
 \index{g\_path@{g\_path}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{g\_path}{g\_path}}
 {\footnotesize\ttfamily \label{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b} 
-\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} g\+\_\+path\+[\doxymbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN}}] = "{}"{}\hspace{0.3cm}{\ttfamily [static]}}
+\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} g\+\_\+path\mbox{[}\mbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN}}\mbox{]} = "{}"{}\hspace{0.3cm}{\ttfamily [static]}}
 
 \Hypertarget{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}\index{logging.c@{logging.c}!g\_ring\_mutex@{g\_ring\_mutex}}
 \index{g\_ring\_mutex@{g\_ring\_mutex}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{g\_ring\_mutex}{g\_ring\_mutex}}
 {\footnotesize\ttfamily \label{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0} 
-pthread\+\_\+mutex\+\_\+t g\+\_\+ring\+\_\+mutex\+[\doxymbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
+pthread\+\_\+mutex\+\_\+t g\+\_\+ring\+\_\+mutex\mbox{[}\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
 
 \Hypertarget{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}\index{logging.c@{logging.c}!g\_rings@{g\_rings}}
 \index{g\_rings@{g\_rings}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{g\_rings}{g\_rings}}
 {\footnotesize\ttfamily \label{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6} 
-\doxymbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} g\+\_\+rings\+[\doxymbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
+\mbox{\hyperlink{structlog__ring__t}{log\+\_\+ring\+\_\+t}} g\+\_\+rings\mbox{[}\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\+\_\+\+SRC\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
 
 \Hypertarget{logging_8c_a1c534887add4b81b2411cdf1c057a456}\index{logging.c@{logging.c}!g\_rings\_ready@{g\_rings\_ready}}
 \index{g\_rings\_ready@{g\_rings\_ready}!logging.c@{logging.c}}
@@ -568,5 +504,5 @@ bool g\+\_\+rings\+\_\+ready = false\hspace{0.3cm}{\ttfamily [static]}}
 \index{g\_stdio\_buf@{g\_stdio\_buf}!logging.c@{logging.c}}
 \doxysubsubsection{\texorpdfstring{g\_stdio\_buf}{g\_stdio\_buf}}
 {\footnotesize\ttfamily \label{logging_8c_a88c0fc4142d2e95198961303b9538654} 
-char g\+\_\+stdio\+\_\+buf\+[\doxymbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\+\_\+\+STDIO\+\_\+\+BUF}}]\hspace{0.3cm}{\ttfamily [static]}}
+char g\+\_\+stdio\+\_\+buf\mbox{[}\mbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\+\_\+\+STDIO\+\_\+\+BUF}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
 

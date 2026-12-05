@@ -1,17 +1,17 @@
-\doxysection{src/\+pi2\+\_\+safety/\+hal.h-\/\+Dateireferenz}
+\doxysection{src/pi2\+\_\+safety/hal.h-\/\+Dateireferenz}
 \hypertarget{hal_8h}{}\label{hal_8h}\index{src/pi2\_safety/hal.h@{src/pi2\_safety/hal.h}}
-{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
-{\ttfamily \+\#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für hal.\+h:
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für hal.\+h\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=272pt]{d2/d1e/hal_8h__incl}
+\includegraphics[width=285pt]{d2/d1e/hal_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -22,29 +22,29 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\+\_\+init}} (void)
+int32\+\_\+t \mbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\+\_\+init}} (void)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\+\_\+shutdown}} (void)
+int32\+\_\+t \mbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\+\_\+shutdown}} (void)
 \item 
-const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\+\_\+name}} (void)
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\+\_\+name}} (void)
 \item 
-bool \doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\+\_\+is\+\_\+simulation}} (void)
+bool \mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\+\_\+is\+\_\+simulation}} (void)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\+\_\+motor\+\_\+off}} (void)
+int32\+\_\+t \mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\+\_\+motor\+\_\+off}} (void)
 \item 
-void \doxymbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\+\_\+motor\+\_\+emergency\+\_\+off}} (void)
+void \mbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\+\_\+motor\+\_\+emergency\+\_\+off}} (void)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\+\_\+motor\+\_\+run}} (uint32\+\_\+t duty\+\_\+permille)
+int32\+\_\+t \mbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\+\_\+motor\+\_\+run}} (uint32\+\_\+t duty\+\_\+permille)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}{hal\+\_\+sonar\+\_\+trigger}} (uint32\+\_\+t idx)
+int32\+\_\+t \mbox{\hyperlink{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}{hal\+\_\+sonar\+\_\+trigger}} (uint32\+\_\+t idx)
 \item 
-bool \doxymbox{\hyperlink{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}{hal\+\_\+sonar\+\_\+result}} (uint32\+\_\+t idx, uint32\+\_\+t \texorpdfstring{$\ast$}{*}echo\+\_\+us)
+bool \mbox{\hyperlink{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}{hal\+\_\+sonar\+\_\+result}} (uint32\+\_\+t idx, uint32\+\_\+t \texorpdfstring{$\ast$}{*}echo\+\_\+us)
 \item 
-int32\+\_\+t \doxymbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm}} (uint32\+\_\+t idx, uint32\+\_\+t distance\+\_\+mm)
+int32\+\_\+t \mbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm}} (uint32\+\_\+t idx, uint32\+\_\+t distance\+\_\+mm)
 \end{DoxyCompactItemize}
 
 
-\label{hal_8h_doc-func-members}
+\label{doc-func-members}
 \Hypertarget{hal_8h_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}\index{hal.h@{hal.h}!hal\_init@{hal\_init}}
@@ -53,20 +53,20 @@ int32\+\_\+t \doxymbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\
 {\footnotesize\ttfamily \label{hal_8h_ad8dfb118f8f797c109e635bfca0e846b} 
 int32\+\_\+t hal\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=291pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph}
+\includegraphics[width=312pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=302pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph}
+\includegraphics[width=318pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}\index{hal.h@{hal.h}!hal\_is\_simulation@{hal\_is\_simulation}}
@@ -75,15 +75,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2} 
 bool hal\+\_\+is\+\_\+simulation (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=171pt]{d8/d4b/hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -97,15 +89,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_ad3a3de502630bcff951bb053a91b3f30} 
 void hal\+\_\+motor\+\_\+emergency\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=208pt]{d8/d4b/hal_8h_ad3a3de502630bcff951bb053a91b3f30_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -119,15 +103,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342} 
 int32\+\_\+t hal\+\_\+motor\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=155pt]{d8/d4b/hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -141,42 +117,34 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_abe60ab8ad99885875927c8ed24bbf81b} 
 int32\+\_\+t hal\+\_\+motor\+\_\+run (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{duty\+\_\+permille}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=321pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph}
+\includegraphics[width=347pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=340pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph}
+\includegraphics[width=350pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}\index{hal.h@{hal.h}!hal\_name@{hal\_name}}
 \index{hal\_name@{hal\_name}!hal.h@{hal.h}}
 \doxysubsubsection{\texorpdfstring{hal\_name()}{hal\_name()}}
 {\footnotesize\ttfamily \label{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44} 
-const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=138pt]{d8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=313pt]{d8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph}
+\includegraphics[width=330pt]{d8/d4b/hal_8h_a7518ba9ec206adda4bdaf139ac70ec44_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{hal_8h_a799244c4873dd2715df7658ced53f953}\index{hal.h@{hal.h}!hal\_shutdown@{hal\_shutdown}}
@@ -185,15 +153,15 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_a799244c4873dd2715df7658ced53f953} 
 int32\+\_\+t hal\+\_\+shutdown (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=267pt]{d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph}
+\includegraphics[width=284pt]{d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -207,15 +175,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_a13725409c2fb68b949fcfd0b6ba73580} 
 bool hal\+\_\+sonar\+\_\+result (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{echo\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=167pt]{d8/d4b/hal_8h_a13725409c2fb68b949fcfd0b6ba73580_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -229,15 +189,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_af6a26c05ac7003214738fed56cf9f2d1} 
 int32\+\_\+t hal\+\_\+sonar\+\_\+trigger (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=170pt]{d8/d4b/hal_8h_af6a26c05ac7003214738fed56cf9f2d1_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -251,19 +203,3 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
 {\footnotesize\ttfamily \label{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3} 
 int32\+\_\+t hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=213pt]{d8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=213pt]{d8/d4b/hal_8h_aa69369e8327c1e140f68fd4d15f2aac3_icgraph}
-\end{center}
-\end{figure}

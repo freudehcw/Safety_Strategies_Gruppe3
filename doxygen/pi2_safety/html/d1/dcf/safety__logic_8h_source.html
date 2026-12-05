@@ -3,11 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/safety_logic.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -34,47 +35,22 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.18.0 -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
 <script type="text/javascript">
-let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded', codefold.init);
-</script>
-<script type="application/json" id="doxygen-config">
-{
-  "relPath": "../../",
-  "generateTreeView": true,
-  "searchEngine": true,
-  "serverBasedSearch": false,
-  "disableIndex": false,
-  "dynamicMenus": true,
-  "fullSidebar": false
-}
+$(function() { codefold.init(); });
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<div id="main-nav-mobile">
-<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
-<label class="main-menu-btn" for="main-menu-state">
-<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1"></span>
-</div>
-</div><!-- main-nav-mobile -->
-<div id="main-nav">
-  <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2">
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
-          </span>
-        </div>
-    </li>
-  </ul>
-</div><!-- main-nav -->
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -82,16 +58,20 @@ document.addEventListener('DOMContentLoaded', codefold.init);
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" class="ui-resizable-handle">
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety__logic_8h_source.html','../../',''); });
+$(function(){initNavTree('d1/dcf/safety__logic_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow">
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -146,13 +126,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety_
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>} <a class="code hl_struct" href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a>;</div>
 </div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx);</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">/* Sicherheitsabstand S zur Stufe in mm; 0 bei ungueltiger Stufe. */</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>uint16_t <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a>(uint8_t level);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>uint16_t <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a>(uint8_t level);</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* Prueft die Konfiguration: 0 &lt; S_LOW &lt; S_MEDIUM &lt; S_HIGH (SAF-07). */</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a>(<span class="keywordtype">void</span>);</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">/*</span></div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> * Ein Zyklus der Safety-Logik. Pruefreihenfolge wie im Designdokument:</span></div>
@@ -163,7 +143,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety_
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> *   5. Sicherheitsabstand S zur Stufe waehlen</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> *   6. d_min &lt; S -&gt; OBJEKT_STOPP, sonst BETRIEB mit der Sollstufe</span></div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx, <span class="keyword">const</span> <a class="code hl_struct" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> sensors[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>],</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx, <span class="keyword">const</span> <a class="code hl_struct" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> sensors[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>],</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                     <span class="keyword">const</span> <a class="code hl_struct" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *comm, <span class="keywordtype">bool</span> local_stop, uint64_t now_us,</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                     <a class="code hl_struct" href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a> *decision);</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
@@ -172,9 +152,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety_
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"> * Generation von safety_state (oder die davor) umgesetzt hat und der Motor</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment"> * nicht in einem unbekannten Zustand ist.</span></div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a>(uint32_t last_generation, <span class="keyword">const</span> <a class="code hl_struct" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a>(uint32_t last_generation, <span class="keyword">const</span> <a class="code hl_struct" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status);</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169">safety_thread</a>(<span class="keywordtype">void</span> *arg);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#adc6557ace421f8189e17368be0fee169">safety_thread</a>(<span class="keywordtype">void</span> *arg);</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#ifdef SSM_TESTMODE</span></div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">/* Nachlaufmessung (SAF-10): ersetzt fuer duration_ms den Befehl von Pi 1 durch</span></div>
@@ -185,12 +165,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety_
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">#endif </span><span class="comment">/* SAFETY_LOGIC_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="api2__config_8h_html_adb6af7ed8689b3af8abc20736f75d26a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a></div><div class="ttdeci">#define SENSOR_COUNT</div><div class="ttdef"><b>Definition</b> pi2_config.h:12</div></div>
-<div class="ttc" id="asafety__logic_8c_html_a073e661a52050b4b7e957b920eb361ea"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a></div><div class="ttdeci">uint16_t safety_distance_mm(uint8_t level)</div><div class="ttdef"><b>Definition</b> safety_logic.c:32</div></div>
-<div class="ttc" id="asafety__logic_8c_html_a13743afa26a23a9ed79907a3211bab78"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a></div><div class="ttdeci">bool safety_motor_up_to_date(uint32_t last_generation, const motor_status_t *status)</div><div class="ttdef"><b>Definition</b> safety_logic.c:150</div></div>
-<div class="ttc" id="asafety__logic_8c_html_a5ee4e23b42db05ab7e2705a74940a3a6"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a></div><div class="ttdeci">void safety_ctx_init(safety_ctx_t *ctx)</div><div class="ttdef"><b>Definition</b> safety_logic.c:19</div></div>
-<div class="ttc" id="asafety__logic_8c_html_aa476607a0c65ed15b7ddee1e84418549"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a></div><div class="ttdeci">void safety_evaluate(safety_ctx_t *ctx, const sensor_data_t sensors[SENSOR_COUNT], const comm_data_t *comm, bool local_stop, uint64_t now_us, safety_decision_t *decision)</div><div class="ttdef"><b>Definition</b> safety_logic.c:91</div></div>
-<div class="ttc" id="asafety__logic_8c_html_adc6557ace421f8189e17368be0fee169"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169">safety_thread</a></div><div class="ttdeci">void * safety_thread(void *arg)</div><div class="ttdef"><b>Definition</b> safety_logic.c:177</div></div>
-<div class="ttc" id="asafety__logic_8c_html_af29713bcbf973c9b7adb964b6cd5faf7"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a></div><div class="ttdeci">bool safety_config_valid(void)</div><div class="ttdef"><b>Definition</b> safety_logic.c:53</div></div>
+<div class="ttc" id="asafety__logic_8h_html_a073e661a52050b4b7e957b920eb361ea"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a></div><div class="ttdeci">uint16_t safety_distance_mm(uint8_t level)</div><div class="ttdef"><b>Definition</b> safety_logic.c:32</div></div>
+<div class="ttc" id="asafety__logic_8h_html_a13743afa26a23a9ed79907a3211bab78"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a></div><div class="ttdeci">bool safety_motor_up_to_date(uint32_t last_generation, const motor_status_t *status)</div><div class="ttdef"><b>Definition</b> safety_logic.c:150</div></div>
+<div class="ttc" id="asafety__logic_8h_html_a5ee4e23b42db05ab7e2705a74940a3a6"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a></div><div class="ttdeci">void safety_ctx_init(safety_ctx_t *ctx)</div><div class="ttdef"><b>Definition</b> safety_logic.c:19</div></div>
+<div class="ttc" id="asafety__logic_8h_html_aa476607a0c65ed15b7ddee1e84418549"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a></div><div class="ttdeci">void safety_evaluate(safety_ctx_t *ctx, const sensor_data_t sensors[SENSOR_COUNT], const comm_data_t *comm, bool local_stop, uint64_t now_us, safety_decision_t *decision)</div><div class="ttdef"><b>Definition</b> safety_logic.c:91</div></div>
+<div class="ttc" id="asafety__logic_8h_html_adc6557ace421f8189e17368be0fee169"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#adc6557ace421f8189e17368be0fee169">safety_thread</a></div><div class="ttdeci">void * safety_thread(void *arg)</div><div class="ttdef"><b>Definition</b> safety_logic.c:177</div></div>
+<div class="ttc" id="asafety__logic_8h_html_af29713bcbf973c9b7adb964b6cd5faf7"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a></div><div class="ttdeci">bool safety_config_valid(void)</div><div class="ttdef"><b>Definition</b> safety_logic.c:53</div></div>
 <div class="ttc" id="ashared_8h_html"><div class="ttname"><a href="../../da/db4/shared_8h.html">shared.h</a></div></div>
 <div class="ttc" id="astructcomm__data__t_html"><div class="ttname"><a href="../../db/ddc/structcomm__data__t.html">comm_data_t</a></div><div class="ttdef"><b>Definition</b> shared.h:33</div></div>
 <div class="ttc" id="astructmotor__status__t_html"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html">motor_status_t</a></div><div class="ttdef"><b>Definition</b> shared.h:56</div></div>
@@ -210,7 +190,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety_
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d1/dcf/safety__logic_8h.html">safety_logic.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
   </ul>
 </div>
 </body>
