@@ -1,0 +1,527 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi1 Host: src/pi1_host/main_pi1.c Quellcode</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi1 Host<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d7/d17/main__pi1_8c_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">main_pi1.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d7/d17/main__pi1_8c.html">gehe zur Dokumentation dieser Datei</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * main_pi1.c - Raspberry Pi 1: Host- und Bedieneinheit des SSM-Demonstrators</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * (Designdokument Abschnitt 2.1).</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Ablauf:</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *   1. Optionen auswerten, Schluessel laden, AES-256-GCM initialisieren.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *      Ohne gueltigen Schluessel startet das Programm nicht (Festlegung 8).</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> *   2. Gemeinsame Daten und Logging anlegen, Ereignis &quot;PROGRAMMSTART&quot;.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *   3. Threads starten: logging, display, input, comm. SIGINT/SIGTERM sind</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *      in diesen Threads blockiert und kommen nur bei main an.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *   4. Terminal in den nicht-kanonischen Modus, Tastenhilfe ausgeben.</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *   5. Warten, bis q gedrueckt wird oder SIGINT/SIGTERM eintrifft. Dann</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *      app_ctrl.shutdown setzen: comm sendet STOP und wartet hoechstens 2 s</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *      auf ACK (Abschnitt 2.11, Festlegungen 3 und 4).</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> *   6. Nach dem Ende von comm die uebrigen Threads beenden, Log schreiben,</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> *      Terminal wiederherstellen, Ressourcen freigeben.</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * Kryptografie: OpenSSL EVP (https://www.openssl.org), AES-256-GCM nach</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * NIST SP 800-38D, siehe src/common/crypto_utils.c.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;pthread.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;signal.h&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;<a class="code" href="../../df/d79/bt__client_8h.html">bt_client.h</a>&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/dce/crypto__utils_8h.html">crypto_utils.h</a>&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &quot;<a class="code" href="../../de/ded/input_8h.html">input.h</a>&quot;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &quot;<a class="code" href="../../d5/d77/logging_8h.html">logging.h</a>&quot;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &quot;<a class="code" href="../../d7/d5b/options_8h.html">options.h</a>&quot;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/dce/pi1__config_8h.html">pi1_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/db4/shared_8h.html">shared.h</a>&quot;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &quot;<a class="code" href="../../d5/dd4/time__utils_8h.html">time_utils.h</a>&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &quot;<a class="code" href="../../df/d92/ui__lcd_8h.html">ui_lcd.h</a>&quot;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#ae4f10e3506669382a3a5b19ce7a5eb7c">   41</a></span><span class="preprocessor">#define THREAD_COUNT 4U</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../de/d1d/structthread__desc__t.html">   43</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../de/d1d/structthread__desc__t.html#afa841cf4344575c1ff2415c754420562">   44</a></span>    pthread_t <a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#afa841cf4344575c1ff2415c754420562">handle</a>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../de/d1d/structthread__desc__t.html#a4350f146541f4f30279b27b9378d3f65">   45</a></span>    <span class="keywordtype">void</span> *(*entry)(<span class="keywordtype">void</span> *);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../de/d1d/structthread__desc__t.html#a067e38e4ea4ab0a9d7d4d672cf28c93e">   46</a></span>    <span class="keywordtype">void</span> *<a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#a067e38e4ea4ab0a9d7d4d672cf28c93e">arg</a>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../de/d1d/structthread__desc__t.html#a4adbfe1632c19882c47f27b2fab979f2">   47</a></span>    <span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *<a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#a4adbfe1632c19882c47f27b2fab979f2">name</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../de/d1d/structthread__desc__t.html#a1c09faa4c728b9bc1c9076cb678d07d0">   48</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#a1c09faa4c728b9bc1c9076cb678d07d0">started</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>} <a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a>;</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">/* Festlegung 4: Im Signal-Handler nur ein Flag setzen. */</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9">   52</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> sig_atomic_t <a class="code hl_variable" href="../../d7/d17/main__pi1_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9">g_signal_received</a> = 0;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">/* Dir 4.6: Signatur durch &lt;signal.h&gt; vorgegeben. */</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#a3cf98bbc3ae35830ddfc097184452b2b">   55</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a3cf98bbc3ae35830ddfc097184452b2b">on_terminate</a>(<span class="keywordtype">int</span> signum)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_variable" href="../../d7/d17/main__pi1_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9">g_signal_received</a> = (sig_atomic_t)signum;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment">/* Absturz: Terminal wiederherstellen (async-signal-sicher), dann Standardreaktion. */</span></div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#a7f38eef6eaefe511a351af8697463790">   61</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a7f38eef6eaefe511a351af8697463790">on_fatal</a>(<span class="keywordtype">int</span> signum)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="../../d1/d06/input_8c.html#a08e1634f6c828dda06e8791aed7026c8">input_terminal_restore_from_signal</a>();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    (void)signal(signum, SIG_DFL);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    (void)raise(signum);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>}</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e">   68</a></span><span class="keyword">static</span> int32_t <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e">install_signal_handlers</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>{</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">static</span> <span class="keyword">const</span> int32_t fatal_signals[] = { SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT };</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">struct </span>sigaction sa;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    int32_t result = 0;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">size_t</span> i;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    (void)memset(&amp;sa, 0, <span class="keyword">sizeof</span>(sa));</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    sa.sa_handler = <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a3cf98bbc3ae35830ddfc097184452b2b">on_terminate</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">if</span> ((sigemptyset(&amp;sa.sa_mask) != 0) ||</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        (sigaction(SIGINT, &amp;sa, NULL) != 0) || (sigaction(SIGTERM, &amp;sa, NULL) != 0)) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        result = -1;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    sa.sa_handler = <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a7f38eef6eaefe511a351af8697463790">on_fatal</a>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">for</span> (i = 0U; (i &lt; (<span class="keyword">sizeof</span>(fatal_signals) / <span class="keyword">sizeof</span>(fatal_signals[0]))) &amp;&amp; (result == 0); i++) {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">if</span> (sigaction(fatal_signals[i], &amp;sa, NULL) != 0) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            result = -1;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
+</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">/* Blockiert (block = true) bzw. erlaubt SIGINT und SIGTERM im aufrufenden Thread. */</span></div>
+<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#a1c5a6e040b00fbf7f778be72031f23ab">   91</a></span><span class="keyword">static</span> int32_t <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a1c5a6e040b00fbf7f778be72031f23ab">mask_terminate_signals</a>(<span class="keywordtype">bool</span> block)</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>{</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    sigset_t set;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    int32_t result = -1;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">if</span> ((sigemptyset(&amp;set) == 0) &amp;&amp; (sigaddset(&amp;set, SIGINT) == 0) &amp;&amp;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        (sigaddset(&amp;set, SIGTERM) == 0) &amp;&amp;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        (pthread_sigmask(block ? SIG_BLOCK : SIG_UNBLOCK, &amp;set, NULL) == 0)) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        result = 0;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>}</div>
+</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">/* Laedt den Schluessel und initialisiert OpenSSL. Der Schluessel wird nie ausgegeben. */</span></div>
+<div class="foldopen" id="foldopen00105" data-start="{" data-end="}">
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc">  105</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc">init_crypto</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *path)</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>{</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    uint8_t key[<a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>];</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    int32_t rc = <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69">crypto_load_key_file</a>(path, key);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordtype">bool</span> ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">if</span> (rc != <a class="code hl_define" href="../../d9/dce/crypto__utils_8h.html#a671a1e6d1b09d2d9efda73c490810c80">CRYPTO_KEY_OK</a>) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: %s: %s\n&quot;</span>, path, <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a8626f68bb9d7a4a8564184e7a7e965ca">crypto_key_error_text</a>(rc));</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46">crypto_init</a>(key) != 0) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: OpenSSL-Initialisierung fehlgeschlagen\n&quot;</span>);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        ok = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007">crypto_wipe</a>(key, <span class="keyword">sizeof</span>(key)); <span class="comment">/* Kopie loeschen; Schluessel liegt nur noch in OpenSSL */</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">return</span> ok;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#ae872a2018d748fa6fe37b056c1e465c0">  122</a></span><span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *<a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ae872a2018d748fa6fe37b056c1e465c0">stop_result_text</a>(uint8_t result)</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>{</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *text;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordflow">switch</span> (result) {</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">case</span> <a class="code hl_define" href="../../da/db4/shared_8h.html#a9d4d421ef9e0cb67805e58453e47de39">STOP_RESULT_ACKED</a>:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        text = <span class="stringliteral">&quot;PROGRAMMENDE STOP bestaetigt (ACK)&quot;</span>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">case</span> <a class="code hl_define" href="../../da/db4/shared_8h.html#aaab42f4756ccbe1bd42f61d1dfdbd389">STOP_RESULT_NO_ACK</a>:</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        text = <span class="stringliteral">&quot;PROGRAMMENDE ohne ACK&quot;</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">case</span> <a class="code hl_define" href="../../da/db4/shared_8h.html#ac56ed317fbee6092a457fefa71cbecf1">STOP_RESULT_NOT_POSSIBLE</a>:</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        text = <span class="stringliteral">&quot;PROGRAMMENDE ohne STOP (keine Verbindung)&quot;</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        text = <span class="stringliteral">&quot;PROGRAMMENDE&quot;</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">return</span> text;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>}</div>
+</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment"> * Wartet, bis das Programmende angefordert wird, und danach, bis der</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment"> * Kommunikations-Thread STOP/ACK abgeschlossen hat.</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00147" data-start="{" data-end="}">
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#ac9adf23e9668c60e307d353478aec787">  147</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ac9adf23e9668c60e307d353478aec787">main_loop</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>{</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keyword">const</span> uint64_t period_us = (uint64_t)<a class="code hl_define" href="../../da/dce/pi1__config_8h.html#a6beaa246377870d049785227e02da21e">PI1_MAIN_PERIOD_MS</a> * <a class="code hl_define" href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_struct" href="../../d2/deb/structapp__ctrl__t.html">app_ctrl_t</a> ctrl;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordtype">bool</span> done = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    (void)memset(&amp;ctrl, 0, <span class="keyword">sizeof</span>(ctrl));</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordflow">while</span> (!done) {</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <a class="code hl_struct" href="../../d7/d39/structoperator__cmd__t.html">operator_cmd_t</a> op;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <a class="code hl_struct" href="../../da/d3d/structlink__status__t.html">link_status_t</a> link;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        sig_atomic_t sig = <a class="code hl_variable" href="../../d7/d17/main__pi1_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9">g_signal_received</a>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        (void)memset(&amp;op, 0, <span class="keyword">sizeof</span>(op));</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        (void)memset(&amp;link, 0, <span class="keyword">sizeof</span>(link));</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <a class="code hl_function" href="../../d1/d8c/shared_8c.html#a6a34bcb9b4b1267383055e313269dc31">shared_operator_read</a>(&amp;op);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <a class="code hl_function" href="../../d1/d8c/shared_8c.html#ad99db367b171108cae0a072e2046cebf">shared_link_read</a>(&amp;link);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordflow">if</span> (!ctrl.<a class="code hl_variable" href="../../d2/deb/structapp__ctrl__t.html#ae0bd9471144b33babfffe00e5a6eb282">shutdown</a> &amp;&amp; (op.<a class="code hl_variable" href="../../d7/d39/structoperator__cmd__t.html#a85f7b4ea5b2aa778f4166e81d7deb34d">quit</a> || (sig != 0))) {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="comment">/* Festlegung 4: SIGINT/SIGTERM wie q, inklusive STOP. */</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            ctrl.<a class="code hl_variable" href="../../d2/deb/structapp__ctrl__t.html#ae0bd9471144b33babfffe00e5a6eb282">shutdown</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            <a class="code hl_function" href="../../d1/d8c/shared_8c.html#a4c55f3abbf47538567603d141c5778f1">shared_ctrl_write</a>(&amp;ctrl);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>            <span class="keywordflow">if</span> (sig == SIGINT) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>                <a class="code hl_function" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068">log_event</a>(<a class="code hl_define" href="../../d5/d77/logging_8h.html#ad21f83cc7425140a9977552de62e6cf0">LOG_SRC_MAIN</a>, <span class="stringliteral">&quot;PROGRAMMENDE angefordert (SIGINT)&quot;</span>, <span class="keyword">true</span>, <a class="code hl_define" href="../../d5/d77/logging_8h.html#a43dece650f96e7cf2a4e535c9bd4804a">LOG_LEVEL_NONE</a>, NULL);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (sig == SIGTERM) {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                <a class="code hl_function" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068">log_event</a>(<a class="code hl_define" href="../../d5/d77/logging_8h.html#ad21f83cc7425140a9977552de62e6cf0">LOG_SRC_MAIN</a>, <span class="stringliteral">&quot;PROGRAMMENDE angefordert (SIGTERM)&quot;</span>, <span class="keyword">true</span>, <a class="code hl_define" href="../../d5/d77/logging_8h.html#a43dece650f96e7cf2a4e535c9bd4804a">LOG_LEVEL_NONE</a>, NULL);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                <a class="code hl_function" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068">log_event</a>(<a class="code hl_define" href="../../d5/d77/logging_8h.html#ad21f83cc7425140a9977552de62e6cf0">LOG_SRC_MAIN</a>, <span class="stringliteral">&quot;PROGRAMMENDE angefordert (q)&quot;</span>, <span class="keyword">true</span>, <a class="code hl_define" href="../../d5/d77/logging_8h.html#a43dece650f96e7cf2a4e535c9bd4804a">LOG_LEVEL_NONE</a>, NULL);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            }</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        <span class="keywordflow">if</span> (link.<a class="code hl_variable" href="../../da/d3d/structlink__status__t.html#afb6d4ea175c08983fa2ccf9041c896da">comm_finished</a>) {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            done = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a>(<a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>() + period_us);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
+</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#acfd8409b93ec31473854cea3276e0a72">  184</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#acfd8409b93ec31473854cea3276e0a72">start_threads</a>(<a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a> threads[<a class="code hl_define" href="../../d7/d17/main__pi1_8c.html#ae4f10e3506669382a3a5b19ce7a5eb7c">THREAD_COUNT</a>], <span class="keywordtype">bool</span> *all_ok)</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>{</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    uint32_t i;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    *all_ok = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordflow">for</span> (i = 0U; i &lt; <a class="code hl_define" href="../../d7/d17/main__pi1_8c.html#ae4f10e3506669382a3a5b19ce7a5eb7c">THREAD_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="keywordflow">if</span> (pthread_create(&amp;threads[i].handle, NULL, threads[i].entry, threads[i].arg) == 0) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            threads[i].started = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: Thread &#39;%s&#39; konnte nicht gestartet werden\n&quot;</span>, threads[i].name);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            *all_ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        }</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    }</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>}</div>
+</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
+<div class="foldopen" id="foldopen00199" data-start="{" data-end="}">
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">  199</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a>(<a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a> *t)</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>{</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">if</span> (t-&gt;<a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#a1c09faa4c728b9bc1c9076cb678d07d0">started</a>) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <span class="keywordflow">if</span> (pthread_join(t-&gt;<a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#afa841cf4344575c1ff2415c754420562">handle</a>, NULL) != 0) {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: Thread &#39;%s&#39; nicht sauber beendet\n&quot;</span>, t-&gt;<a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#a4adbfe1632c19882c47f27b2fab979f2">name</a>);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        t-&gt;<a class="code hl_variable" href="../../de/d1d/structthread__desc__t.html#a1c09faa4c728b9bc1c9076cb678d07d0">started</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    }</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>}</div>
+</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="comment">/* Dir 4.6 Ausnahme: Signatur von main. */</span></div>
+<div class="foldopen" id="foldopen00210" data-start="{" data-end="}">
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">  210</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>{</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keyword">static</span> <a class="code hl_struct" href="../../d5/d88/structoptions__t.html">options_t</a> opt;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keyword">static</span> <a class="code hl_struct" href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a> comm_cfg;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keyword">static</span> <a class="code hl_struct" href="../../df/da7/structdisplay__cfg__t.html">display_cfg_t</a> display_cfg;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> err[128];</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a> threads[<a class="code hl_define" href="../../d7/d17/main__pi1_8c.html#ae4f10e3506669382a3a5b19ce7a5eb7c">THREAD_COUNT</a>];</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <a class="code hl_struct" href="../../d2/deb/structapp__ctrl__t.html">app_ctrl_t</a> ctrl;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <a class="code hl_struct" href="../../da/d3d/structlink__status__t.html">link_status_t</a> link;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordtype">bool</span> all_ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    int32_t log_rc;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    int32_t exit_code = EXIT_SUCCESS;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="comment">/* 1. Optionen und Schluessel */</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="../../de/dc5/options_8c.html#ab84324efe7b0cece1a8bbe76ad7beabc">options_parse</a>((int32_t)argc, argv, &amp;opt, err, <span class="keyword">sizeof</span>(err)) != 0) {</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: %s\n&quot;</span>, err);</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <a class="code hl_function" href="../../de/dc5/options_8c.html#adef97e7b0573fa91d1704b8830bb525c">options_print_usage</a>(argv[0]);</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    }</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordflow">if</span> (opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a93514eee365ca71e5e6f48e5e642b5ae">help</a>) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <a class="code hl_function" href="../../de/dc5/options_8c.html#adef97e7b0573fa91d1704b8830bb525c">options_print_usage</a>(argv[0]);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    }</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc">init_crypto</a>(opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a8e047619ad37e1660b58a77a6e3d1b7f">key_path</a>)) {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="comment">/* 2. Gemeinsame Daten, Logging, Signale */</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordflow">if</span> ((<a class="code hl_function" href="../../d1/d8c/shared_8c.html#a40ffccc890dc63ab9c234bb3a2e98772">shared_init</a>() != 0) || (<a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e">install_signal_handlers</a>() != 0)) {</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: Initialisierung (Mutexe/Signale) fehlgeschlagen\n&quot;</span>);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a>();</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    }</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    log_rc = <a class="code hl_function" href="../../d2/dbd/logging_8c.html#adbfca245a766867c4cb317854a8de6a1">log_init</a>(opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a87a597445fce616262925922ee5834b2">log_dir</a>);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordflow">if</span> (log_rc == -2) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Fehler: Logging konnte nicht angelegt werden\n&quot;</span>);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a>();</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (log_rc != 0) {</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        <span class="comment">/* Abschnitt 2.10: Ausfall des Logging haelt das Programm nicht an. */</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Log-Datei in &#39;%s&#39; nicht moeglich, weiter ohne Datei\n&quot;</span>,</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>                      opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a87a597445fce616262925922ee5834b2">log_dir</a>);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        (void)printf(<span class="stringliteral">&quot;Log-Datei: %s\n&quot;</span>, <a class="code hl_function" href="../../d2/dbd/logging_8c.html#ac3fc6cca5817f4b90075241c6d2ac540">log_file_path</a>());</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <a class="code hl_function" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068">log_event</a>(<a class="code hl_define" href="../../d5/d77/logging_8h.html#ad21f83cc7425140a9977552de62e6cf0">LOG_SRC_MAIN</a>,</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>              (opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a063badda85450ee15725fb0bb0f59717">transport</a>.<a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">kind</a> == <a class="code hl_define" href="../../d2/d02/transport_8h.html#ab7b493e047031c90af14faf4d4e5e2d8">TRANSPORT_KIND_TCP</a>) ? <span class="stringliteral">&quot;PROGRAMMSTART (TCP)&quot;</span> : <span class="stringliteral">&quot;PROGRAMMSTART (RFCOMM)&quot;</span>,</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>              <span class="keyword">false</span>, <a class="code hl_define" href="../../d5/d77/logging_8h.html#a43dece650f96e7cf2a4e535c9bd4804a">LOG_LEVEL_NONE</a>, NULL);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="comment">/* 3. Threads; SIGINT/SIGTERM nur bei main */</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    comm_cfg.<a class="code hl_variable" href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">transport</a> = opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a063badda85450ee15725fb0bb0f59717">transport</a>;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    display_cfg.<a class="code hl_variable" href="../../df/da7/structdisplay__cfg__t.html#a9dab1ca9e76edd04c2f59568b9989d45">use_console</a> = opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#aa7091ffc899e662d43ebb8b9b989448a">lcd_console</a>;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    display_cfg.<a class="code hl_variable" href="../../df/da7/structdisplay__cfg__t.html#a62dca45705747bf82433bae5c2b1b48c">i2c_bus</a> = opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#a5d1e2df6f30f82393b16ea47bb06e668">i2c_bus</a>;</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    display_cfg.<a class="code hl_variable" href="../../df/da7/structdisplay__cfg__t.html#a3789f6c5c870636fb9011ea2addfde56">lcd_addr</a> = opt.<a class="code hl_variable" href="../../d5/d88/structoptions__t.html#ae3bc9202a28c91eb49a8e9130d18e11a">lcd_addr</a>;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    threads[0] = (<a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a>){ 0, <a class="code hl_function" href="../../d2/dbd/logging_8c.html#a285c08036e1085ea7720fc48b016547d">log_thread</a>, NULL, <span class="stringliteral">&quot;logging&quot;</span>, <span class="keyword">false</span> };</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    threads[1] = (<a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a>){ 0, <a class="code hl_function" href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5">display_thread</a>, &amp;display_cfg, <span class="stringliteral">&quot;display&quot;</span>, <span class="keyword">false</span> };</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    threads[2] = (<a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a>){ 0, <a class="code hl_function" href="../../d1/d06/input_8c.html#a5be4c4db72f75485b5e80da33c774d12">input_thread</a>, NULL, <span class="stringliteral">&quot;input&quot;</span>, <span class="keyword">false</span> };</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    threads[3] = (<a class="code hl_struct" href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a>){ 0, <a class="code hl_function" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b">comm_thread</a>, &amp;comm_cfg, <span class="stringliteral">&quot;comm&quot;</span>, <span class="keyword">false</span> };</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a1c5a6e040b00fbf7f778be72031f23ab">mask_terminate_signals</a>(<span class="keyword">true</span>) != 0) {</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Signalmaske nicht gesetzt\n&quot;</span>);</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    }</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#acfd8409b93ec31473854cea3276e0a72">start_threads</a>(threads, &amp;all_ok);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a1c5a6e040b00fbf7f778be72031f23ab">mask_terminate_signals</a>(<span class="keyword">false</span>) != 0) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Signalmaske nicht zurueckgesetzt\n&quot;</span>);</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    }</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="comment">/* 4. Terminal und Tastenhilfe (Festlegung 1) */</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d1/d06/input_8c.html#ad31949ac204ea555940b07f22f612cbd">input_terminal_setup</a>() != 0) {</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Terminal nicht umgeschaltet, Tasten mit Enter bestaetigen\n&quot;</span>);</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    }</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <a class="code hl_function" href="../../d1/d06/input_8c.html#aecb1d3d0fe3ddcc4c08ed7f24c3d25ab">input_print_help</a>();</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="comment">/* 5. Betrieb bis zum Programmende */</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    (void)memset(&amp;ctrl, 0, <span class="keyword">sizeof</span>(ctrl));</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keywordflow">if</span> (all_ok) {</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ac9adf23e9668c60e307d353478aec787">main_loop</a>();</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        exit_code = EXIT_FAILURE;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        ctrl.<a class="code hl_variable" href="../../d2/deb/structapp__ctrl__t.html#ae0bd9471144b33babfffe00e5a6eb282">shutdown</a> = <span class="keyword">true</span>; <span class="comment">/* comm (falls gestartet) beendet sich */</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <a class="code hl_function" href="../../d1/d8c/shared_8c.html#a4c55f3abbf47538567603d141c5778f1">shared_ctrl_write</a>(&amp;ctrl);</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    }</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="comment">/* 6. Kontrolliertes Beenden: zuerst comm (STOP/ACK), dann die anderen. */</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a>(&amp;threads[3]);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    (void)memset(&amp;link, 0, <span class="keyword">sizeof</span>(link));</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <a class="code hl_function" href="../../d1/d8c/shared_8c.html#ad99db367b171108cae0a072e2046cebf">shared_link_read</a>(&amp;link);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <a class="code hl_function" href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068">log_event</a>(<a class="code hl_define" href="../../d5/d77/logging_8h.html#ad21f83cc7425140a9977552de62e6cf0">LOG_SRC_MAIN</a>, <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#ae872a2018d748fa6fe37b056c1e465c0">stop_result_text</a>(link.<a class="code hl_variable" href="../../da/d3d/structlink__status__t.html#a675deb7dedb4e32e41cfb5d4fcb7b4c4">stop_result</a>), <span class="keyword">true</span>, <a class="code hl_define" href="../../d5/d77/logging_8h.html#a43dece650f96e7cf2a4e535c9bd4804a">LOG_LEVEL_NONE</a>, NULL);</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    ctrl.<a class="code hl_variable" href="../../d2/deb/structapp__ctrl__t.html#ae0bd9471144b33babfffe00e5a6eb282">shutdown</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    ctrl.<a class="code hl_variable" href="../../d2/deb/structapp__ctrl__t.html#a5357fb47f54208a848d86fa6e0ad3182">stop_threads</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <a class="code hl_function" href="../../d1/d8c/shared_8c.html#a4c55f3abbf47538567603d141c5778f1">shared_ctrl_write</a>(&amp;ctrl);</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a>(&amp;threads[2]);</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a>(&amp;threads[1]);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <a class="code hl_function" href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a>(&amp;threads[0]); <span class="comment">/* zuletzt: leert alle Puffer und schreibt die Datei */</span></div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <a class="code hl_function" href="../../d1/d06/input_8c.html#a881a5b9761fc5ce355bed9c4d9f14e9b">input_terminal_restore</a>(); <span class="comment">/* Festlegung 1: in jedem Fall */</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <a class="code hl_function" href="../../d2/dbd/logging_8c.html#a25f631f4888ff15a15f8df9b7758b782">log_close</a>();</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <a class="code hl_function" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a>();</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <a class="code hl_function" href="../../d1/d8c/shared_8c.html#afa4a93385f5072aef1502a5359f9f0b0">shared_destroy</a>();</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    (void)printf(<span class="stringliteral">&quot;Pi 1 beendet.\n&quot;</span>);</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keywordflow">return</span> exit_code;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>}</div>
+</div>
+<div class="ttc" id="abt__client_8c_html_a37e0ba3f2ec411cd88f01a3625e2ce5b"><div class="ttname"><a href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b">comm_thread</a></div><div class="ttdeci">void * comm_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/de6/bt__client_8c_source.html#l00477">bt_client.c:477</a></div></div>
+<div class="ttc" id="abt__client_8h_html"><div class="ttname"><a href="../../df/d79/bt__client_8h.html">bt_client.h</a></div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a616ea66b2953396dd3fef3aa95f0ae9c"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a></div><div class="ttdeci">void crypto_cleanup(void)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d33/crypto__utils_8c_source.html#l00191">crypto_utils.c:191</a></div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a8626f68bb9d7a4a8564184e7a7e965ca"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a8626f68bb9d7a4a8564184e7a7e965ca">crypto_key_error_text</a></div><div class="ttdeci">const char_t * crypto_key_error_text(int32_t code)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d33/crypto__utils_8c_source.html#l00124">crypto_utils.c:124</a></div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a86f17e2f36f3ddd9329c32a11983ae69"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69">crypto_load_key_file</a></div><div class="ttdeci">int32_t crypto_load_key_file(const char_t *path, uint8_t key[CRYPTO_KEY_LEN])</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_utils.c:88</a></div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a8966612d7bbf6cd7f3251266ea152007"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007">crypto_wipe</a></div><div class="ttdeci">void crypto_wipe(uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_utils.c:154</a></div></div>
+<div class="ttc" id="acrypto__utils_8c_html_a983ab89e09ef6cb0a85150f09b9d2d46"><div class="ttname"><a href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46">crypto_init</a></div><div class="ttdeci">int32_t crypto_init(const uint8_t key[CRYPTO_KEY_LEN])</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d33/crypto__utils_8c_source.html#l00163">crypto_utils.c:163</a></div></div>
+<div class="ttc" id="acrypto__utils_8h_html"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html">crypto_utils.h</a></div></div>
+<div class="ttc" id="acrypto__utils_8h_html_a671a1e6d1b09d2d9efda73c490810c80"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#a671a1e6d1b09d2d9efda73c490810c80">CRYPTO_KEY_OK</a></div><div class="ttdeci">#define CRYPTO_KEY_OK</div><div class="ttdef"><b>Definition</b> <a href="../../d9/dce/crypto__utils_8h_source.html#l00043">crypto_utils.h:43</a></div></div>
+<div class="ttc" id="acrypto__utils_8h_html_a7c9b2ea1fa462115d4c7f8dace4b851e"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a></div><div class="ttdeci">#define CRYPTO_KEY_LEN</div><div class="ttdef"><b>Definition</b> <a href="../../d9/dce/crypto__utils_8h_source.html#l00037">crypto_utils.h:37</a></div></div>
+<div class="ttc" id="ainput_8c_html_a08e1634f6c828dda06e8791aed7026c8"><div class="ttname"><a href="../../d1/d06/input_8c.html#a08e1634f6c828dda06e8791aed7026c8">input_terminal_restore_from_signal</a></div><div class="ttdeci">void input_terminal_restore_from_signal(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d06/input_8c_source.html#l00068">input.c:68</a></div></div>
+<div class="ttc" id="ainput_8c_html_a5be4c4db72f75485b5e80da33c774d12"><div class="ttname"><a href="../../d1/d06/input_8c.html#a5be4c4db72f75485b5e80da33c774d12">input_thread</a></div><div class="ttdeci">void * input_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d06/input_8c_source.html#l00129">input.c:129</a></div></div>
+<div class="ttc" id="ainput_8c_html_a881a5b9761fc5ce355bed9c4d9f14e9b"><div class="ttname"><a href="../../d1/d06/input_8c.html#a881a5b9761fc5ce355bed9c4d9f14e9b">input_terminal_restore</a></div><div class="ttdeci">void input_terminal_restore(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d06/input_8c_source.html#l00057">input.c:57</a></div></div>
+<div class="ttc" id="ainput_8c_html_ad31949ac204ea555940b07f22f612cbd"><div class="ttname"><a href="../../d1/d06/input_8c.html#ad31949ac204ea555940b07f22f612cbd">input_terminal_setup</a></div><div class="ttdeci">int32_t input_terminal_setup(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d06/input_8c_source.html#l00031">input.c:31</a></div></div>
+<div class="ttc" id="ainput_8c_html_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab"><div class="ttname"><a href="../../d1/d06/input_8c.html#aecb1d3d0fe3ddcc4c08ed7f24c3d25ab">input_print_help</a></div><div class="ttdeci">void input_print_help(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d06/input_8c_source.html#l00100">input.c:100</a></div></div>
+<div class="ttc" id="ainput_8h_html"><div class="ttname"><a href="../../de/ded/input_8h.html">input.h</a></div></div>
+<div class="ttc" id="alogging_8c_html_a25f631f4888ff15a15f8df9b7758b782"><div class="ttname"><a href="../../d2/dbd/logging_8c.html#a25f631f4888ff15a15f8df9b7758b782">log_close</a></div><div class="ttdeci">void log_close(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dbd/logging_8c_source.html#l00441">logging.c:441</a></div></div>
+<div class="ttc" id="alogging_8c_html_a285c08036e1085ea7720fc48b016547d"><div class="ttname"><a href="../../d2/dbd/logging_8c.html#a285c08036e1085ea7720fc48b016547d">log_thread</a></div><div class="ttdeci">void * log_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dbd/logging_8c_source.html#l00398">logging.c:398</a></div></div>
+<div class="ttc" id="alogging_8c_html_aa83ae5de0e094a46d334648e42323068"><div class="ttname"><a href="../../d2/dbd/logging_8c.html#aa83ae5de0e094a46d334648e42323068">log_event</a></div><div class="ttdeci">void log_event(uint8_t src, const char_t *text, bool urgent, uint8_t level_req, const proto_status_t *status)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dbd/logging_8c_source.html#l00194">logging.c:194</a></div></div>
+<div class="ttc" id="alogging_8c_html_ac3fc6cca5817f4b90075241c6d2ac540"><div class="ttname"><a href="../../d2/dbd/logging_8c.html#ac3fc6cca5817f4b90075241c6d2ac540">log_file_path</a></div><div class="ttdeci">const char_t * log_file_path(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dbd/logging_8c_source.html#l00297">logging.c:297</a></div></div>
+<div class="ttc" id="alogging_8c_html_adbfca245a766867c4cb317854a8de6a1"><div class="ttname"><a href="../../d2/dbd/logging_8c.html#adbfca245a766867c4cb317854a8de6a1">log_init</a></div><div class="ttdeci">int32_t log_init(const char_t *dir)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dbd/logging_8c_source.html#l00231">logging.c:231</a></div></div>
+<div class="ttc" id="alogging_8h_html"><div class="ttname"><a href="../../d5/d77/logging_8h.html">logging.h</a></div></div>
+<div class="ttc" id="alogging_8h_html_a43dece650f96e7cf2a4e535c9bd4804a"><div class="ttname"><a href="../../d5/d77/logging_8h.html#a43dece650f96e7cf2a4e535c9bd4804a">LOG_LEVEL_NONE</a></div><div class="ttdeci">#define LOG_LEVEL_NONE</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00046">logging.h:46</a></div></div>
+<div class="ttc" id="alogging_8h_html_ad21f83cc7425140a9977552de62e6cf0"><div class="ttname"><a href="../../d5/d77/logging_8h.html#ad21f83cc7425140a9977552de62e6cf0">LOG_SRC_MAIN</a></div><div class="ttdeci">#define LOG_SRC_MAIN</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00037">logging.h:37</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_a1c5a6e040b00fbf7f778be72031f23ab"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#a1c5a6e040b00fbf7f778be72031f23ab">mask_terminate_signals</a></div><div class="ttdeci">static int32_t mask_terminate_signals(bool block)</div><div class="ttdef"><b>Definition</b> <a href="#l00091">main_pi1.c:91</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_a2aacd2c945873f4a3b9661be3883c80a"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a">join_thread</a></div><div class="ttdeci">static void join_thread(thread_desc_t *t)</div><div class="ttdef"><b>Definition</b> <a href="#l00199">main_pi1.c:199</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdef"><b>Definition</b> <a href="#l00210">main_pi1.c:210</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_a3cf98bbc3ae35830ddfc097184452b2b"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#a3cf98bbc3ae35830ddfc097184452b2b">on_terminate</a></div><div class="ttdeci">static void on_terminate(int signum)</div><div class="ttdef"><b>Definition</b> <a href="#l00055">main_pi1.c:55</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_a7f38eef6eaefe511a351af8697463790"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#a7f38eef6eaefe511a351af8697463790">on_fatal</a></div><div class="ttdeci">static void on_fatal(int signum)</div><div class="ttdef"><b>Definition</b> <a href="#l00061">main_pi1.c:61</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_ac9adf23e9668c60e307d353478aec787"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#ac9adf23e9668c60e307d353478aec787">main_loop</a></div><div class="ttdeci">static void main_loop(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00147">main_pi1.c:147</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_acfd8409b93ec31473854cea3276e0a72"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#acfd8409b93ec31473854cea3276e0a72">start_threads</a></div><div class="ttdeci">static void start_threads(thread_desc_t threads[THREAD_COUNT], bool *all_ok)</div><div class="ttdef"><b>Definition</b> <a href="#l00184">main_pi1.c:184</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_adf4ae317ae9d4cefe43aa85c4489f1c9"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9">g_signal_received</a></div><div class="ttdeci">static volatile sig_atomic_t g_signal_received</div><div class="ttdef"><b>Definition</b> <a href="#l00052">main_pi1.c:52</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_ae4a8742f6092a09b3714856aaed59d4e"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e">install_signal_handlers</a></div><div class="ttdeci">static int32_t install_signal_handlers(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00068">main_pi1.c:68</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_ae4f10e3506669382a3a5b19ce7a5eb7c"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#ae4f10e3506669382a3a5b19ce7a5eb7c">THREAD_COUNT</a></div><div class="ttdeci">#define THREAD_COUNT</div><div class="ttdef"><b>Definition</b> <a href="#l00041">main_pi1.c:41</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_ae56b6886b202f474c2a0455099f284bc"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc">init_crypto</a></div><div class="ttdeci">static bool init_crypto(const char_t *path)</div><div class="ttdef"><b>Definition</b> <a href="#l00105">main_pi1.c:105</a></div></div>
+<div class="ttc" id="amain__pi1_8c_html_ae872a2018d748fa6fe37b056c1e465c0"><div class="ttname"><a href="../../d7/d17/main__pi1_8c.html#ae872a2018d748fa6fe37b056c1e465c0">stop_result_text</a></div><div class="ttdeci">static const char_t * stop_result_text(uint8_t result)</div><div class="ttdef"><b>Definition</b> <a href="#l00122">main_pi1.c:122</a></div></div>
+<div class="ttc" id="aoptions_8c_html_ab84324efe7b0cece1a8bbe76ad7beabc"><div class="ttname"><a href="../../de/dc5/options_8c.html#ab84324efe7b0cece1a8bbe76ad7beabc">options_parse</a></div><div class="ttdeci">int32_t options_parse(int32_t argc, char_t *const argv[], options_t *opt, char_t *err, size_t err_cap)</div><div class="ttdef"><b>Definition</b> <a href="../../de/dc5/options_8c_source.html#l00088">options.c:88</a></div></div>
+<div class="ttc" id="aoptions_8c_html_adef97e7b0573fa91d1704b8830bb525c"><div class="ttname"><a href="../../de/dc5/options_8c.html#adef97e7b0573fa91d1704b8830bb525c">options_print_usage</a></div><div class="ttdeci">void options_print_usage(const char_t *prog)</div><div class="ttdef"><b>Definition</b> <a href="../../de/dc5/options_8c_source.html#l00154">options.c:154</a></div></div>
+<div class="ttc" id="aoptions_8h_html"><div class="ttname"><a href="../../d7/d5b/options_8h.html">options.h</a></div></div>
+<div class="ttc" id="api1__config_8h_html"><div class="ttname"><a href="../../da/dce/pi1__config_8h.html">pi1_config.h</a></div></div>
+<div class="ttc" id="api1__config_8h_html_a6beaa246377870d049785227e02da21e"><div class="ttname"><a href="../../da/dce/pi1__config_8h.html#a6beaa246377870d049785227e02da21e">PI1_MAIN_PERIOD_MS</a></div><div class="ttdeci">#define PI1_MAIN_PERIOD_MS</div><div class="ttdef"><b>Definition</b> <a href="../../da/dce/pi1__config_8h_source.html#l00038">pi1_config.h:38</a></div></div>
+<div class="ttc" id="ashared_8c_html_a40ffccc890dc63ab9c234bb3a2e98772"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#a40ffccc890dc63ab9c234bb3a2e98772">shared_init</a></div><div class="ttdeci">int32_t shared_init(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00025">shared.c:25</a></div></div>
+<div class="ttc" id="ashared_8c_html_a4c55f3abbf47538567603d141c5778f1"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#a4c55f3abbf47538567603d141c5778f1">shared_ctrl_write</a></div><div class="ttdeci">void shared_ctrl_write(const app_ctrl_t *ctrl)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00076">shared.c:76</a></div></div>
+<div class="ttc" id="ashared_8c_html_a6a34bcb9b4b1267383055e313269dc31"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#a6a34bcb9b4b1267383055e313269dc31">shared_operator_read</a></div><div class="ttdeci">void shared_operator_read(operator_cmd_t *cmd)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00066">shared.c:66</a></div></div>
+<div class="ttc" id="ashared_8c_html_ad99db367b171108cae0a072e2046cebf"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#ad99db367b171108cae0a072e2046cebf">shared_link_read</a></div><div class="ttdeci">void shared_link_read(link_status_t *link)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00102">shared.c:102</a></div></div>
+<div class="ttc" id="ashared_8c_html_afa4a93385f5072aef1502a5359f9f0b0"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#afa4a93385f5072aef1502a5359f9f0b0">shared_destroy</a></div><div class="ttdeci">void shared_destroy(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00048">shared.c:48</a></div></div>
+<div class="ttc" id="ashared_8h_html"><div class="ttname"><a href="../../da/db4/shared_8h.html">shared.h</a></div></div>
+<div class="ttc" id="ashared_8h_html_a9d4d421ef9e0cb67805e58453e47de39"><div class="ttname"><a href="../../da/db4/shared_8h.html#a9d4d421ef9e0cb67805e58453e47de39">STOP_RESULT_ACKED</a></div><div class="ttdeci">#define STOP_RESULT_ACKED</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00042">shared.h:42</a></div></div>
+<div class="ttc" id="ashared_8h_html_aaab42f4756ccbe1bd42f61d1dfdbd389"><div class="ttname"><a href="../../da/db4/shared_8h.html#aaab42f4756ccbe1bd42f61d1dfdbd389">STOP_RESULT_NO_ACK</a></div><div class="ttdeci">#define STOP_RESULT_NO_ACK</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00043">shared.h:43</a></div></div>
+<div class="ttc" id="ashared_8h_html_ac56ed317fbee6092a457fefa71cbecf1"><div class="ttname"><a href="../../da/db4/shared_8h.html#ac56ed317fbee6092a457fefa71cbecf1">STOP_RESULT_NOT_POSSIBLE</a></div><div class="ttdeci">#define STOP_RESULT_NOT_POSSIBLE</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00044">shared.h:44</a></div></div>
+<div class="ttc" id="astructapp__ctrl__t_html"><div class="ttname"><a href="../../d2/deb/structapp__ctrl__t.html">app_ctrl_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00035">shared.h:35</a></div></div>
+<div class="ttc" id="astructapp__ctrl__t_html_a5357fb47f54208a848d86fa6e0ad3182"><div class="ttname"><a href="../../d2/deb/structapp__ctrl__t.html#a5357fb47f54208a848d86fa6e0ad3182">app_ctrl_t::stop_threads</a></div><div class="ttdeci">bool stop_threads</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00037">shared.h:37</a></div></div>
+<div class="ttc" id="astructapp__ctrl__t_html_ae0bd9471144b33babfffe00e5a6eb282"><div class="ttname"><a href="../../d2/deb/structapp__ctrl__t.html#ae0bd9471144b33babfffe00e5a6eb282">app_ctrl_t::shutdown</a></div><div class="ttdeci">bool shutdown</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00036">shared.h:36</a></div></div>
+<div class="ttc" id="astructcomm__cfg__t_html"><div class="ttname"><a href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../df/d79/bt__client_8h_source.html#l00026">bt_client.h:26</a></div></div>
+<div class="ttc" id="astructcomm__cfg__t_html_abe9d3095c1e3203dedf0b9f7f4e0dce8"><div class="ttname"><a href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">comm_cfg_t::transport</a></div><div class="ttdeci">transport_cfg_t transport</div><div class="ttdef"><b>Definition</b> <a href="../../df/d79/bt__client_8h_source.html#l00027">bt_client.h:27</a></div></div>
+<div class="ttc" id="astructdisplay__cfg__t_html"><div class="ttname"><a href="../../df/da7/structdisplay__cfg__t.html">display_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../df/d92/ui__lcd_8h_source.html#l00031">ui_lcd.h:31</a></div></div>
+<div class="ttc" id="astructdisplay__cfg__t_html_a3789f6c5c870636fb9011ea2addfde56"><div class="ttname"><a href="../../df/da7/structdisplay__cfg__t.html#a3789f6c5c870636fb9011ea2addfde56">display_cfg_t::lcd_addr</a></div><div class="ttdeci">uint8_t lcd_addr</div><div class="ttdef"><b>Definition</b> <a href="../../df/d92/ui__lcd_8h_source.html#l00034">ui_lcd.h:34</a></div></div>
+<div class="ttc" id="astructdisplay__cfg__t_html_a62dca45705747bf82433bae5c2b1b48c"><div class="ttname"><a href="../../df/da7/structdisplay__cfg__t.html#a62dca45705747bf82433bae5c2b1b48c">display_cfg_t::i2c_bus</a></div><div class="ttdeci">const char_t * i2c_bus</div><div class="ttdef"><b>Definition</b> <a href="../../df/d92/ui__lcd_8h_source.html#l00033">ui_lcd.h:33</a></div></div>
+<div class="ttc" id="astructdisplay__cfg__t_html_a9dab1ca9e76edd04c2f59568b9989d45"><div class="ttname"><a href="../../df/da7/structdisplay__cfg__t.html#a9dab1ca9e76edd04c2f59568b9989d45">display_cfg_t::use_console</a></div><div class="ttdeci">bool use_console</div><div class="ttdef"><b>Definition</b> <a href="../../df/d92/ui__lcd_8h_source.html#l00032">ui_lcd.h:32</a></div></div>
+<div class="ttc" id="astructlink__status__t_html"><div class="ttname"><a href="../../da/d3d/structlink__status__t.html">link_status_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00047">shared.h:47</a></div></div>
+<div class="ttc" id="astructlink__status__t_html_a675deb7dedb4e32e41cfb5d4fcb7b4c4"><div class="ttname"><a href="../../da/d3d/structlink__status__t.html#a675deb7dedb4e32e41cfb5d4fcb7b4c4">link_status_t::stop_result</a></div><div class="ttdeci">uint8_t stop_result</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00053">shared.h:53</a></div></div>
+<div class="ttc" id="astructlink__status__t_html_afb6d4ea175c08983fa2ccf9041c896da"><div class="ttname"><a href="../../da/d3d/structlink__status__t.html#afb6d4ea175c08983fa2ccf9041c896da">link_status_t::comm_finished</a></div><div class="ttdeci">bool comm_finished</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00054">shared.h:54</a></div></div>
+<div class="ttc" id="astructoperator__cmd__t_html"><div class="ttname"><a href="../../d7/d39/structoperator__cmd__t.html">operator_cmd_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00028">shared.h:28</a></div></div>
+<div class="ttc" id="astructoperator__cmd__t_html_a85f7b4ea5b2aa778f4166e81d7deb34d"><div class="ttname"><a href="../../d7/d39/structoperator__cmd__t.html#a85f7b4ea5b2aa778f4166e81d7deb34d">operator_cmd_t::quit</a></div><div class="ttdeci">bool quit</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00031">shared.h:31</a></div></div>
+<div class="ttc" id="astructoptions__t_html"><div class="ttname"><a href="../../d5/d88/structoptions__t.html">options_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00031">options.h:31</a></div></div>
+<div class="ttc" id="astructoptions__t_html_a063badda85450ee15725fb0bb0f59717"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#a063badda85450ee15725fb0bb0f59717">options_t::transport</a></div><div class="ttdeci">transport_cfg_t transport</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00032">options.h:32</a></div></div>
+<div class="ttc" id="astructoptions__t_html_a5d1e2df6f30f82393b16ea47bb06e668"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#a5d1e2df6f30f82393b16ea47bb06e668">options_t::i2c_bus</a></div><div class="ttdeci">char_t i2c_bus[OPTIONS_PATH_LEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00034">options.h:34</a></div></div>
+<div class="ttc" id="astructoptions__t_html_a87a597445fce616262925922ee5834b2"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#a87a597445fce616262925922ee5834b2">options_t::log_dir</a></div><div class="ttdeci">char_t log_dir[OPTIONS_PATH_LEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00037">options.h:37</a></div></div>
+<div class="ttc" id="astructoptions__t_html_a8e047619ad37e1660b58a77a6e3d1b7f"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#a8e047619ad37e1660b58a77a6e3d1b7f">options_t::key_path</a></div><div class="ttdeci">char_t key_path[OPTIONS_PATH_LEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00033">options.h:33</a></div></div>
+<div class="ttc" id="astructoptions__t_html_a93514eee365ca71e5e6f48e5e642b5ae"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#a93514eee365ca71e5e6f48e5e642b5ae">options_t::help</a></div><div class="ttdeci">bool help</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00038">options.h:38</a></div></div>
+<div class="ttc" id="astructoptions__t_html_aa7091ffc899e662d43ebb8b9b989448a"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#aa7091ffc899e662d43ebb8b9b989448a">options_t::lcd_console</a></div><div class="ttdeci">bool lcd_console</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00036">options.h:36</a></div></div>
+<div class="ttc" id="astructoptions__t_html_ae3bc9202a28c91eb49a8e9130d18e11a"><div class="ttname"><a href="../../d5/d88/structoptions__t.html#ae3bc9202a28c91eb49a8e9130d18e11a">options_t::lcd_addr</a></div><div class="ttdeci">uint8_t lcd_addr</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d5b/options_8h_source.html#l00035">options.h:35</a></div></div>
+<div class="ttc" id="astructthread__desc__t_html"><div class="ttname"><a href="../../de/d1d/structthread__desc__t.html">thread_desc_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00043">main_pi1.c:43</a></div></div>
+<div class="ttc" id="astructthread__desc__t_html_a067e38e4ea4ab0a9d7d4d672cf28c93e"><div class="ttname"><a href="../../de/d1d/structthread__desc__t.html#a067e38e4ea4ab0a9d7d4d672cf28c93e">thread_desc_t::arg</a></div><div class="ttdeci">void * arg</div><div class="ttdef"><b>Definition</b> <a href="#l00046">main_pi1.c:46</a></div></div>
+<div class="ttc" id="astructthread__desc__t_html_a1c09faa4c728b9bc1c9076cb678d07d0"><div class="ttname"><a href="../../de/d1d/structthread__desc__t.html#a1c09faa4c728b9bc1c9076cb678d07d0">thread_desc_t::started</a></div><div class="ttdeci">bool started</div><div class="ttdef"><b>Definition</b> <a href="#l00048">main_pi1.c:48</a></div></div>
+<div class="ttc" id="astructthread__desc__t_html_a4adbfe1632c19882c47f27b2fab979f2"><div class="ttname"><a href="../../de/d1d/structthread__desc__t.html#a4adbfe1632c19882c47f27b2fab979f2">thread_desc_t::name</a></div><div class="ttdeci">const char_t * name</div><div class="ttdef"><b>Definition</b> <a href="#l00047">main_pi1.c:47</a></div></div>
+<div class="ttc" id="astructthread__desc__t_html_afa841cf4344575c1ff2415c754420562"><div class="ttname"><a href="../../de/d1d/structthread__desc__t.html#afa841cf4344575c1ff2415c754420562">thread_desc_t::handle</a></div><div class="ttdeci">pthread_t handle</div><div class="ttdef"><b>Definition</b> <a href="#l00044">main_pi1.c:44</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html_a0cf2145458680fafa5aa6deb33917531"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">transport_cfg_t::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d02/transport_8h_source.html#l00041">transport.h:41</a></div></div>
+<div class="ttc" id="atime__utils_8c_html_a27282b6455f997c30e5de4c113d200af"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a></div><div class="ttdeci">uint64_t time_now_us(void)</div><div class="ttdef"><b>Definition</b> <a href="../../da/d6e/time__utils_8c_source.html#l00013">time_utils.c:13</a></div></div>
+<div class="ttc" id="atime__utils_8c_html_a95dae4686123ee026a0234409a940612"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a></div><div class="ttdeci">void time_sleep_until_us(uint64_t deadline_us)</div><div class="ttdef"><b>Definition</b> <a href="../../da/d6e/time__utils_8c_source.html#l00024">time_utils.c:24</a></div></div>
+<div class="ttc" id="atime__utils_8h_html"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html">time_utils.h</a></div></div>
+<div class="ttc" id="atime__utils_8h_html_aca9c747297d1100019a2a745174aa1c6"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a></div><div class="ttdeci">#define TIME_US_PER_MS</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dd4/time__utils_8h_source.html#l00013">time_utils.h:13</a></div></div>
+<div class="ttc" id="atransport_8h_html_ab7b493e047031c90af14faf4d4e5e2d8"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ab7b493e047031c90af14faf4d4e5e2d8">TRANSPORT_KIND_TCP</a></div><div class="ttdeci">#define TRANSPORT_KIND_TCP</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d02/transport_8h_source.html#l00028">transport.h:28</a></div></div>
+<div class="ttc" id="atypes_8h_html"><div class="ttname"><a href="../../d9/d49/types_8h.html">types.h</a></div></div>
+<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00017">types.h:17</a></div></div>
+<div class="ttc" id="aui__lcd_8c_html_a9df191654328fea1e08024e301cb72a5"><div class="ttname"><a href="../../de/d93/ui__lcd_8c.html#a9df191654328fea1e08024e301cb72a5">display_thread</a></div><div class="ttdeci">void * display_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../de/d93/ui__lcd_8c_source.html#l00167">ui_lcd.c:167</a></div></div>
+<div class="ttc" id="aui__lcd_8h_html"><div class="ttname"><a href="../../df/d92/ui__lcd_8h.html">ui_lcd.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_05bdffe12e6347c445ce2281a2123cd9.html">pi1_host</a></li><li class="navelem"><a href="../../d7/d17/main__pi1_8c.html">main_pi1.c</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

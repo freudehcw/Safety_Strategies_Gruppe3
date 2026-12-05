@@ -2,14 +2,16 @@
 \hypertarget{session_8h}{}\label{session_8h}\index{src/common/session.h@{src/common/session.h}}
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für session.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für session.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=212pt]{df/d75/session_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -62,11 +64,27 @@ int32\+\_\+t \mbox{\hyperlink{session_8h_a29618332d126bfbd91341a6b74ca04a7}{sess
 {\footnotesize\ttfamily \label{session_8h_af26639c1389300e23ca164ea073b08df} 
 \#define SESSION\+\_\+\+ERR\+\_\+\+ARG~(-\/6) /\texorpdfstring{$\ast$}{*} ungueltiges Argument \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00030}{30}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{session_8c_source_l00064}{session\+\_\+check\+\_\+rx()}}, \mbox{\hyperlink{session_8c_source_l00083}{session\+\_\+next\+\_\+tx\+\_\+seq()}} und \mbox{\hyperlink{session_8c_source_l00027}{session\+\_\+start\+\_\+server()}}.
+
 \Hypertarget{session_8h_a60c7e350f1c974ee5fc3e5ce3b0b5d9b}\index{session.h@{session.h}!SESSION\_ERR\_EXHAUSTED@{SESSION\_ERR\_EXHAUSTED}}
 \index{SESSION\_ERR\_EXHAUSTED@{SESSION\_ERR\_EXHAUSTED}!session.h@{session.h}}
 \doxysubsubsection{\texorpdfstring{SESSION\_ERR\_EXHAUSTED}{SESSION\_ERR\_EXHAUSTED}}
 {\footnotesize\ttfamily \label{session_8h_a60c7e350f1c974ee5fc3e5ce3b0b5d9b} 
 \#define SESSION\+\_\+\+ERR\+\_\+\+EXHAUSTED~(-\/4) /\texorpdfstring{$\ast$}{*} eigene Sequenznummer hat UINT32\+\_\+\+MAX erreicht \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00028}{28}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00109}{send\+\_\+frame()}} und \mbox{\hyperlink{session_8c_source_l00083}{session\+\_\+next\+\_\+tx\+\_\+seq()}}.
 
 \Hypertarget{session_8h_a04fa8126f9bf2a5b1a27f2e67356cee7}\index{session.h@{session.h}!SESSION\_ERR\_ID@{SESSION\_ERR\_ID}}
 \index{SESSION\_ERR\_ID@{SESSION\_ERR\_ID}!session.h@{session.h}}
@@ -74,11 +92,27 @@ int32\+\_\+t \mbox{\hyperlink{session_8h_a29618332d126bfbd91341a6b74ca04a7}{sess
 {\footnotesize\ttfamily \label{session_8h_a04fa8126f9bf2a5b1a27f2e67356cee7} 
 \#define SESSION\+\_\+\+ERR\+\_\+\+ID~(-\/2) /\texorpdfstring{$\ast$}{*} fremde Session-\/ID -\/$>$ verwerfen \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00026}{26}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00209}{handle\+\_\+frame()}} und \mbox{\hyperlink{session_8c_source_l00064}{session\+\_\+check\+\_\+rx()}}.
+
 \Hypertarget{session_8h_ae3eec06c73849633b1f320150d631049}\index{session.h@{session.h}!SESSION\_ERR\_INACTIVE@{SESSION\_ERR\_INACTIVE}}
 \index{SESSION\_ERR\_INACTIVE@{SESSION\_ERR\_INACTIVE}!session.h@{session.h}}
 \doxysubsubsection{\texorpdfstring{SESSION\_ERR\_INACTIVE}{SESSION\_ERR\_INACTIVE}}
 {\footnotesize\ttfamily \label{session_8h_ae3eec06c73849633b1f320150d631049} 
 \#define SESSION\+\_\+\+ERR\+\_\+\+INACTIVE~(-\/1) /\texorpdfstring{$\ast$}{*} keine Session vorhanden \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00025}{25}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{session_8c_source_l00064}{session\+\_\+check\+\_\+rx()}} und \mbox{\hyperlink{session_8c_source_l00083}{session\+\_\+next\+\_\+tx\+\_\+seq()}}.
 
 \Hypertarget{session_8h_a3ebf44357ad0db0bb2009f60764e6a38}\index{session.h@{session.h}!SESSION\_ERR\_OLD\_SEQ@{SESSION\_ERR\_OLD\_SEQ}}
 \index{SESSION\_ERR\_OLD\_SEQ@{SESSION\_ERR\_OLD\_SEQ}!session.h@{session.h}}
@@ -86,17 +120,41 @@ int32\+\_\+t \mbox{\hyperlink{session_8h_a29618332d126bfbd91341a6b74ca04a7}{sess
 {\footnotesize\ttfamily \label{session_8h_a3ebf44357ad0db0bb2009f60764e6a38} 
 \#define SESSION\+\_\+\+ERR\+\_\+\+OLD\+\_\+\+SEQ~(-\/3) /\texorpdfstring{$\ast$}{*} Sequenznummer $<$= zuletzt akzeptierte -\/$>$ verwerfen \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00027}{27}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00209}{handle\+\_\+frame()}} und \mbox{\hyperlink{session_8c_source_l00064}{session\+\_\+check\+\_\+rx()}}.
+
 \Hypertarget{session_8h_a3bbcc2bd0839ddd2f762290d327d187d}\index{session.h@{session.h}!SESSION\_ERR\_RANDOM@{SESSION\_ERR\_RANDOM}}
 \index{SESSION\_ERR\_RANDOM@{SESSION\_ERR\_RANDOM}!session.h@{session.h}}
 \doxysubsubsection{\texorpdfstring{SESSION\_ERR\_RANDOM}{SESSION\_ERR\_RANDOM}}
 {\footnotesize\ttfamily \label{session_8h_a3bbcc2bd0839ddd2f762290d327d187d} 
 \#define SESSION\+\_\+\+ERR\+\_\+\+RANDOM~(-\/5) /\texorpdfstring{$\ast$}{*} getrandom() fehlgeschlagen \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00029}{29}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{session_8c_source_l00027}{session\+\_\+start\+\_\+server()}}.
+
 \Hypertarget{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}\index{session.h@{session.h}!SESSION\_OK@{SESSION\_OK}}
 \index{SESSION\_OK@{SESSION\_OK}!session.h@{session.h}}
 \doxysubsubsection{\texorpdfstring{SESSION\_OK}{SESSION\_OK}}
 {\footnotesize\ttfamily \label{session_8h_ace149ad3911b2bae887b4b65c9ddcd03} 
 \#define SESSION\+\_\+\+OK~0}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8h_source_l00024}{24}} der Datei \mbox{\hyperlink{session_8h_source}{session.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00209}{handle\+\_\+frame()}}, \mbox{\hyperlink{bt__client_8c_source_l00109}{send\+\_\+frame()}}, \mbox{\hyperlink{session_8c_source_l00064}{session\+\_\+check\+\_\+rx()}}, \mbox{\hyperlink{session_8c_source_l00083}{session\+\_\+next\+\_\+tx\+\_\+seq()}} und \mbox{\hyperlink{session_8c_source_l00027}{session\+\_\+start\+\_\+server()}}.
 
 
 
@@ -109,7 +167,20 @@ int32\+\_\+t \mbox{\hyperlink{session_8h_a29618332d126bfbd91341a6b74ca04a7}{sess
 {\footnotesize\ttfamily \label{session_8h_a1c4a0989b25b5b2605988b9382b29bfe} 
 void session\+\_\+adopt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsession__t}{session\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{uint32\+\_\+t}]{id}{, }\item[{uint32\+\_\+t}]{seq}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8c_source_l00050}{50}} der Datei \mbox{\hyperlink{session_8c_source}{session.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t\+::active}}, \mbox{\hyperlink{session_8h_source_l00034}{session\+\_\+t\+::id}}, \mbox{\hyperlink{session_8h_source_l00036}{session\+\_\+t\+::rx\+\_\+last\+\_\+seq}} und \mbox{\hyperlink{session_8h_source_l00035}{session\+\_\+t\+::tx\+\_\+seq}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00184}{handle\+\_\+first\+\_\+frame()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -122,7 +193,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{session_8h_af3519f6980c7b237e85beadc62428a8f} 
 int32\+\_\+t session\+\_\+check\+\_\+rx (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsession__t}{session\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{uint32\+\_\+t}]{id}{, }\item[{uint32\+\_\+t}]{seq}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8c_source_l00064}{64}} der Datei \mbox{\hyperlink{session_8c_source}{session.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t\+::active}}, \mbox{\hyperlink{session_8h_source_l00034}{session\+\_\+t\+::id}}, \mbox{\hyperlink{session_8h_source_l00036}{session\+\_\+t\+::rx\+\_\+last\+\_\+seq}}, \mbox{\hyperlink{session_8h_source_l00030}{SESSION\+\_\+\+ERR\+\_\+\+ARG}}, \mbox{\hyperlink{session_8h_source_l00026}{SESSION\+\_\+\+ERR\+\_\+\+ID}}, \mbox{\hyperlink{session_8h_source_l00025}{SESSION\+\_\+\+ERR\+\_\+\+INACTIVE}}, \mbox{\hyperlink{session_8h_source_l00027}{SESSION\+\_\+\+ERR\+\_\+\+OLD\+\_\+\+SEQ}} und \mbox{\hyperlink{session_8h_source_l00024}{SESSION\+\_\+\+OK}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00209}{handle\+\_\+frame()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -135,7 +219,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{session_8h_a29618332d126bfbd91341a6b74ca04a7} 
 int32\+\_\+t session\+\_\+next\+\_\+tx\+\_\+seq (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsession__t}{session\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{seq}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8c_source_l00083}{83}} der Datei \mbox{\hyperlink{session_8c_source}{session.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t\+::active}}, \mbox{\hyperlink{session_8h_source_l00030}{SESSION\+\_\+\+ERR\+\_\+\+ARG}}, \mbox{\hyperlink{session_8h_source_l00028}{SESSION\+\_\+\+ERR\+\_\+\+EXHAUSTED}}, \mbox{\hyperlink{session_8h_source_l00025}{SESSION\+\_\+\+ERR\+\_\+\+INACTIVE}}, \mbox{\hyperlink{session_8h_source_l00024}{SESSION\+\_\+\+OK}} und \mbox{\hyperlink{session_8h_source_l00035}{session\+\_\+t\+::tx\+\_\+seq}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00109}{send\+\_\+frame()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -148,7 +245,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{session_8h_ae8c50eb2750e2e8eaf63363287d438b6} 
 void session\+\_\+reset (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsession__t}{session\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8c_source_l00017}{17}} der Datei \mbox{\hyperlink{session_8c_source}{session.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t\+::active}}, \mbox{\hyperlink{session_8h_source_l00034}{session\+\_\+t\+::id}}, \mbox{\hyperlink{session_8h_source_l00036}{session\+\_\+t\+::rx\+\_\+last\+\_\+seq}} und \mbox{\hyperlink{session_8h_source_l00035}{session\+\_\+t\+::tx\+\_\+seq}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00477}{comm\+\_\+thread()}}, \mbox{\hyperlink{bt__client_8c_source_l00080}{disconnect()}}, \mbox{\hyperlink{bt__client_8c_source_l00340}{on\+\_\+connected()}} und \mbox{\hyperlink{session_8c_source_l00027}{session\+\_\+start\+\_\+server()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -161,7 +271,16 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{session_8h_ab8490cc909bb2f26522322725e0c509b} 
 int32\+\_\+t session\+\_\+start\+\_\+server (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsession__t}{session\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{session_8c_source_l00027}{27}} der Datei \mbox{\hyperlink{session_8c_source}{session.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t\+::active}}, \mbox{\hyperlink{crypto__utils_8c_source_l00049}{crypto\+\_\+random()}}, \mbox{\hyperlink{session_8h_source_l00034}{session\+\_\+t\+::id}}, \mbox{\hyperlink{session_8h_source_l00030}{SESSION\+\_\+\+ERR\+\_\+\+ARG}}, \mbox{\hyperlink{session_8h_source_l00029}{SESSION\+\_\+\+ERR\+\_\+\+RANDOM}}, \mbox{\hyperlink{session_8h_source_l00024}{SESSION\+\_\+\+OK}} und \mbox{\hyperlink{session_8c_source_l00017}{session\+\_\+reset()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

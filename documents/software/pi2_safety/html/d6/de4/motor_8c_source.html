@@ -1,0 +1,276 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi2 Safety: src/pi2_safety/motor.c Quellcode</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi2 Safety<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Suchen',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d6/de4/motor_8c_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">motor.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d6/de4/motor_8c.html">gehe zur Dokumentation dieser Datei</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * motor.c - Motorsteuerungs-Thread: setzt die von der Safety-Logik</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * freigegebene Stufe um, sonst Motor AUS.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="../../d8/dc3/motor_8h.html">motor.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;stdatomic.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d4b/hal_8h.html">hal.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d5e/protocol_8h.html">protocol.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/db4/shared_8h.html">shared.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="../../d5/dd4/time__utils_8h.html">time_utils.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d6/de4/motor_8c.html#a813d2f2926f5c2e7d8715ff12f543296">   20</a></span><span class="keyword">static</span> _Atomic uint32_t <a class="code hl_variable" href="../../d6/de4/motor_8c.html#a813d2f2926f5c2e7d8715ff12f543296">g_off_failures</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/* Motor AUS anfordern; ein Fehler wird gezaehlt und im naechsten Zyklus</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * erneut versucht (die Abschaltung wird zyklisch wiederholt).</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * Rueckgabe: LEVEL_OFF, wenn der Motor sicher AUS ist, sonst MOTOR_LEVEL_UNKNOWN. */</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">   25</a></span><span class="keyword">static</span> uint8_t <a class="code hl_function" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">motor_off</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    uint8_t applied = <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#af43a01f904c31ae04d62e8e79714b74f">LEVEL_OFF</a>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>() != 0) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        (void)atomic_fetch_add(&amp;<a class="code hl_variable" href="../../d6/de4/motor_8c.html#a813d2f2926f5c2e7d8715ff12f543296">g_off_failures</a>, 1U);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        applied = <a class="code hl_define" href="../../da/db4/shared_8h.html#a68ef6fcdabe85d7571816b91933a72f5">MOTOR_LEVEL_UNKNOWN</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">return</span> applied;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>}</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* Meldet die umgesetzte Stufe zurueck (fuer ACK und Watchdog). */</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e">   37</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e">report_status</a>(uint8_t applied, uint32_t generation)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_struct" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> status;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    status.<a class="code hl_variable" href="../../de/d43/structmotor__status__t.html#a54509d89a00c62e96d552fd4b4f8fdb8">applied_level</a> = applied;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    status.<a class="code hl_variable" href="../../de/d43/structmotor__status__t.html#a567754595735066dd6e76e248a73aae7">generation</a> = generation;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    status.<a class="code hl_variable" href="../../de/d43/structmotor__status__t.html#ad7875e845a3d1e4e2ae0e805efc8974d">updated_us</a> = <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_function" href="../../d1/d8c/shared_8c.html#a5f699b46a972a8d33e2b97adcf055484">shared_motor_write</a>(&amp;status);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d6/de4/motor_8c.html#aa38a5144346732dd86bc6a05e72e1018">   47</a></span>uint32_t <a class="code hl_function" href="../../d6/de4/motor_8c.html#aa38a5144346732dd86bc6a05e72e1018">motor_off_failures</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">return</span> atomic_load(&amp;<a class="code hl_variable" href="../../d6/de4/motor_8c.html#a813d2f2926f5c2e7d8715ff12f543296">g_off_failures</a>);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../d6/de4/motor_8c.html#a53cc440c8c22ea82016c872d3e4ad060">   52</a></span>uint32_t <a class="code hl_function" href="../../d6/de4/motor_8c.html#a53cc440c8c22ea82016c872d3e4ad060">motor_duty_permille</a>(uint8_t level)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>{</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    uint32_t duty;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">switch</span> (level) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">case</span> <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a54466dd17fd53b573ab50b64ee5d84af">LEVEL_LOW</a>:</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        duty = <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#ab79d919afe89d38543b68145c5412c7d">MOTOR_DUTY_LOW_PM</a>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">case</span> <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#aa6ac30e07e337fc09c92384499c69ae5">LEVEL_MEDIUM</a>:</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        duty = <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#aa5c0c6ef1cd6600ccbd27a487ad99e4a">MOTOR_DUTY_MEDIUM_PM</a>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">case</span> <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#ae3f3cbd9fc2a6cb553c402bb9b2ea9dc">LEVEL_HIGH</a>:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        duty = <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a89b2bc3071462bd016faf485ddc982d7">MOTOR_DUTY_HIGH_PM</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        duty = 0U; <span class="comment">/* unbekannte Stufe: kein Default-Betrieb, Motor AUS */</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> duty;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}</div>
+</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4">   73</a></span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4">motor_thread</a>(<span class="keywordtype">void</span> *arg)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>{</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keyword">const</span> uint64_t refresh_us = (uint64_t)<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a65fde54009249a17cf92f8779dc795cf">MOTOR_REFRESH_MS</a> * <a class="code hl_define" href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">const</span> uint64_t alive_us = (uint64_t)<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#aa8c61bf928e2375d3159d890a922d570">SAFETY_ALIVE_TIMEOUT_MS</a> * <a class="code hl_define" href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    uint32_t generation = 0U;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    uint8_t applied = <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#af43a01f904c31ae04d62e8e79714b74f">LEVEL_OFF</a>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    (void)arg;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    applied = <a class="code hl_function" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">motor_off</a>();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_function" href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e">report_status</a>(applied, generation);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">while</span> (<a class="code hl_function" href="../../d1/d8c/shared_8c.html#a811ea7ef37e60bef3d02f6bd83268134">shared_running</a>()) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <a class="code hl_struct" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> state;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        uint64_t now_us;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        uint32_t duty = 0U;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="comment">/* Wird von der Safety-Logik nach jedem Zyklus geweckt. Der Rueckgabewert</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">         * (neuer Zustand ja/nein) ist keine Fehlerinformation: bewertet wird</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">         * in jedem Fall der gelieferte Zustand samt Alter. */</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        (void)<a class="code hl_function" href="../../d1/d8c/shared_8c.html#ac5686f0234ef0182fe3a6df3e74db656">shared_state_wait</a>(generation, <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>() + refresh_us, &amp;state);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        generation = state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#ac68a335523946c2ba665e30943acfe31">generation</a>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        now_us = <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="comment">/* Freigabe nur im Zustand BETRIEB und nur, solange die Safety-Logik</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment">         * ihren Zustand zyklisch aktualisiert. */</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> ((state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a124ff007d848d82ef54ae61956bf7e96">state</a> == <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a6adafa7fa95de3587d588a81d202456c">STATE_BETRIEB</a>) &amp;&amp;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            (<a class="code hl_function" href="../../da/d6e/time__utils_8c.html#abe384e7d55aec1fe1443299339b17212">time_age_us</a>(now_us, state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a50ee0eb3f747fdf89773e74de9be173a">updated_us</a>) &lt;= alive_us)) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            duty = <a class="code hl_function" href="../../d6/de4/motor_8c.html#a53cc440c8c22ea82016c872d3e4ad060">motor_duty_permille</a>(state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a44d8543b86ec7fb789f24cccfd0d19ad">motor_level</a>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">if</span> (duty == 0U) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            applied = <a class="code hl_function" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">motor_off</a>();</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a44d8543b86ec7fb789f24cccfd0d19ad">motor_level</a> != applied) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d8/d4b/hal_8h.html#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a>(duty) == 0) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                applied = state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a44d8543b86ec7fb789f24cccfd0d19ad">motor_level</a>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                applied = <a class="code hl_function" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">motor_off</a>();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            <span class="comment">/* Stufe unveraendert: Ausgang bleibt */</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_function" href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e">report_status</a>(applied, generation);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    applied = <a class="code hl_function" href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">motor_off</a>();</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_function" href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e">report_status</a>(applied, generation);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
+</div>
+<div class="ttc" id="ahal_8h_html"><div class="ttname"><a href="../../d8/d4b/hal_8h.html">hal.h</a></div></div>
+<div class="ttc" id="ahal_8h_html_a1eee390c7ab5ffb75702a4ebbd0bd342"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a></div><div class="ttdeci">int32_t hal_motor_off(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d04/hal__pigpio_8c_source.html#l00130">hal_pigpio.c:130</a></div></div>
+<div class="ttc" id="ahal_8h_html_abe60ab8ad99885875927c8ed24bbf81b"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a></div><div class="ttdeci">int32_t hal_motor_run(uint32_t duty_permille)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d04/hal__pigpio_8c_source.html#l00143">hal_pigpio.c:143</a></div></div>
+<div class="ttc" id="amotor_8c_html_a1588976649de03e8bf465f5d10b495ca"><div class="ttname"><a href="../../d6/de4/motor_8c.html#a1588976649de03e8bf465f5d10b495ca">motor_off</a></div><div class="ttdeci">static uint8_t motor_off(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00025">motor.c:25</a></div></div>
+<div class="ttc" id="amotor_8c_html_a53cc440c8c22ea82016c872d3e4ad060"><div class="ttname"><a href="../../d6/de4/motor_8c.html#a53cc440c8c22ea82016c872d3e4ad060">motor_duty_permille</a></div><div class="ttdeci">uint32_t motor_duty_permille(uint8_t level)</div><div class="ttdef"><b>Definition</b> <a href="#l00052">motor.c:52</a></div></div>
+<div class="ttc" id="amotor_8c_html_a813d2f2926f5c2e7d8715ff12f543296"><div class="ttname"><a href="../../d6/de4/motor_8c.html#a813d2f2926f5c2e7d8715ff12f543296">g_off_failures</a></div><div class="ttdeci">static _Atomic uint32_t g_off_failures</div><div class="ttdef"><b>Definition</b> <a href="#l00020">motor.c:20</a></div></div>
+<div class="ttc" id="amotor_8c_html_aa38a5144346732dd86bc6a05e72e1018"><div class="ttname"><a href="../../d6/de4/motor_8c.html#aa38a5144346732dd86bc6a05e72e1018">motor_off_failures</a></div><div class="ttdeci">uint32_t motor_off_failures(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00047">motor.c:47</a></div></div>
+<div class="ttc" id="amotor_8c_html_ad48a5c4576d350a4db400b890d2fc0e4"><div class="ttname"><a href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4">motor_thread</a></div><div class="ttdeci">void * motor_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="#l00073">motor.c:73</a></div></div>
+<div class="ttc" id="amotor_8c_html_afb9e3aee3d78fe341843a1219f87dd0e"><div class="ttname"><a href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e">report_status</a></div><div class="ttdeci">static void report_status(uint8_t applied, uint32_t generation)</div><div class="ttdef"><b>Definition</b> <a href="#l00037">motor.c:37</a></div></div>
+<div class="ttc" id="amotor_8h_html"><div class="ttname"><a href="../../d8/dc3/motor_8h.html">motor.h</a></div></div>
+<div class="ttc" id="api2__config_8h_html"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a65fde54009249a17cf92f8779dc795cf"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a65fde54009249a17cf92f8779dc795cf">MOTOR_REFRESH_MS</a></div><div class="ttdeci">#define MOTOR_REFRESH_MS</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00048">pi2_config.h:48</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a89b2bc3071462bd016faf485ddc982d7"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a89b2bc3071462bd016faf485ddc982d7">MOTOR_DUTY_HIGH_PM</a></div><div class="ttdeci">#define MOTOR_DUTY_HIGH_PM</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00046">pi2_config.h:46</a></div></div>
+<div class="ttc" id="api2__config_8h_html_aa5c0c6ef1cd6600ccbd27a487ad99e4a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#aa5c0c6ef1cd6600ccbd27a487ad99e4a">MOTOR_DUTY_MEDIUM_PM</a></div><div class="ttdeci">#define MOTOR_DUTY_MEDIUM_PM</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00045">pi2_config.h:45</a></div></div>
+<div class="ttc" id="api2__config_8h_html_aa8c61bf928e2375d3159d890a922d570"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#aa8c61bf928e2375d3159d890a922d570">SAFETY_ALIVE_TIMEOUT_MS</a></div><div class="ttdeci">#define SAFETY_ALIVE_TIMEOUT_MS</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00051">pi2_config.h:51</a></div></div>
+<div class="ttc" id="api2__config_8h_html_ab79d919afe89d38543b68145c5412c7d"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#ab79d919afe89d38543b68145c5412c7d">MOTOR_DUTY_LOW_PM</a></div><div class="ttdeci">#define MOTOR_DUTY_LOW_PM</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00044">pi2_config.h:44</a></div></div>
+<div class="ttc" id="aprotocol_8h_html"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html">protocol.h</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_a54466dd17fd53b573ab50b64ee5d84af"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a54466dd17fd53b573ab50b64ee5d84af">LEVEL_LOW</a></div><div class="ttdeci">#define LEVEL_LOW</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00032">protocol.h:32</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_a6adafa7fa95de3587d588a81d202456c"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a6adafa7fa95de3587d588a81d202456c">STATE_BETRIEB</a></div><div class="ttdeci">#define STATE_BETRIEB</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00038">protocol.h:38</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_aa6ac30e07e337fc09c92384499c69ae5"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#aa6ac30e07e337fc09c92384499c69ae5">LEVEL_MEDIUM</a></div><div class="ttdeci">#define LEVEL_MEDIUM</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00033">protocol.h:33</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#ae3f3cbd9fc2a6cb553c402bb9b2ea9dc">LEVEL_HIGH</a></div><div class="ttdeci">#define LEVEL_HIGH</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00034">protocol.h:34</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_af43a01f904c31ae04d62e8e79714b74f"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#af43a01f904c31ae04d62e8e79714b74f">LEVEL_OFF</a></div><div class="ttdeci">#define LEVEL_OFF</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00031">protocol.h:31</a></div></div>
+<div class="ttc" id="ashared_8c_html_a5f699b46a972a8d33e2b97adcf055484"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#a5f699b46a972a8d33e2b97adcf055484">shared_motor_write</a></div><div class="ttdeci">void shared_motor_write(const motor_status_t *status)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00174">shared.c:174</a></div></div>
+<div class="ttc" id="ashared_8c_html_a811ea7ef37e60bef3d02f6bd83268134"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#a811ea7ef37e60bef3d02f6bd83268134">shared_running</a></div><div class="ttdeci">bool shared_running(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00210">shared.c:210</a></div></div>
+<div class="ttc" id="ashared_8c_html_ac5686f0234ef0182fe3a6df3e74db656"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#ac5686f0234ef0182fe3a6df3e74db656">shared_state_wait</a></div><div class="ttdeci">bool shared_state_wait(uint32_t last_generation, uint64_t deadline_us, safety_state_t *state)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00150">shared.c:150</a></div></div>
+<div class="ttc" id="ashared_8h_html"><div class="ttname"><a href="../../da/db4/shared_8h.html">shared.h</a></div></div>
+<div class="ttc" id="ashared_8h_html_a68ef6fcdabe85d7571816b91933a72f5"><div class="ttname"><a href="../../da/db4/shared_8h.html#a68ef6fcdabe85d7571816b91933a72f5">MOTOR_LEVEL_UNKNOWN</a></div><div class="ttdeci">#define MOTOR_LEVEL_UNKNOWN</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00055">shared.h:55</a></div></div>
+<div class="ttc" id="astructmotor__status__t_html"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html">motor_status_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00056">shared.h:56</a></div></div>
+<div class="ttc" id="astructmotor__status__t_html_a54509d89a00c62e96d552fd4b4f8fdb8"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html#a54509d89a00c62e96d552fd4b4f8fdb8">motor_status_t::applied_level</a></div><div class="ttdeci">uint8_t applied_level</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00057">shared.h:57</a></div></div>
+<div class="ttc" id="astructmotor__status__t_html_a567754595735066dd6e76e248a73aae7"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html#a567754595735066dd6e76e248a73aae7">motor_status_t::generation</a></div><div class="ttdeci">uint32_t generation</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00058">shared.h:58</a></div></div>
+<div class="ttc" id="astructmotor__status__t_html_ad7875e845a3d1e4e2ae0e805efc8974d"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html#ad7875e845a3d1e4e2ae0e805efc8974d">motor_status_t::updated_us</a></div><div class="ttdeci">uint64_t updated_us</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00059">shared.h:59</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00041">shared.h:41</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a124ff007d848d82ef54ae61956bf7e96"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a124ff007d848d82ef54ae61956bf7e96">safety_state_t::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00042">shared.h:42</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a44d8543b86ec7fb789f24cccfd0d19ad"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a44d8543b86ec7fb789f24cccfd0d19ad">safety_state_t::motor_level</a></div><div class="ttdeci">uint8_t motor_level</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00044">shared.h:44</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a50ee0eb3f747fdf89773e74de9be173a"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a50ee0eb3f747fdf89773e74de9be173a">safety_state_t::updated_us</a></div><div class="ttdeci">uint64_t updated_us</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00045">shared.h:45</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_ac68a335523946c2ba665e30943acfe31"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#ac68a335523946c2ba665e30943acfe31">safety_state_t::generation</a></div><div class="ttdeci">uint32_t generation</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00047">shared.h:47</a></div></div>
+<div class="ttc" id="atime__utils_8c_html_a27282b6455f997c30e5de4c113d200af"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a></div><div class="ttdeci">uint64_t time_now_us(void)</div><div class="ttdef"><b>Definition</b> <a href="../../da/d6e/time__utils_8c_source.html#l00013">time_utils.c:13</a></div></div>
+<div class="ttc" id="atime__utils_8c_html_abe384e7d55aec1fe1443299339b17212"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#abe384e7d55aec1fe1443299339b17212">time_age_us</a></div><div class="ttdeci">uint64_t time_age_us(uint64_t now_us, uint64_t timestamp_us)</div><div class="ttdef"><b>Definition</b> <a href="../../da/d6e/time__utils_8c_source.html#l00037">time_utils.c:37</a></div></div>
+<div class="ttc" id="atime__utils_8h_html"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html">time_utils.h</a></div></div>
+<div class="ttc" id="atime__utils_8h_html_aca9c747297d1100019a2a745174aa1c6"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a></div><div class="ttdeci">#define TIME_US_PER_MS</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dd4/time__utils_8h_source.html#l00013">time_utils.h:13</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d6/de4/motor_8c.html">motor.c</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+\doxysection{proto\+\_\+stream.\+c}
+\hypertarget{proto__stream_8c_source}{}\label{proto__stream_8c_source}\index{src/common/proto\_stream.c@{src/common/proto\_stream.c}}
+\mbox{\hyperlink{proto__stream_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00002}00002\ \textcolor{comment}{\ *\ proto\_stream.c\ -\/\ Zerlegt\ den\ Byte-\/Datenstrom\ in\ Frames}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00003}00003\ \textcolor{comment}{\ *\ (Designdokument\ Abschnitt\ 2.8).\ Beschreibung\ siehe\ proto\_stream.h.}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00006}00006\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00007}00007\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{proto__stream_8h}{proto\_stream.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00012}\mbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{00012}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st)}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00013}00013\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00014}00014\ \ \ \ \ \textcolor{keywordflow}{if}\ (st\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00015}00015\ \ \ \ \ \ \ \ \ st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00016}00016\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00017}00017\ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00019}\mbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{00019}}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{proto\_stream\_free}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st)}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00020}00020\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00021}00021\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ free\_len\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ ((st\ !=\ NULL)\ \&\&\ (st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ <=\ \textcolor{keyword}{sizeof}(st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}})))\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00024}00024\ \ \ \ \ \ \ \ \ free\_len\ =\ \textcolor{keyword}{sizeof}(st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}})\ -\/\ st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}};}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00025}00025\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{return}\ free\_len;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00027}00027\ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00029}\mbox{\hyperlink{proto__stream_8c_aa1f4f769689144d7313193b41dad562d}{00029}}\ int32\_t\ \mbox{\hyperlink{proto__stream_8c_aa1f4f769689144d7313193b41dad562d}{proto\_stream\_push}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st,\ \textcolor{keyword}{const}\ uint8\_t\ *data,\ \textcolor{keywordtype}{size\_t}\ len)}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00030}00030\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00031}00031\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00033}00033\ \ \ \ \ \textcolor{keywordflow}{if}\ ((st\ !=\ NULL)\ \&\&\ ((data\ !=\ NULL)\ ||\ (len\ ==\ 0U))\ \&\&\ (len\ <=\ \mbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{proto\_stream\_free}}(st)))\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00034}00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (len\ >\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ (void)memcpy(\&st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}}[st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}],\ data,\ len);}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ +=\ len;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00037}00037\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00038}00038\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00039}00039\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00040}00040\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00041}00041\ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00043}\mbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{00043}}\ int32\_t\ \mbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st,\ uint8\_t\ *frame,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *frame\_len)}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00044}00044\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00045}00045\ \ \ \ \ int32\_t\ result\ =\ \mbox{\hyperlink{proto__stream_8h_a459dc1f07eab11acda5506c5a1bee9d3}{PROTO\_STREAM\_NEED\_MORE}};}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00047}00047\ \ \ \ \ \textcolor{keywordflow}{if}\ ((st\ ==\ NULL)\ ||\ (frame\ ==\ NULL)\ ||\ (frame\_len\ ==\ NULL)\ ||}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00048}00048\ \ \ \ \ \ \ \ \ (cap\ <\ (\textcolor{keywordtype}{size\_t})\mbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{PROTO\_MAX\_FRAME}}))\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00049}00049\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{proto__stream_8h_a8ef93c56e5118256b581a5dd1853890b}{PROTO\_STREAM\_DESYNC}};}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00050}00050\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ >=\ (\textcolor{keywordtype}{size\_t})\mbox{\hyperlink{protocol_8h_a5763697a8d50af9b8d576caee0226930}{PROTO\_TYPE\_LEN\_BYTES}})\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ total\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.8:\ zuerst\ Typ\ und\ Laenge\ pruefen.\ Passen\ sie\ nicht}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00054}00054\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ zusammen,\ ist\ der\ Datenstrom\ nicht\ mehr\ synchron.\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{protocol_8c_a7ee725022e6ac7b43a812a0961a10fef}{proto\_peek}}(st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}},\ \&total)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{proto__stream_8h_a8ef93c56e5118256b581a5dd1853890b}{PROTO\_STREAM\_DESYNC}};}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00057}00057\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((total\ >\ cap)\ ||\ (total\ >\ \textcolor{keyword}{sizeof}(st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}})))\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{proto__stream_8h_a8ef93c56e5118256b581a5dd1853890b}{PROTO\_STREAM\_DESYNC}};\ \textcolor{comment}{/*\ kann\ bei\ gueltigem\ Typ\ nicht\ auftreten\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00059}00059\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ <\ total)\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{proto__stream_8h_a459dc1f07eab11acda5506c5a1bee9d3}{PROTO\_STREAM\_NEED\_MORE}};\ \textcolor{comment}{/*\ Frame\ noch\ unvollstaendig\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Genau\ die\ angegebene\ Anzahl\ Bytes\ entnehmen,\ Rest\ nach\ vorne.\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ (void)memcpy(frame,\ st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}},\ total);}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ *frame\_len\ =\ total;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ -\/=\ total;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ >\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)memmove(st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}},\ \&st-\/>\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}}[total],\ st-\/>\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}});}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{proto__stream_8h_a0c2764a912a790c91aad496cfdf997e1}{PROTO\_STREAM\_FRAME}};}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00071}00071\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Typ\ und\ Laenge\ noch\ nicht\ vollstaendig\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00073}00073\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00074}00074\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{proto__stream_8c_source_l00075}00075\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,126 @@
+\doxysection{motor.\+c}
+\hypertarget{motor_8c_source}{}\label{motor_8c_source}\index{src/pi2\_safety/motor.c@{src/pi2\_safety/motor.c}}
+\mbox{\hyperlink{motor_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00002}00002\ \textcolor{comment}{\ *\ motor.c\ -\/\ Motorsteuerungs-\/Thread:\ setzt\ die\ von\ der\ Safety-\/Logik}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00003}00003\ \textcolor{comment}{\ *\ freigegebene\ Stufe\ um,\ sonst\ Motor\ AUS.}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00006}00006\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00007}00007\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{motor_8h}{motor.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <stdatomic.h>}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hal_8h}{hal.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00015}00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00016}00016\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00018}00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00020}\mbox{\hyperlink{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}{00020}}\ \textcolor{keyword}{static}\ \_Atomic\ uint32\_t\ \mbox{\hyperlink{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}{g\_off\_failures}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00022}00022\ \textcolor{comment}{/*\ Motor\ AUS\ anfordern;\ ein\ Fehler\ wird\ gezaehlt\ und\ im\ naechsten\ Zyklus}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00023}00023\ \textcolor{comment}{\ *\ erneut\ versucht\ (die\ Abschaltung\ wird\ zyklisch\ wiederholt).}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00024}00024\ \textcolor{comment}{\ *\ Rueckgabe:\ LEVEL\_OFF,\ wenn\ der\ Motor\ sicher\ AUS\ ist,\ sonst\ MOTOR\_LEVEL\_UNKNOWN.\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00025}\mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{00025}}\ \textcolor{keyword}{static}\ uint8\_t\ \mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\_off}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00026}00026\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00027}00027\ \ \ \ \ uint8\_t\ applied\ =\ \mbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{LEVEL\_OFF}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00029}00029\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00030}00030\ \ \ \ \ \ \ \ \ (void)atomic\_fetch\_add(\&\mbox{\hyperlink{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}{g\_off\_failures}},\ 1U);}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00031}00031\ \ \ \ \ \ \ \ \ applied\ =\ \mbox{\hyperlink{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}{MOTOR\_LEVEL\_UNKNOWN}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00032}00032\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00033}00033\ \ \ \ \ \textcolor{keywordflow}{return}\ applied;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00034}00034\ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00036}00036\ \textcolor{comment}{/*\ Meldet\ die\ umgesetzte\ Stufe\ zurueck\ (fuer\ ACK\ und\ Watchdog).\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00037}\mbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{00037}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{report\_status}}(uint8\_t\ applied,\ uint32\_t\ generation)}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00038}00038\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00039}00039\ \ \ \ \ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ status;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00041}00041\ \ \ \ \ status.\mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\_level}}\ =\ applied;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00042}00042\ \ \ \ \ status.\mbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{generation}}\ =\ generation;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00043}00043\ \ \ \ \ status.\mbox{\hyperlink{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}{updated\_us}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00044}00044\ \ \ \ \ \mbox{\hyperlink{shared_8c_a5f699b46a972a8d33e2b97adcf055484}{shared\_motor\_write}}(\&status);}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00045}00045\ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00047}\mbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{00047}}\ uint32\_t\ \mbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00048}00048\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00049}00049\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\mbox{\hyperlink{motor_8c_a813d2f2926f5c2e7d8715ff12f543296}{g\_off\_failures}});}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00050}00050\ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00052}\mbox{\hyperlink{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}{00052}}\ uint32\_t\ \mbox{\hyperlink{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}{motor\_duty\_permille}}(uint8\_t\ level)}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00053}00053\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00054}00054\ \ \ \ \ uint32\_t\ duty;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00056}00056\ \ \ \ \ \textcolor{keywordflow}{switch}\ (level)\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{LEVEL\_LOW}}:}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00058}00058\ \ \ \ \ \ \ \ \ duty\ =\ \mbox{\hyperlink{pi2__config_8h_ab79d919afe89d38543b68145c5412c7d}{MOTOR\_DUTY\_LOW\_PM}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_aa6ac30e07e337fc09c92384499c69ae5}{LEVEL\_MEDIUM}}:}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ duty\ =\ \mbox{\hyperlink{pi2__config_8h_aa5c0c6ef1cd6600ccbd27a487ad99e4a}{MOTOR\_DUTY\_MEDIUM\_PM}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00063}00063\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{LEVEL\_HIGH}}:}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00064}00064\ \ \ \ \ \ \ \ \ duty\ =\ \mbox{\hyperlink{pi2__config_8h_a89b2bc3071462bd016faf485ddc982d7}{MOTOR\_DUTY\_HIGH\_PM}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00065}00065\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ duty\ =\ 0U;\ \textcolor{comment}{/*\ unbekannte\ Stufe:\ kein\ Default-\/Betrieb,\ Motor\ AUS\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00069}00069\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00070}00070\ \ \ \ \ \textcolor{keywordflow}{return}\ duty;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00071}00071\ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00073}\mbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{00073}}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{motor\_thread}}(\textcolor{keywordtype}{void}\ *arg)}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00074}00074\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00075}00075\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ refresh\_us\ =\ (uint64\_t)\mbox{\hyperlink{pi2__config_8h_a65fde54009249a17cf92f8779dc795cf}{MOTOR\_REFRESH\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00076}00076\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ alive\_us\ =\ (uint64\_t)\mbox{\hyperlink{pi2__config_8h_aa8c61bf928e2375d3159d890a922d570}{SAFETY\_ALIVE\_TIMEOUT\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00077}00077\ \ \ \ \ uint32\_t\ generation\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00078}00078\ \ \ \ \ uint8\_t\ applied\ =\ \mbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{LEVEL\_OFF}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00080}00080\ \ \ \ \ (void)arg;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00081}00081\ \ \ \ \ applied\ =\ \mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\_off}}();}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00082}00082\ \ \ \ \ \mbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{report\_status}}(applied,\ generation);}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}())\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00086}00086\ \ \ \ \ \ \ \ \ uint64\_t\ now\_us;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00087}00087\ \ \ \ \ \ \ \ \ uint32\_t\ duty\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00089}00089\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Wird\ von\ der\ Safety-\/Logik\ nach\ jedem\ Zyklus\ geweckt.\ Der\ Rueckgabewert}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00090}00090\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ (neuer\ Zustand\ ja/nein)\ ist\ keine\ Fehlerinformation:\ bewertet\ wird}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00091}00091\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ in\ jedem\ Fall\ der\ gelieferte\ Zustand\ samt\ Alter.\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00092}00092\ \ \ \ \ \ \ \ \ (void)\mbox{\hyperlink{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}{shared\_state\_wait}}(generation,\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ refresh\_us,\ \&state);}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00093}00093\ \ \ \ \ \ \ \ \ generation\ =\ state.\mbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ now\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00096}00096\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Freigabe\ nur\ im\ Zustand\ BETRIEB\ und\ nur,\ solange\ die\ Safety-\/Logik}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00097}00097\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ ihren\ Zustand\ zyklisch\ aktualisiert.\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((state.\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}\ ==\ \mbox{\hyperlink{protocol_8h_a6adafa7fa95de3587d588a81d202456c}{STATE\_BETRIEB}})\ \&\&}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(now\_us,\ state.\mbox{\hyperlink{structsafety__state__t_a50ee0eb3f747fdf89773e74de9be173a}{updated\_us}})\ <=\ alive\_us))\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00100}00100\ \ \ \ \ \ \ \ \ \ \ \ \ duty\ =\ \mbox{\hyperlink{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}{motor\_duty\_permille}}(state.\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}});}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00101}00101\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (duty\ ==\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ applied\ =\ \mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\_off}}();}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00105}00105\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (state.\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}}\ !=\ applied)\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\_motor\_run}}(duty)\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ applied\ =\ state.\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}};}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00108}00108\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ applied\ =\ \mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\_off}}();}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00111}00111\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Stufe\ unveraendert:\ Ausgang\ bleibt\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00113}00113\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00114}00114\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{report\_status}}(applied,\ generation);}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00115}00115\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00117}00117\ \ \ \ \ applied\ =\ \mbox{\hyperlink{motor_8c_a1588976649de03e8bf465f5d10b495ca}{motor\_off}}();}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00118}00118\ \ \ \ \ \mbox{\hyperlink{motor_8c_afb9e3aee3d78fe341843a1219f87dd0e}{report\_status}}(applied,\ generation);}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00119}00119\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{motor_8c_source_l00120}00120\ \}}
+
+\end{DoxyCode}

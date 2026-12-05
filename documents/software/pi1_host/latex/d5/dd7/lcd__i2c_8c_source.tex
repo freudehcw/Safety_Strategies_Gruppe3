@@ -1,0 +1,245 @@
+\doxysection{lcd\+\_\+i2c.\+c}
+\hypertarget{lcd__i2c_8c_source}{}\label{lcd__i2c_8c_source}\index{src/pi1\_host/lcd\_i2c.c@{src/pi1\_host/lcd\_i2c.c}}
+\mbox{\hyperlink{lcd__i2c_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00002}00002\ \textcolor{comment}{\ *\ lcd\_i2c.c\ -\/\ LCD\ 20x4\ (HD44780)\ ueber\ I2C-\/Backpack\ PCF8574\ (Modul\ HW-\/061),}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00003}00003\ \textcolor{comment}{\ *\ Linux-\/Schnittstelle\ i2c-\/dev,\ 4-\/Bit-\/Modus\ (Festlegung\ 9).}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Belegung\ des\ PCF8574\ auf\ dem\ HW-\/061\ (ueblich\ bei\ diesen\ Modulen):}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00006}00006\ \textcolor{comment}{\ *\ \ \ P0\ =\ RS,\ P1\ =\ RW,\ P2\ =\ E\ (Enable),\ P3\ =\ Hintergrundbeleuchtung,}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00007}00007\ \textcolor{comment}{\ *\ \ \ P4..P7\ =\ D4..D7\ des\ HD44780.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00008}00008\ \textcolor{comment}{\ *\ RW\ bleibt\ immer\ 0\ (nur\ schreiben).\ Jedes\ Halbbyte\ wird\ mit\ zwei}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00009}00009\ \textcolor{comment}{\ *\ I2C-\/Bytes\ uebertragen:\ einmal\ mit\ E\ =\ 1,\ dann\ mit\ E\ =\ 0\ (fallende\ Flanke}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00010}00010\ \textcolor{comment}{\ *\ uebernimmt\ die\ Daten).\ Bei\ 100\ kHz\ dauert\ ein\ I2C-\/Byte\ rund\ 90\ us;\ das\ ist}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00011}00011\ \textcolor{comment}{\ *\ laenger\ als\ die\ Befehlsdauer\ des\ HD44780\ (37\ us),\ deshalb\ sind\ zwischen}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00012}00012\ \textcolor{comment}{\ *\ normalen\ Zeichen\ keine\ zusaetzlichen\ Wartezeiten\ noetig.\ Nur\ "{}Clear"{}\ und}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00013}00013\ \textcolor{comment}{\ *\ die\ Initialisierung\ brauchen\ explizite\ Pausen.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00014}00014\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00015}00015\ \textcolor{comment}{\ *\ Eine\ Zeile\ (Adresse\ setzen\ +\ 20\ Zeichen\ =\ 84\ I2C-\/Bytes)\ wird\ mit\ einem}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00016}00016\ \textcolor{comment}{\ *\ einzigen\ write()\ uebertragen,\ rund\ 8\ ms.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00017}00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00018}00018\ \textcolor{comment}{\ *\ Quellen:}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00019}00019\ \textcolor{comment}{\ *\ \ \ -\/\ Hitachi\ HD44780U\ Datenblatt\ (ADE-\/207-\/272),\ Initialisierung\ 4-\/Bit}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00020}00020\ \textcolor{comment}{\ *\ \ \ \ \ (Figure\ 24),\ Befehlsliste\ (Table\ 6),\ DDRAM-\/Adressen.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00021}00021\ \textcolor{comment}{\ *\ \ \ -\/\ NXP\ PCF8574\ Datenblatt\ (quasi-\/bidirektionale\ Ausgaenge).}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00022}00022\ \textcolor{comment}{\ *\ \ \ -\/\ Linux\ Kernel\ Dokumentation\ Documentation/i2c/dev-\/interface.rst}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00023}00023\ \textcolor{comment}{\ *\ \ \ \ \ (open,\ ioctl\ I2C\_SLAVE,\ write).}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00024}00024\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00025}00025\ \textcolor{comment}{\ *\ Nur\ der\ Anzeige-\/Thread\ verwendet\ diese\ Datei;\ deshalb\ ist\ kein\ Mutex\ noetig.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00026}00026\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00027}00027\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00028}00028\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00029}00029\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00030}00030\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{lcd__backend_8h}{lcd\_backend.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00032}00032\ \textcolor{preprocessor}{\#include\ <errno.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00033}00033\ \textcolor{preprocessor}{\#include\ <fcntl.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00034}00034\ \textcolor{preprocessor}{\#include\ <linux/i2c-\/dev.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00035}00035\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00036}00036\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00037}00037\ \textcolor{preprocessor}{\#include\ <sys/ioctl.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00038}00038\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00040}00040\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi1__config_8h}{pi1\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00041}00041\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00043}00043\ \textcolor{comment}{/*\ Bits\ am\ PCF8574\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00044}\mbox{\hyperlink{lcd__i2c_8c_a7aa2addc355cea3bf59a16c04a3822b2}{00044}}\ \textcolor{preprocessor}{\#define\ LCD\_BIT\_RS\ \ \ \ \ \ \ \ 0x01U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00045}\mbox{\hyperlink{lcd__i2c_8c_a84c946d5060c8f4bf1a7e9640c579020}{00045}}\ \textcolor{preprocessor}{\#define\ LCD\_BIT\_EN\ \ \ \ \ \ \ \ 0x04U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00046}\mbox{\hyperlink{lcd__i2c_8c_ae9f168df9fab5d52249bee4ef5f0da17}{00046}}\ \textcolor{preprocessor}{\#define\ LCD\_BIT\_BACKLIGHT\ 0x08U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00048}00048\ \textcolor{comment}{/*\ HD44780-\/Befehle\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00049}\mbox{\hyperlink{lcd__i2c_8c_a297b2c9447670639c97dd56f22205a58}{00049}}\ \textcolor{preprocessor}{\#define\ LCD\_CMD\_CLEAR\ \ \ \ \ \ \ \ 0x01U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00050}\mbox{\hyperlink{lcd__i2c_8c_a74a9fedbd05b7bfec76668cdf2ec413e}{00050}}\ \textcolor{preprocessor}{\#define\ LCD\_CMD\_ENTRY\_INC\ \ \ \ 0x06U\ }\textcolor{comment}{/*\ Entry\ mode:\ Adresse\ +1,\ kein\ Schieben\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00051}\mbox{\hyperlink{lcd__i2c_8c_a0d333ac389595d1f677ab6e1e0a58e74}{00051}}\ \textcolor{preprocessor}{\#define\ LCD\_CMD\_DISPLAY\_OFF\ \ 0x08U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00052}\mbox{\hyperlink{lcd__i2c_8c_a7572bc6998f73117e83b184aba2e40ea}{00052}}\ \textcolor{preprocessor}{\#define\ LCD\_CMD\_DISPLAY\_ON\ \ \ 0x0CU\ }\textcolor{comment}{/*\ Anzeige\ an,\ Cursor\ aus,\ Blinken\ aus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00053}\mbox{\hyperlink{lcd__i2c_8c_a0ea9a92a4a9ff627f0a9342359558cb2}{00053}}\ \textcolor{preprocessor}{\#define\ LCD\_CMD\_FUNC\_4BIT\_2L\ 0x28U\ }\textcolor{comment}{/*\ 4\ Bit,\ 2\ (logische)\ Zeilen,\ 5x8\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00054}\mbox{\hyperlink{lcd__i2c_8c_ac019ce6dc1d44645a653de74e84bbe18}{00054}}\ \textcolor{preprocessor}{\#define\ LCD\_CMD\_SET\_DDRAM\ \ \ \ 0x80U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00056}00056\ \textcolor{comment}{/*\ Pausen\ in\ Mikrosekunden\ (Datenblatt\ plus\ Reserve)\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00057}\mbox{\hyperlink{lcd__i2c_8c_aeb159582d7b1d17b6ecc49377c8d13bc}{00057}}\ \textcolor{preprocessor}{\#define\ LCD\_WAIT\_POWER\_US\ \ 50000U\ }\textcolor{comment}{/*\ >\ 40\ ms\ nach\ Versorgung\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00058}\mbox{\hyperlink{lcd__i2c_8c_af8258c4b935f872b5b484fc427fcc27b}{00058}}\ \textcolor{preprocessor}{\#define\ LCD\_WAIT\_INIT1\_US\ \ \ 5000U\ }\textcolor{comment}{/*\ >\ 4,1\ ms\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00059}\mbox{\hyperlink{lcd__i2c_8c_a0027de8cb6d2353ec2761157edaff732}{00059}}\ \textcolor{preprocessor}{\#define\ LCD\_WAIT\_INIT2\_US\ \ \ \ 200U\ }\textcolor{comment}{/*\ >\ 100\ us\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00060}\mbox{\hyperlink{lcd__i2c_8c_a5df2b55a0d5f6c593d9f0182e8fda5f9}{00060}}\ \textcolor{preprocessor}{\#define\ LCD\_WAIT\_CLEAR\_US\ \ \ 2000U\ }\textcolor{comment}{/*\ Clear:\ 1,52\ ms\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00062}00062\ \textcolor{comment}{/*\ Puffergroesse:\ (1\ Adressbefehl\ +\ Spalten)\ x\ 2\ Halbbytes\ x\ 2\ I2C-\/Bytes\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00063}\mbox{\hyperlink{lcd__i2c_8c_a10ac210ae517fa1707c1acbcc5f96e03}{00063}}\ \textcolor{preprocessor}{\#define\ LCD\_BYTES\_PER\_CHAR\ 4U}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00064}\mbox{\hyperlink{lcd__i2c_8c_a9922708a1d18ea00032ab191d50c7eb0}{00064}}\ \textcolor{preprocessor}{\#define\ LCD\_LINE\_BUF\_LEN\ \ \ ((PI1\_LCD\_COLS\ +\ 1U)\ *\ LCD\_BYTES\_PER\_CHAR)}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00066}\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{00066}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00068}00068\ \textcolor{comment}{/*\ DDRAM-\/Startadressen\ der\ vier\ Zeilen\ eines\ 20x4-\/Displays\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00069}\mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8e3ff0dc3}{00069}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8e3ff0dc3}{g\_row\_addr}}[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}]\ =\ \{\ 0x00U,\ 0x40U,\ 0x14U,\ 0x54U\ \};}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00071}\mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{00071}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(uint32\_t\ us)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00072}00072\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00073}00073\ \ \ \ \ \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ (uint64\_t)us);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00074}00074\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00076}00076\ \textcolor{comment}{/*\ Schreibt\ len\ Bytes\ an\ den\ PCF8574.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00077}\mbox{\hyperlink{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5}{00077}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5}{lcd\_bus\_write}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00078}00078\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00079}00079\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00080}00080\ \ \ \ \ ssize\_t\ n;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{do}\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00083}00083\ \ \ \ \ \ \ \ \ n\ =\ write(\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}},\ buf,\ len);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00084}00084\ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ ((n\ <\ 0)\ \&\&\ (errno\ ==\ EINTR));}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00086}00086\ \ \ \ \ \textcolor{keywordflow}{if}\ ((n\ >=\ 0)\ \&\&\ ((\textcolor{keywordtype}{size\_t})n\ ==\ len))\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00087}00087\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00088}00088\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00090}00090\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00092}00092\ \textcolor{comment}{/*\ Haengt\ ein\ Halbbyte\ (obere\ 4\ Bit\ von\ nibble)\ mit\ Enable-\/Puls\ an\ buf\ an.\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00093}\mbox{\hyperlink{lcd__i2c_8c_a5d53ffbb2f492f52c6b659e946f95ed7}{00093}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{lcd__i2c_8c_a5d53ffbb2f492f52c6b659e946f95ed7}{lcd\_put\_nibble}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ pos,\ uint8\_t\ nibble,\ uint8\_t\ flags)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00094}00094\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00095}00095\ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ data\ =\ (uint8\_t)((nibble\ \&\ 0xF0U)\ |\ flags\ |\ \mbox{\hyperlink{lcd__i2c_8c_ae9f168df9fab5d52249bee4ef5f0da17}{LCD\_BIT\_BACKLIGHT}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00097}00097\ \ \ \ \ buf[pos]\ =\ (uint8\_t)(data\ |\ \mbox{\hyperlink{lcd__i2c_8c_a84c946d5060c8f4bf1a7e9640c579020}{LCD\_BIT\_EN}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00098}00098\ \ \ \ \ buf[pos\ +\ 1U]\ =\ data;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00099}00099\ \ \ \ \ \textcolor{keywordflow}{return}\ pos\ +\ 2U;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00100}00100\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00102}00102\ \textcolor{comment}{/*\ Haengt\ ein\ ganzes\ Byte\ (zwei\ Halbbytes)\ an\ buf\ an.\ flags:\ 0\ =\ Befehl,\ RS\ =\ Daten.\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00103}\mbox{\hyperlink{lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1}{00103}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1}{lcd\_put\_byte}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ pos,\ uint8\_t\ value,\ uint8\_t\ flags)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00104}00104\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00105}00105\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ p\ =\ \mbox{\hyperlink{lcd__i2c_8c_a5d53ffbb2f492f52c6b659e946f95ed7}{lcd\_put\_nibble}}(buf,\ pos,\ value,\ flags);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lcd__i2c_8c_a5d53ffbb2f492f52c6b659e946f95ed7}{lcd\_put\_nibble}}(buf,\ p,\ (uint8\_t)(value\ <<\ 4U),\ flags);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00108}00108\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00110}00110\ \textcolor{comment}{/*\ Sendet\ einen\ einzelnen\ Befehl.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00111}\mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{00111}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(uint8\_t\ cmd)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00112}00112\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00113}00113\ \ \ \ \ uint8\_t\ buf[\mbox{\hyperlink{lcd__i2c_8c_a10ac210ae517fa1707c1acbcc5f96e03}{LCD\_BYTES\_PER\_CHAR}}];}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00114}00114\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ len\ =\ \mbox{\hyperlink{lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1}{lcd\_put\_byte}}(buf,\ 0U,\ cmd,\ 0U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00116}00116\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5}{lcd\_bus\_write}}(buf,\ len);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00117}00117\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00119}00119\ \textcolor{comment}{/*\ Sendet\ nur\ ein\ Halbbyte\ (fuer\ die\ Initialisierung\ im\ 8-\/Bit-\/Modus).\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00120}\mbox{\hyperlink{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76}{00120}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76}{lcd\_init\_nibble}}(uint8\_t\ nibble)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00121}00121\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00122}00122\ \ \ \ \ uint8\_t\ buf[2];}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00123}00123\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ len\ =\ \mbox{\hyperlink{lcd__i2c_8c_a5d53ffbb2f492f52c6b659e946f95ed7}{lcd\_put\_nibble}}(buf,\ 0U,\ nibble,\ 0U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00125}00125\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5}{lcd\_bus\_write}}(buf,\ len);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00126}00126\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00128}00128\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00129}00129\ \textcolor{comment}{\ *\ Initialisierung\ nach\ HD44780-\/Datenblatt,\ Figure\ 24\ ("{}Initializing\ by}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00130}00130\ \textcolor{comment}{\ *\ Instruction"{},\ 4-\/Bit):\ dreimal\ 0x3,\ dann\ 0x2,\ danach\ Funktionsbefehle.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00131}00131\ \textcolor{comment}{\ *\ Funktioniert\ auch,\ wenn\ das\ Display\ noch\ von\ einem\ frueheren\ Lauf\ im}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00132}00132\ \textcolor{comment}{\ *\ 4-\/Bit-\/Modus\ ist.}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00133}00133\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00134}\mbox{\hyperlink{lcd__i2c_8c_abae80afaf70fd889595413f6dfc64753}{00134}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_abae80afaf70fd889595413f6dfc64753}{lcd\_init\_sequence}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00135}00135\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00136}00136\ \ \ \ \ int32\_t\ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00137}00137\ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ backlight\_only\ =\ \mbox{\hyperlink{lcd__i2c_8c_ae9f168df9fab5d52249bee4ef5f0da17}{LCD\_BIT\_BACKLIGHT}};}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00139}00139\ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_aeb159582d7b1d17b6ecc49377c8d13bc}{LCD\_WAIT\_POWER\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00140}00140\ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5}{lcd\_bus\_write}}(\&backlight\_only,\ 1U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00142}00142\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76}{lcd\_init\_nibble}}(0x30U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00144}00144\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_af8258c4b935f872b5b484fc427fcc27b}{LCD\_WAIT\_INIT1\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00145}00145\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00146}00146\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00147}00147\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76}{lcd\_init\_nibble}}(0x30U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00148}00148\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_af8258c4b935f872b5b484fc427fcc27b}{LCD\_WAIT\_INIT1\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00149}00149\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00150}00150\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00151}00151\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76}{lcd\_init\_nibble}}(0x30U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00152}00152\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_a0027de8cb6d2353ec2761157edaff732}{LCD\_WAIT\_INIT2\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00153}00153\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00154}00154\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76}{lcd\_init\_nibble}}(0x20U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00156}00156\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_a0027de8cb6d2353ec2761157edaff732}{LCD\_WAIT\_INIT2\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00157}00157\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00158}00158\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00159}00159\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(\mbox{\hyperlink{lcd__i2c_8c_a0ea9a92a4a9ff627f0a9342359558cb2}{LCD\_CMD\_FUNC\_4BIT\_2L}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00160}00160\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00161}00161\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00162}00162\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(\mbox{\hyperlink{lcd__i2c_8c_a0d333ac389595d1f677ab6e1e0a58e74}{LCD\_CMD\_DISPLAY\_OFF}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00163}00163\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00164}00164\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00165}00165\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(\mbox{\hyperlink{lcd__i2c_8c_a297b2c9447670639c97dd56f22205a58}{LCD\_CMD\_CLEAR}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00166}00166\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_a5df2b55a0d5f6c593d9f0182e8fda5f9}{LCD\_WAIT\_CLEAR\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00167}00167\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00168}00168\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00169}00169\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(\mbox{\hyperlink{lcd__i2c_8c_a74a9fedbd05b7bfec76668cdf2ec413e}{LCD\_CMD\_ENTRY\_INC}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00170}00170\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00171}00171\ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00172}00172\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(\mbox{\hyperlink{lcd__i2c_8c_a7572bc6998f73117e83b184aba2e40ea}{LCD\_CMD\_DISPLAY\_ON}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00173}00173\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00174}00174\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00175}00175\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00177}\mbox{\hyperlink{lcd__backend_8h_ab79c8125c69e95596b6bbbb928d3630e}{00177}}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_ab79c8125c69e95596b6bbbb928d3630e}{lcd\_i2c\_init}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *bus,\ uint8\_t\ addr)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00178}00178\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00179}00179\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00180}00180\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00181}00181\ \ \ \ \ \textcolor{keywordflow}{if}\ ((bus\ !=\ NULL)\ \&\&\ (\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ <\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00182}00182\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ =\ (int32\_t)open(bus,\ O\_RDWR\ |\ O\_CLOEXEC);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00183}00183\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ >=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ioctl(\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}},\ I2C\_SLAVE,\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})addr)\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_abae80afaf70fd889595413f6dfc64753}{lcd\_init\_sequence}}();}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00187}00187\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)close(\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00191}00191\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00192}00192\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00193}00193\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00194}00194\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00195}00195\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00196}\mbox{\hyperlink{lcd__backend_8h_ac06f993dcb949aa7b77564c904cc11a5}{00196}}\ int32\_t\ \mbox{\hyperlink{lcd__i2c_8c_ac06f993dcb949aa7b77564c904cc11a5}{lcd\_i2c\_write\_line}}(uint8\_t\ row,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text)}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00197}00197\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00198}00198\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00199}00199\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00200}00200\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ >=\ 0)\ \&\&\ (row\ <\ \mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}})\ \&\&\ (text\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00201}00201\ \ \ \ \ \ \ \ \ uint8\_t\ buf[\mbox{\hyperlink{lcd__i2c_8c_a9922708a1d18ea00032ab191d50c7eb0}{LCD\_LINE\_BUF\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00202}00202\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ pos\ =\ \mbox{\hyperlink{lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1}{lcd\_put\_byte}}(buf,\ 0U,\ (uint8\_t)(\mbox{\hyperlink{lcd__i2c_8c_ac019ce6dc1d44645a653de74e84bbe18}{LCD\_CMD\_SET\_DDRAM}}\ |\ \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8e3ff0dc3}{g\_row\_addr}}[row]),\ 0U);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00203}00203\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ end\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00204}00204\ \ \ \ \ \ \ \ \ uint32\_t\ col;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00205}00205\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00206}00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (col\ =\ 0U;\ col\ <\ \mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\_LCD\_COLS}};\ col++)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ ch\ =\ (uint8\_t)\textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00208}00208\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00209}00209\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!end)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (text[col]\ ==\ \textcolor{charliteral}{'\(\backslash\)0'})\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ch\ =\ (uint8\_t)text[col];}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Nur\ druckbares\ ASCII;\ der\ Zeichensatz\ des\ HD44780\ (ROM\ A00)}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00215}00215\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\ weicht\ oberhalb\ davon\ ab.\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((ch\ <\ 0x20U)\ ||\ (ch\ >\ 0x7EU))\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ch\ =\ (uint8\_t)\textcolor{charliteral}{'?'};}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00220}00220\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00221}00221\ \ \ \ \ \ \ \ \ \ \ \ \ pos\ =\ \mbox{\hyperlink{lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1}{lcd\_put\_byte}}(buf,\ pos,\ ch,\ \mbox{\hyperlink{lcd__i2c_8c_a7aa2addc355cea3bf59a16c04a3822b2}{LCD\_BIT\_RS}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00222}00222\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00223}00223\ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5}{lcd\_bus\_write}}(buf,\ pos);}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00224}00224\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00225}00225\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00226}00226\ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00227}00227\ }
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00228}\mbox{\hyperlink{lcd__backend_8h_ac193b2b799424913da8e0e3663e661be}{00228}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{lcd__i2c_8c_ac193b2b799424913da8e0e3663e661be}{lcd\_i2c\_close}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00229}00229\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00230}00230\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ >=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00231}00231\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Inhalt\ loeschen,\ damit\ nach\ Programmende\ kein\ veralteter\ Zustand}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00232}00232\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ (z.\ B.\ "{}ONLINE"{})\ stehen\ bleibt.\ Fehler\ hier\ sind\ unkritisch.\ */}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00233}00233\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d}{lcd\_command}}(\mbox{\hyperlink{lcd__i2c_8c_a297b2c9447670639c97dd56f22205a58}{LCD\_CMD\_CLEAR}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00234}00234\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e}{lcd\_wait\_us}}(\mbox{\hyperlink{lcd__i2c_8c_a5df2b55a0d5f6c593d9f0182e8fda5f9}{LCD\_WAIT\_CLEAR\_US}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00235}00235\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00236}00236\ \ \ \ \ \ \ \ \ (void)close(\mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}});}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00237}00237\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9}{g\_fd}}\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00238}00238\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lcd__i2c_8c_source_l00239}00239\ \}}
+
+\end{DoxyCode}

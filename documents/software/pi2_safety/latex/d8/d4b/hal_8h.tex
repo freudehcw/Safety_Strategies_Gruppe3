@@ -3,14 +3,16 @@
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
 {\ttfamily \#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für hal.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für hal.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=285pt]{d2/d1e/hal_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -51,14 +53,28 @@ int32\+\_\+t \mbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\
 {\footnotesize\ttfamily \label{hal_8h_ad8dfb118f8f797c109e635bfca0e846b} 
 int32\+\_\+t hal\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{57}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00036}{echo\+\_\+callback()}}, \mbox{\hyperlink{hal__sim_8c_source_l00020}{g\+\_\+distance\+\_\+mm}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00032}{g\+\_\+echo\+\_\+phase}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00026}{g\+\_\+echo\+\_\+pin}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00034}{g\+\_\+initialised}}, \mbox{\hyperlink{hal__sim_8c_source_l00021}{g\+\_\+motor\+\_\+duty}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00027}{g\+\_\+sensor\+\_\+index}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00025}{g\+\_\+trig\+\_\+pin}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00123}{hal\+\_\+motor\+\_\+emergency\+\_\+off()}}, \mbox{\hyperlink{pi2__config_8h_source_l00041}{MOTOR\+\_\+\+PWM\+\_\+\+FREQ\+\_\+\+HZ}}, \mbox{\hyperlink{pi2__config_8h_source_l00021}{PIN\+\_\+\+MOTOR\+\_\+\+AIN1}}, \mbox{\hyperlink{pi2__config_8h_source_l00022}{PIN\+\_\+\+MOTOR\+\_\+\+AIN2}}, \mbox{\hyperlink{pi2__config_8h_source_l00019}{PIN\+\_\+\+MOTOR\+\_\+\+PWMA}}, \mbox{\hyperlink{pi2__config_8h_source_l00020}{PIN\+\_\+\+MOTOR\+\_\+\+STBY}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}} und \mbox{\hyperlink{hal__sim_8c_source_l00018}{SIM\+\_\+\+DEFAULT\+\_\+\+DISTANCE\+\_\+\+MM}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=312pt]{d8/d4b/hal_8h_ad8dfb118f8f797c109e635bfca0e846b_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -71,7 +87,16 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2} 
 bool hal\+\_\+is\+\_\+simulation (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00118}{118}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00309}{check\+\_\+preconditions()}}, \mbox{\hyperlink{main__pi2_8c_source_l00355}{lock\+\_\+memory()}}, \mbox{\hyperlink{main__pi2_8c_source_l00372}{open\+\_\+watchdog()}} und \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -84,7 +109,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_ad3a3de502630bcff951bb053a91b3f30} 
 void hal\+\_\+motor\+\_\+emergency\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00123}{123}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__sim_8c_source_l00021}{g\+\_\+motor\+\_\+duty}} und \mbox{\hyperlink{pi2__config_8h_source_l00020}{PIN\+\_\+\+MOTOR\+\_\+\+STBY}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{hal\+\_\+motor\+\_\+run()}} und \mbox{\hyperlink{main__pi2_8c_source_l00088}{on\+\_\+fatal()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -97,7 +135,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342} 
 int32\+\_\+t hal\+\_\+motor\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00130}{130}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__sim_8c_source_l00021}{g\+\_\+motor\+\_\+duty}}, \mbox{\hyperlink{pi2__config_8h_source_l00041}{MOTOR\+\_\+\+PWM\+\_\+\+FREQ\+\_\+\+HZ}}, \mbox{\hyperlink{pi2__config_8h_source_l00021}{PIN\+\_\+\+MOTOR\+\_\+\+AIN1}}, \mbox{\hyperlink{pi2__config_8h_source_l00022}{PIN\+\_\+\+MOTOR\+\_\+\+AIN2}}, \mbox{\hyperlink{pi2__config_8h_source_l00019}{PIN\+\_\+\+MOTOR\+\_\+\+PWMA}} und \mbox{\hyperlink{pi2__config_8h_source_l00020}{PIN\+\_\+\+MOTOR\+\_\+\+STBY}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{hal\+\_\+motor\+\_\+run()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{hal\+\_\+shutdown()}}, \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}, \mbox{\hyperlink{motor_8c_source_l00025}{motor\+\_\+off()}} und \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -110,14 +161,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_abe60ab8ad99885875927c8ed24bbf81b} 
 int32\+\_\+t hal\+\_\+motor\+\_\+run (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{duty\+\_\+permille}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{143}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__sim_8c_source_l00021}{g\+\_\+motor\+\_\+duty}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00123}{hal\+\_\+motor\+\_\+emergency\+\_\+off()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00130}{hal\+\_\+motor\+\_\+off()}}, \mbox{\hyperlink{pi2__config_8h_source_l00041}{MOTOR\+\_\+\+PWM\+\_\+\+FREQ\+\_\+\+HZ}}, \mbox{\hyperlink{pi2__config_8h_source_l00021}{PIN\+\_\+\+MOTOR\+\_\+\+AIN1}}, \mbox{\hyperlink{pi2__config_8h_source_l00022}{PIN\+\_\+\+MOTOR\+\_\+\+AIN2}}, \mbox{\hyperlink{pi2__config_8h_source_l00019}{PIN\+\_\+\+MOTOR\+\_\+\+PWMA}}, \mbox{\hyperlink{pi2__config_8h_source_l00020}{PIN\+\_\+\+MOTOR\+\_\+\+STBY}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00023}{PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=347pt]{d8/d4b/hal_8h_abe60ab8ad99885875927c8ed24bbf81b_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -130,7 +195,16 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44} 
 const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00113}{113}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}} und \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -143,14 +217,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_a799244c4873dd2715df7658ced53f953} 
 int32\+\_\+t hal\+\_\+shutdown (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{97}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00026}{g\+\_\+echo\+\_\+pin}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00034}{g\+\_\+initialised}}, \mbox{\hyperlink{hal__sim_8c_source_l00021}{g\+\_\+motor\+\_\+duty}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00130}{hal\+\_\+motor\+\_\+off()}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00340}{release\+\_\+after\+\_\+init\+\_\+failure()}} und \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=284pt]{d8/d4b/hal_8h_a799244c4873dd2715df7658ced53f953_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -163,7 +251,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_a13725409c2fb68b949fcfd0b6ba73580} 
 bool hal\+\_\+sonar\+\_\+result (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{echo\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00181}{181}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__sim_8c_source_l00020}{g\+\_\+distance\+\_\+mm}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00032}{g\+\_\+echo\+\_\+phase}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00031}{g\+\_\+echo\+\_\+us}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}, \mbox{\hyperlink{pi2__config_8h_source_l00038}{SONAR\+\_\+\+MM\+\_\+\+DEN}} und \mbox{\hyperlink{pi2__config_8h_source_l00037}{SONAR\+\_\+\+MM\+\_\+\+NUM}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -176,7 +277,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{hal_8h_af6a26c05ac7003214738fed56cf9f2d1} 
 int32\+\_\+t hal\+\_\+sonar\+\_\+trigger (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00168}{168}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00032}{g\+\_\+echo\+\_\+phase}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00025}{g\+\_\+trig\+\_\+pin}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}} und \mbox{\hyperlink{pi2__config_8h_source_l00035}{SONAR\+\_\+\+TRIGGER\+\_\+\+PULSE\+\_\+\+US}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -188,4 +302,12 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{hal\_test\_set\_distance\_mm()}{hal\_test\_set\_distance\_mm()}}
 {\footnotesize\ttfamily \label{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3} 
 int32\+\_\+t hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{}\end{DoxyParamCaption})}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00193}{193}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{hal__sim_8c_source_l00020}{g\+\_\+distance\+\_\+mm}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
 

@@ -2,14 +2,16 @@
 \hypertarget{sensors_8h}{}\label{sensors_8h}\index{src/pi2\_safety/sensors.h@{src/pi2\_safety/sensors.h}}
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für sensors.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für sensors.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=214pt]{d1/d85/sensors_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -43,7 +45,20 @@ void \mbox{\hyperlink{sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e}{sensors\+\_\
 {\footnotesize\ttfamily \label{sensors_8h_abe22a1a2876c305ad04d8d45aaf4f5d8} 
 void sensor\+\_\+check\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{sensors_8c_source_l00027}{27}} der Datei \mbox{\hyperlink{sensors_8c_source}{sensors.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{sensors_8h_source_l00015}{sensor\+\_\+check\+\_\+t\+::have\+\_\+prev}}, \mbox{\hyperlink{sensors_8h_source_l00016}{sensor\+\_\+check\+\_\+t\+::prev\+\_\+mm}} und \mbox{\hyperlink{sensors_8h_source_l00017}{sensor\+\_\+check\+\_\+t\+::prev\+\_\+ts\+\_\+us}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -56,7 +71,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{sensors_8h_afdfa4b5fc26545e8c349e744ef49d88c} 
 bool sensor\+\_\+check\+\_\+sample (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsensor__check__t}{sensor\+\_\+check\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{bool}]{have\+\_\+echo}{, }\item[{uint32\+\_\+t}]{distance\+\_\+mm}{, }\item[{uint64\+\_\+t}]{timestamp\+\_\+us}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+mm}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{sensors_8c_source_l00036}{36}} der Datei \mbox{\hyperlink{sensors_8c_source}{sensors.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{config_8h_source_l00029}{CFG\+\_\+\+DIST\+\_\+\+MAX\+\_\+\+MM}}, \mbox{\hyperlink{config_8h_source_l00028}{CFG\+\_\+\+DIST\+\_\+\+MIN\+\_\+\+MM}}, \mbox{\hyperlink{config_8h_source_l00030}{CFG\+\_\+\+MAX\+\_\+\+RATE\+\_\+\+MM\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{protocol_8h_source_l00049}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \mbox{\hyperlink{sensors_8h_source_l00015}{sensor\+\_\+check\+\_\+t\+::have\+\_\+prev}}, \mbox{\hyperlink{sensors_8h_source_l00016}{sensor\+\_\+check\+\_\+t\+::prev\+\_\+mm}}, \mbox{\hyperlink{sensors_8h_source_l00017}{sensor\+\_\+check\+\_\+t\+::prev\+\_\+ts\+\_\+us}} und \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -69,14 +97,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7} 
 void \texorpdfstring{$\ast$}{*} sensor\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{sensors_8c_source_l00075}{75}} der Datei \mbox{\hyperlink{sensors_8c_source}{sensors.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{protocol_8h_source_l00049}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \mbox{\hyperlink{shared_8h_source_l00026}{sensor\+\_\+data\+\_\+t\+::distance\+\_\+mm}}, \mbox{\hyperlink{sensors_8c_source_l00020}{g\+\_\+start\+\_\+us}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00181}{hal\+\_\+sonar\+\_\+result()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00168}{hal\+\_\+sonar\+\_\+trigger()}}, \mbox{\hyperlink{sensors_8c_source_l00027}{sensor\+\_\+check\+\_\+init()}}, \mbox{\hyperlink{sensors_8c_source_l00036}{sensor\+\_\+check\+\_\+sample()}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}, \mbox{\hyperlink{pi2__config_8h_source_l00031}{SENSOR\+\_\+\+ECHO\+\_\+\+WINDOW\+\_\+\+MS}}, \mbox{\hyperlink{pi2__config_8h_source_l00027}{SENSOR\+\_\+\+PERIOD\+\_\+\+MS}}, \mbox{\hyperlink{pi2__config_8h_source_l00028}{SENSOR\+\_\+\+PHASE\+\_\+\+OFFSET\+\_\+\+MS}}, \mbox{\hyperlink{shared_8h_source_l00029}{sensor\+\_\+data\+\_\+t\+::seq}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}}, \mbox{\hyperlink{shared_8c_source_l00091}{shared\+\_\+sensor\+\_\+write()}}, \mbox{\hyperlink{pi2__config_8h_source_l00038}{SONAR\+\_\+\+MM\+\_\+\+DEN}}, \mbox{\hyperlink{pi2__config_8h_source_l00037}{SONAR\+\_\+\+MM\+\_\+\+NUM}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{shared_8h_source_l00028}{sensor\+\_\+data\+\_\+t\+::timestamp\+\_\+us}} und \mbox{\hyperlink{shared_8h_source_l00027}{sensor\+\_\+data\+\_\+t\+::valid}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=324pt]{d1/d9f/sensors_8h_a3b85c62e160bc8fd2a5517edd1dda3e7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -89,7 +131,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{sensors_8h_ac366789ab6c02a0dce5bc7b319d27d8e} 
 void sensors\+\_\+set\+\_\+start\+\_\+time (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{start\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{sensors_8c_source_l00151}{151}} der Datei \mbox{\hyperlink{sensors_8c_source}{sensors.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{sensors_8c_source_l00020}{g\+\_\+start\+\_\+us}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

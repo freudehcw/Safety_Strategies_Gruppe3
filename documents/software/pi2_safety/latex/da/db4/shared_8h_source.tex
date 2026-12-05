@@ -2,95 +2,95 @@
 \hypertarget{shared_8h_source}{}\label{shared_8h_source}\index{src/pi2\_safety/shared.h@{src/pi2\_safety/shared.h}}
 \mbox{\hyperlink{shared_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ shared.h\ -\/\ Gemeinsam\ verwendete\ Datensaetze\ auf\ Pi\ 2\ (Designdokument,}}
-\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ Abschnitt\ "{}Gemeinsam\ verwendete\ Daten"{}).}}
-\DoxyCodeLine{00004\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Regeln:}}
-\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ -\/\ Jeder\ Datensatz\ hat\ genau\ einen\ schreibenden\ Thread\ und\ einen\ eigenen}}
-\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ \ \ \ Mutex\ mit\ Prioritaetsvererbung\ (PTHREAD\_PRIO\_INHERIT).}}
-\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ -\/\ Unter\ einem\ Mutex\ wird\ nur\ kopiert;\ Leser\ arbeiten\ mit\ einem\ Snapshot.}}
-\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ -\/\ Ein\ Thread\ haelt\ nie\ zwei\ Mutexe\ gleichzeitig.}}
-\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ \ -\/\ Schlaegt\ ein\ Lesezugriff\ fehl,\ wird\ ein\ genullter\ Datensatz\ geliefert}}
-\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ (valid\ =\ false,\ Zustand\ INIT),\ also\ die\ sichere\ Seite.}}
-\DoxyCodeLine{00012\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{00015\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifndef\ SHARED\_H}}
-\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SHARED\_H}}
-\DoxyCodeLine{00018\ }
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{00021\ }
-\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
-\DoxyCodeLine{00023\ }
-\DoxyCodeLine{00024\ \textcolor{comment}{/*\ Schreibt:\ Sensor-\/Thread\ idx.\ Liest:\ Safety-\/Logik,\ Kommunikation.\ */}}
-\DoxyCodeLine{00025\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00026\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}};\ \ \textcolor{comment}{/*\ DIST\_INVALID\_MM,\ wenn\ kein\ gueltiger\ Messwert\ */}}
-\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Ergebnis\ von\ P1\ und\ P2\ */}}
-\DoxyCodeLine{00028\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsensor__data__t_a9cfe9c08c5e26db54448c394063a9cc0}{timestamp\_us}};\ \textcolor{comment}{/*\ monotoner\ Zeitpunkt\ des\ Triggers\ */}}
-\DoxyCodeLine{00029\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsensor__data__t_a27b52f8a2857198803d657d69707ea44}{seq}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Messzaehler;\ 0\ =\ noch\ nie\ gemessen\ */}}
-\DoxyCodeLine{00030\ \}\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}};}
-\DoxyCodeLine{00031\ }
-\DoxyCodeLine{00032\ \textcolor{comment}{/*\ Schreibt:\ Kommunikations-\/Thread.\ Liest:\ Safety-\/Logik.\ */}}
-\DoxyCodeLine{00033\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00034\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structcomm__data__t_a95c3b454fdb2ea0fd4eefa890e8913ca}{level}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ zuletzt\ gueltig\ empfangene\ Sollstufe\ */}}
-\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{stop}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Stop/Shutdown\ empfangen\ (bleibt\ gesetzt)\ */}}
-\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{have\_msg}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ mindestens\ eine\ gueltige\ Nachricht\ empfangen\ */}}
-\DoxyCodeLine{00037\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}};\ \textcolor{comment}{/*\ Empfangszeit\ der\ letzten\ gueltigen\ Nachricht\ */}}
-\DoxyCodeLine{00038\ \}\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}};}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \textcolor{comment}{/*\ Schreibt:\ Safety-\/Logik.\ Liest:\ Kommunikation,\ Motorsteuerung.\ */}}
-\DoxyCodeLine{00041\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00042\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ STATE\_*\ */}}
-\DoxyCodeLine{00043\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ERR\_*\ */}}
-\DoxyCodeLine{00044\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}};\ \ \ \ \ \textcolor{comment}{/*\ freigegebene\ Stufe;\ LEVEL\_OFF\ =\ Motor\ AUS\ */}}
-\DoxyCodeLine{00045\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsafety__state__t_a50ee0eb3f747fdf89773e74de9be173a}{updated\_us}};\ \ \ \ \ \textcolor{comment}{/*\ Zeitpunkt\ des\ letzten\ Zyklus\ der\ Safety-\/Logik\ */}}
-\DoxyCodeLine{00046\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}};\ \textcolor{comment}{/*\ letzter\ Wechsel\ von\ Zustand,\ Fehlercode\ oder\ Stufe\ */}}
-\DoxyCodeLine{00047\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}};\ \ \ \ \ \textcolor{comment}{/*\ wird\ in\ jedem\ Zyklus\ erhoeht\ */}}
-\DoxyCodeLine{00048\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{transitions}};\ \ \ \ \textcolor{comment}{/*\ Anzahl\ dieser\ Wechsel\ */}}
-\DoxyCodeLine{00049\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}};\ \ \ \ \ \ \ \textcolor{comment}{/*\ Zyklen,\ die\ laenger\ als\ die\ Periode\ dauerten\ */}}
-\DoxyCodeLine{00050\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}};\ \ \ \ \textcolor{comment}{/*\ groesste\ Verspaetung\ eines\ Zyklusbeginns\ */}}
-\DoxyCodeLine{00051\ \}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}};}
-\DoxyCodeLine{00052\ }
-\DoxyCodeLine{00053\ \textcolor{comment}{/*\ Rueckmeldung\ der\ Motorsteuerung.}}
-\DoxyCodeLine{00054\ \textcolor{comment}{\ *\ Schreibt:\ Motorsteuerung.\ Liest:\ Safety-\/Logik\ (Watchdog),\ Kommunikation\ (ACK).\ */}}
-\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ MOTOR\_LEVEL\_UNKNOWN\ 0xFFU\ }\textcolor{comment}{/*\ Motor\ AUS\ konnte\ nicht\ gesetzt\ werden\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00056\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00057\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\_level}};\ \textcolor{comment}{/*\ tatsaechlich\ umgesetzte\ Stufe;\ LEVEL\_OFF\ =\ Motor\ AUS\ */}}
-\DoxyCodeLine{00058\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{generation}};\ \ \ \textcolor{comment}{/*\ Generation\ von\ safety\_state,\ die\ umgesetzt\ wurde\ */}}
-\DoxyCodeLine{00059\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}{updated\_us}};\ \ \ \textcolor{comment}{/*\ Zeitpunkt\ der\ Umsetzung\ */}}
-\DoxyCodeLine{00060\ \}\ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}};}
-\DoxyCodeLine{00061\ }
-\DoxyCodeLine{00062\ int32\_t\ \mbox{\hyperlink{shared_8h_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}(\textcolor{keywordtype}{void});\ \textcolor{comment}{/*\ 0\ =\ OK\ */}}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\_sensor\_write}}(uint32\_t\ idx,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data);}
-\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(uint32\_t\ idx,\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data);}
-\DoxyCodeLine{00066\ }
-\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data);}
-\DoxyCodeLine{00068\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a2abb6e7b0dab0d80cc031356416228df}{shared\_comm\_read}}(\mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data);}
-\DoxyCodeLine{00069\ }
-\DoxyCodeLine{00070\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a7df21bef4385e77060711271c69a8dc0}{shared\_state\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
-\DoxyCodeLine{00071\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
-\DoxyCodeLine{00072\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00073\ \textcolor{comment}{\ *\ Wartet,\ bis\ ein\ neuerer\ Zustand\ als\ last\_generation\ vorliegt\ oder}}
-\DoxyCodeLine{00074\ \textcolor{comment}{\ *\ deadline\_us\ erreicht\ ist,\ und\ liefert\ den\ aktuellen\ Zustand.}}
-\DoxyCodeLine{00075\ \textcolor{comment}{\ *\ Rueckgabe:\ true,\ wenn\ ein\ neuer\ Zustand\ vorliegt.}}
-\DoxyCodeLine{00076\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00077\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8h_ac5686f0234ef0182fe3a6df3e74db656}{shared\_state\_wait}}(uint32\_t\ last\_generation,\ uint64\_t\ deadline\_us,\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
-\DoxyCodeLine{00078\ }
-\DoxyCodeLine{00079\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a5f699b46a972a8d33e2b97adcf055484}{shared\_motor\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status);}
-\DoxyCodeLine{00080\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a95cc72819e3c924523a8ac407e02b0af}{shared\_motor\_read}}(\mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status);}
-\DoxyCodeLine{00081\ }
-\DoxyCodeLine{00082\ \textcolor{comment}{/*\ Lokale\ Stop-\/Anforderung\ (SIGINT/SIGTERM,\ Testkonsole).\ */}}
-\DoxyCodeLine{00083\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00084\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\_stop\_requested}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00085\ }
-\DoxyCodeLine{00086\ \textcolor{comment}{/*\ Laufsteuerung\ aller\ Threads.\ */}}
-\DoxyCodeLine{00087\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a8d0000febb04a57d0bb146e6fe7202cd}{shared\_set\_running}}(\textcolor{keywordtype}{bool}\ running);}
-\DoxyCodeLine{00088\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8h_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00089\ }
-\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SHARED\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00002}00002\ \textcolor{comment}{\ *\ shared.h\ -\/\ Gemeinsam\ verwendete\ Datensaetze\ auf\ Pi\ 2\ (Designdokument,}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00003}00003\ \textcolor{comment}{\ *\ Abschnitt\ "{}Gemeinsam\ verwendete\ Daten"{}).}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00005}00005\ \textcolor{comment}{\ *\ Regeln:}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00006}00006\ \textcolor{comment}{\ *\ \ -\/\ Jeder\ Datensatz\ hat\ genau\ einen\ schreibenden\ Thread\ und\ einen\ eigenen}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00007}00007\ \textcolor{comment}{\ *\ \ \ \ Mutex\ mit\ Prioritaetsvererbung\ (PTHREAD\_PRIO\_INHERIT).}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00008}00008\ \textcolor{comment}{\ *\ \ -\/\ Unter\ einem\ Mutex\ wird\ nur\ kopiert;\ Leser\ arbeiten\ mit\ einem\ Snapshot.}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00009}00009\ \textcolor{comment}{\ *\ \ -\/\ Ein\ Thread\ haelt\ nie\ zwei\ Mutexe\ gleichzeitig.}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00010}00010\ \textcolor{comment}{\ *\ \ -\/\ Schlaegt\ ein\ Lesezugriff\ fehl,\ wird\ ein\ genullter\ Datensatz\ geliefert}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00011}00011\ \textcolor{comment}{\ *\ \ \ \ (valid\ =\ false,\ Zustand\ INIT),\ also\ die\ sichere\ Seite.}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00012}00012\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00013}00013\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00014}00014\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00015}00015\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00016}00016\ \textcolor{preprocessor}{\#ifndef\ SHARED\_H}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00017}00017\ \textcolor{preprocessor}{\#define\ SHARED\_H}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00024}00024\ \textcolor{comment}{/*\ Schreibt:\ Sensor-\/Thread\ idx.\ Liest:\ Safety-\/Logik,\ Kommunikation.\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00025}\mbox{\hyperlink{structsensor__data__t}{00025}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00026}\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{00026}}\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}};\ \ \textcolor{comment}{/*\ DIST\_INVALID\_MM,\ wenn\ kein\ gueltiger\ Messwert\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00027}\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{00027}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Ergebnis\ von\ P1\ und\ P2\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00028}\mbox{\hyperlink{structsensor__data__t_a9cfe9c08c5e26db54448c394063a9cc0}{00028}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsensor__data__t_a9cfe9c08c5e26db54448c394063a9cc0}{timestamp\_us}};\ \textcolor{comment}{/*\ monotoner\ Zeitpunkt\ des\ Triggers\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00029}\mbox{\hyperlink{structsensor__data__t_a27b52f8a2857198803d657d69707ea44}{00029}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsensor__data__t_a27b52f8a2857198803d657d69707ea44}{seq}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Messzaehler;\ 0\ =\ noch\ nie\ gemessen\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00030}00030\ \}\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}};}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00032}00032\ \textcolor{comment}{/*\ Schreibt:\ Kommunikations-\/Thread.\ Liest:\ Safety-\/Logik.\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00033}\mbox{\hyperlink{structcomm__data__t}{00033}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00034}\mbox{\hyperlink{structcomm__data__t_a95c3b454fdb2ea0fd4eefa890e8913ca}{00034}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structcomm__data__t_a95c3b454fdb2ea0fd4eefa890e8913ca}{level}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ zuletzt\ gueltig\ empfangene\ Sollstufe\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00035}\mbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{00035}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{stop}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Stop/Shutdown\ empfangen\ (bleibt\ gesetzt)\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00036}\mbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{00036}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{have\_msg}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ mindestens\ eine\ gueltige\ Nachricht\ empfangen\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00037}\mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{00037}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}};\ \textcolor{comment}{/*\ Empfangszeit\ der\ letzten\ gueltigen\ Nachricht\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00038}00038\ \}\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}};}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00040}00040\ \textcolor{comment}{/*\ Schreibt:\ Safety-\/Logik.\ Liest:\ Kommunikation,\ Motorsteuerung.\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00041}\mbox{\hyperlink{structsafety__state__t}{00041}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00042}\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{00042}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ STATE\_*\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00043}\mbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{00043}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ERR\_*\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00044}\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{00044}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}};\ \ \ \ \ \textcolor{comment}{/*\ freigegebene\ Stufe;\ LEVEL\_OFF\ =\ Motor\ AUS\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00045}\mbox{\hyperlink{structsafety__state__t_a50ee0eb3f747fdf89773e74de9be173a}{00045}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsafety__state__t_a50ee0eb3f747fdf89773e74de9be173a}{updated\_us}};\ \ \ \ \ \textcolor{comment}{/*\ Zeitpunkt\ des\ letzten\ Zyklus\ der\ Safety-\/Logik\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00046}\mbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{00046}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}};\ \textcolor{comment}{/*\ letzter\ Wechsel\ von\ Zustand,\ Fehlercode\ oder\ Stufe\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00047}\mbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{00047}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}};\ \ \ \ \ \textcolor{comment}{/*\ wird\ in\ jedem\ Zyklus\ erhoeht\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00048}\mbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{00048}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{transitions}};\ \ \ \ \textcolor{comment}{/*\ Anzahl\ dieser\ Wechsel\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00049}\mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{00049}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}};\ \ \ \ \ \ \ \textcolor{comment}{/*\ Zyklen,\ die\ laenger\ als\ die\ Periode\ dauerten\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00050}\mbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{00050}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}};\ \ \ \ \textcolor{comment}{/*\ groesste\ Verspaetung\ eines\ Zyklusbeginns\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00051}00051\ \}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}};}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00053}00053\ \textcolor{comment}{/*\ Rueckmeldung\ der\ Motorsteuerung.}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00054}00054\ \textcolor{comment}{\ *\ Schreibt:\ Motorsteuerung.\ Liest:\ Safety-\/Logik\ (Watchdog),\ Kommunikation\ (ACK).\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00055}\mbox{\hyperlink{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}{00055}}\ \textcolor{preprocessor}{\#define\ MOTOR\_LEVEL\_UNKNOWN\ 0xFFU\ }\textcolor{comment}{/*\ Motor\ AUS\ konnte\ nicht\ gesetzt\ werden\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00056}\mbox{\hyperlink{structmotor__status__t}{00056}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00057}\mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{00057}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\_level}};\ \textcolor{comment}{/*\ tatsaechlich\ umgesetzte\ Stufe;\ LEVEL\_OFF\ =\ Motor\ AUS\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00058}\mbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{00058}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{generation}};\ \ \ \textcolor{comment}{/*\ Generation\ von\ safety\_state,\ die\ umgesetzt\ wurde\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00059}\mbox{\hyperlink{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}{00059}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}{updated\_us}};\ \ \ \textcolor{comment}{/*\ Zeitpunkt\ der\ Umsetzung\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00060}00060\ \}\ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}};}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00062}00062\ int32\_t\ \mbox{\hyperlink{shared_8h_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}(\textcolor{keywordtype}{void});\ \textcolor{comment}{/*\ 0\ =\ OK\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00064}00064\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\_sensor\_write}}(uint32\_t\ idx,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00065}00065\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(uint32\_t\ idx,\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00067}00067\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00068}00068\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a2abb6e7b0dab0d80cc031356416228df}{shared\_comm\_read}}(\mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00070}00070\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a7df21bef4385e77060711271c69a8dc0}{shared\_state\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00071}00071\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00072}00072\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00073}00073\ \textcolor{comment}{\ *\ Wartet,\ bis\ ein\ neuerer\ Zustand\ als\ last\_generation\ vorliegt\ oder}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00074}00074\ \textcolor{comment}{\ *\ deadline\_us\ erreicht\ ist,\ und\ liefert\ den\ aktuellen\ Zustand.}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00075}00075\ \textcolor{comment}{\ *\ Rueckgabe:\ true,\ wenn\ ein\ neuer\ Zustand\ vorliegt.}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00076}00076\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00077}00077\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8h_ac5686f0234ef0182fe3a6df3e74db656}{shared\_state\_wait}}(uint32\_t\ last\_generation,\ uint64\_t\ deadline\_us,\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00079}00079\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a5f699b46a972a8d33e2b97adcf055484}{shared\_motor\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00080}00080\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a95cc72819e3c924523a8ac407e02b0af}{shared\_motor\_read}}(\mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00082}00082\ \textcolor{comment}{/*\ Lokale\ Stop-\/Anforderung\ (SIGINT/SIGTERM,\ Testkonsole).\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00083}00083\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00084}00084\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\_stop\_requested}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00086}00086\ \textcolor{comment}{/*\ Laufsteuerung\ aller\ Threads.\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00087}00087\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8h_a8d0000febb04a57d0bb146e6fe7202cd}{shared\_set\_running}}(\textcolor{keywordtype}{bool}\ running);}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00088}00088\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8h_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{shared_8h_source_l00090}00090\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SHARED\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

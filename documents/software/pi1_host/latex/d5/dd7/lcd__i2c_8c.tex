@@ -10,7 +10,8 @@
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
 {\ttfamily \#include "{}pi1\+\_\+config.\+h"{}}\newline
 {\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für lcd\+\_\+i2c.\+c\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für lcd\+\_\+i2c.\+c\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -91,11 +92,27 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_ae9f168df9fab5d52249bee4ef5f0da17} 
 \#define LCD\+\_\+\+BIT\+\_\+\+BACKLIGHT~0x08U}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00046}{46}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00093}{lcd\+\_\+put\+\_\+nibble()}}.
+
 \Hypertarget{lcd__i2c_8c_a84c946d5060c8f4bf1a7e9640c579020}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_BIT\_EN@{LCD\_BIT\_EN}}
 \index{LCD\_BIT\_EN@{LCD\_BIT\_EN}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_BIT\_EN}{LCD\_BIT\_EN}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a84c946d5060c8f4bf1a7e9640c579020} 
 \#define LCD\+\_\+\+BIT\+\_\+\+EN~0x04U}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00045}{45}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00093}{lcd\+\_\+put\+\_\+nibble()}}.
 
 \Hypertarget{lcd__i2c_8c_a7aa2addc355cea3bf59a16c04a3822b2}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_BIT\_RS@{LCD\_BIT\_RS}}
 \index{LCD\_BIT\_RS@{LCD\_BIT\_RS}!lcd\_i2c.c@{lcd\_i2c.c}}
@@ -103,11 +120,27 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a7aa2addc355cea3bf59a16c04a3822b2} 
 \#define LCD\+\_\+\+BIT\+\_\+\+RS~0x01U}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00044}{44}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}.
+
 \Hypertarget{lcd__i2c_8c_a10ac210ae517fa1707c1acbcc5f96e03}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_BYTES\_PER\_CHAR@{LCD\_BYTES\_PER\_CHAR}}
 \index{LCD\_BYTES\_PER\_CHAR@{LCD\_BYTES\_PER\_CHAR}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_BYTES\_PER\_CHAR}{LCD\_BYTES\_PER\_CHAR}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a10ac210ae517fa1707c1acbcc5f96e03} 
 \#define LCD\+\_\+\+BYTES\+\_\+\+PER\+\_\+\+CHAR~4U}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00063}{63}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00111}{lcd\+\_\+command()}}.
 
 \Hypertarget{lcd__i2c_8c_a297b2c9447670639c97dd56f22205a58}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_CMD\_CLEAR@{LCD\_CMD\_CLEAR}}
 \index{LCD\_CMD\_CLEAR@{LCD\_CMD\_CLEAR}!lcd\_i2c.c@{lcd\_i2c.c}}
@@ -115,11 +148,27 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a297b2c9447670639c97dd56f22205a58} 
 \#define LCD\+\_\+\+CMD\+\_\+\+CLEAR~0x01U}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00049}{49}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{lcd\+\_\+i2c\+\_\+close()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
 \Hypertarget{lcd__i2c_8c_a0d333ac389595d1f677ab6e1e0a58e74}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_CMD\_DISPLAY\_OFF@{LCD\_CMD\_DISPLAY\_OFF}}
 \index{LCD\_CMD\_DISPLAY\_OFF@{LCD\_CMD\_DISPLAY\_OFF}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_CMD\_DISPLAY\_OFF}{LCD\_CMD\_DISPLAY\_OFF}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a0d333ac389595d1f677ab6e1e0a58e74} 
 \#define LCD\+\_\+\+CMD\+\_\+\+DISPLAY\+\_\+\+OFF~0x08U}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00051}{51}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
 
 \Hypertarget{lcd__i2c_8c_a7572bc6998f73117e83b184aba2e40ea}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_CMD\_DISPLAY\_ON@{LCD\_CMD\_DISPLAY\_ON}}
 \index{LCD\_CMD\_DISPLAY\_ON@{LCD\_CMD\_DISPLAY\_ON}!lcd\_i2c.c@{lcd\_i2c.c}}
@@ -127,11 +176,27 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a7572bc6998f73117e83b184aba2e40ea} 
 \#define LCD\+\_\+\+CMD\+\_\+\+DISPLAY\+\_\+\+ON~0x0\+CU /\texorpdfstring{$\ast$}{*} Anzeige an, Cursor aus, Blinken aus \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00052}{52}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
 \Hypertarget{lcd__i2c_8c_a74a9fedbd05b7bfec76668cdf2ec413e}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_CMD\_ENTRY\_INC@{LCD\_CMD\_ENTRY\_INC}}
 \index{LCD\_CMD\_ENTRY\_INC@{LCD\_CMD\_ENTRY\_INC}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_CMD\_ENTRY\_INC}{LCD\_CMD\_ENTRY\_INC}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a74a9fedbd05b7bfec76668cdf2ec413e} 
 \#define LCD\+\_\+\+CMD\+\_\+\+ENTRY\+\_\+\+INC~0x06U /\texorpdfstring{$\ast$}{*} Entry mode\+: Adresse +1, kein Schieben \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00050}{50}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
 
 \Hypertarget{lcd__i2c_8c_a0ea9a92a4a9ff627f0a9342359558cb2}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_CMD\_FUNC\_4BIT\_2L@{LCD\_CMD\_FUNC\_4BIT\_2L}}
 \index{LCD\_CMD\_FUNC\_4BIT\_2L@{LCD\_CMD\_FUNC\_4BIT\_2L}!lcd\_i2c.c@{lcd\_i2c.c}}
@@ -139,11 +204,27 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a0ea9a92a4a9ff627f0a9342359558cb2} 
 \#define LCD\+\_\+\+CMD\+\_\+\+FUNC\+\_\+4\+BIT\+\_\+2L~0x28U /\texorpdfstring{$\ast$}{*} 4 Bit, 2 (logische) Zeilen, 5x8 \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00053}{53}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
 \Hypertarget{lcd__i2c_8c_ac019ce6dc1d44645a653de74e84bbe18}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_CMD\_SET\_DDRAM@{LCD\_CMD\_SET\_DDRAM}}
 \index{LCD\_CMD\_SET\_DDRAM@{LCD\_CMD\_SET\_DDRAM}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_CMD\_SET\_DDRAM}{LCD\_CMD\_SET\_DDRAM}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_ac019ce6dc1d44645a653de74e84bbe18} 
 \#define LCD\+\_\+\+CMD\+\_\+\+SET\+\_\+\+DDRAM~0x80U}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00054}{54}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}.
 
 \Hypertarget{lcd__i2c_8c_a9922708a1d18ea00032ab191d50c7eb0}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_LINE\_BUF\_LEN@{LCD\_LINE\_BUF\_LEN}}
 \index{LCD\_LINE\_BUF\_LEN@{LCD\_LINE\_BUF\_LEN}!lcd\_i2c.c@{lcd\_i2c.c}}
@@ -151,11 +232,27 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a9922708a1d18ea00032ab191d50c7eb0} 
 \#define LCD\+\_\+\+LINE\+\_\+\+BUF\+\_\+\+LEN~((\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}} + 1U) \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{lcd__i2c_8c_a10ac210ae517fa1707c1acbcc5f96e03}{LCD\+\_\+\+BYTES\+\_\+\+PER\+\_\+\+CHAR}})}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00064}{64}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}.
+
 \Hypertarget{lcd__i2c_8c_a5df2b55a0d5f6c593d9f0182e8fda5f9}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_WAIT\_CLEAR\_US@{LCD\_WAIT\_CLEAR\_US}}
 \index{LCD\_WAIT\_CLEAR\_US@{LCD\_WAIT\_CLEAR\_US}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_WAIT\_CLEAR\_US}{LCD\_WAIT\_CLEAR\_US}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a5df2b55a0d5f6c593d9f0182e8fda5f9} 
 \#define LCD\+\_\+\+WAIT\+\_\+\+CLEAR\+\_\+\+US~2000U /\texorpdfstring{$\ast$}{*} Clear\+: 1,52 ms \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00060}{60}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{lcd\+\_\+i2c\+\_\+close()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
 
 \Hypertarget{lcd__i2c_8c_af8258c4b935f872b5b484fc427fcc27b}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_WAIT\_INIT1\_US@{LCD\_WAIT\_INIT1\_US}}
 \index{LCD\_WAIT\_INIT1\_US@{LCD\_WAIT\_INIT1\_US}!lcd\_i2c.c@{lcd\_i2c.c}}
@@ -163,17 +260,41 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_af8258c4b935f872b5b484fc427fcc27b} 
 \#define LCD\+\_\+\+WAIT\+\_\+\+INIT1\+\_\+\+US~5000U /\texorpdfstring{$\ast$}{*} $>$ 4,1 ms \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00058}{58}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
 \Hypertarget{lcd__i2c_8c_a0027de8cb6d2353ec2761157edaff732}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_WAIT\_INIT2\_US@{LCD\_WAIT\_INIT2\_US}}
 \index{LCD\_WAIT\_INIT2\_US@{LCD\_WAIT\_INIT2\_US}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_WAIT\_INIT2\_US}{LCD\_WAIT\_INIT2\_US}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a0027de8cb6d2353ec2761157edaff732} 
 \#define LCD\+\_\+\+WAIT\+\_\+\+INIT2\+\_\+\+US~200U /\texorpdfstring{$\ast$}{*} $>$ 100 us \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00059}{59}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
 \Hypertarget{lcd__i2c_8c_aeb159582d7b1d17b6ecc49377c8d13bc}\index{lcd\_i2c.c@{lcd\_i2c.c}!LCD\_WAIT\_POWER\_US@{LCD\_WAIT\_POWER\_US}}
 \index{LCD\_WAIT\_POWER\_US@{LCD\_WAIT\_POWER\_US}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{LCD\_WAIT\_POWER\_US}{LCD\_WAIT\_POWER\_US}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_aeb159582d7b1d17b6ecc49377c8d13bc} 
 \#define LCD\+\_\+\+WAIT\+\_\+\+POWER\+\_\+\+US~50000U /\texorpdfstring{$\ast$}{*} $>$ 40 ms nach Versorgung \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00057}{57}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
 
 
 
@@ -186,7 +307,20 @@ static const uint8\+\_\+t \mbox{\hyperlink{lcd__i2c_8c_a5213a494a054f808763c6dc8
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a14c6c70d2130c1a2a3a897dc8fd0f7f5} 
 int32\+\_\+t lcd\+\_\+bus\+\_\+write (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00077}{77}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00066}{g\+\_\+fd}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00111}{lcd\+\_\+command()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00120}{lcd\+\_\+init\+\_\+nibble()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -199,14 +333,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d} 
 int32\+\_\+t lcd\+\_\+command (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{cmd}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00111}{111}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00077}{lcd\+\_\+bus\+\_\+write()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00063}{LCD\+\_\+\+BYTES\+\_\+\+PER\+\_\+\+CHAR}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00103}{lcd\+\_\+put\+\_\+byte()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{lcd\+\_\+i2c\+\_\+close()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d5/dd7/lcd__i2c_8c_a191790cab6bdb72db374a19250aa490d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -219,14 +367,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_ac193b2b799424913da8e0e3663e661be} 
 void lcd\+\_\+i2c\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{228}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00066}{g\+\_\+fd}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00049}{LCD\+\_\+\+CMD\+\_\+\+CLEAR}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00111}{lcd\+\_\+command()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00060}{LCD\+\_\+\+WAIT\+\_\+\+CLEAR\+\_\+\+US}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00071}{lcd\+\_\+wait\+\_\+us()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d5/dd7/lcd__i2c_8c_ac193b2b799424913da8e0e3663e661be_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -239,14 +401,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_ab79c8125c69e95596b6bbbb928d3630e} 
 int32\+\_\+t lcd\+\_\+i2c\+\_\+init (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{bus}{, }\item[{uint8\+\_\+t}]{addr}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00177}{177}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00066}{g\+\_\+fd}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d5/dd7/lcd__i2c_8c_ab79c8125c69e95596b6bbbb928d3630e_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -259,14 +435,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_ac06f993dcb949aa7b77564c904cc11a5} 
 int32\+\_\+t lcd\+\_\+i2c\+\_\+write\+\_\+line (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{row}{, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{196}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00066}{g\+\_\+fd}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00069}{g\+\_\+row\+\_\+addr}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00044}{LCD\+\_\+\+BIT\+\_\+\+RS}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00077}{lcd\+\_\+bus\+\_\+write()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00054}{LCD\+\_\+\+CMD\+\_\+\+SET\+\_\+\+DDRAM}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00064}{LCD\+\_\+\+LINE\+\_\+\+BUF\+\_\+\+LEN}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00103}{lcd\+\_\+put\+\_\+byte()}}, \mbox{\hyperlink{pi1__config_8h_source_l00025}{PI1\+\_\+\+LCD\+\_\+\+COLS}} und \mbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00142}{output\+\_\+lines()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d5/dd7/lcd__i2c_8c_ac06f993dcb949aa7b77564c904cc11a5_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -279,14 +469,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a246ddcc3229177a98d77994502925d76} 
 int32\+\_\+t lcd\+\_\+init\+\_\+nibble (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{nibble}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00120}{120}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00077}{lcd\+\_\+bus\+\_\+write()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00093}{lcd\+\_\+put\+\_\+nibble()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=289pt]{d5/dd7/lcd__i2c_8c_a246ddcc3229177a98d77994502925d76_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -299,14 +503,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_abae80afaf70fd889595413f6dfc64753} 
 int32\+\_\+t lcd\+\_\+init\+\_\+sequence (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{134}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00046}{LCD\+\_\+\+BIT\+\_\+\+BACKLIGHT}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00077}{lcd\+\_\+bus\+\_\+write()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00049}{LCD\+\_\+\+CMD\+\_\+\+CLEAR}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00051}{LCD\+\_\+\+CMD\+\_\+\+DISPLAY\+\_\+\+OFF}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00052}{LCD\+\_\+\+CMD\+\_\+\+DISPLAY\+\_\+\+ON}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00050}{LCD\+\_\+\+CMD\+\_\+\+ENTRY\+\_\+\+INC}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00053}{LCD\+\_\+\+CMD\+\_\+\+FUNC\+\_\+4\+BIT\+\_\+2L}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00111}{lcd\+\_\+command()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00120}{lcd\+\_\+init\+\_\+nibble()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00060}{LCD\+\_\+\+WAIT\+\_\+\+CLEAR\+\_\+\+US}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00058}{LCD\+\_\+\+WAIT\+\_\+\+INIT1\+\_\+\+US}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00059}{LCD\+\_\+\+WAIT\+\_\+\+INIT2\+\_\+\+US}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00057}{LCD\+\_\+\+WAIT\+\_\+\+POWER\+\_\+\+US}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00071}{lcd\+\_\+wait\+\_\+us()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00177}{lcd\+\_\+i2c\+\_\+init()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d5/dd7/lcd__i2c_8c_abae80afaf70fd889595413f6dfc64753_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -319,14 +537,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1} 
 size\+\_\+t lcd\+\_\+put\+\_\+byte (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{pos}{, }\item[{uint8\+\_\+t}]{value}{, }\item[{uint8\+\_\+t}]{flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00103}{103}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00093}{lcd\+\_\+put\+\_\+nibble()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00111}{lcd\+\_\+command()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=281pt]{d5/dd7/lcd__i2c_8c_a6cc38e28f65283e52bba8d474b33dce1_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -339,7 +571,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a5d53ffbb2f492f52c6b659e946f95ed7} 
 size\+\_\+t lcd\+\_\+put\+\_\+nibble (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{pos}{, }\item[{uint8\+\_\+t}]{nibble}{, }\item[{uint8\+\_\+t}]{flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00093}{93}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{lcd__i2c_8c_source_l00046}{LCD\+\_\+\+BIT\+\_\+\+BACKLIGHT}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00045}{LCD\+\_\+\+BIT\+\_\+\+EN}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00120}{lcd\+\_\+init\+\_\+nibble()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00103}{lcd\+\_\+put\+\_\+byte()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -352,14 +597,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e} 
 void lcd\+\_\+wait\+\_\+us (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{us}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00071}{71}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}} und \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{lcd\+\_\+i2c\+\_\+close()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00134}{lcd\+\_\+init\+\_\+sequence()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=303pt]{d5/dd7/lcd__i2c_8c_aab8b3d3aa650ad0c578c8a87ce0f5c5e_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -377,9 +636,25 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a9ad93de703e19b49ee0e198709e25eb9} 
 int32\+\_\+t g\+\_\+fd = -\/1\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00066}{66}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00077}{lcd\+\_\+bus\+\_\+write()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{lcd\+\_\+i2c\+\_\+close()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00177}{lcd\+\_\+i2c\+\_\+init()}} und \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}.
+
 \Hypertarget{lcd__i2c_8c_a5213a494a054f808763c6dc8e3ff0dc3}\index{lcd\_i2c.c@{lcd\_i2c.c}!g\_row\_addr@{g\_row\_addr}}
 \index{g\_row\_addr@{g\_row\_addr}!lcd\_i2c.c@{lcd\_i2c.c}}
 \doxysubsubsection{\texorpdfstring{g\_row\_addr}{g\_row\_addr}}
 {\footnotesize\ttfamily \label{lcd__i2c_8c_a5213a494a054f808763c6dc8e3ff0dc3} 
 const uint8\+\_\+t g\+\_\+row\+\_\+addr\mbox{[}\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}\mbox{]} = \{ 0x00U, 0x40U, 0x14U, 0x54U \}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{lcd__i2c_8c_source_l00069}{69}} der Datei \mbox{\hyperlink{lcd__i2c_8c_source}{lcd\+\_\+i2c.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}}.
 

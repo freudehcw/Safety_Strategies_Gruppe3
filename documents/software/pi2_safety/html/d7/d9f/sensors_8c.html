@@ -145,7 +145,9 @@ Include-Abhängigkeitsdiagramm für sensors.c:</div>
 <area shape="poly" title=" " alt="" coords="687,182,429,237,428,232,681,182"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="../../d7/d9f/sensors_8c_source.html">gehe zum Quellcode dieser Datei</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
 <tr class="memitem:abe22a1a2876c305ad04d8d45aaf4f5d8" id="r_abe22a1a2876c305ad04d8d45aaf4f5d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a> (<a class="el" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx)</td></tr>
@@ -172,6 +174,12 @@ Variablen</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00027">27</a> der Datei <a class="el" href="../../d7/d9f/sensors_8c_source.html">sensors.c</a>.</p>
+
+<p class="reference">Benutzt <a class="el" href="../../d1/d9f/sensors_8h_source.html#l00015">sensor_check_t::have_prev</a>, <a class="el" href="../../d1/d9f/sensors_8h_source.html#l00016">sensor_check_t::prev_mm</a> und <a class="el" href="../../d1/d9f/sensors_8h_source.html#l00017">sensor_check_t::prev_ts_us</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00075">sensor_thread()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
@@ -220,6 +228,12 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00036">36</a> der Datei <a class="el" href="../../d7/d9f/sensors_8c_source.html">sensors.c</a>.</p>
+
+<p class="reference">Benutzt <a class="el" href="../../db/d16/config_8h_source.html#l00029">CFG_DIST_MAX_MM</a>, <a class="el" href="../../db/d16/config_8h_source.html#l00028">CFG_DIST_MIN_MM</a>, <a class="el" href="../../db/d16/config_8h_source.html#l00030">CFG_MAX_RATE_MM_PER_MS</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00049">DIST_INVALID_MM</a>, <a class="el" href="../../d1/d9f/sensors_8h_source.html#l00015">sensor_check_t::have_prev</a>, <a class="el" href="../../d1/d9f/sensors_8h_source.html#l00016">sensor_check_t::prev_mm</a>, <a class="el" href="../../d1/d9f/sensors_8h_source.html#l00017">sensor_check_t::prev_ts_us</a> und <a class="el" href="../../d5/dd4/time__utils_8h_source.html#l00013">TIME_US_PER_MS</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00075">sensor_thread()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
@@ -249,6 +263,12 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00075">75</a> der Datei <a class="el" href="../../d7/d9f/sensors_8c_source.html">sensors.c</a>.</p>
+
+<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00049">DIST_INVALID_MM</a>, <a class="el" href="../../da/db4/shared_8h_source.html#l00026">sensor_data_t::distance_mm</a>, <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00020">g_start_us</a>, <a class="el" href="../../d9/d04/hal__pigpio_8c_source.html#l00181">hal_sonar_result()</a>, <a class="el" href="../../d9/d04/hal__pigpio_8c_source.html#l00168">hal_sonar_trigger()</a>, <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00027">sensor_check_init()</a>, <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00036">sensor_check_sample()</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00012">SENSOR_COUNT</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00031">SENSOR_ECHO_WINDOW_MS</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00027">SENSOR_PERIOD_MS</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00028">SENSOR_PHASE_OFFSET_MS</a>, <a class="el" href="../../da/db4/shared_8h_source.html#l00029">sensor_data_t::seq</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00210">shared_running()</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00091">shared_sensor_write()</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00038">SONAR_MM_DEN</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00037">SONAR_MM_NUM</a>, <a class="el" href="../../da/d6e/time__utils_8c_source.html#l00013">time_now_us()</a>, <a class="el" href="../../da/d6e/time__utils_8c_source.html#l00024">time_sleep_until_us()</a>, <a class="el" href="../../d5/dd4/time__utils_8h_source.html#l00013">TIME_US_PER_MS</a>, <a class="el" href="../../da/db4/shared_8h_source.html#l00028">sensor_data_t::timestamp_us</a> und <a class="el" href="../../da/db4/shared_8h_source.html#l00027">sensor_data_t::valid</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00615">main()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
@@ -300,6 +320,12 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00151">151</a> der Datei <a class="el" href="../../d7/d9f/sensors_8c_source.html">sensors.c</a>.</p>
+
+<p class="reference">Benutzt <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00020">g_start_us</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00420">start_all_threads()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
@@ -335,6 +361,10 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00020">20</a> der Datei <a class="el" href="../../d7/d9f/sensors_8c_source.html">sensors.c</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00075">sensor_thread()</a> und <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00151">sensors_set_start_time()</a>.</p>
 
 </div>
 </div>

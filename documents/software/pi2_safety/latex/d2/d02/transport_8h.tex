@@ -4,14 +4,16 @@
 {\ttfamily \#include $<$stddef.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
 {\ttfamily \#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für transport.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für transport.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=285pt]{da/d53/transport_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -76,11 +78,23 @@ int32\+\_\+t \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{tr
 {\footnotesize\ttfamily \label{transport_8h_ab302271a414a0cab830163d5748062f3} 
 \#define TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN~18U /\texorpdfstring{$\ast$}{*} "{}AA\+:\+BB\+:\+CC\+:\+DD\+:\+EE\+:\+FF"{} inkl. \textquotesingle{}\textbackslash{}0\textquotesingle{} \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00032}{32}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
 \Hypertarget{transport_8h_afb8398951132d18dd585e89e3e88b350}\index{transport.h@{transport.h}!TRANSPORT\_CLOSED@{TRANSPORT\_CLOSED}}
 \index{TRANSPORT\_CLOSED@{TRANSPORT\_CLOSED}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_CLOSED}{TRANSPORT\_CLOSED}}
 {\footnotesize\ttfamily \label{transport_8h_afb8398951132d18dd585e89e3e88b350} 
 \#define TRANSPORT\+\_\+\+CLOSED~(-\/2) /\texorpdfstring{$\ast$}{*} Gegenseite hat die Verbindung geschlossen \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00038}{38}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}} und \mbox{\hyperlink{transport_8c_source_l00358}{transport\+\_\+recv()}}.
 
 \Hypertarget{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e}\index{transport.h@{transport.h}!TRANSPORT\_ERR@{TRANSPORT\_ERR}}
 \index{TRANSPORT\_ERR@{TRANSPORT\_ERR}!transport.h@{transport.h}}
@@ -88,11 +102,23 @@ int32\+\_\+t \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{tr
 {\footnotesize\ttfamily \label{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e} 
 \#define TRANSPORT\+\_\+\+ERR~(-\/1) /\texorpdfstring{$\ast$}{*} Fehler; Verbindung ist geschlossen \texorpdfstring{$\ast$}{*}/}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00037}{37}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{transport_8c_source_l00143}{connect\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00096}{connect\+\_\+tcp()}}, \mbox{\hyperlink{transport_8c_source_l00246}{listen\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00224}{listen\+\_\+tcp()}}, \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}}, \mbox{\hyperlink{transport_8c_source_l00291}{transport\+\_\+accept()}}, \mbox{\hyperlink{transport_8c_source_l00189}{transport\+\_\+connect\+\_\+poll()}}, \mbox{\hyperlink{transport_8c_source_l00171}{transport\+\_\+connect\+\_\+start()}}, \mbox{\hyperlink{transport_8c_source_l00273}{transport\+\_\+listen()}}, \mbox{\hyperlink{transport_8c_source_l00358}{transport\+\_\+recv()}} und \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}}.
+
 \Hypertarget{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582}\index{transport.h@{transport.h}!TRANSPORT\_HOST\_LEN@{TRANSPORT\_HOST\_LEN}}
 \index{TRANSPORT\_HOST\_LEN@{TRANSPORT\_HOST\_LEN}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_HOST\_LEN}{TRANSPORT\_HOST\_LEN}}
 {\footnotesize\ttfamily \label{transport_8h_ac0b928558b9b1e6a8df7b17f1e4b7582} 
 \#define TRANSPORT\+\_\+\+HOST\+\_\+\+LEN~64U /\texorpdfstring{$\ast$}{*} IPv4-\/Adresse als Text, inkl. \textquotesingle{}\textbackslash{}0\textquotesingle{} \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00031}{31}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
 
 \Hypertarget{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f}\index{transport.h@{transport.h}!TRANSPORT\_KIND\_RFCOMM@{TRANSPORT\_KIND\_RFCOMM}}
 \index{TRANSPORT\_KIND\_RFCOMM@{TRANSPORT\_KIND\_RFCOMM}!transport.h@{transport.h}}
@@ -100,11 +126,27 @@ int32\+\_\+t \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{tr
 {\footnotesize\ttfamily \label{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f} 
 \#define TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM~2U}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00029}{29}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}, \mbox{\hyperlink{transport_8c_source_l00171}{transport\+\_\+connect\+\_\+start()}} und \mbox{\hyperlink{transport_8c_source_l00273}{transport\+\_\+listen()}}.
+
 \Hypertarget{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8}\index{transport.h@{transport.h}!TRANSPORT\_KIND\_TCP@{TRANSPORT\_KIND\_TCP}}
 \index{TRANSPORT\_KIND\_TCP@{TRANSPORT\_KIND\_TCP}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_KIND\_TCP}{TRANSPORT\_KIND\_TCP}}
 {\footnotesize\ttfamily \label{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8} 
 \#define TRANSPORT\+\_\+\+KIND\+\_\+\+TCP~1U}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00028}{28}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}, \mbox{\hyperlink{transport_8c_source_l00171}{transport\+\_\+connect\+\_\+start()}} und \mbox{\hyperlink{transport_8c_source_l00273}{transport\+\_\+listen()}}.
 
 \Hypertarget{transport_8h_a1482736ea3259a0988b54f13221ab663}\index{transport.h@{transport.h}!TRANSPORT\_OK@{TRANSPORT\_OK}}
 \index{TRANSPORT\_OK@{TRANSPORT\_OK}!transport.h@{transport.h}}
@@ -112,11 +154,27 @@ int32\+\_\+t \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{tr
 {\footnotesize\ttfamily \label{transport_8h_a1482736ea3259a0988b54f13221ab663} 
 \#define TRANSPORT\+\_\+\+OK~0}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00035}{35}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}, \mbox{\hyperlink{transport_8c_source_l00143}{connect\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00096}{connect\+\_\+tcp()}}, \mbox{\hyperlink{transport_8c_source_l00246}{listen\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00224}{listen\+\_\+tcp()}}, \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}}, \mbox{\hyperlink{bt__server_8c_source_l00104}{send\+\_\+frame()}}, \mbox{\hyperlink{transport_8c_source_l00291}{transport\+\_\+accept()}}, \mbox{\hyperlink{transport_8c_source_l00189}{transport\+\_\+connect\+\_\+poll()}}, \mbox{\hyperlink{transport_8c_source_l00358}{transport\+\_\+recv()}} und \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}}.
+
 \Hypertarget{transport_8h_aa31347a33d3ee8b3d7b3d4183ad9fa07}\index{transport.h@{transport.h}!TRANSPORT\_PENDING@{TRANSPORT\_PENDING}}
 \index{TRANSPORT\_PENDING@{TRANSPORT\_PENDING}!transport.h@{transport.h}}
 \doxysubsubsection{\texorpdfstring{TRANSPORT\_PENDING}{TRANSPORT\_PENDING}}
 {\footnotesize\ttfamily \label{transport_8h_aa31347a33d3ee8b3d7b3d4183ad9fa07} 
 \#define TRANSPORT\+\_\+\+PENDING~1  /\texorpdfstring{$\ast$}{*} Verbindungsaufbau laeuft noch / nichts angenommen \texorpdfstring{$\ast$}{*}/}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8h_source_l00036}{36}} der Datei \mbox{\hyperlink{transport_8h_source}{transport.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{transport_8c_source_l00143}{connect\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00096}{connect\+\_\+tcp()}}, \mbox{\hyperlink{transport_8c_source_l00291}{transport\+\_\+accept()}} und \mbox{\hyperlink{transport_8c_source_l00189}{transport\+\_\+connect\+\_\+poll()}}.
 
 
 
@@ -129,14 +187,28 @@ int32\+\_\+t \mbox{\hyperlink{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab}{tr
 {\footnotesize\ttfamily \label{transport_8h_ae8128ea567895ddbeefa3b0f71db772f} 
 int32\+\_\+t transport\+\_\+accept (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{listener}{, }\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00291}{291}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}}, \mbox{\hyperlink{transport_8h_source_l00050}{transport\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}}, \mbox{\hyperlink{transport_8h_source_l00036}{TRANSPORT\+\_\+\+PENDING}} und \mbox{\hyperlink{transport_8c_source_l00056}{wait\+\_\+fd()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=317pt]{d2/d02/transport_8h_ae8128ea567895ddbeefa3b0f71db772f_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -149,7 +221,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_a27636db38721c56e48305098d177e61e} 
 void transport\+\_\+close (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00047}{47}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00082}{bt\+\_\+server\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{transport_8c_source_l00143}{connect\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00096}{connect\+\_\+tcp()}}, \mbox{\hyperlink{transport_8c_source_l00246}{listen\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00224}{listen\+\_\+tcp()}}, \mbox{\hyperlink{transport_8c_source_l00291}{transport\+\_\+accept()}}, \mbox{\hyperlink{transport_8c_source_l00189}{transport\+\_\+connect\+\_\+poll()}}, \mbox{\hyperlink{transport_8c_source_l00171}{transport\+\_\+connect\+\_\+start()}} und \mbox{\hyperlink{transport_8c_source_l00273}{transport\+\_\+listen()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -162,7 +247,16 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_a5e5c020275ff7e9f4c612c3b2d3684ab} 
 int32\+\_\+t transport\+\_\+connect\+\_\+poll (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00189}{189}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}}, \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}}, \mbox{\hyperlink{transport_8h_source_l00036}{TRANSPORT\+\_\+\+PENDING}} und \mbox{\hyperlink{transport_8c_source_l00056}{wait\+\_\+fd()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -175,7 +269,16 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_a3bc13fdcbc9528fedf518857d0fb5b36} 
 int32\+\_\+t transport\+\_\+connect\+\_\+start (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{const \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00171}{171}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8c_source_l00143}{connect\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00096}{connect\+\_\+tcp()}}, \mbox{\hyperlink{transport_8h_source_l00041}{transport\+\_\+cfg\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8h_source_l00050}{transport\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8h_source_l00029}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}} und \mbox{\hyperlink{transport_8h_source_l00028}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -188,7 +291,20 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_a600b968216d1344d1c5311ee2767b5df} 
 void transport\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00034}{34}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}} und \mbox{\hyperlink{transport_8h_source_l00050}{transport\+\_\+t\+::kind}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}} und \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -201,7 +317,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_a562265bd82f2d44aca36b489745948cb} 
 bool transport\+\_\+is\+\_\+open (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00042}{42}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}, \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{bt__server_8c_source_l00332}{send\+\_\+periodic\+\_\+status()}}, \mbox{\hyperlink{transport_8c_source_l00291}{transport\+\_\+accept()}}, \mbox{\hyperlink{transport_8c_source_l00189}{transport\+\_\+connect\+\_\+poll()}}, \mbox{\hyperlink{transport_8c_source_l00358}{transport\+\_\+recv()}} und \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -214,14 +343,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d} 
 int32\+\_\+t transport\+\_\+listen (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{listener}{, }\item[{const \mbox{\hyperlink{structtransport__cfg__t}{transport\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00273}{273}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00041}{transport\+\_\+cfg\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8h_source_l00050}{transport\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8c_source_l00246}{listen\+\_\+rfcomm()}}, \mbox{\hyperlink{transport_8c_source_l00224}{listen\+\_\+tcp()}}, \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8h_source_l00029}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}} und \mbox{\hyperlink{transport_8h_source_l00028}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d2/d02/transport_8h_aa03405a486d8a54a74cc69b1a8bf3c6d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -234,14 +377,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab} 
 int32\+\_\+t transport\+\_\+recv (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{got}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00358}{358}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}}, \mbox{\hyperlink{transport_8h_source_l00038}{TRANSPORT\+\_\+\+CLOSED}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}} und \mbox{\hyperlink{transport_8c_source_l00056}{wait\+\_\+fd()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=306pt]{d2/d02/transport_8h_a5d7303e873b6681c5abad5ff1a0a29ab_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -254,14 +411,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7} 
 int32\+\_\+t transport\+\_\+send (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{transport_8c_source_l00323}{323}} der Datei \mbox{\hyperlink{transport_8c_source}{transport.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{transport_8h_source_l00049}{transport\+\_\+t\+::fd}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}} und \mbox{\hyperlink{transport_8c_source_l00056}{wait\+\_\+fd()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00104}{send\+\_\+frame()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=308pt]{d2/d02/transport_8h_ae8fbef754b9f4e04f7e5cad13a140ad7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

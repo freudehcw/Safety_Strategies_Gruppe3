@@ -2,66 +2,66 @@
 \hypertarget{ui__lcd_8h_source}{}\label{ui__lcd_8h_source}\index{src/pi1\_host/ui\_lcd.h@{src/pi1\_host/ui\_lcd.h}}
 \mbox{\hyperlink{ui__lcd_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ ui\_lcd.h\ -\/\ Anzeige-\/Thread\ von\ Pi\ 1\ (Designdokument\ Abschnitt\ 2.6\ und\ 2.10,}}
-\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ Festlegungen\ 2,\ 9,\ 10).\ Die\ Anzeige\ ist\ KEINE\ Safety-\/Funktion.}}
-\DoxyCodeLine{00004\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Der\ Thread\ liest\ alle\ 100\ ms\ eine\ Kopie\ der\ gemeinsamen\ Daten,\ erzeugt}}
-\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ daraus\ vier\ Zeilen\ zu\ je\ 20\ Zeichen\ und\ gibt\ sie\ ueber\ ein\ Backend\ aus:}}
-\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ LCD\ 20x4\ ueber\ I2C\ (Betrieb)\ oder\ Konsole\ (Test\ am\ PC).\ Eigener\ Thread,}}
-\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ damit\ langsame\ I2C-\/Zugriffe\ den\ Heartbeat\ nicht\ verzoegern.}}
-\DoxyCodeLine{00009\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ Zeilen:}}
-\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ 1\ \ Status:\ <Zustand>\ \ \ \ \ \ \ \ \ \ \ \ ("{}-\/-\/"{}\ wenn\ Verbindung\ getrennt)}}
-\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ 2\ \ Soll:<Stufe>\ Ist:<Stufe>\ \ \ \ \ ("{}Stufe\ waehlen\ 1/2/3"{}\ ohne\ Wahl)}}
-\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ 3\ \ d\_min:\ <x.y>\ cm\ \ \ \ \ \ \ \ \ \ \ \ \ \ ("{}-\/-\/"{}\ wenn\ kein\ gueltiger\ Wert)}}
-\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ 4\ \ Fehlercode,\ "{}Verbindung\ getrennt"{}\ oder\ Stand\ des\ Programmendes}}
-\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{00018\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#ifndef\ PI1\_UI\_LCD\_H}}
-\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ PI1\_UI\_LCD\_H}}
-\DoxyCodeLine{00021\ }
-\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi1__config_8h}{pi1\_config.h}}"{}}}
-\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
-\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
-\DoxyCodeLine{00028\ }
-\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ DISPLAY\_LINE\_LEN\ (PI1\_LCD\_COLS\ +\ 1U)\ }\textcolor{comment}{/*\ 20\ Zeichen\ +\ '\(\backslash\)0'\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00030\ }
-\DoxyCodeLine{00031\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structdisplay__cfg__t_a9dab1ca9e76edd04c2f59568b9989d45}{use\_console}};\ \ \ \ \ \ \textcolor{comment}{/*\ true:\ Konsole\ statt\ I2C-\/LCD\ */}}
-\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{structdisplay__cfg__t_a62dca45705747bf82433bae5c2b1b48c}{i2c\_bus}};\ \textcolor{comment}{/*\ z.\ B.\ "{}/dev/i2c-\/1"{}\ */}}
-\DoxyCodeLine{00034\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structdisplay__cfg__t_a3789f6c5c870636fb9011ea2addfde56}{lcd\_addr}};\ \ \ \ \ \ \textcolor{comment}{/*\ z.\ B.\ 0x27\ */}}
-\DoxyCodeLine{00035\ \}\ \mbox{\hyperlink{structdisplay__cfg__t}{display\_cfg\_t}};}
-\DoxyCodeLine{00036\ }
-\DoxyCodeLine{00037\ \textcolor{comment}{/*\ Alles,\ was\ die\ Anzeige\ braucht\ (Kopien\ der\ gemeinsamen\ Daten).\ */}}
-\DoxyCodeLine{00038\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}}\ \mbox{\hyperlink{structdisplay__input__t_a08c9e3b99facab62faee5b90fe568c39}{op}};}
-\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ \mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{link}};}
-\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ \mbox{\hyperlink{structdisplay__input__t_a37da702bd0c387cd660fa10579ad030c}{ctrl}};}
-\DoxyCodeLine{00042\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structdisplay__input__t_a824896b059e586b68574a2b19e73f13a}{now\_us}};}
-\DoxyCodeLine{00043\ \}\ \mbox{\hyperlink{structdisplay__input__t}{display\_input\_t}};}
-\DoxyCodeLine{00044\ }
-\DoxyCodeLine{00045\ \textcolor{comment}{/*\ -\/-\/-\/\ Reine\ Funktionen\ (Unit-\/Tests)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00046\ }
-\DoxyCodeLine{00047\ \textcolor{comment}{/*\ true,\ wenn\ innerhalb\ der\ letzten\ 300\ ms\ ein\ gueltiger\ STATUS\ kam\ (Abschnitt\ 2.6).\ */}}
-\DoxyCodeLine{00048\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271}{display\_link\_ok}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link,\ uint64\_t\ now\_us);}
-\DoxyCodeLine{00049\ }
-\DoxyCodeLine{00050\ \textcolor{comment}{/*\ Festlegung\ 10:\ kleinerer\ der\ gueltigen\ Werte;\ DIST\_INVALID\_MM,\ wenn\ keiner\ gilt.\ */}}
-\DoxyCodeLine{00051\ uint16\_t\ \mbox{\hyperlink{ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c}{display\_dmin}}(uint16\_t\ d1\_mm,\ uint16\_t\ d2\_mm);}
-\DoxyCodeLine{00052\ }
-\DoxyCodeLine{00053\ \textcolor{comment}{/*\ Erzeugt\ die\ vier\ Zeilen,\ jede\ genau\ 20\ Zeichen\ lang\ (mit\ Leerzeichen\ aufgefuellt).\ */}}
-\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e}{display\_format}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structdisplay__input__t}{display\_input\_t}}\ *in,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ lines[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}]);}
-\DoxyCodeLine{00055\ }
-\DoxyCodeLine{00056\ \textcolor{comment}{/*\ -\/-\/-\/\ Thread\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00057\ }
-\DoxyCodeLine{00058\ \textcolor{comment}{/*\ arg\ zeigt\ auf\ ein\ display\_cfg\_t,\ das\ bis\ zum\ Thread-\/Ende\ gueltig\ bleibt.\ */}}
-\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{ui__lcd_8h_a9df191654328fea1e08024e301cb72a5}{display\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
-\DoxyCodeLine{00060\ }
-\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_UI\_LCD\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00002}00002\ \textcolor{comment}{\ *\ ui\_lcd.h\ -\/\ Anzeige-\/Thread\ von\ Pi\ 1\ (Designdokument\ Abschnitt\ 2.6\ und\ 2.10,}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00003}00003\ \textcolor{comment}{\ *\ Festlegungen\ 2,\ 9,\ 10).\ Die\ Anzeige\ ist\ KEINE\ Safety-\/Funktion.}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00005}00005\ \textcolor{comment}{\ *\ Der\ Thread\ liest\ alle\ 100\ ms\ eine\ Kopie\ der\ gemeinsamen\ Daten,\ erzeugt}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00006}00006\ \textcolor{comment}{\ *\ daraus\ vier\ Zeilen\ zu\ je\ 20\ Zeichen\ und\ gibt\ sie\ ueber\ ein\ Backend\ aus:}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00007}00007\ \textcolor{comment}{\ *\ LCD\ 20x4\ ueber\ I2C\ (Betrieb)\ oder\ Konsole\ (Test\ am\ PC).\ Eigener\ Thread,}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00008}00008\ \textcolor{comment}{\ *\ damit\ langsame\ I2C-\/Zugriffe\ den\ Heartbeat\ nicht\ verzoegern.}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00009}00009\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00010}00010\ \textcolor{comment}{\ *\ Zeilen:}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00011}00011\ \textcolor{comment}{\ *\ \ \ 1\ \ Status:\ <Zustand>\ \ \ \ \ \ \ \ \ \ \ \ ("{}-\/-\/"{}\ wenn\ Verbindung\ getrennt)}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00012}00012\ \textcolor{comment}{\ *\ \ \ 2\ \ Soll:<Stufe>\ Ist:<Stufe>\ \ \ \ \ ("{}Stufe\ waehlen\ 1/2/3"{}\ ohne\ Wahl)}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00013}00013\ \textcolor{comment}{\ *\ \ \ 3\ \ d\_min:\ <x.y>\ cm\ \ \ \ \ \ \ \ \ \ \ \ \ \ ("{}-\/-\/"{}\ wenn\ kein\ gueltiger\ Wert)}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00014}00014\ \textcolor{comment}{\ *\ \ \ 4\ \ Fehlercode,\ "{}Verbindung\ getrennt"{}\ oder\ Stand\ des\ Programmendes}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00015}00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00016}00016\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00017}00017\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00018}00018\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00019}00019\ \textcolor{preprocessor}{\#ifndef\ PI1\_UI\_LCD\_H}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00020}00020\ \textcolor{preprocessor}{\#define\ PI1\_UI\_LCD\_H}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00023}00023\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00025}00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi1__config_8h}{pi1\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00026}00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00027}00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00029}\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{00029}}\ \textcolor{preprocessor}{\#define\ DISPLAY\_LINE\_LEN\ (PI1\_LCD\_COLS\ +\ 1U)\ }\textcolor{comment}{/*\ 20\ Zeichen\ +\ '\(\backslash\)0'\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00031}\mbox{\hyperlink{structdisplay__cfg__t}{00031}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00032}\mbox{\hyperlink{structdisplay__cfg__t_a9dab1ca9e76edd04c2f59568b9989d45}{00032}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structdisplay__cfg__t_a9dab1ca9e76edd04c2f59568b9989d45}{use\_console}};\ \ \ \ \ \ \textcolor{comment}{/*\ true:\ Konsole\ statt\ I2C-\/LCD\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00033}\mbox{\hyperlink{structdisplay__cfg__t_a62dca45705747bf82433bae5c2b1b48c}{00033}}\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{structdisplay__cfg__t_a62dca45705747bf82433bae5c2b1b48c}{i2c\_bus}};\ \textcolor{comment}{/*\ z.\ B.\ "{}/dev/i2c-\/1"{}\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00034}\mbox{\hyperlink{structdisplay__cfg__t_a3789f6c5c870636fb9011ea2addfde56}{00034}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structdisplay__cfg__t_a3789f6c5c870636fb9011ea2addfde56}{lcd\_addr}};\ \ \ \ \ \ \textcolor{comment}{/*\ z.\ B.\ 0x27\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00035}00035\ \}\ \mbox{\hyperlink{structdisplay__cfg__t}{display\_cfg\_t}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00037}00037\ \textcolor{comment}{/*\ Alles,\ was\ die\ Anzeige\ braucht\ (Kopien\ der\ gemeinsamen\ Daten).\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00038}\mbox{\hyperlink{structdisplay__input__t}{00038}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00039}\mbox{\hyperlink{structdisplay__input__t_a08c9e3b99facab62faee5b90fe568c39}{00039}}\ \ \ \ \ \mbox{\hyperlink{structoperator__cmd__t}{operator\_cmd\_t}}\ \mbox{\hyperlink{structdisplay__input__t_a08c9e3b99facab62faee5b90fe568c39}{op}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00040}\mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{00040}}\ \ \ \ \ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ \mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{link}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00041}\mbox{\hyperlink{structdisplay__input__t_a37da702bd0c387cd660fa10579ad030c}{00041}}\ \ \ \ \ \mbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ \mbox{\hyperlink{structdisplay__input__t_a37da702bd0c387cd660fa10579ad030c}{ctrl}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00042}\mbox{\hyperlink{structdisplay__input__t_a824896b059e586b68574a2b19e73f13a}{00042}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structdisplay__input__t_a824896b059e586b68574a2b19e73f13a}{now\_us}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00043}00043\ \}\ \mbox{\hyperlink{structdisplay__input__t}{display\_input\_t}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00045}00045\ \textcolor{comment}{/*\ -\/-\/-\/\ Reine\ Funktionen\ (Unit-\/Tests)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00047}00047\ \textcolor{comment}{/*\ true,\ wenn\ innerhalb\ der\ letzten\ 300\ ms\ ein\ gueltiger\ STATUS\ kam\ (Abschnitt\ 2.6).\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00048}00048\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{ui__lcd_8h_a36af2f2e3843ddfd627b49f0241fe271}{display\_link\_ok}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link,\ uint64\_t\ now\_us);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00050}00050\ \textcolor{comment}{/*\ Festlegung\ 10:\ kleinerer\ der\ gueltigen\ Werte;\ DIST\_INVALID\_MM,\ wenn\ keiner\ gilt.\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00051}00051\ uint16\_t\ \mbox{\hyperlink{ui__lcd_8h_a9e27de29d8a78a14788aa2cbf91c066c}{display\_dmin}}(uint16\_t\ d1\_mm,\ uint16\_t\ d2\_mm);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00053}00053\ \textcolor{comment}{/*\ Erzeugt\ die\ vier\ Zeilen,\ jede\ genau\ 20\ Zeichen\ lang\ (mit\ Leerzeichen\ aufgefuellt).\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00054}00054\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__lcd_8h_a0b6cb637fc18ecf6adbc57c9bab07f2e}{display\_format}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structdisplay__input__t}{display\_input\_t}}\ *in,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ lines[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}]);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00056}00056\ \textcolor{comment}{/*\ -\/-\/-\/\ Thread\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00058}00058\ \textcolor{comment}{/*\ arg\ zeigt\ auf\ ein\ display\_cfg\_t,\ das\ bis\ zum\ Thread-\/Ende\ gueltig\ bleibt.\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00059}00059\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{ui__lcd_8h_a9df191654328fea1e08024e301cb72a5}{display\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8h_source_l00061}00061\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_UI\_LCD\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

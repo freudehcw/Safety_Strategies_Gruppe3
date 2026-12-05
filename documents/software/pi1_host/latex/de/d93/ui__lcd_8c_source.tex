@@ -1,0 +1,233 @@
+\doxysection{ui\+\_\+lcd.\+c}
+\hypertarget{ui__lcd_8c_source}{}\label{ui__lcd_8c_source}\index{src/pi1\_host/ui\_lcd.c@{src/pi1\_host/ui\_lcd.c}}
+\mbox{\hyperlink{ui__lcd_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00002}00002\ \textcolor{comment}{\ *\ ui\_lcd.c\ -\/\ Anzeige-\/Thread\ von\ Pi\ 1.\ Beschreibung\ siehe\ ui\_lcd.h.}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00003}00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00004}00004\ \textcolor{comment}{\ *\ Abschnitt\ 2.6:\ Kam\ laenger\ als\ 300\ ms\ kein\ gueltiger\ STATUS,\ wird}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00005}00005\ \textcolor{comment}{\ *\ "{}Verbindung\ getrennt"{}\ angezeigt\ und\ der\ zuletzt\ empfangene\ Zustand\ NICHT}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00006}00006\ \textcolor{comment}{\ *\ mehr\ als\ aktuell\ dargestellt\ (Zustand,\ Ist-\/Stufe\ und\ d\_min\ zeigen\ "{}-\/-\/"{}).}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00007}00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00008}00008\ \textcolor{comment}{\ *\ Fehler\ des\ LCD\ werden\ einmal\ protokolliert;\ danach\ laeuft\ das\ Programm\ ohne}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00009}00009\ \textcolor{comment}{\ *\ LCD\ weiter\ (Abschnitt\ 2.10:\ Ausfall\ des\ LCD\ darf\ das\ Programm\ nicht\ anhalten).}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00010}00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00011}00011\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00012}00012\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00013}00013\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ui__lcd_8h}{ui\_lcd.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00017}00017\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00019}00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{lcd__backend_8h}{lcd\_backend.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00020}00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{logging_8h}{logging.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00021}00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{names_8h}{names.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00022}00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00023}00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00025}00025\ \textcolor{comment}{/*\ =====\ Reine\ Funktionen\ =======================================================\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00027}\mbox{\hyperlink{ui__lcd_8c_a36af2f2e3843ddfd627b49f0241fe271}{00027}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{ui__lcd_8c_a36af2f2e3843ddfd627b49f0241fe271}{display\_link\_ok}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structlink__status__t}{link\_status\_t}}\ *link,\ uint64\_t\ now\_us)}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00028}00028\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{if}\ ((link\ !=\ NULL)\ \&\&\ link-\/>\mbox{\hyperlink{structlink__status__t_a7624f3f288381e09ce12d9f1823554e6}{online}}\ \&\&\ link-\/>\mbox{\hyperlink{structlink__status__t_a7c1bf89cfd195c79c4d45cfd5494703e}{have\_status}})\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00032}00032\ \ \ \ \ \ \ \ \ ok\ =\ (\mbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(now\_us,\ link-\/>\mbox{\hyperlink{structlink__status__t_a0b48cb919930de702257bbf64ba218c0}{last\_status\_us}})\ <=}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\mbox{\hyperlink{pi1__config_8h_a77029da35f41654774df398d1aa9a711}{PI1\_LINK\_TIMEOUT\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00034}00034\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00036}00036\ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00038}\mbox{\hyperlink{ui__lcd_8c_a9e27de29d8a78a14788aa2cbf91c066c}{00038}}\ uint16\_t\ \mbox{\hyperlink{ui__lcd_8c_a9e27de29d8a78a14788aa2cbf91c066c}{display\_dmin}}(uint16\_t\ d1\_mm,\ uint16\_t\ d2\_mm)}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00039}00039\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00040}00040\ \ \ \ \ uint16\_t\ dmin\ =\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{if}\ (d1\_mm\ !=\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}})\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ dmin\ =\ d1\_mm;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00045}00045\ \ \ \ \ \textcolor{keywordflow}{if}\ ((d2\_mm\ !=\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}})\ \&\&\ (d2\_mm\ <\ dmin))\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00046}00046\ \ \ \ \ \ \ \ \ dmin\ =\ d2\_mm;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00047}00047\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{return}\ dmin;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00049}00049\ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00051}00051\ \textcolor{comment}{/*\ Schreibt\ text\ in\ line,\ kuerzt\ auf\ 20\ Zeichen\ und\ fuellt\ mit\ Leerzeichen\ auf.\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00052}\mbox{\hyperlink{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d}{00052}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d}{set\_line}}(\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ line[\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}],\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text)}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00053}00053\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ len\ =\ strlen(text);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00055}00055\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{if}\ (len\ >\ (\textcolor{keywordtype}{size\_t})\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\_LCD\_COLS}})\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00058}00058\ \ \ \ \ \ \ \ \ len\ =\ (size\_t)\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\_LCD\_COLS}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00059}00059\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ (size\_t)\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\_LCD\_COLS}};\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ line[i]\ =\ (i\ <\ len)\ ?\ text[i]\ :\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00062}00062\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00063}00063\ \ \ \ \ line[\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\_LCD\_COLS}}]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00064}00064\ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00066}00066\ \textcolor{comment}{/*\ Zeile\ 4\ waehrend\ des\ Programmendes\ (Abschnitt\ 2.11).\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00067}\mbox{\hyperlink{ui__lcd_8c_a8b031703f52bb0e942b504025d8f959f}{00067}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{ui__lcd_8c_a8b031703f52bb0e942b504025d8f959f}{shutdown\_text}}(uint8\_t\ stop\_result)}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00068}00068\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00069}00069\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00071}00071\ \ \ \ \ \textcolor{keywordflow}{switch}\ (stop\_result)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00072}00072\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{shared_8h_a9d4d421ef9e0cb67805e58453e47de39}{STOP\_RESULT\_ACKED}}:}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00073}00073\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}Beendet\ (ACK)"{}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00075}00075\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{shared_8h_aaab42f4756ccbe1bd42f61d1dfdbd389}{STOP\_RESULT\_NO\_ACK}}:}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00076}00076\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}Beendet\ ohne\ ACK"{}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{shared_8h_ac56ed317fbee6092a457fefa71cbecf1}{STOP\_RESULT\_NOT\_POSSIBLE}}:}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00079}00079\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}Beendet\ ohne\ STOP"{}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00081}00081\ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00082}00082\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}STOP,\ warte\ auf\ ACK"{}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00083}00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00084}00084\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00085}00085\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00086}00086\ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00088}\mbox{\hyperlink{ui__lcd_8c_a0b6cb637fc18ecf6adbc57c9bab07f2e}{00088}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__lcd_8c_a0b6cb637fc18ecf6adbc57c9bab07f2e}{display\_format}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structdisplay__input__t}{display\_input\_t}}\ *in,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ lines[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}])}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00089}00089\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00090}00090\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ buf[48];}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00091}00091\ \ \ \ \ \textcolor{keywordtype}{bool}\ link\_ok;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00092}00092\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *st;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00094}00094\ \ \ \ \ \textcolor{keywordflow}{if}\ ((in\ ==\ NULL)\ ||\ (lines\ ==\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00096}00096\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00097}00097\ \ \ \ \ link\_ok\ =\ \mbox{\hyperlink{ui__lcd_8c_a36af2f2e3843ddfd627b49f0241fe271}{display\_link\_ok}}(\&in-\/>\mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{link}},\ in-\/>\mbox{\hyperlink{structdisplay__input__t_a824896b059e586b68574a2b19e73f13a}{now\_us}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00098}00098\ \ \ \ \ st\ =\ \&in-\/>\mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{link}}.\mbox{\hyperlink{structlink__status__t_a26a058600f958eb2120f4f1b0911575a}{status}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00100}00100\ \ \ \ \ \textcolor{comment}{/*\ Zeile\ 1:\ Zustand\ von\ Pi\ 2\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00101}00101\ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}Status:\ \%s"{}},\ link\_ok\ ?\ \mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(st-\/>\mbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}})\ :\ \textcolor{stringliteral}{"{}-\/-\/"{}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00102}00102\ \ \ \ \ \mbox{\hyperlink{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d}{set\_line}}(lines[0],\ buf);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00104}00104\ \ \ \ \ \textcolor{comment}{/*\ Zeile\ 2:\ Soll-\/\ und\ Ist-\/Stufe;\ ohne\ Wahl\ Aufforderung\ (Festlegung\ 2)\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00105}00105\ \ \ \ \ \textcolor{keywordflow}{if}\ (!in-\/>\mbox{\hyperlink{structdisplay__input__t_a08c9e3b99facab62faee5b90fe568c39}{op}}.\mbox{\hyperlink{structoperator__cmd__t_a6b7fd39097804b184ba7cd25cea42bbb}{level\_chosen}})\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}Stufe\ waehlen\ 1/2/3"{}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00107}00107\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00108}00108\ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}Soll:\%s\ Ist:\%s"{}},\ \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(in-\/>\mbox{\hyperlink{structdisplay__input__t_a08c9e3b99facab62faee5b90fe568c39}{op}}.\mbox{\hyperlink{structoperator__cmd__t_aeab24d8b7f52df04d81b65347d2c679b}{level}}),}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ link\_ok\ ?\ \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(st-\/>\mbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}})\ :\ \textcolor{stringliteral}{"{}-\/-\/"{}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00110}00110\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00111}00111\ \ \ \ \ \mbox{\hyperlink{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d}{set\_line}}(lines[1],\ buf);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00113}00113\ \ \ \ \ \textcolor{comment}{/*\ Zeile\ 3:\ d\_min\ in\ cm\ mit\ einer\ Nachkommastelle\ (Festlegung\ 10)\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00114}00114\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00115}00115\ \ \ \ \ \ \ \ \ uint16\_t\ dmin\ =\ \mbox{\hyperlink{ui__lcd_8c_a9e27de29d8a78a14788aa2cbf91c066c}{display\_dmin}}(st-\/>\mbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}},\ st-\/>\mbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (link\_ok\ \&\&\ (dmin\ !=\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}}))\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}d\_min:\ \%u.\%u\ cm"{}},}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{unsigned})(dmin\ /\ 10U),\ (\textcolor{keywordtype}{unsigned})(dmin\ \%\ 10U));}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00120}00120\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}d\_min:\ -\/-\/"{}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00122}00122\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00123}00123\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00124}00124\ \ \ \ \ \mbox{\hyperlink{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d}{set\_line}}(lines[2],\ buf);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00126}00126\ \ \ \ \ \textcolor{comment}{/*\ Zeile\ 4:\ Programmende,\ Verbindung\ oder\ Fehlercode\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00127}00127\ \ \ \ \ \textcolor{keywordflow}{if}\ (in-\/>\mbox{\hyperlink{structdisplay__input__t_a37da702bd0c387cd660fa10579ad030c}{ctrl}}.\mbox{\hyperlink{structapp__ctrl__t_ae0bd9471144b33babfffe00e5a6eb282}{shutdown}})\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00128}00128\ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}\%s"{}},\ \mbox{\hyperlink{ui__lcd_8c_a8b031703f52bb0e942b504025d8f959f}{shutdown\_text}}(in-\/>\mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{link}}.\mbox{\hyperlink{structlink__status__t_a675deb7dedb4e32e41cfb5d4fcb7b4c4}{stop\_result}}));}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00129}00129\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!link\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00130}00130\ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}Verbindung\ getrennt"{}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00131}00131\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (st-\/>\mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}}\ !=\ \mbox{\hyperlink{protocol_8h_aff0d3fb76f11f6e8ea4002d826bbd23c}{ERR\_NONE}})\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00132}00132\ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}Fehler:\%s"{}},\ \mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(st-\/>\mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}}));}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00133}00133\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00134}00134\ \ \ \ \ \ \ \ \ (void)snprintf(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}kein\ Fehler"{}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00135}00135\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00136}00136\ \ \ \ \ \mbox{\hyperlink{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d}{set\_line}}(lines[3],\ buf);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00137}00137\ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00139}00139\ \textcolor{comment}{/*\ =====\ Thread\ =======================================================================\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00141}00141\ \textcolor{comment}{/*\ Gibt\ alle\ Zeilen\ aus.\ 0\ =\ OK,\ -\/1\ =\ Ausgabe\ fehlgeschlagen.\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00142}\mbox{\hyperlink{ui__lcd_8c_ab16b81fb99fbd5b2e85898a8a14eac81}{00142}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{ui__lcd_8c_ab16b81fb99fbd5b2e85898a8a14eac81}{output\_lines}}(\textcolor{keywordtype}{bool}\ console,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ lines[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}],}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ shown[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}])}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00144}00144\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00145}00145\ \ \ \ \ int32\_t\ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00146}00146\ \ \ \ \ uint8\_t\ row;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00148}00148\ \ \ \ \ \textcolor{keywordflow}{for}\ (row\ =\ 0U;\ (row\ <\ \mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}})\ \&\&\ (result\ ==\ 0);\ row++)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00149}00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (console)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00150}00150\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__backend_8h_a33f65ecbc7eb7ea3fb1e379aa88aa7c4}{lcd\_console\_write\_line}}(row,\ lines[row]);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00151}00151\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lines[row],\ shown[row])\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ I2C\ ist\ langsam\ (rund\ 12\ ms\ je\ Zeile):\ nur\ geaenderte\ Zeilen\ schreiben.\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ \mbox{\hyperlink{lcd__backend_8h_ac06f993dcb949aa7b77564c904cc11a5}{lcd\_i2c\_write\_line}}(row,\ lines[row]);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)memcpy(shown[row],\ lines[row],\ \mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00157}00157\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Zeile\ unveraendert\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00159}00159\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00160}00160\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00161}00161\ \ \ \ \ \textcolor{keywordflow}{if}\ (console)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00162}00162\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__backend_8h_a85b2a7ce5def4dfd7d74e9ca478c84c8}{lcd\_console\_refresh}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00163}00163\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00164}00164\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00165}00165\ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00166}00166\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00167}\mbox{\hyperlink{ui__lcd_8c_a9df191654328fea1e08024e301cb72a5}{00167}}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{ui__lcd_8c_a9df191654328fea1e08024e301cb72a5}{display\_thread}}(\textcolor{keywordtype}{void}\ *arg)}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00168}00168\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00169}00169\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structdisplay__cfg__t}{display\_cfg\_t}}\ *cfg\ =\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{structdisplay__cfg__t}{display\_cfg\_t}}\ *)arg;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00170}00170\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ period\_us\ =\ (uint64\_t)\mbox{\hyperlink{pi1__config_8h_a07f57a30aecf8bbe97e0f11ae6cb9896}{PI1\_DISPLAY\_PERIOD\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00171}00171\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ lines[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00172}00172\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ shown[\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\_LCD\_ROWS}}][\mbox{\hyperlink{ui__lcd_8h_a5680db8dba8430994b63187691a29107}{DISPLAY\_LINE\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00173}00173\ \ \ \ \ \textcolor{keywordtype}{bool}\ console\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00174}00174\ \ \ \ \ \textcolor{keywordtype}{bool}\ lcd\_ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00175}00175\ \ \ \ \ \textcolor{keywordtype}{bool}\ running\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00176}00176\ \ \ \ \ uint64\_t\ next\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00177}00177\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00178}00178\ \ \ \ \ (void)memset(shown,\ 0,\ \textcolor{keyword}{sizeof}(shown));}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00179}00179\ \ \ \ \ \textcolor{keywordflow}{if}\ (cfg\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00180}00180\ \ \ \ \ \ \ \ \ console\ =\ cfg-\/>\mbox{\hyperlink{structdisplay__cfg__t_a9dab1ca9e76edd04c2f59568b9989d45}{use\_console}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00181}00181\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00182}00182\ \ \ \ \ \textcolor{keywordflow}{if}\ (console)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00183}00183\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__backend_8h_a4bca0196caf59c7750d4a4ba50a14739}{lcd\_console\_init}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00184}00184\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((cfg\ ==\ NULL)\ ||\ (\mbox{\hyperlink{lcd__backend_8h_ab79c8125c69e95596b6bbbb928d3630e}{lcd\_i2c\_init}}(cfg-\/>\mbox{\hyperlink{structdisplay__cfg__t_a62dca45705747bf82433bae5c2b1b48c}{i2c\_bus}},\ cfg-\/>\mbox{\hyperlink{structdisplay__cfg__t_a3789f6c5c870636fb9011ea2addfde56}{lcd\_addr}})\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{log\_event}}(\mbox{\hyperlink{logging_8h_aac4bc6ed82978980563c06e03548385d}{LOG\_SRC\_DISPLAY}},\ \textcolor{stringliteral}{"{}LCD\_AUSFALL\ Initialisierung"{}},\ \textcolor{keyword}{true},\ \mbox{\hyperlink{logging_8h_a43dece650f96e7cf2a4e535c9bd4804a}{LOG\_LEVEL\_NONE}},\ NULL);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ lcd\_ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00187}00187\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{log\_event}}(\mbox{\hyperlink{logging_8h_aac4bc6ed82978980563c06e03548385d}{LOG\_SRC\_DISPLAY}},\ \textcolor{stringliteral}{"{}LCD\ bereit"{}},\ \textcolor{keyword}{false},\ \mbox{\hyperlink{logging_8h_a43dece650f96e7cf2a4e535c9bd4804a}{LOG\_LEVEL\_NONE}},\ NULL);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00189}00189\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00191}00191\ \ \ \ \ \textcolor{keywordflow}{while}\ (running)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00192}00192\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdisplay__input__t}{display\_input\_t}}\ in;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00194}00194\ \ \ \ \ \ \ \ \ (void)memset(\&in,\ 0,\ \textcolor{keyword}{sizeof}(in));}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00195}00195\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a6a34bcb9b4b1267383055e313269dc31}{shared\_operator\_read}}(\&in.\mbox{\hyperlink{structdisplay__input__t_a08c9e3b99facab62faee5b90fe568c39}{op}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00196}00196\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_ad99db367b171108cae0a072e2046cebf}{shared\_link\_read}}(\&in.\mbox{\hyperlink{structdisplay__input__t_aa6166aea8e39046b9a448658cf4435ae}{link}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00197}00197\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a7b7827a2fe931107ff8718b24049a231}{shared\_ctrl\_read}}(\&in.\mbox{\hyperlink{structdisplay__input__t_a37da702bd0c387cd660fa10579ad030c}{ctrl}});}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00198}00198\ \ \ \ \ \ \ \ \ in.\mbox{\hyperlink{structdisplay__input__t_a824896b059e586b68574a2b19e73f13a}{now\_us}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00199}00199\ \ \ \ \ \ \ \ \ running\ =\ !in.\mbox{\hyperlink{structdisplay__input__t_a37da702bd0c387cd660fa10579ad030c}{ctrl}}.\mbox{\hyperlink{structapp__ctrl__t_a5357fb47f54208a848d86fa6e0ad3182}{stop\_threads}};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00200}00200\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00201}00201\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lcd\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{ui__lcd_8c_a0b6cb637fc18ecf6adbc57c9bab07f2e}{display\_format}}(\&in,\ lines);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{ui__lcd_8c_ab16b81fb99fbd5b2e85898a8a14eac81}{output\_lines}}(console,\ lines,\ shown)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{log\_event}}(\mbox{\hyperlink{logging_8h_aac4bc6ed82978980563c06e03548385d}{LOG\_SRC\_DISPLAY}},\ \textcolor{stringliteral}{"{}LCD\_AUSFALL\ Schreiben"{}},\ \textcolor{keyword}{true},\ \mbox{\hyperlink{logging_8h_a43dece650f96e7cf2a4e535c9bd4804a}{LOG\_LEVEL\_NONE}},\ NULL);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lcd\_ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__backend_8h_ac193b2b799424913da8e0e3663e661be}{lcd\_i2c\_close}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00208}00208\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00210}00210\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (running)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ next\_us\ +=\ period\_us;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (next\_us\ <=\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}())\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ period\_us;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(next\_us);}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00216}00216\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00217}00217\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00218}00218\ }
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00219}00219\ \ \ \ \ \textcolor{keywordflow}{if}\ (console)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00220}00220\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__backend_8h_a63eb8fdff69c0d7d97cb85da7f9ee926}{lcd\_console\_close}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00221}00221\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (lcd\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00222}00222\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{lcd__backend_8h_ac193b2b799424913da8e0e3663e661be}{lcd\_i2c\_close}}();}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00223}00223\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00224}00224\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ LCD\ bereits\ geschlossen\ */}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00225}00225\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00226}00226\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{ui__lcd_8c_source_l00227}00227\ \}}
+
+\end{DoxyCode}

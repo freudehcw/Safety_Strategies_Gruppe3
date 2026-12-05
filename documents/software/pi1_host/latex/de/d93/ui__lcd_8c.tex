@@ -8,7 +8,8 @@
 {\ttfamily \#include "{}names.\+h"{}}\newline
 {\ttfamily \#include "{}protocol.\+h"{}}\newline
 {\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für ui\+\_\+lcd.\+c\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für ui\+\_\+lcd.\+c\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -43,7 +44,20 @@ void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{ui__lcd_8c_a9df191654328fea1e08
 {\footnotesize\ttfamily \label{ui__lcd_8c_a9e27de29d8a78a14788aa2cbf91c066c} 
 uint16\+\_\+t display\+\_\+dmin (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{d1\+\_\+mm}{, }\item[{uint16\+\_\+t}]{d2\+\_\+mm}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00038}{38}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{protocol_8h_source_l00049}{DIST\+\_\+\+INVALID\+\_\+\+MM}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -56,14 +70,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{ui__lcd_8c_a0b6cb637fc18ecf6adbc57c9bab07f2e} 
 void display\+\_\+format (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structdisplay__input__t}{display\+\_\+input\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{lines}{\mbox{[}\+PI1\+\_\+\+LCD\+\_\+\+ROWS\mbox{]}\mbox{[}\+DISPLAY\+\_\+\+LINE\+\_\+\+LEN\mbox{]}}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00088}{88}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{ui__lcd_8h_source_l00041}{display\+\_\+input\+\_\+t\+::ctrl}}, \mbox{\hyperlink{protocol_8h_source_l00074}{proto\+\_\+status\+\_\+t\+::d1\+\_\+mm}}, \mbox{\hyperlink{protocol_8h_source_l00075}{proto\+\_\+status\+\_\+t\+::d2\+\_\+mm}}, \mbox{\hyperlink{ui__lcd_8c_source_l00038}{display\+\_\+dmin()}}, \mbox{\hyperlink{ui__lcd_8h_source_l00029}{DISPLAY\+\_\+\+LINE\+\_\+\+LEN}}, \mbox{\hyperlink{ui__lcd_8c_source_l00027}{display\+\_\+link\+\_\+ok()}}, \mbox{\hyperlink{protocol_8h_source_l00049}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \mbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+NONE}}, \mbox{\hyperlink{protocol_8h_source_l00072}{proto\+\_\+status\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00030}{operator\+\_\+cmd\+\_\+t\+::level}}, \mbox{\hyperlink{protocol_8h_source_l00073}{proto\+\_\+status\+\_\+t\+::level}}, \mbox{\hyperlink{shared_8h_source_l00029}{operator\+\_\+cmd\+\_\+t\+::level\+\_\+chosen}}, \mbox{\hyperlink{ui__lcd_8h_source_l00040}{display\+\_\+input\+\_\+t\+::link}}, \mbox{\hyperlink{names_8c_source_l00038}{name\+\_\+error()}}, \mbox{\hyperlink{names_8c_source_l00062}{name\+\_\+level()}}, \mbox{\hyperlink{names_8c_source_l00011}{name\+\_\+state()}}, \mbox{\hyperlink{ui__lcd_8h_source_l00042}{display\+\_\+input\+\_\+t\+::now\+\_\+us}}, \mbox{\hyperlink{ui__lcd_8h_source_l00039}{display\+\_\+input\+\_\+t\+::op}}, \mbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}, \mbox{\hyperlink{ui__lcd_8c_source_l00052}{set\+\_\+line()}}, \mbox{\hyperlink{shared_8h_source_l00036}{app\+\_\+ctrl\+\_\+t\+::shutdown}}, \mbox{\hyperlink{ui__lcd_8c_source_l00067}{shutdown\+\_\+text()}}, \mbox{\hyperlink{protocol_8h_source_l00071}{proto\+\_\+status\+\_\+t\+::state}}, \mbox{\hyperlink{shared_8h_source_l00050}{link\+\_\+status\+\_\+t\+::status}} und \mbox{\hyperlink{shared_8h_source_l00053}{link\+\_\+status\+\_\+t\+::stop\+\_\+result}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{de/d93/ui__lcd_8c_a0b6cb637fc18ecf6adbc57c9bab07f2e_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -76,14 +104,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{ui__lcd_8c_a36af2f2e3843ddfd627b49f0241fe271} 
 bool display\+\_\+link\+\_\+ok (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structlink__status__t}{link\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{link}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00027}{27}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8h_source_l00049}{link\+\_\+status\+\_\+t\+::have\+\_\+status}}, \mbox{\hyperlink{shared_8h_source_l00051}{link\+\_\+status\+\_\+t\+::last\+\_\+status\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00048}{link\+\_\+status\+\_\+t\+::online}}, \mbox{\hyperlink{pi1__config_8h_source_l00018}{PI1\+\_\+\+LINK\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{time__utils_8c_source_l00037}{time\+\_\+age\+\_\+us()}} und \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=286pt]{de/d93/ui__lcd_8c_a36af2f2e3843ddfd627b49f0241fe271_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -96,14 +138,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{ui__lcd_8c_a9df191654328fea1e08024e301cb72a5} 
 void \texorpdfstring{$\ast$}{*} display\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00167}{167}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{ui__lcd_8h_source_l00041}{display\+\_\+input\+\_\+t\+::ctrl}}, \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}, \mbox{\hyperlink{ui__lcd_8h_source_l00029}{DISPLAY\+\_\+\+LINE\+\_\+\+LEN}}, \mbox{\hyperlink{ui__lcd_8h_source_l00033}{display\+\_\+cfg\+\_\+t\+::i2c\+\_\+bus}}, \mbox{\hyperlink{ui__lcd_8h_source_l00034}{display\+\_\+cfg\+\_\+t\+::lcd\+\_\+addr}}, \mbox{\hyperlink{lcd__console_8c_source_l00104}{lcd\+\_\+console\+\_\+close()}}, \mbox{\hyperlink{lcd__console_8c_source_l00029}{lcd\+\_\+console\+\_\+init()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00228}{lcd\+\_\+i2c\+\_\+close()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00177}{lcd\+\_\+i2c\+\_\+init()}}, \mbox{\hyperlink{ui__lcd_8h_source_l00040}{display\+\_\+input\+\_\+t\+::link}}, \mbox{\hyperlink{logging_8c_source_l00194}{log\+\_\+event()}}, \mbox{\hyperlink{logging_8h_source_l00046}{LOG\+\_\+\+LEVEL\+\_\+\+NONE}}, \mbox{\hyperlink{logging_8h_source_l00040}{LOG\+\_\+\+SRC\+\_\+\+DISPLAY}}, \mbox{\hyperlink{ui__lcd_8h_source_l00042}{display\+\_\+input\+\_\+t\+::now\+\_\+us}}, \mbox{\hyperlink{ui__lcd_8h_source_l00039}{display\+\_\+input\+\_\+t\+::op}}, \mbox{\hyperlink{ui__lcd_8c_source_l00142}{output\+\_\+lines()}}, \mbox{\hyperlink{pi1__config_8h_source_l00024}{PI1\+\_\+\+DISPLAY\+\_\+\+PERIOD\+\_\+\+MS}}, \mbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}, \mbox{\hyperlink{shared_8c_source_l00084}{shared\+\_\+ctrl\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00102}{shared\+\_\+link\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00066}{shared\+\_\+operator\+\_\+read()}}, \mbox{\hyperlink{shared_8h_source_l00037}{app\+\_\+ctrl\+\_\+t\+::stop\+\_\+threads}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{ui__lcd_8h_source_l00032}{display\+\_\+cfg\+\_\+t\+::use\+\_\+console}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00210}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{de/d93/ui__lcd_8c_a9df191654328fea1e08024e301cb72a5_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -116,14 +172,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{ui__lcd_8c_ab16b81fb99fbd5b2e85898a8a14eac81} 
 int32\+\_\+t output\+\_\+lines (\begin{DoxyParamCaption}\item[{bool}]{console}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{lines}{\mbox{[}\+PI1\+\_\+\+LCD\+\_\+\+ROWS\mbox{]}\mbox{[}\+DISPLAY\+\_\+\+LINE\+\_\+\+LEN\mbox{]}, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{shown}{\mbox{[}\+PI1\+\_\+\+LCD\+\_\+\+ROWS\mbox{]}\mbox{[}\+DISPLAY\+\_\+\+LINE\+\_\+\+LEN\mbox{]}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00142}{142}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{ui__lcd_8h_source_l00029}{DISPLAY\+\_\+\+LINE\+\_\+\+LEN}}, \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}}, \mbox{\hyperlink{lcd__console_8c_source_l00036}{lcd\+\_\+console\+\_\+write\+\_\+line()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}} und \mbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{de/d93/ui__lcd_8c_ab16b81fb99fbd5b2e85898a8a14eac81_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -136,7 +206,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{ui__lcd_8c_a2b187bfae52601c31c7291bd8d366b2d} 
 void set\+\_\+line (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{line}{\mbox{[}\+DISPLAY\+\_\+\+LINE\+\_\+\+LEN\mbox{]}, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00052}{52}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{ui__lcd_8h_source_l00029}{DISPLAY\+\_\+\+LINE\+\_\+\+LEN}} und \mbox{\hyperlink{pi1__config_8h_source_l00025}{PI1\+\_\+\+LCD\+\_\+\+COLS}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -149,7 +232,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{ui__lcd_8c_a8b031703f52bb0e942b504025d8f959f} 
 const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} shutdown\+\_\+text (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{stop\+\_\+result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{ui__lcd_8c_source_l00067}{67}} der Datei \mbox{\hyperlink{ui__lcd_8c_source}{ui\+\_\+lcd.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8h_source_l00042}{STOP\+\_\+\+RESULT\+\_\+\+ACKED}}, \mbox{\hyperlink{shared_8h_source_l00043}{STOP\+\_\+\+RESULT\+\_\+\+NO\+\_\+\+ACK}} und \mbox{\hyperlink{shared_8h_source_l00044}{STOP\+\_\+\+RESULT\+\_\+\+NOT\+\_\+\+POSSIBLE}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

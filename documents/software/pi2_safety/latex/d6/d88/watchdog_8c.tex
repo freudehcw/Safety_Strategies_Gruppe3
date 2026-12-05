@@ -9,7 +9,8 @@
 {\ttfamily \#include $<$linux/watchdog.\+h$>$}\newline
 {\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
 {\ttfamily \#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für watchdog.\+c\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für watchdog.\+c\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -50,6 +51,14 @@ static \+\_\+\+Atomic int32\+\_\+t \mbox{\hyperlink{watchdog_8c_a589cb97e71321ef
 
 
 
+Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00021}{21}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{watchdog_8c_source_l00071}{watchdog\+\_\+close()}}, \mbox{\hyperlink{watchdog_8c_source_l00055}{watchdog\+\_\+is\+\_\+open()}} und \mbox{\hyperlink{watchdog_8c_source_l00060}{watchdog\+\_\+kick()}}.
+
+
+
 \label{doc-func-members}
 \Hypertarget{watchdog_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
@@ -59,7 +68,20 @@ static \+\_\+\+Atomic int32\+\_\+t \mbox{\hyperlink{watchdog_8c_a589cb97e71321ef
 {\footnotesize\ttfamily \label{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a} 
 int32\+\_\+t watchdog\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00071}{71}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}} und \mbox{\hyperlink{watchdog_8c_source_l00021}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -72,7 +94,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{watchdog_8c_aa9c4a0091b303c998c2d7335b21b915c} 
 bool watchdog\+\_\+is\+\_\+open (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00055}{55}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}} und \mbox{\hyperlink{watchdog_8c_source_l00021}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -85,7 +120,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1} 
 int32\+\_\+t watchdog\+\_\+kick (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00060}{60}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}} und \mbox{\hyperlink{watchdog_8c_source_l00021}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -98,7 +146,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{watchdog_8c_ae79447c3022419cacc52a58e027a4e47} 
 int32\+\_\+t watchdog\+\_\+open (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00026}{26}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}}, \mbox{\hyperlink{pi2__config_8h_source_l00065}{WATCHDOG\+\_\+\+DEVICE}} und \mbox{\hyperlink{pi2__config_8h_source_l00066}{WATCHDOG\+\_\+\+TIMEOUT\+\_\+S}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00372}{open\+\_\+watchdog()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -115,4 +176,12 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{g\_fd}{g\_fd}}
 {\footnotesize\ttfamily \label{watchdog_8c_a589cb97e71321ef254b53d931544e7bf} 
 \+\_\+\+Atomic int32\+\_\+t g\+\_\+fd = \mbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00024}{24}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{watchdog_8c_source_l00071}{watchdog\+\_\+close()}}, \mbox{\hyperlink{watchdog_8c_source_l00055}{watchdog\+\_\+is\+\_\+open()}}, \mbox{\hyperlink{watchdog_8c_source_l00060}{watchdog\+\_\+kick()}} und \mbox{\hyperlink{watchdog_8c_source_l00026}{watchdog\+\_\+open()}}.
 

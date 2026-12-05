@@ -2,37 +2,37 @@
 \hypertarget{bt__server_8h_source}{}\label{bt__server_8h_source}\index{src/pi2\_safety/bt\_server.h@{src/pi2\_safety/bt\_server.h}}
 \mbox{\hyperlink{bt__server_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ bt\_server.h\ -\/\ Kommunikations-\/Thread\ von\ Pi\ 2\ (Server).}}
-\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Transport:\ RFCOMM\ ueber\ BlueZ\ (Normalbetrieb)\ oder\ TCP\ auf\ localhost}}
-\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ (Entwicklung\ ohne\ Bluetooth,\ z.\ B.\ mit\ tools/pi1\_sim.py).}}
-\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{00009\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ BT\_SERVER\_H}}
-\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ BT\_SERVER\_H}}
-\DoxyCodeLine{00012\ }
-\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{00015\ }
-\DoxyCodeLine{00016\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}};\ \ \ \ \ \ \textcolor{comment}{/*\ true:\ TCP\ auf\ 127.0.0.1\ statt\ RFCOMM\ */}}
-\DoxyCodeLine{00018\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}};}
-\DoxyCodeLine{00019\ \}\ \mbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}};}
-\DoxyCodeLine{00020\ }
-\DoxyCodeLine{00021\ \textcolor{comment}{/*\ Oeffnet\ den\ lauschenden\ Socket.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{00022\ int32\_t\ \mbox{\hyperlink{bt__server_8h_ac4b606f1c1d98d0ca4d171da86695914}{bt\_server\_init}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}}\ *cfg);}
-\DoxyCodeLine{00023\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8h_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{bt__server_8h_a4a48d2dd5abde0f7bd9425106411cad7}{bt\_server\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
-\DoxyCodeLine{00026\ }
-\DoxyCodeLine{00027\ \textcolor{comment}{/*\ true,\ sobald\ im\ Zustand\ SHUTDOWN\ die\ Bestaetigung\ abgeschlossen\ ist:\ ACK}}
-\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ nach\ "{}Motor\ AUS"{}\ gesendet,\ keine\ Verbindung\ vorhanden\ oder\ Motor\ AUS}}
-\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ innerhalb\ von\ SHUTDOWN\_MOTOR\_WAIT\_MS\ nicht\ bestaetigt\ (dann\ kein\ ACK).\ */}}
-\DoxyCodeLine{00030\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{bt__server_8h_ac64a87114da5e680f9f1268622b86525}{bt\_server\_shutdown\_acked}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00031\ }
-\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ BT\_SERVER\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00002}00002\ \textcolor{comment}{\ *\ bt\_server.h\ -\/\ Kommunikations-\/Thread\ von\ Pi\ 2\ (Server).}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00003}00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00004}00004\ \textcolor{comment}{\ *\ Transport:\ RFCOMM\ ueber\ BlueZ\ (Normalbetrieb)\ oder\ TCP\ auf\ localhost}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00005}00005\ \textcolor{comment}{\ *\ (Entwicklung\ ohne\ Bluetooth,\ z.\ B.\ mit\ tools/pi1\_sim.py).}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00006}00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00007}00007\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00008}00008\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00009}00009\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00010}00010\ \textcolor{preprocessor}{\#ifndef\ BT\_SERVER\_H}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00011}00011\ \textcolor{preprocessor}{\#define\ BT\_SERVER\_H}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00016}\mbox{\hyperlink{structbt__server__cfg__t}{00016}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00017}\mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{00017}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}};\ \ \ \ \ \ \textcolor{comment}{/*\ true:\ TCP\ auf\ 127.0.0.1\ statt\ RFCOMM\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00018}\mbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{00018}}\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00019}00019\ \}\ \mbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00021}00021\ \textcolor{comment}{/*\ Oeffnet\ den\ lauschenden\ Socket.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00022}00022\ int32\_t\ \mbox{\hyperlink{bt__server_8h_ac4b606f1c1d98d0ca4d171da86695914}{bt\_server\_init}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}}\ *cfg);}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00023}00023\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8h_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00025}00025\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{bt__server_8h_a4a48d2dd5abde0f7bd9425106411cad7}{bt\_server\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00027}00027\ \textcolor{comment}{/*\ true,\ sobald\ im\ Zustand\ SHUTDOWN\ die\ Bestaetigung\ abgeschlossen\ ist:\ ACK}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00028}00028\ \textcolor{comment}{\ *\ nach\ "{}Motor\ AUS"{}\ gesendet,\ keine\ Verbindung\ vorhanden\ oder\ Motor\ AUS}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00029}00029\ \textcolor{comment}{\ *\ innerhalb\ von\ SHUTDOWN\_MOTOR\_WAIT\_MS\ nicht\ bestaetigt\ (dann\ kein\ ACK).\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00030}00030\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{bt__server_8h_ac64a87114da5e680f9f1268622b86525}{bt\_server\_shutdown\_acked}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8h_source_l00032}00032\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ BT\_SERVER\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

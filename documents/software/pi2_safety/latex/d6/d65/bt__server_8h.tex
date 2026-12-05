@@ -2,14 +2,16 @@
 \hypertarget{bt__server_8h}{}\label{bt__server_8h}\index{src/pi2\_safety/bt\_server.h@{src/pi2\_safety/bt\_server.h}}
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für bt\+\_\+server.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für bt\+\_\+server.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=222pt]{d6/d26/bt__server_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -43,14 +45,28 @@ bool \mbox{\hyperlink{bt__server_8h_ac64a87114da5e680f9f1268622b86525}{bt\+\_\+s
 {\footnotesize\ttfamily \label{bt__server_8h_aeb97b00d08ab57ffc3bea22c9eb615f4} 
 void bt\+\_\+server\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00082}{82}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{bt__server_8c_source_l00051}{g\+\_\+listener}} und \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00340}{release\+\_\+after\+\_\+init\+\_\+failure()}} und \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=300pt]{d6/d65/bt__server_8h_aeb97b00d08ab57ffc3bea22c9eb615f4_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -63,14 +79,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{bt__server_8h_ac4b606f1c1d98d0ca4d171da86695914} 
 int32\+\_\+t bt\+\_\+server\+\_\+init (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00056}{56}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{config_8h_source_l00018}{CFG\+\_\+\+RFCOMM\+\_\+\+CHANNEL}}, \mbox{\hyperlink{bt__server_8c_source_l00051}{g\+\_\+listener}}, \mbox{\hyperlink{bt__server_8c_source_l00052}{g\+\_\+shutdown\+\_\+acked}}, \mbox{\hyperlink{transport_8h_source_l00042}{transport\+\_\+cfg\+\_\+t\+::host}}, \mbox{\hyperlink{transport_8h_source_l00041}{transport\+\_\+cfg\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8h_source_l00045}{transport\+\_\+cfg\+\_\+t\+::rfcomm\+\_\+channel}}, \mbox{\hyperlink{bt__server_8c_source_l00033}{TCP\+\_\+\+BIND\+\_\+\+HOST}}, \mbox{\hyperlink{bt__server_8h_source_l00018}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::tcp\+\_\+port}}, \mbox{\hyperlink{transport_8h_source_l00043}{transport\+\_\+cfg\+\_\+t\+::tcp\+\_\+port}}, \mbox{\hyperlink{transport_8c_source_l00034}{transport\+\_\+init()}}, \mbox{\hyperlink{transport_8h_source_l00029}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}}, \mbox{\hyperlink{transport_8h_source_l00028}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}, \mbox{\hyperlink{transport_8c_source_l00273}{transport\+\_\+listen()}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}} und \mbox{\hyperlink{bt__server_8h_source_l00017}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::use\+\_\+tcp}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d6/d65/bt__server_8h_ac4b606f1c1d98d0ca4d171da86695914_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -83,7 +113,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{bt__server_8h_ac64a87114da5e680f9f1268622b86525} 
 bool bt\+\_\+server\+\_\+shutdown\+\_\+acked (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00087}{87}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{bt__server_8c_source_l00052}{g\+\_\+shutdown\+\_\+acked}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -96,14 +139,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{bt__server_8h_a4a48d2dd5abde0f7bd9425106411cad7} 
 void \texorpdfstring{$\ast$}{*} bt\+\_\+server\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00345}{345}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{config_8h_source_l00017}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{proto__stream_8c_source_l00012}{proto\+\_\+stream\+\_\+reset()}}, \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}}, \mbox{\hyperlink{bt__server_8c_source_l00270}{receive\+\_\+timeout\+\_\+ms()}}, \mbox{\hyperlink{bt__server_8c_source_l00332}{send\+\_\+periodic\+\_\+status()}}, \mbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t\+::session}}, \mbox{\hyperlink{session_8c_source_l00017}{session\+\_\+reset()}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}}, \mbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t\+::stop}}, \mbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t\+::stream}}, \mbox{\hyperlink{transport_8c_source_l00034}{transport\+\_\+init()}} und \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d6/d65/bt__server_8h_a4a48d2dd5abde0f7bd9425106411cad7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

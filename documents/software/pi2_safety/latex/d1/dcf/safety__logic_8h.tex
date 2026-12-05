@@ -3,14 +3,16 @@
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
 {\ttfamily \#include "{}shared.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=305pt]{dc/d58/safety__logic_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -50,14 +52,28 @@ void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{safety__logic_8h_adc6557ace421f
 {\footnotesize\ttfamily \label{safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7} 
 bool safety\+\_\+config\+\_\+valid (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00053}{53}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}}, \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}} und \mbox{\hyperlink{safety__logic_8c_source_l00032}{safety\+\_\+distance\+\_\+mm()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00309}{check\+\_\+preconditions()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=345pt]{d1/dcf/safety__logic_8h_af29713bcbf973c9b7adb964b6cd5faf7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -70,7 +86,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{safety__logic_8h_a5ee4e23b42db05ab7e2705a74940a3a6} 
 void safety\+\_\+ctx\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00019}{19}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{safety__logic_8h_source_l00020}{safety\+\_\+ctx\+\_\+t\+::last\+\_\+seq}}, \mbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t\+::mismatch\+\_\+cycles}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}} und \mbox{\hyperlink{safety__logic_8h_source_l00022}{safety\+\_\+ctx\+\_\+t\+::shutdown}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -83,7 +112,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{safety__logic_8h_a073e661a52050b4b7e957b920eb361ea} 
 uint16\+\_\+t safety\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00032}{32}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}}, \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}}, \mbox{\hyperlink{pi2__config_8h_source_l00058}{PI2\+\_\+\+S\+\_\+\+HIGH\+\_\+\+MM}}, \mbox{\hyperlink{pi2__config_8h_source_l00056}{PI2\+\_\+\+S\+\_\+\+LOW\+\_\+\+MM}} und \mbox{\hyperlink{pi2__config_8h_source_l00057}{PI2\+\_\+\+S\+\_\+\+MEDIUM\+\_\+\+MM}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00053}{safety\+\_\+config\+\_\+valid()}} und \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -96,14 +138,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549} 
 void safety\+\_\+evaluate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\mbox{[}\+SENSOR\+\_\+\+COUNT\mbox{]}, }\item[{const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{bool}]{local\+\_\+stop}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{\mbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{decision}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00091}{91}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{config_8h_source_l00016}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{config_8h_source_l00032}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+CYCLES}}, \mbox{\hyperlink{config_8h_source_l00033}{CFG\+\_\+\+SENSOR\+\_\+\+MAX\+\_\+\+AGE\+\_\+\+MS}}, \mbox{\hyperlink{protocol_8h_source_l00047}{ERR\+\_\+\+DATENALTER}}, \mbox{\hyperlink{protocol_8h_source_l00046}{ERR\+\_\+\+KOMMUNIKATION}}, \mbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+NONE}}, \mbox{\hyperlink{protocol_8h_source_l00045}{ERR\+\_\+\+SENSOR}}, \mbox{\hyperlink{safety__logic_8h_source_l00027}{safety\+\_\+decision\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t\+::have\+\_\+msg}}, \mbox{\hyperlink{shared_8h_source_l00037}{comm\+\_\+data\+\_\+t\+::last\+\_\+valid\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t\+::level}}, \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}, \mbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t\+::mismatch\+\_\+cycles}}, \mbox{\hyperlink{safety__logic_8h_source_l00028}{safety\+\_\+decision\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{protocol_8c_source_l00129}{proto\+\_\+level\+\_\+valid()}}, \mbox{\hyperlink{safety__logic_8c_source_l00032}{safety\+\_\+distance\+\_\+mm()}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}, \mbox{\hyperlink{safety__logic_8h_source_l00022}{safety\+\_\+ctx\+\_\+t\+::shutdown}}, \mbox{\hyperlink{safety__logic_8h_source_l00026}{safety\+\_\+decision\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00038}{STATE\+\_\+\+BETRIEB}}, \mbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+FEHLER}}, \mbox{\hyperlink{protocol_8h_source_l00039}{STATE\+\_\+\+OBJEKT\+\_\+\+STOPP}}, \mbox{\hyperlink{protocol_8h_source_l00041}{STATE\+\_\+\+SHUTDOWN}}, \mbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t\+::stop}}, \mbox{\hyperlink{time__utils_8c_source_l00037}{time\+\_\+age\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{safety__logic_8c_source_l00070}{update\+\_\+cross\+\_\+check()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=329pt]{d1/dcf/safety__logic_8h_aa476607a0c65ed15b7ddee1e84418549_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -116,7 +172,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{safety__logic_8h_a13743afa26a23a9ed79907a3211bab78} 
 bool safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00150}{150}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8h_source_l00057}{motor\+\_\+status\+\_\+t\+::applied\+\_\+level}}, \mbox{\hyperlink{shared_8h_source_l00058}{motor\+\_\+status\+\_\+t\+::generation}}, \mbox{\hyperlink{shared_8h_source_l00055}{MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN}} und \mbox{\hyperlink{pi2__config_8h_source_l00069}{WATCHDOG\+\_\+\+MAX\+\_\+\+MOTOR\+\_\+\+LAG}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -129,14 +198,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{safety__logic_8h_adc6557ace421f8189e17368be0fee169} 
 void \texorpdfstring{$\ast$}{*} safety\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00177}{177}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{config_8h_source_l00025}{CFG\+\_\+\+SAFETY\+\_\+\+PERIOD\+\_\+\+MS}}, \mbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+NONE}}, \mbox{\hyperlink{safety__logic_8h_source_l00027}{safety\+\_\+decision\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00047}{safety\+\_\+state\+\_\+t\+::generation}}, \mbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t\+::have\+\_\+msg}}, \mbox{\hyperlink{shared_8h_source_l00037}{comm\+\_\+data\+\_\+t\+::last\+\_\+valid\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t\+::level}}, \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}, \mbox{\hyperlink{shared_8h_source_l00050}{safety\+\_\+state\+\_\+t\+::max\+\_\+late\+\_\+us}}, \mbox{\hyperlink{safety__logic_8h_source_l00028}{safety\+\_\+decision\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{shared_8h_source_l00044}{safety\+\_\+state\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t\+::overruns}}, \mbox{\hyperlink{safety__logic_8c_source_l00019}{safety\+\_\+ctx\+\_\+init()}}, \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}, \mbox{\hyperlink{safety__logic_8c_source_l00150}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}, \mbox{\hyperlink{shared_8c_source_l00119}{shared\+\_\+comm\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00182}{shared\+\_\+motor\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00195}{shared\+\_\+request\+\_\+stop()}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}}, \mbox{\hyperlink{shared_8c_source_l00100}{shared\+\_\+sensor\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00130}{shared\+\_\+state\+\_\+write()}}, \mbox{\hyperlink{shared_8c_source_l00200}{shared\+\_\+stop\+\_\+requested()}}, \mbox{\hyperlink{safety__logic_8h_source_l00026}{safety\+\_\+decision\+\_\+t\+::state}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00037}{STATE\+\_\+\+INIT}}, \mbox{\hyperlink{shared_8h_source_l00046}{safety\+\_\+state\+\_\+t\+::state\+\_\+since\+\_\+us}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t\+::transitions}}, \mbox{\hyperlink{shared_8h_source_l00045}{safety\+\_\+state\+\_\+t\+::updated\+\_\+us}}, \mbox{\hyperlink{watchdog_8c_source_l00055}{watchdog\+\_\+is\+\_\+open()}} und \mbox{\hyperlink{watchdog_8c_source_l00060}{watchdog\+\_\+kick()}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d1/dcf/safety__logic_8h_adc6557ace421f8189e17368be0fee169_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

@@ -2,58 +2,58 @@
 \hypertarget{proto__stream_8h_source}{}\label{proto__stream_8h_source}\index{src/common/proto\_stream.h@{src/common/proto\_stream.h}}
 \mbox{\hyperlink{proto__stream_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ proto\_stream.h\ -\/\ Zerlegt\ den\ Byte-\/Datenstrom\ (RFCOMM/TCP)\ in\ Frames}}
-\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ (Designdokument\ Abschnitt\ 2.8).}}
-\DoxyCodeLine{00004\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ RFCOMM\ liefert\ einen\ Datenstrom,\ keine\ Pakete.\ Empfangene\ Bytes\ werden\ mit}}
-\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ proto\_stream\_push()\ angehaengt;\ proto\_stream\_next()\ liefert\ einen\ Frame,}}
-\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ sobald\ er\ vollstaendig\ ist.\ Vorher\ werden\ Typ\ und\ Laenge\ geprueft}}
-\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ (proto\_peek).\ Ein\ unbekannter\ Typ\ oder\ eine\ falsche\ Laenge\ liefert}}
-\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ PROTO\_STREAM\_DESYNC:\ Der\ Datenstrom\ ist\ dann\ nicht\ mehr\ synchron,\ und\ der}}
-\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ Aufrufer\ muss\ die\ Verbindung\ abbauen.}}
-\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ Der\ Puffer\ ist\ statisch\ im\ Struct,\ es\ gibt\ keine\ dynamische\ Speicherverwaltung.}}
-\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{00016\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#ifndef\ PROTO\_STREAM\_H}}
-\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_H}}
-\DoxyCodeLine{00019\ }
-\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
-\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
-\DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_BUF\_LEN\ 256U\ }\textcolor{comment}{/*\ mehr\ als\ 5\ Frames\ maximaler\ Groesse\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00026\ }
-\DoxyCodeLine{00027\ \textcolor{comment}{/*\ Rueckgabewerte\ von\ proto\_stream\_next()\ */}}
-\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_FRAME\ \ \ \ \ 1\ \ }\textcolor{comment}{/*\ ein\ vollstaendiger\ Frame\ wurde\ kopiert\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_NEED\_MORE\ 0\ \ }\textcolor{comment}{/*\ noch\ kein\ vollstaendiger\ Frame\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_DESYNC\ \ \ (-\/1)\ }\textcolor{comment}{/*\ unbekannter\ Typ\ oder\ falsche\ Laenge\ -\/>\ Verbindung\ abbauen\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00031\ }
-\DoxyCodeLine{00032\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00033\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}}[\mbox{\hyperlink{proto__stream_8h_af7bee0f511469275ccd6a763fccb0af1}{PROTO\_STREAM\_BUF\_LEN}}];}
-\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}};\ \textcolor{comment}{/*\ belegte\ Bytes\ am\ Anfang\ von\ buf\ */}}
-\DoxyCodeLine{00035\ \}\ \mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}};}
-\DoxyCodeLine{00036\ }
-\DoxyCodeLine{00037\ \textcolor{comment}{/*\ Leert\ den\ Puffer\ (z.\ B.\ nach\ einem\ Verbindungsaufbau).\ */}}
-\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{proto__stream_8h_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st);}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \textcolor{comment}{/*\ Freier\ Platz\ im\ Puffer;\ so\ viele\ Bytes\ darf\ der\ Aufrufer\ hoechstens\ empfangen.\ */}}
-\DoxyCodeLine{00041\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{proto__stream_8h_abee73cc8ceb845c557d17d6f8e987be7}{proto\_stream\_free}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st);}
-\DoxyCodeLine{00042\ }
-\DoxyCodeLine{00043\ \textcolor{comment}{/*\ Haengt\ len\ Bytes\ an.\ 0\ =\ OK,\ -\/1\ =\ kein\ Platz\ oder\ ungueltiges\ Argument.\ */}}
-\DoxyCodeLine{00044\ int32\_t\ \mbox{\hyperlink{proto__stream_8h_aa1f4f769689144d7313193b41dad562d}{proto\_stream\_push}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st,\ \textcolor{keyword}{const}\ uint8\_t\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
-\DoxyCodeLine{00045\ }
-\DoxyCodeLine{00046\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00047\ \textcolor{comment}{\ *\ Entnimmt\ den\ naechsten\ vollstaendigen\ Frame\ nach\ frame\ (Kapazitaet\ cap,}}
-\DoxyCodeLine{00048\ \textcolor{comment}{\ *\ mindestens\ PROTO\_MAX\_FRAME).\ Liefert\ PROTO\_STREAM\_FRAME,\ PROTO\_STREAM\_NEED\_MORE}}
-\DoxyCodeLine{00049\ \textcolor{comment}{\ *\ oder\ PROTO\_STREAM\_DESYNC.}}
-\DoxyCodeLine{00050\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00051\ int32\_t\ \mbox{\hyperlink{proto__stream_8h_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st,\ uint8\_t\ *frame,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *frame\_len);}
-\DoxyCodeLine{00052\ }
-\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PROTO\_STREAM\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00002}00002\ \textcolor{comment}{\ *\ proto\_stream.h\ -\/\ Zerlegt\ den\ Byte-\/Datenstrom\ (RFCOMM/TCP)\ in\ Frames}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00003}00003\ \textcolor{comment}{\ *\ (Designdokument\ Abschnitt\ 2.8).}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00005}00005\ \textcolor{comment}{\ *\ RFCOMM\ liefert\ einen\ Datenstrom,\ keine\ Pakete.\ Empfangene\ Bytes\ werden\ mit}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00006}00006\ \textcolor{comment}{\ *\ proto\_stream\_push()\ angehaengt;\ proto\_stream\_next()\ liefert\ einen\ Frame,}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00007}00007\ \textcolor{comment}{\ *\ sobald\ er\ vollstaendig\ ist.\ Vorher\ werden\ Typ\ und\ Laenge\ geprueft}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00008}00008\ \textcolor{comment}{\ *\ (proto\_peek).\ Ein\ unbekannter\ Typ\ oder\ eine\ falsche\ Laenge\ liefert}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00009}00009\ \textcolor{comment}{\ *\ PROTO\_STREAM\_DESYNC:\ Der\ Datenstrom\ ist\ dann\ nicht\ mehr\ synchron,\ und\ der}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00010}00010\ \textcolor{comment}{\ *\ Aufrufer\ muss\ die\ Verbindung\ abbauen.}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00011}00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00012}00012\ \textcolor{comment}{\ *\ Der\ Puffer\ ist\ statisch\ im\ Struct,\ es\ gibt\ keine\ dynamische\ Speicherverwaltung.}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00013}00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00014}00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00015}00015\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00016}00016\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00017}00017\ \textcolor{preprocessor}{\#ifndef\ PROTO\_STREAM\_H}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00018}00018\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_H}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00023}00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00025}\mbox{\hyperlink{proto__stream_8h_af7bee0f511469275ccd6a763fccb0af1}{00025}}\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_BUF\_LEN\ 256U\ }\textcolor{comment}{/*\ mehr\ als\ 5\ Frames\ maximaler\ Groesse\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00027}00027\ \textcolor{comment}{/*\ Rueckgabewerte\ von\ proto\_stream\_next()\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00028}\mbox{\hyperlink{proto__stream_8h_a0c2764a912a790c91aad496cfdf997e1}{00028}}\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_FRAME\ \ \ \ \ 1\ \ }\textcolor{comment}{/*\ ein\ vollstaendiger\ Frame\ wurde\ kopiert\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00029}\mbox{\hyperlink{proto__stream_8h_a459dc1f07eab11acda5506c5a1bee9d3}{00029}}\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_NEED\_MORE\ 0\ \ }\textcolor{comment}{/*\ noch\ kein\ vollstaendiger\ Frame\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00030}\mbox{\hyperlink{proto__stream_8h_a8ef93c56e5118256b581a5dd1853890b}{00030}}\ \textcolor{preprocessor}{\#define\ PROTO\_STREAM\_DESYNC\ \ \ (-\/1)\ }\textcolor{comment}{/*\ unbekannter\ Typ\ oder\ falsche\ Laenge\ -\/>\ Verbindung\ abbauen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00032}\mbox{\hyperlink{structproto__stream__t}{00032}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00033}\mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{00033}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__stream__t_a2c6daf1817a907d55b38287dbeb835d2}{buf}}[\mbox{\hyperlink{proto__stream_8h_af7bee0f511469275ccd6a763fccb0af1}{PROTO\_STREAM\_BUF\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00034}\mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{00034}}\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}};\ \textcolor{comment}{/*\ belegte\ Bytes\ am\ Anfang\ von\ buf\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00035}00035\ \}\ \mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}};}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00037}00037\ \textcolor{comment}{/*\ Leert\ den\ Puffer\ (z.\ B.\ nach\ einem\ Verbindungsaufbau).\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00038}00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{proto__stream_8h_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st);}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00040}00040\ \textcolor{comment}{/*\ Freier\ Platz\ im\ Puffer;\ so\ viele\ Bytes\ darf\ der\ Aufrufer\ hoechstens\ empfangen.\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00041}00041\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{proto__stream_8h_abee73cc8ceb845c557d17d6f8e987be7}{proto\_stream\_free}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st);}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00043}00043\ \textcolor{comment}{/*\ Haengt\ len\ Bytes\ an.\ 0\ =\ OK,\ -\/1\ =\ kein\ Platz\ oder\ ungueltiges\ Argument.\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00044}00044\ int32\_t\ \mbox{\hyperlink{proto__stream_8h_aa1f4f769689144d7313193b41dad562d}{proto\_stream\_push}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st,\ \textcolor{keyword}{const}\ uint8\_t\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00046}00046\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00047}00047\ \textcolor{comment}{\ *\ Entnimmt\ den\ naechsten\ vollstaendigen\ Frame\ nach\ frame\ (Kapazitaet\ cap,}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00048}00048\ \textcolor{comment}{\ *\ mindestens\ PROTO\_MAX\_FRAME).\ Liefert\ PROTO\_STREAM\_FRAME,\ PROTO\_STREAM\_NEED\_MORE}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00049}00049\ \textcolor{comment}{\ *\ oder\ PROTO\_STREAM\_DESYNC.}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00050}00050\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00051}00051\ int32\_t\ \mbox{\hyperlink{proto__stream_8h_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ *st,\ uint8\_t\ *frame,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *frame\_len);}
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{proto__stream_8h_source_l00053}00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PROTO\_STREAM\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

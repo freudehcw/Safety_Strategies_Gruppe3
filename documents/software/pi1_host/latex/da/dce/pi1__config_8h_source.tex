@@ -2,52 +2,52 @@
 \hypertarget{pi1__config_8h_source}{}\label{pi1__config_8h_source}\index{src/pi1\_host/pi1\_config.h@{src/pi1\_host/pi1\_config.h}}
 \mbox{\hyperlink{pi1__config_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ pi1\_config.h\ -\/\ Konstanten,\ die\ nur\ Raspberry\ Pi\ 1\ betreffen.\ Gemeinsame}}
-\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ Werte\ (Takte,\ Timeouts,\ Typcodes)\ stehen\ in\ src/common/config.h\ und}}
-\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ src/common/protocol.h.}}
-\DoxyCodeLine{00005\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{00008\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ PI1\_CONFIG\_H}}
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ PI1\_CONFIG\_H}}
-\DoxyCodeLine{00011\ }
-\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{config_8h}{config.h}}"{}}}
-\DoxyCodeLine{00013\ }
-\DoxyCodeLine{00014\ \textcolor{comment}{/*\ -\/-\/-\/\ Kommunikation\ (Abschnitt\ 2.8,\ Ergaenzungen\ E\ und\ F\ im\ Plan)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ PI1\_RECONNECT\_PERIOD\_MS\ \ \ \ \ \ 1000U\ }\textcolor{comment}{/*\ Abschnitt\ 2.8:\ jede\ Sekunde\ neu\ verbinden\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ PI1\_CONNECT\_TIMEOUT\_MS\ \ \ \ \ \ \ 5000U\ }\textcolor{comment}{/*\ laufenden\ Verbindungsaufbau\ abbrechen\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ PI1\_FIRST\_STATUS\_TIMEOUT\_MS\ \ 1000U\ }\textcolor{comment}{/*\ Plan\ F:\ erste\ STATUS-\/Nachricht\ bleibt\ aus\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ PI1\_LINK\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ CFG\_COMM\_TIMEOUT\_MS\ }\textcolor{comment}{/*\ 300\ ms\ -\/>\ "{}Verbindung\ getrennt"{}\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ PI1\_ACK\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ \ 2000U\ }\textcolor{comment}{/*\ Festlegung\ 3:\ hoechstens\ 2\ s\ auf\ ACK\ warten\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ PI1\_SEND\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ 20\ \ \ \ }\textcolor{comment}{/*\ ein\ Frame\ passt\ immer\ in\ den\ Sendepuffer\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ PI1\_POLL\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ CFG\_COMM\_POLL\_TIMEOUT\_MS\ }\textcolor{comment}{/*\ 50\ ms\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \textcolor{comment}{/*\ -\/-\/-\/\ Anzeige\ (Abschnitt\ 2.10,\ Festlegung\ 9)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ PI1\_DISPLAY\_PERIOD\_MS\ \ \ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ ein\ Anzeigezyklus\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ PI1\_LCD\_COLS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 20U}}
-\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ PI1\_LCD\_ROWS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4U}}
-\DoxyCodeLine{00027\ }
-\DoxyCodeLine{00028\ \textcolor{comment}{/*\ -\/-\/-\/\ Logging\ (Abschnitt\ 2.10,\ Festlegung\ 11)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_PERIOD\_MS\ \ \ \ \ \ \ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ Puffer\ leeren\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_FLUSH\_PERIOD\_MS\ \ \ \ \ \ 1000U\ }\textcolor{comment}{/*\ einmal\ pro\ Sekunde\ auf\ die\ Karte\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_RING\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ 128U\ \ }\textcolor{comment}{/*\ Eintraege\ je\ erzeugendem\ Thread\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_EVENT\_RESERVE\ \ \ \ \ \ \ \ 32U\ \ \ }\textcolor{comment}{/*\ Plaetze\ nur\ fuer\ Ereignisse\ (Vorrang)\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_EVENT\_TEXT\_LEN\ \ \ \ \ \ \ 48U}}
-\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_PATH\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ 256U}}
-\DoxyCodeLine{00035\ }
-\DoxyCodeLine{00036\ \textcolor{comment}{/*\ -\/-\/-\/\ Bedienung\ und\ Hauptprogramm\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ PI1\_INPUT\_POLL\_MS\ \ \ \ \ \ \ \ \ \ \ \ 50}}
-\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ PI1\_MAIN\_PERIOD\_MS\ \ \ \ \ \ \ \ \ \ \ 20U}}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \textcolor{comment}{/*\ -\/-\/-\/\ Standardwerte\ der\ Kommandozeile\ (Festlegung\ 7)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_TCP\_HOST\ \ \ \ \ \ \ \ \ "{}127.0.0.1"{}}}
-\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_TCP\_PORT\ \ \ \ \ \ \ \ \ 5555U}}
-\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_I2C\_BUS\ \ \ \ \ \ \ \ \ \ "{}/dev/i2c-\/1"{}}}
-\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_LCD\_ADDR\ \ \ \ \ \ \ \ \ 0x27U}}
-\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_LOG\_DIR\ \ \ \ \ \ \ \ \ \ "{}./logs"{}}}
-\DoxyCodeLine{00046\ }
-\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_CONFIG\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00002}00002\ \textcolor{comment}{\ *\ pi1\_config.h\ -\/\ Konstanten,\ die\ nur\ Raspberry\ Pi\ 1\ betreffen.\ Gemeinsame}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00003}00003\ \textcolor{comment}{\ *\ Werte\ (Takte,\ Timeouts,\ Typcodes)\ stehen\ in\ src/common/config.h\ und}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00004}00004\ \textcolor{comment}{\ *\ src/common/protocol.h.}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00005}00005\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00006}00006\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00007}00007\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00008}00008\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00009}00009\ \textcolor{preprocessor}{\#ifndef\ PI1\_CONFIG\_H}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00010}00010\ \textcolor{preprocessor}{\#define\ PI1\_CONFIG\_H}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00014}00014\ \textcolor{comment}{/*\ -\/-\/-\/\ Kommunikation\ (Abschnitt\ 2.8,\ Ergaenzungen\ E\ und\ F\ im\ Plan)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00015}\mbox{\hyperlink{pi1__config_8h_a3081c062a42a4eaaa88c3ffa70377608}{00015}}\ \textcolor{preprocessor}{\#define\ PI1\_RECONNECT\_PERIOD\_MS\ \ \ \ \ \ 1000U\ }\textcolor{comment}{/*\ Abschnitt\ 2.8:\ jede\ Sekunde\ neu\ verbinden\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00016}\mbox{\hyperlink{pi1__config_8h_a70db530f7f48b7428072d82708b7c678}{00016}}\ \textcolor{preprocessor}{\#define\ PI1\_CONNECT\_TIMEOUT\_MS\ \ \ \ \ \ \ 5000U\ }\textcolor{comment}{/*\ laufenden\ Verbindungsaufbau\ abbrechen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00017}\mbox{\hyperlink{pi1__config_8h_ac633c12ef99b89c066bf279d3865873a}{00017}}\ \textcolor{preprocessor}{\#define\ PI1\_FIRST\_STATUS\_TIMEOUT\_MS\ \ 1000U\ }\textcolor{comment}{/*\ Plan\ F:\ erste\ STATUS-\/Nachricht\ bleibt\ aus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00018}\mbox{\hyperlink{pi1__config_8h_a77029da35f41654774df398d1aa9a711}{00018}}\ \textcolor{preprocessor}{\#define\ PI1\_LINK\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ CFG\_COMM\_TIMEOUT\_MS\ }\textcolor{comment}{/*\ 300\ ms\ -\/>\ "{}Verbindung\ getrennt"{}\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00019}\mbox{\hyperlink{pi1__config_8h_ac66bb035b791d143e84d0e5f5e2cca20}{00019}}\ \textcolor{preprocessor}{\#define\ PI1\_ACK\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ \ 2000U\ }\textcolor{comment}{/*\ Festlegung\ 3:\ hoechstens\ 2\ s\ auf\ ACK\ warten\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00020}\mbox{\hyperlink{pi1__config_8h_acbf21b04e0da27e37d73176dfc92ebd9}{00020}}\ \textcolor{preprocessor}{\#define\ PI1\_SEND\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ 20\ \ \ \ }\textcolor{comment}{/*\ ein\ Frame\ passt\ immer\ in\ den\ Sendepuffer\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00021}\mbox{\hyperlink{pi1__config_8h_a672fba60ca2d79b27df893002c898696}{00021}}\ \textcolor{preprocessor}{\#define\ PI1\_POLL\_TIMEOUT\_MS\ \ \ \ \ \ \ \ \ \ CFG\_COMM\_POLL\_TIMEOUT\_MS\ }\textcolor{comment}{/*\ 50\ ms\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00023}00023\ \textcolor{comment}{/*\ -\/-\/-\/\ Anzeige\ (Abschnitt\ 2.10,\ Festlegung\ 9)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00024}\mbox{\hyperlink{pi1__config_8h_a07f57a30aecf8bbe97e0f11ae6cb9896}{00024}}\ \textcolor{preprocessor}{\#define\ PI1\_DISPLAY\_PERIOD\_MS\ \ \ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ ein\ Anzeigezyklus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00025}\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{00025}}\ \textcolor{preprocessor}{\#define\ PI1\_LCD\_COLS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 20U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00026}\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{00026}}\ \textcolor{preprocessor}{\#define\ PI1\_LCD\_ROWS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00028}00028\ \textcolor{comment}{/*\ -\/-\/-\/\ Logging\ (Abschnitt\ 2.10,\ Festlegung\ 11)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00029}\mbox{\hyperlink{pi1__config_8h_a8bdc6841a4ef7830d72b0c77995eae14}{00029}}\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_PERIOD\_MS\ \ \ \ \ \ \ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ Puffer\ leeren\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00030}\mbox{\hyperlink{pi1__config_8h_ad6283d221cdf2f89b6c221a58f34d079}{00030}}\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_FLUSH\_PERIOD\_MS\ \ \ \ \ \ 1000U\ }\textcolor{comment}{/*\ einmal\ pro\ Sekunde\ auf\ die\ Karte\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00031}\mbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{00031}}\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_RING\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ 128U\ \ }\textcolor{comment}{/*\ Eintraege\ je\ erzeugendem\ Thread\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00032}\mbox{\hyperlink{pi1__config_8h_a096f839d6afd74cdfc81c71e121b53c4}{00032}}\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_EVENT\_RESERVE\ \ \ \ \ \ \ \ 32U\ \ \ }\textcolor{comment}{/*\ Plaetze\ nur\ fuer\ Ereignisse\ (Vorrang)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00033}\mbox{\hyperlink{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}{00033}}\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_EVENT\_TEXT\_LEN\ \ \ \ \ \ \ 48U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00034}\mbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{00034}}\ \textcolor{preprocessor}{\#define\ PI1\_LOG\_PATH\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ 256U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00036}00036\ \textcolor{comment}{/*\ -\/-\/-\/\ Bedienung\ und\ Hauptprogramm\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00037}\mbox{\hyperlink{pi1__config_8h_ada5278aede2009657a92a6b7e9e37f3d}{00037}}\ \textcolor{preprocessor}{\#define\ PI1\_INPUT\_POLL\_MS\ \ \ \ \ \ \ \ \ \ \ \ 50}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00038}\mbox{\hyperlink{pi1__config_8h_a6beaa246377870d049785227e02da21e}{00038}}\ \textcolor{preprocessor}{\#define\ PI1\_MAIN\_PERIOD\_MS\ \ \ \ \ \ \ \ \ \ \ 20U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00040}00040\ \textcolor{comment}{/*\ -\/-\/-\/\ Standardwerte\ der\ Kommandozeile\ (Festlegung\ 7)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00041}\mbox{\hyperlink{pi1__config_8h_a005c8459fc0a85499a4ae39a72b0aca6}{00041}}\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_TCP\_HOST\ \ \ \ \ \ \ \ \ "{}127.0.0.1"{}}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00042}\mbox{\hyperlink{pi1__config_8h_ace2294036f717f15d07e948c13344e9b}{00042}}\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_TCP\_PORT\ \ \ \ \ \ \ \ \ 5555U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00043}\mbox{\hyperlink{pi1__config_8h_a68a5665523b6d5691a4d69de44c9f214}{00043}}\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_I2C\_BUS\ \ \ \ \ \ \ \ \ \ "{}/dev/i2c-\/1"{}}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00044}\mbox{\hyperlink{pi1__config_8h_add07da39cd5c783295c0a3caa81aaa17}{00044}}\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_LCD\_ADDR\ \ \ \ \ \ \ \ \ 0x27U}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00045}\mbox{\hyperlink{pi1__config_8h_acde205fd162cb22a53b1dc1c568039a8}{00045}}\ \textcolor{preprocessor}{\#define\ PI1\_DEFAULT\_LOG\_DIR\ \ \ \ \ \ \ \ \ \ "{}./logs"{}}}
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{pi1__config_8h_source_l00047}00047\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_CONFIG\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

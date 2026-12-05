@@ -2,85 +2,85 @@
 \hypertarget{pi2__config_8h_source}{}\label{pi2__config_8h_source}\index{src/pi2\_safety/pi2\_config.h@{src/pi2\_safety/pi2\_config.h}}
 \mbox{\hyperlink{pi2__config_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ pi2\_config.h\ -\/\ Pi-\/2-\/spezifische\ Konstanten:\ Pinbelegung\ (BCM-\/Nummerierung,}}
-\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ siehe\ Designdokument\ Abschnitt\ "{}Pinout"{}),\ Zeitverhalten\ der\ Threads\ und}}
-\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Motoransteuerung.}}
-\DoxyCodeLine{00005\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{00008\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ PI2\_CONFIG\_H}}
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ PI2\_CONFIG\_H}}
-\DoxyCodeLine{00011\ }
-\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ SENSOR\_COUNT\ 2U}}
-\DoxyCodeLine{00013\ }
-\DoxyCodeLine{00014\ \textcolor{comment}{/*\ -\/-\/-\/\ Pinbelegung\ (BCM)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ PIN\_SONAR1\_TRIG\ 23U\ }\textcolor{comment}{/*\ Pin\ 16\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ PIN\_SONAR1\_ECHO\ 24U\ }\textcolor{comment}{/*\ Pin\ 18,\ ueber\ Spannungsteiler\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ PIN\_SONAR2\_TRIG\ 17U\ }\textcolor{comment}{/*\ Pin\ 11\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ PIN\_SONAR2\_ECHO\ 27U\ }\textcolor{comment}{/*\ Pin\ 13,\ ueber\ Spannungsteiler\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_PWMA\ \ 18U\ }\textcolor{comment}{/*\ Pin\ 12,\ Hardware-\/PWM0\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_STBY\ \ 25U\ }\textcolor{comment}{/*\ Pin\ 22,\ "{}Enable"{},\ externer\ Pull-\/down\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_AIN1\ \ 22U\ }\textcolor{comment}{/*\ Pin\ 15\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_AIN2\ \ 16U\ }\textcolor{comment}{/*\ Pin\ 36\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00023\ }
-\DoxyCodeLine{00024\ \textcolor{comment}{/*\ -\/-\/-\/\ Sensor-\/Threads\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00025\ \textcolor{comment}{/*\ Beide\ Sensoren\ messen\ mit\ gleicher\ Periode,\ aber\ um\ eine\ halbe\ Periode}}
-\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ versetzt,\ damit\ sie\ sich\ nicht\ gegenseitig\ stoeren.\ */}}
-\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ SENSOR\_PERIOD\_MS\ \ \ \ \ \ \ 60U}}
-\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ SENSOR\_PHASE\_OFFSET\_MS\ 30U}}
-\DoxyCodeLine{00029\ \textcolor{comment}{/*\ Festes\ Messfenster\ nach\ dem\ Trigger\ (Software-\/Timeout\ fuer\ das\ Echo).}}
-\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ 400\ cm\ entsprechen\ ca.\ 23,3\ ms\ Echo.\ */}}
-\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ SENSOR\_ECHO\_WINDOW\_MS\ \ 25U}}
-\DoxyCodeLine{00032\ \textcolor{comment}{/*\ Gemeinsamer\ Startzeitpunkt\ beider\ Sensor-\/Threads:\ so\ lange\ nach\ dem\ Start}}
-\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ der\ Threads\ beginnt\ Sensor\ 1,\ Sensor\ 2\ um\ SENSOR\_PHASE\_OFFSET\_MS\ spaeter.\ */}}
-\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ SENSOR\_START\_DELAY\_MS\ \ 20U}}
-\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ SONAR\_TRIGGER\_PULSE\_US\ 10U}}
-\DoxyCodeLine{00036\ \textcolor{comment}{/*\ Schallgeschwindigkeit\ 343\ m/s:\ d[mm]\ =\ t\_echo[us]\ *\ 343\ /\ 2000\ */}}
-\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ SONAR\_MM\_NUM\ 343U}}
-\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ SONAR\_MM\_DEN\ 2000U}}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \textcolor{comment}{/*\ -\/-\/-\/\ Motor\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ MOTOR\_PWM\_FREQ\_HZ\ 20000U}}
-\DoxyCodeLine{00042\ \textcolor{comment}{/*\ VORLAEUFIG,\ nach\ SAF-\/10\ am\ Aufbau\ festlegen:\ Tastverhaeltnis\ je\ Stufe\ in}}
-\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ Promille\ (Ansteuerungsklassen,\ keine\ Drehzahl,\ siehe\ H5).\ */}}
-\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ MOTOR\_DUTY\_LOW\_PM\ \ \ \ 400U}}
-\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ MOTOR\_DUTY\_MEDIUM\_PM\ 650U}}
-\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ MOTOR\_DUTY\_HIGH\_PM\ \ \ 900U}}
-\DoxyCodeLine{00047\ \textcolor{comment}{/*\ Motorsteuerung:\ spaetestens\ nach\ dieser\ Zeit\ wird\ der\ Ausgang\ neu\ bewertet.\ */}}
-\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ MOTOR\_REFRESH\_MS\ 50U}}
-\DoxyCodeLine{00049\ \textcolor{comment}{/*\ Aktualisiert\ die\ Safety-\/Logik\ ihren\ Zustand\ laenger\ nicht,\ schaltet\ die}}
-\DoxyCodeLine{00050\ \textcolor{comment}{\ *\ Motorsteuerung\ selbststaendig\ ab\ (Ueberwachung\ des\ Safety-\/Logik-\/Threads).\ */}}
-\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ SAFETY\_ALIVE\_TIMEOUT\_MS\ 150U}}
-\DoxyCodeLine{00052\ }
-\DoxyCodeLine{00053\ \textcolor{comment}{/*\ -\/-\/-\/\ Sicherheitsabstaende\ (SAF-\/07,\ SAF-\/08)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00054\ \textcolor{comment}{/*\ VORLAEUFIG,\ nach\ SAF-\/10\ am\ Aufbau\ festlegen\ (Reaktions-\/\ und\ Nachlaufzeit).}}
-\DoxyCodeLine{00055\ \textcolor{comment}{\ *\ Die\ Reihenfolge\ S\_LOW\ <\ S\_MEDIUM\ <\ S\_HIGH\ wird\ beim\ Start\ geprueft.\ */}}
-\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ PI2\_S\_LOW\_MM\ \ \ \ 300U}}
-\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ PI2\_S\_MEDIUM\_MM\ 500U}}
-\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ PI2\_S\_HIGH\_MM\ \ \ 800U}}
-\DoxyCodeLine{00059\ }
-\DoxyCodeLine{00060\ \textcolor{comment}{/*\ -\/-\/-\/\ Testmodus\ (nur\ im\ Build\ mit\ SSM\_TESTMODE)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ TESTLOG\_FILE\ \ \ \ \ \ \ \ \ \ "{}pi2\_testlog.csv"{}}}
-\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ TEST\_RUN\_MAX\_SECONDS\ \ 600}}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \textcolor{comment}{/*\ -\/-\/-\/\ Hardware-\/Watchdog\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ WATCHDOG\_DEVICE\ \ \ \ "{}/dev/watchdog"{}}}
-\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ WATCHDOG\_TIMEOUT\_S\ 1}}
-\DoxyCodeLine{00067\ \textcolor{comment}{/*\ Der\ Watchdog\ wird\ nur\ bedient,\ wenn\ die\ Motorsteuerung\ hoechstens\ so\ viele}}
-\DoxyCodeLine{00068\ \textcolor{comment}{\ *\ Zyklen\ der\ Safety-\/Logik\ zurueckliegt\ (1\ Zyklus\ =\ 50\ ms,\ also\ <=\ 100\ ms).\ */}}
-\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ WATCHDOG\_MAX\_MOTOR\_LAG\ 1U}}
-\DoxyCodeLine{00070\ \textcolor{comment}{/*\ Kommunikation:\ so\ lange\ wird\ nach\ SHUTDOWN\ auf\ "{}Motor\ AUS"{}\ gewartet,\ bevor}}
-\DoxyCodeLine{00071\ \textcolor{comment}{\ *\ das\ ACK\ entfaellt.\ */}}
-\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ SHUTDOWN\_MOTOR\_WAIT\_MS\ 500U}}
-\DoxyCodeLine{00073\ }
-\DoxyCodeLine{00074\ \textcolor{comment}{/*\ -\/-\/-\/\ Thread-\/Prioritaeten\ (SCHED\_FIFO)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ PRIO\_SAFETY\ 80}}
-\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ PRIO\_MOTOR\ \ 70}}
-\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ PRIO\_SENSOR\ 60}}
-\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ PRIO\_COMM\ \ \ 40}}
-\DoxyCodeLine{00079\ }
-\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI2\_CONFIG\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00002}00002\ \textcolor{comment}{\ *\ pi2\_config.h\ -\/\ Pi-\/2-\/spezifische\ Konstanten:\ Pinbelegung\ (BCM-\/Nummerierung,}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00003}00003\ \textcolor{comment}{\ *\ siehe\ Designdokument\ Abschnitt\ "{}Pinout"{}),\ Zeitverhalten\ der\ Threads\ und}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00004}00004\ \textcolor{comment}{\ *\ Motoransteuerung.}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00005}00005\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00006}00006\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00007}00007\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00008}00008\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00009}00009\ \textcolor{preprocessor}{\#ifndef\ PI2\_CONFIG\_H}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00010}00010\ \textcolor{preprocessor}{\#define\ PI2\_CONFIG\_H}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00012}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{00012}}\ \textcolor{preprocessor}{\#define\ SENSOR\_COUNT\ 2U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00014}00014\ \textcolor{comment}{/*\ -\/-\/-\/\ Pinbelegung\ (BCM)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00015}\mbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{00015}}\ \textcolor{preprocessor}{\#define\ PIN\_SONAR1\_TRIG\ 23U\ }\textcolor{comment}{/*\ Pin\ 16\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00016}\mbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{00016}}\ \textcolor{preprocessor}{\#define\ PIN\_SONAR1\_ECHO\ 24U\ }\textcolor{comment}{/*\ Pin\ 18,\ ueber\ Spannungsteiler\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00017}\mbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{00017}}\ \textcolor{preprocessor}{\#define\ PIN\_SONAR2\_TRIG\ 17U\ }\textcolor{comment}{/*\ Pin\ 11\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00018}\mbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{00018}}\ \textcolor{preprocessor}{\#define\ PIN\_SONAR2\_ECHO\ 27U\ }\textcolor{comment}{/*\ Pin\ 13,\ ueber\ Spannungsteiler\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00019}\mbox{\hyperlink{pi2__config_8h_af99627ee2d54f16877d266c4dda98933}{00019}}\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_PWMA\ \ 18U\ }\textcolor{comment}{/*\ Pin\ 12,\ Hardware-\/PWM0\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00020}\mbox{\hyperlink{pi2__config_8h_a3e6c2baeee55d5876ed3c99b25a717db}{00020}}\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_STBY\ \ 25U\ }\textcolor{comment}{/*\ Pin\ 22,\ "{}Enable"{},\ externer\ Pull-\/down\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00021}\mbox{\hyperlink{pi2__config_8h_a1613169c87a853c1f2577f6c13da7e64}{00021}}\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_AIN1\ \ 22U\ }\textcolor{comment}{/*\ Pin\ 15\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00022}\mbox{\hyperlink{pi2__config_8h_a670184457f8c58b53e13214c6755b1f1}{00022}}\ \textcolor{preprocessor}{\#define\ PIN\_MOTOR\_AIN2\ \ 16U\ }\textcolor{comment}{/*\ Pin\ 36\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00024}00024\ \textcolor{comment}{/*\ -\/-\/-\/\ Sensor-\/Threads\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00025}00025\ \textcolor{comment}{/*\ Beide\ Sensoren\ messen\ mit\ gleicher\ Periode,\ aber\ um\ eine\ halbe\ Periode}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00026}00026\ \textcolor{comment}{\ *\ versetzt,\ damit\ sie\ sich\ nicht\ gegenseitig\ stoeren.\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00027}\mbox{\hyperlink{pi2__config_8h_a8821c208bcb5266f0d745d70b5bb57e8}{00027}}\ \textcolor{preprocessor}{\#define\ SENSOR\_PERIOD\_MS\ \ \ \ \ \ \ 60U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00028}\mbox{\hyperlink{pi2__config_8h_ae469b1e3069ce7395ca1870f38baea1d}{00028}}\ \textcolor{preprocessor}{\#define\ SENSOR\_PHASE\_OFFSET\_MS\ 30U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00029}00029\ \textcolor{comment}{/*\ Festes\ Messfenster\ nach\ dem\ Trigger\ (Software-\/Timeout\ fuer\ das\ Echo).}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00030}00030\ \textcolor{comment}{\ *\ 400\ cm\ entsprechen\ ca.\ 23,3\ ms\ Echo.\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00031}\mbox{\hyperlink{pi2__config_8h_ae51b809ad268ed82749d74d5ab8a01f1}{00031}}\ \textcolor{preprocessor}{\#define\ SENSOR\_ECHO\_WINDOW\_MS\ \ 25U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00032}00032\ \textcolor{comment}{/*\ Gemeinsamer\ Startzeitpunkt\ beider\ Sensor-\/Threads:\ so\ lange\ nach\ dem\ Start}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00033}00033\ \textcolor{comment}{\ *\ der\ Threads\ beginnt\ Sensor\ 1,\ Sensor\ 2\ um\ SENSOR\_PHASE\_OFFSET\_MS\ spaeter.\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00034}\mbox{\hyperlink{pi2__config_8h_a9b370f43429ce57eddb2c6e0387cc51e}{00034}}\ \textcolor{preprocessor}{\#define\ SENSOR\_START\_DELAY\_MS\ \ 20U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00035}\mbox{\hyperlink{pi2__config_8h_afa9df570a7b3c2bdda133a0f0a991e11}{00035}}\ \textcolor{preprocessor}{\#define\ SONAR\_TRIGGER\_PULSE\_US\ 10U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00036}00036\ \textcolor{comment}{/*\ Schallgeschwindigkeit\ 343\ m/s:\ d[mm]\ =\ t\_echo[us]\ *\ 343\ /\ 2000\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00037}\mbox{\hyperlink{pi2__config_8h_a5317184911e00f98b417e4a5bfad89f7}{00037}}\ \textcolor{preprocessor}{\#define\ SONAR\_MM\_NUM\ 343U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00038}\mbox{\hyperlink{pi2__config_8h_a16c6c64c3330745e8ac63c6fb5ffdfc8}{00038}}\ \textcolor{preprocessor}{\#define\ SONAR\_MM\_DEN\ 2000U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00040}00040\ \textcolor{comment}{/*\ -\/-\/-\/\ Motor\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00041}\mbox{\hyperlink{pi2__config_8h_a53b14e77eaa9b7782c8bb3142e847c55}{00041}}\ \textcolor{preprocessor}{\#define\ MOTOR\_PWM\_FREQ\_HZ\ 20000U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00042}00042\ \textcolor{comment}{/*\ VORLAEUFIG,\ nach\ SAF-\/10\ am\ Aufbau\ festlegen:\ Tastverhaeltnis\ je\ Stufe\ in}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00043}00043\ \textcolor{comment}{\ *\ Promille\ (Ansteuerungsklassen,\ keine\ Drehzahl,\ siehe\ H5).\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00044}\mbox{\hyperlink{pi2__config_8h_ab79d919afe89d38543b68145c5412c7d}{00044}}\ \textcolor{preprocessor}{\#define\ MOTOR\_DUTY\_LOW\_PM\ \ \ \ 400U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00045}\mbox{\hyperlink{pi2__config_8h_aa5c0c6ef1cd6600ccbd27a487ad99e4a}{00045}}\ \textcolor{preprocessor}{\#define\ MOTOR\_DUTY\_MEDIUM\_PM\ 650U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00046}\mbox{\hyperlink{pi2__config_8h_a89b2bc3071462bd016faf485ddc982d7}{00046}}\ \textcolor{preprocessor}{\#define\ MOTOR\_DUTY\_HIGH\_PM\ \ \ 900U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00047}00047\ \textcolor{comment}{/*\ Motorsteuerung:\ spaetestens\ nach\ dieser\ Zeit\ wird\ der\ Ausgang\ neu\ bewertet.\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00048}\mbox{\hyperlink{pi2__config_8h_a65fde54009249a17cf92f8779dc795cf}{00048}}\ \textcolor{preprocessor}{\#define\ MOTOR\_REFRESH\_MS\ 50U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00049}00049\ \textcolor{comment}{/*\ Aktualisiert\ die\ Safety-\/Logik\ ihren\ Zustand\ laenger\ nicht,\ schaltet\ die}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00050}00050\ \textcolor{comment}{\ *\ Motorsteuerung\ selbststaendig\ ab\ (Ueberwachung\ des\ Safety-\/Logik-\/Threads).\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00051}\mbox{\hyperlink{pi2__config_8h_aa8c61bf928e2375d3159d890a922d570}{00051}}\ \textcolor{preprocessor}{\#define\ SAFETY\_ALIVE\_TIMEOUT\_MS\ 150U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00053}00053\ \textcolor{comment}{/*\ -\/-\/-\/\ Sicherheitsabstaende\ (SAF-\/07,\ SAF-\/08)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00054}00054\ \textcolor{comment}{/*\ VORLAEUFIG,\ nach\ SAF-\/10\ am\ Aufbau\ festlegen\ (Reaktions-\/\ und\ Nachlaufzeit).}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00055}00055\ \textcolor{comment}{\ *\ Die\ Reihenfolge\ S\_LOW\ <\ S\_MEDIUM\ <\ S\_HIGH\ wird\ beim\ Start\ geprueft.\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00056}\mbox{\hyperlink{pi2__config_8h_a07e7ee783ea9e35285ffbdf89d9ef00a}{00056}}\ \textcolor{preprocessor}{\#define\ PI2\_S\_LOW\_MM\ \ \ \ 300U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00057}\mbox{\hyperlink{pi2__config_8h_acdc87ba0b47e0f4ddfd070d2e5f61be7}{00057}}\ \textcolor{preprocessor}{\#define\ PI2\_S\_MEDIUM\_MM\ 500U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00058}\mbox{\hyperlink{pi2__config_8h_aaa6141c4745497740bed9f85067d571f}{00058}}\ \textcolor{preprocessor}{\#define\ PI2\_S\_HIGH\_MM\ \ \ 800U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00060}00060\ \textcolor{comment}{/*\ -\/-\/-\/\ Testmodus\ (nur\ im\ Build\ mit\ SSM\_TESTMODE)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00061}\mbox{\hyperlink{pi2__config_8h_a48c6f3cb6ddc60a9ce7c50b6feb86545}{00061}}\ \textcolor{preprocessor}{\#define\ TESTLOG\_FILE\ \ \ \ \ \ \ \ \ \ "{}pi2\_testlog.csv"{}}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00062}\mbox{\hyperlink{pi2__config_8h_a870f573a81f7557ec99242ea7f241aff}{00062}}\ \textcolor{preprocessor}{\#define\ TEST\_RUN\_MAX\_SECONDS\ \ 600}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00064}00064\ \textcolor{comment}{/*\ -\/-\/-\/\ Hardware-\/Watchdog\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00065}\mbox{\hyperlink{pi2__config_8h_a9f70c4d2fe6167738b61853391aac7a7}{00065}}\ \textcolor{preprocessor}{\#define\ WATCHDOG\_DEVICE\ \ \ \ "{}/dev/watchdog"{}}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00066}\mbox{\hyperlink{pi2__config_8h_aa59765e367668f09bc38cfbe5e31ad13}{00066}}\ \textcolor{preprocessor}{\#define\ WATCHDOG\_TIMEOUT\_S\ 1}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00067}00067\ \textcolor{comment}{/*\ Der\ Watchdog\ wird\ nur\ bedient,\ wenn\ die\ Motorsteuerung\ hoechstens\ so\ viele}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00068}00068\ \textcolor{comment}{\ *\ Zyklen\ der\ Safety-\/Logik\ zurueckliegt\ (1\ Zyklus\ =\ 50\ ms,\ also\ <=\ 100\ ms).\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00069}\mbox{\hyperlink{pi2__config_8h_a94818cc6ea45efedfc625a01fb72b0db}{00069}}\ \textcolor{preprocessor}{\#define\ WATCHDOG\_MAX\_MOTOR\_LAG\ 1U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00070}00070\ \textcolor{comment}{/*\ Kommunikation:\ so\ lange\ wird\ nach\ SHUTDOWN\ auf\ "{}Motor\ AUS"{}\ gewartet,\ bevor}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00071}00071\ \textcolor{comment}{\ *\ das\ ACK\ entfaellt.\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00072}\mbox{\hyperlink{pi2__config_8h_a2f59fd1959b23e88b84fe1a337ee0fe8}{00072}}\ \textcolor{preprocessor}{\#define\ SHUTDOWN\_MOTOR\_WAIT\_MS\ 500U}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00074}00074\ \textcolor{comment}{/*\ -\/-\/-\/\ Thread-\/Prioritaeten\ (SCHED\_FIFO)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00075}\mbox{\hyperlink{pi2__config_8h_a363496f1bcb0f18147675936cb73ec14}{00075}}\ \textcolor{preprocessor}{\#define\ PRIO\_SAFETY\ 80}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00076}\mbox{\hyperlink{pi2__config_8h_aee261ff12feab67987f6cfda4bd5ab14}{00076}}\ \textcolor{preprocessor}{\#define\ PRIO\_MOTOR\ \ 70}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00077}\mbox{\hyperlink{pi2__config_8h_a921dc204b646b929f99f7f7438ff9a90}{00077}}\ \textcolor{preprocessor}{\#define\ PRIO\_SENSOR\ 60}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00078}\mbox{\hyperlink{pi2__config_8h_a8eea355e0ff4d194f21eef54e739a071}{00078}}\ \textcolor{preprocessor}{\#define\ PRIO\_COMM\ \ \ 40}}
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{pi2__config_8h_source_l00080}00080\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI2\_CONFIG\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

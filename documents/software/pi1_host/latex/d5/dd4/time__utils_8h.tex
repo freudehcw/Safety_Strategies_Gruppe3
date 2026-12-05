@@ -1,14 +1,16 @@
 \doxysection{src/common/time\+\_\+utils.h-\/\+Dateireferenz}
 \hypertarget{time__utils_8h}{}\label{time__utils_8h}\index{src/common/time\_utils.h@{src/common/time\_utils.h}}
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für time\+\_\+utils.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für time\+\_\+utils.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=217pt]{dc/dde/time__utils_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -42,6 +44,14 @@ uint64\+\_\+t \mbox{\hyperlink{time__utils_8h_abe384e7d55aec1fe1443299339b17212}
 
 
 
+Definiert in Zeile \mbox{\hyperlink{time__utils_8h_source_l00013}{13}} der Datei \mbox{\hyperlink{time__utils_8h_source}{time\+\_\+utils.\+h}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00027}{display\+\_\+link\+\_\+ok()}}, \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}, \mbox{\hyperlink{logging_8c_source_l00176}{fill\+\_\+times()}}, \mbox{\hyperlink{logging_8c_source_l00398}{log\+\_\+thread()}}, \mbox{\hyperlink{main__pi1_8c_source_l00147}{main\+\_\+loop()}} und \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}}.
+
+
+
 \label{doc-func-members}
 \Hypertarget{time__utils_8h_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
@@ -51,7 +61,16 @@ uint64\+\_\+t \mbox{\hyperlink{time__utils_8h_abe384e7d55aec1fe1443299339b17212}
 {\footnotesize\ttfamily \label{time__utils_8h_abe384e7d55aec1fe1443299339b17212} 
 uint64\+\_\+t time\+\_\+age\+\_\+us (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{uint64\+\_\+t}]{timestamp\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{time__utils_8c_source_l00037}{37}} der Datei \mbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00027}{display\+\_\+link\+\_\+ok()}}, \mbox{\hyperlink{logging_8c_source_l00398}{log\+\_\+thread()}}, \mbox{\hyperlink{bt__client_8c_source_l00413}{step\+\_\+connected()}} und \mbox{\hyperlink{bt__client_8c_source_l00397}{step\+\_\+connecting()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -64,7 +83,16 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{time__utils_8h_a27282b6455f997c30e5de4c113d200af} 
 uint64\+\_\+t time\+\_\+now\+\_\+us (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{time__utils_8c_source_l00013}{13}} der Datei \mbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00154}{accept\+\_\+status()}}, \mbox{\hyperlink{bt__client_8c_source_l00452}{begin\+\_\+stop()}}, \mbox{\hyperlink{bt__client_8c_source_l00477}{comm\+\_\+thread()}}, \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}, \mbox{\hyperlink{logging_8c_source_l00176}{fill\+\_\+times()}}, \mbox{\hyperlink{bt__client_8c_source_l00315}{heartbeat\+\_\+if\+\_\+due()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00071}{lcd\+\_\+wait\+\_\+us()}}, \mbox{\hyperlink{logging_8c_source_l00398}{log\+\_\+thread()}}, \mbox{\hyperlink{main__pi1_8c_source_l00147}{main\+\_\+loop()}}, \mbox{\hyperlink{bt__client_8c_source_l00340}{on\+\_\+connected()}}, \mbox{\hyperlink{bt__client_8c_source_l00413}{step\+\_\+connected()}}, \mbox{\hyperlink{bt__client_8c_source_l00397}{step\+\_\+connecting()}}, \mbox{\hyperlink{bt__client_8c_source_l00373}{step\+\_\+disconnected()}} und \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -77,7 +105,16 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{time__utils_8h_a95dae4686123ee026a0234409a940612} 
 void time\+\_\+sleep\+\_\+until\+\_\+us (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{deadline\+\_\+us}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{time__utils_8c_source_l00024}{24}} der Datei \mbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}, \mbox{\hyperlink{bt__client_8c_source_l00315}{heartbeat\+\_\+if\+\_\+due()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00071}{lcd\+\_\+wait\+\_\+us()}}, \mbox{\hyperlink{logging_8c_source_l00398}{log\+\_\+thread()}}, \mbox{\hyperlink{main__pi1_8c_source_l00147}{main\+\_\+loop()}} und \mbox{\hyperlink{bt__client_8c_source_l00373}{step\+\_\+disconnected()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

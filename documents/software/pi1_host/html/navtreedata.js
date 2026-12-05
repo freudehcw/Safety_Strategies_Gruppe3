@@ -49,8 +49,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01",
-"de/dc5/options_8c.html#accae5826fe4f780c9833f688429eb998"
+"d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b",
+"de/d93/ui__lcd_8c.html#a2b187bfae52601c31c7291bd8d366b2d"
 ];
 
 var SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';

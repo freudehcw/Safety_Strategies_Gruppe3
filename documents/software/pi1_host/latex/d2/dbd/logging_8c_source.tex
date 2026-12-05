@@ -1,0 +1,464 @@
+\doxysection{logging.\+c}
+\hypertarget{logging_8c_source}{}\label{logging_8c_source}\index{src/pi1\_host/logging.c@{src/pi1\_host/logging.c}}
+\mbox{\hyperlink{logging_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00002}00002\ \textcolor{comment}{\ *\ logging.c\ -\/\ CSV-\/Logging\ von\ Pi\ 1\ mit\ Ringpuffern\ und\ eigenem\ Thread}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00003}00003\ \textcolor{comment}{\ *\ (Designdokument\ Abschnitt\ 2.10,\ Festlegung\ 11).\ Beschreibung\ siehe\ logging.h.}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Ausnahme\ zur\ Regel\ "{}ein\ schreibender\ Thread\ je\ Datensatz"{}:\ Ein\ Ringpuffer}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00006}00006\ \textcolor{comment}{\ *\ ist\ eine\ Warteschlange.\ Der\ erzeugende\ Thread\ haengt\ an,\ der\ Logging-\/Thread}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00007}00007\ \textcolor{comment}{\ *\ entnimmt;\ beides\ nur\ unter\ dem\ Mutex\ dieses\ Puffers\ und\ nur\ als\ Kopie.}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00008}00008\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00009}00009\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00010}00010\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00011}00011\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{logging_8h}{logging.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <errno.h>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00017}00017\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00018}00018\ \textcolor{preprocessor}{\#include\ <sys/stat.h>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00021}00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{names_8h}{names.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00022}00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00023}00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00025}\mbox{\hyperlink{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16}{00025}}\ \textcolor{preprocessor}{\#define\ LOG\_LINE\_LEN\ \ \ 256U}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00026}\mbox{\hyperlink{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3}{00026}}\ \textcolor{preprocessor}{\#define\ LOG\_BATCH\_LEN\ \ 32U\ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Eintraege\ je\ Puffer\ und\ Durchgang\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00027}\mbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{00027}}\ \textcolor{preprocessor}{\#define\ LOG\_STDIO\_BUF\ \ (32U\ *\ 1024U)\ }\textcolor{comment}{/*\ statischer\ Puffer\ fuer\ stdio\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00029}\mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{00029}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{structlog__ring__t}{log\_ring\_t}}\ \mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00030}\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{00030}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00031}\mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{00031}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\_rings\_ready}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00033}00033\ \textcolor{comment}{/*\ Nur\ vom\ Logging-\/Thread\ (bzw.\ vor/nach\ ihm\ von\ main)\ verwendet.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00034}\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{00034}}\ \textcolor{keyword}{static}\ FILE\ *\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00035}\mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{00035}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}}[\mbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\_LOG\_PATH\_LEN}}]\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00036}\mbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{00036}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{g\_stdio\_buf}}[\mbox{\hyperlink{logging_8c_afa336aecf8e0723533630512babbfdc3}{LOG\_STDIO\_BUF}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00038}00038\ \textcolor{comment}{/*\ =====\ Reine\ Hilfsfunktionen\ ================================================\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00040}\mbox{\hyperlink{logging_8c_a960c3a1d8702f1405552c65f8c47a4ea}{00040}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a960c3a1d8702f1405552c65f8c47a4ea}{log\_ring\_reset}}(\mbox{\hyperlink{structlog__ring__t}{log\_ring\_t}}\ *ring)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00041}00041\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{if}\ (ring\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a9bcf3f71b5a340ba2fb8fda21f7c8810}{head}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00044}00044\ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a05c540dc15e221c2722794a565e09305}{count}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00045}00045\ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a7652bb0791aaaeead4367e01ef44bddf}{dropped\_meas}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00046}00046\ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a7dbd9e0d22d0eecc1c80eee2cae4bc4a}{dropped\_events}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00047}00047\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00048}00048\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00050}\mbox{\hyperlink{logging_8c_a1a610b0bbad32d20a7ed7faec73c4092}{00050}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{logging_8c_a1a610b0bbad32d20a7ed7faec73c4092}{log\_ring\_push}}(\mbox{\hyperlink{structlog__ring__t}{log\_ring\_t}}\ *ring,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ *rec)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00051}00051\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00052}00052\ \ \ \ \ \textcolor{keywordtype}{bool}\ stored\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{if}\ ((ring\ !=\ NULL)\ \&\&\ (rec\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Messwerte\ nur,\ solange\ mehr\ als\ die\ Reserve\ frei\ ist;\ Ereignisse}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00056}00056\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ duerfen\ auch\ die\ Reserve\ belegen\ (Festlegung\ 11:\ Vorrang).\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00057}00057\ \ \ \ \ \ \ \ \ uint32\_t\ limit\ =\ (rec-\/>\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ ==\ \mbox{\hyperlink{logging_8h_ab48604fdfd11dd7689437733189a58f7}{LOG\_TYPE\_MEAS}})}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ (\mbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{PI1\_LOG\_RING\_LEN}}\ -\/\ \mbox{\hyperlink{pi1__config_8h_a096f839d6afd74cdfc81c71e121b53c4}{PI1\_LOG\_EVENT\_RESERVE}})}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{PI1\_LOG\_RING\_LEN}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ring-\/>\mbox{\hyperlink{structlog__ring__t_a05c540dc15e221c2722794a565e09305}{count}}\ <\ limit)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ tail\ =\ (ring-\/>\mbox{\hyperlink{structlog__ring__t_a9bcf3f71b5a340ba2fb8fda21f7c8810}{head}}\ +\ ring-\/>\mbox{\hyperlink{structlog__ring__t_a05c540dc15e221c2722794a565e09305}{count}})\ \%\ \mbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{PI1\_LOG\_RING\_LEN}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a6b0cba3b36c386fa6d31c98c3b2580a7}{items}}[tail]\ =\ *rec;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a05c540dc15e221c2722794a565e09305}{count}}++;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ stored\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00066}00066\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (rec-\/>\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ ==\ \mbox{\hyperlink{logging_8h_ab48604fdfd11dd7689437733189a58f7}{LOG\_TYPE\_MEAS}})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a7652bb0791aaaeead4367e01ef44bddf}{dropped\_meas}}++;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a7dbd9e0d22d0eecc1c80eee2cae4bc4a}{dropped\_events}}++;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00071}00071\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00072}00072\ \ \ \ \ \textcolor{keywordflow}{return}\ stored;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00073}00073\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00075}\mbox{\hyperlink{logging_8c_a9808746483517f98535915113c9b7cf9}{00075}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{logging_8c_a9808746483517f98535915113c9b7cf9}{log\_ring\_pop}}(\mbox{\hyperlink{structlog__ring__t}{log\_ring\_t}}\ *ring,\ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ *rec)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00076}00076\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00077}00077\ \ \ \ \ \textcolor{keywordtype}{bool}\ taken\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00079}00079\ \ \ \ \ \textcolor{keywordflow}{if}\ ((ring\ !=\ NULL)\ \&\&\ (rec\ !=\ NULL)\ \&\&\ (ring-\/>\mbox{\hyperlink{structlog__ring__t_a05c540dc15e221c2722794a565e09305}{count}}\ >\ 0U))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ *rec\ =\ ring-\/>\mbox{\hyperlink{structlog__ring__t_a6b0cba3b36c386fa6d31c98c3b2580a7}{items}}[ring-\/>\mbox{\hyperlink{structlog__ring__t_a9bcf3f71b5a340ba2fb8fda21f7c8810}{head}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00081}00081\ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a9bcf3f71b5a340ba2fb8fda21f7c8810}{head}}\ =\ (ring-\/>\mbox{\hyperlink{structlog__ring__t_a9bcf3f71b5a340ba2fb8fda21f7c8810}{head}}\ +\ 1U)\ \%\ \mbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{PI1\_LOG\_RING\_LEN}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00082}00082\ \ \ \ \ \ \ \ \ ring-\/>\mbox{\hyperlink{structlog__ring__t_a05c540dc15e221c2722794a565e09305}{count}}-\/-\/;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00083}00083\ \ \ \ \ \ \ \ \ taken\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00084}00084\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00085}00085\ \ \ \ \ \textcolor{keywordflow}{return}\ taken;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00086}00086\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00088}\mbox{\hyperlink{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4}{00088}}\ int32\_t\ \mbox{\hyperlink{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4}{log\_format\_header}}(\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00089}00089\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00090}00090\ \ \ \ \ int32\_t\ n\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{if}\ ((buf\ !=\ NULL)\ \&\&\ (cap\ >\ 0U))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00093}00093\ \ \ \ \ \ \ \ \ n\ =\ (int32\_t)snprintf(buf,\ cap,\ \textcolor{stringliteral}{"{}wall\_time,mono\_ms,type,event,state,error,"{}}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}level\_requested,level\_active,d1\_mm,d2\_mm\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((n\ <\ 0)\ ||\ ((\textcolor{keywordtype}{size\_t})n\ >=\ cap))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ n\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00097}00097\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00098}00098\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00099}00099\ \ \ \ \ \textcolor{keywordflow}{return}\ n;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00100}00100\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00102}00102\ \textcolor{comment}{/*\ Abstand\ als\ Text;\ 0xFFFF\ (ungueltig)\ bleibt\ leer.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00103}\mbox{\hyperlink{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}{00103}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}{format\_distance}}(uint16\_t\ d\_mm,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *out,\ \textcolor{keywordtype}{size\_t}\ cap)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00104}00104\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00105}00105\ \ \ \ \ \textcolor{keywordflow}{if}\ (d\_mm\ ==\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ out[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00107}00107\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00108}00108\ \ \ \ \ \ \ \ \ (void)snprintf(out,\ cap,\ \textcolor{stringliteral}{"{}\%u"{}},\ (\textcolor{keywordtype}{unsigned})d\_mm);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00109}00109\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00110}00110\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00112}00112\ \textcolor{comment}{/*\ Ersetzt\ Kommas\ und\ Zeilenumbrueche,\ damit\ der\ Text\ eine\ CSV-\/Zelle\ bleibt.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00113}\mbox{\hyperlink{logging_8c_a67bbcba0e867a62b4d519f382898ff6b}{00113}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a67bbcba0e867a62b4d519f382898ff6b}{sanitize}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *in,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *out,\ \textcolor{keywordtype}{size\_t}\ cap)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00114}00114\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00115}00115\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00117}00117\ \ \ \ \ \textcolor{keywordflow}{while}\ ((i\ +\ 1U)\ <\ cap)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00118}00118\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ c\ =\ in[i];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)0'})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00121}00121\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00122}00122\ \ \ \ \ \ \ \ \ out[i]\ =\ ((c\ ==\ \textcolor{charliteral}{','})\ ||\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})\ ||\ (c\ ==\ \textcolor{charliteral}{'\(\backslash\)r'}))\ ?\ \textcolor{charliteral}{';'}\ :\ c;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00123}00123\ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00124}00124\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00125}00125\ \ \ \ \ out[i]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00126}00126\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00128}\mbox{\hyperlink{logging_8c_a928e796d4b989c16398cd1b41e8d92f4}{00128}}\ int32\_t\ \mbox{\hyperlink{logging_8c_a928e796d4b989c16398cd1b41e8d92f4}{log\_format\_row}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ *rec,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00129}00129\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00130}00130\ \ \ \ \ int32\_t\ n\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{if}\ ((rec\ !=\ NULL)\ \&\&\ (buf\ !=\ NULL)\ \&\&\ (cap\ >\ 0U))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00133}00133\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ wall[40];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00134}00134\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \textcolor{keyword}{event}[\mbox{\hyperlink{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}{PI1\_LOG\_EVENT\_TEXT\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00135}00135\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ d1[8];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00136}00136\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ d2[8];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00137}00137\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }tm\ tm\_local;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *state\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *error\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *level\_act\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00141}00141\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *level\_req\ =\ (rec-\/>\mbox{\hyperlink{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}{level\_req}}\ ==\ \mbox{\hyperlink{logging_8h_a43dece650f96e7cf2a4e535c9bd4804a}{LOG\_LEVEL\_NONE}})\ ?\ \textcolor{stringliteral}{"{}-\/"{}}\ :\ \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(rec-\/>\mbox{\hyperlink{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}{level\_req}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ISO\ 8601\ mit\ Millisekunden;\ ohne\ gueltige\ Uhrzeit\ bleibt\ das\ Feld\ leer.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00144}00144\ \ \ \ \ \ \ \ \ wall[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00145}00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (localtime\_r(\&rec-\/>\mbox{\hyperlink{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}{wall}}.tv\_sec,\ \&tm\_local)\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00146}00146\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ date[24];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00147}00147\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strftime(date,\ \textcolor{keyword}{sizeof}(date),\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%dT\%H:\%M:\%S"{}},\ \&tm\_local)\ >\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00148}00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)snprintf(wall,\ \textcolor{keyword}{sizeof}(wall),\ \textcolor{stringliteral}{"{}\%s.\%03ld"{}},\ date,}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{long})(rec-\/>\mbox{\hyperlink{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}{wall}}.tv\_nsec\ /\ 1000000L));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00150}00150\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00151}00151\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00152}00152\ \ \ \ \ \ \ \ \ d1[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00153}00153\ \ \ \ \ \ \ \ \ d2[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00154}00154\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rec-\/>\mbox{\hyperlink{structlog__record__t_ac78226d33294893a972823235367c3fd}{has\_status}})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ state\ =\ \mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(rec-\/>\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}.\mbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ error\ =\ \mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(rec-\/>\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}.\mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ level\_act\ =\ \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(rec-\/>\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}.\mbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}{format\_distance}}(rec-\/>\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}.\mbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}},\ d1,\ \textcolor{keyword}{sizeof}(d1));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1ce4a20905bfaf0a987e479062c16b06}{format\_distance}}(rec-\/>\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}.\mbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}},\ d2,\ \textcolor{keyword}{sizeof}(d2));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00160}00160\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00161}00161\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a67bbcba0e867a62b4d519f382898ff6b}{sanitize}}((rec-\/>\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ ==\ \mbox{\hyperlink{logging_8h_a4950842dab5ad221fd2586ed46692d61}{LOG\_TYPE\_EVENT}})\ ?\ rec-\/>\mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}}\ :\ \textcolor{stringliteral}{"{}"{}},\ event,\ \textcolor{keyword}{sizeof}(event));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00162}00162\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00163}00163\ \ \ \ \ \ \ \ \ n\ =\ (int32\_t)snprintf(buf,\ cap,\ \textcolor{stringliteral}{"{}\%s,\%llu,\%s,\%s,\%s,\%s,\%s,\%s,\%s,\%s\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wall,\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})rec-\/>\mbox{\hyperlink{structlog__record__t_af0aedd0bb201dd47f89269d75f33a034}{mono\_ms}},}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (rec-\/>\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ ==\ \mbox{\hyperlink{logging_8h_a4950842dab5ad221fd2586ed46692d61}{LOG\_TYPE\_EVENT}})\ ?\ \textcolor{stringliteral}{"{}EVENT"{}}\ :\ \textcolor{stringliteral}{"{}MEAS"{}},}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ event,\ state,\ error,\ level\_req,\ level\_act,\ d1,\ d2);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00167}00167\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((n\ <\ 0)\ ||\ ((\textcolor{keywordtype}{size\_t})n\ >=\ cap))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ n\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00169}00169\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00170}00170\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00171}00171\ \ \ \ \ \textcolor{keywordflow}{return}\ n;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00172}00172\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00173}00173\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00174}00174\ \textcolor{comment}{/*\ =====\ Erzeugen\ von\ Eintraegen\ (beliebiger\ Thread,\ eigener\ Puffer)\ ==========\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00176}\mbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{00176}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{fill\_times}}(\mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ *rec)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00177}00177\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00178}00178\ \ \ \ \ \textcolor{keywordflow}{if}\ (clock\_gettime(CLOCK\_REALTIME,\ \&rec-\/>\mbox{\hyperlink{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}{wall}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00179}00179\ \ \ \ \ \ \ \ \ rec-\/>\mbox{\hyperlink{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}{wall}}.tv\_sec\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00180}00180\ \ \ \ \ \ \ \ \ rec-\/>\mbox{\hyperlink{structlog__record__t_aeb99fb2612bfba5d5242b64b42c5caf9}{wall}}.tv\_nsec\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00181}00181\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00182}00182\ \ \ \ \ rec-\/>\mbox{\hyperlink{structlog__record__t_af0aedd0bb201dd47f89269d75f33a034}{mono\_ms}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ /\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00183}00183\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00184}00184\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00185}\mbox{\hyperlink{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}{00185}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}{push\_record}}(uint8\_t\ src,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ *rec)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00186}00186\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00187}00187\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\_rings\_ready}}\ \&\&\ (src\ <\ \mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}})\ \&\&}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ (pthread\_mutex\_lock(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[src])\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ (void)\mbox{\hyperlink{logging_8c_a1a610b0bbad32d20a7ed7faec73c4092}{log\_ring\_push}}(\&\mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[src],\ rec);\ \textcolor{comment}{/*\ Verwerfen\ wird\ gezaehlt\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00190}00190\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[src]);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00191}00191\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00192}00192\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00194}\mbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{00194}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_aa83ae5de0e094a46d334648e42323068}{log\_event}}(uint8\_t\ src,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text,\ \textcolor{keywordtype}{bool}\ urgent,}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ level\_req,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00196}00196\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00197}00197\ \ \ \ \ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ rec;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00198}00198\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00199}00199\ \ \ \ \ (void)memset(\&rec,\ 0,\ \textcolor{keyword}{sizeof}(rec));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00200}00200\ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ =\ \mbox{\hyperlink{logging_8h_a4950842dab5ad221fd2586ed46692d61}{LOG\_TYPE\_EVENT}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00201}00201\ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_af4ed94290ec05086897ef34eb633b8a7}{urgent}}\ =\ urgent;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00202}00202\ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}{level\_req}}\ =\ level\_req;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00203}00203\ \ \ \ \ \mbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{fill\_times}}(\&rec);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00204}00204\ \ \ \ \ \textcolor{keywordflow}{if}\ (text\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00205}00205\ \ \ \ \ \ \ \ \ (void)snprintf(rec.\mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}},\ \textcolor{keyword}{sizeof}(rec.\mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}}),\ \textcolor{stringliteral}{"{}\%s"{}},\ text);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00206}00206\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00207}00207\ \ \ \ \ \textcolor{keywordflow}{if}\ (status\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00208}00208\ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_ac78226d33294893a972823235367c3fd}{has\_status}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00209}00209\ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}\ =\ *status;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00210}00210\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00211}00211\ \ \ \ \ \mbox{\hyperlink{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}{push\_record}}(src,\ \&rec);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00212}00212\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00213}00213\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00214}\mbox{\hyperlink{logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3}{00214}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_ae9cd9835419b44f0ee8ad86ec1e870b3}{log\_measurement}}(uint8\_t\ src,\ uint8\_t\ level\_req,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00215}00215\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00216}00216\ \ \ \ \ \textcolor{keywordflow}{if}\ (status\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00217}00217\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ rec;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00218}00218\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00219}00219\ \ \ \ \ \ \ \ \ (void)memset(\&rec,\ 0,\ \textcolor{keyword}{sizeof}(rec));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00220}00220\ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ =\ \mbox{\hyperlink{logging_8h_ab48604fdfd11dd7689437733189a58f7}{LOG\_TYPE\_MEAS}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00221}00221\ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}{level\_req}}\ =\ level\_req;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00222}00222\ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_ac78226d33294893a972823235367c3fd}{has\_status}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00223}00223\ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_a28f726bfe37c2e08ccbbdddbf6ba936f}{status}}\ =\ *status;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00224}00224\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{fill\_times}}(\&rec);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00225}00225\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a62f4f96259a6bd5dcecf2ae0f51030a5}{push\_record}}(src,\ \&rec);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00226}00226\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00227}00227\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00228}00228\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00229}00229\ \textcolor{comment}{/*\ =====\ Datei\ =====================================================================\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00230}00230\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00231}\mbox{\hyperlink{logging_8c_adbfca245a766867c4cb317854a8de6a1}{00231}}\ int32\_t\ \mbox{\hyperlink{logging_8c_adbfca245a766867c4cb317854a8de6a1}{log\_init}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *dir)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00232}00232\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00233}00233\ \ \ \ \ int32\_t\ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00234}00234\ \ \ \ \ uint32\_t\ i;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00235}00235\ \ \ \ \ uint32\_t\ ready\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00236}00236\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00237}00237\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ \mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}};\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00238}00238\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a960c3a1d8702f1405552c65f8c47a4ea}{log\_ring\_reset}}(\&\mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[i]);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00239}00239\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_init(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[i],\ NULL)\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ ready++;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00241}00241\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00242}00242\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00243}00243\ \ \ \ \ \textcolor{keywordflow}{if}\ (ready\ !=\ \mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00244}00244\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ ready;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00245}00245\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_destroy(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[i]);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00246}00246\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00247}00247\ \ \ \ \ \ \ \ \ result\ =\ -\/2;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00248}00248\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00249}00249\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\_rings\_ready}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00250}00250\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00251}00251\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00252}00252\ \ \ \ \ \textcolor{keywordflow}{if}\ ((result\ ==\ 0)\ \&\&\ (dir\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00253}00253\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ now;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00254}00254\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }tm\ tm\_local;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00255}00255\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ stamp[20]\ =\ \textcolor{stringliteral}{"{}unbekannt"{}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00256}00256\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00257}00257\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Verzeichnis\ anlegen;\ existiert\ es\ schon,\ ist\ das\ kein\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00258}00258\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((mkdir(dir,\ (mode\_t)0755)\ !=\ 0)\ \&\&\ (errno\ !=\ EEXIST))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00260}00260\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00261}00261\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((clock\_gettime(CLOCK\_REALTIME,\ \&now)\ ==\ 0)\ \&\&}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00262}00262\ \ \ \ \ \ \ \ \ \ \ \ \ (localtime\_r(\&now.tv\_sec,\ \&tm\_local)\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00263}00263\ \ \ \ \ \ \ \ \ \ \ \ \ (void)strftime(stamp,\ \textcolor{keyword}{sizeof}(stamp),\ \textcolor{stringliteral}{"{}\%Y\%m\%d\_\%H\%M\%S"{}},\ \&tm\_local);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00264}00264\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00265}00265\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00266}00266\ \ \ \ \ \ \ \ \ \ \ \ \ int32\_t\ n\ =\ (int32\_t)snprintf(\mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}},\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}}),\ \textcolor{stringliteral}{"{}\%s/pi1\_\%s.csv"{}},\ dir,\ stamp);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00267}00267\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((n\ <\ 0)\ ||\ ((\textcolor{keywordtype}{size\_t})n\ >=\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}})))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00268}00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00269}00269\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00270}00270\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00271}00271\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00272}00272\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ fopen\ reserviert\ einmalig\ bei\ der\ Initialisierung\ (Festlegung\ 12).\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00273}00273\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ =\ fopen(\mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}},\ \textcolor{stringliteral}{"{}w"{}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00274}00274\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ ==\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00275}00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00276}00276\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (setvbuf(\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}},\ \mbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{g\_stdio\_buf}},\ \_IOFBF,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{logging_8c_a88c0fc4142d2e95198961303b9538654}{g\_stdio\_buf}}))\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00277}00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ohne\ eigenen\ Puffer\ funktioniert\ es\ trotzdem\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00278}00278\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00279}00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ header[\mbox{\hyperlink{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16}{LOG\_LINE\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00280}00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{logging_8c_aca0920f7b78eb58b2e7f83fd5ea456f4}{log\_format\_header}}(header,\ \textcolor{keyword}{sizeof}(header))\ <\ 0)\ ||}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00281}00281\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (fputs(header,\ \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}})\ <\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00282}00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00283}00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00284}00284\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00285}00285\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00286}00286\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((result\ !=\ 0)\ \&\&\ (\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00287}00287\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fclose(\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00288}00288\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00289}00289\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00290}00290\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ ==\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00291}00291\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}}[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00292}00292\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00293}00293\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00294}00294\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00295}00295\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00296}00296\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00297}\mbox{\hyperlink{logging_8c_ac3fc6cca5817f4b90075241c6d2ac540}{00297}}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{logging_8c_ac3fc6cca5817f4b90075241c6d2ac540}{log\_file\_path}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00298}00298\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00299}00299\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{logging_8c_a5694f82701a1c59706e8c20b0f2fd09b}{g\_path}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00300}00300\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00302}00302\ \textcolor{comment}{/*\ Bei\ einem\ Schreibfehler\ wird\ das\ Logging\ abgeschaltet;\ das\ Programm\ laeuft\ weiter.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00303}\mbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{00303}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{file\_failed}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *what)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00304}00304\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00305}00305\ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}\(\backslash\)r\(\backslash\)nLOG:\ \%s\ fehlgeschlagen\ (\%s);\ Logging\ in\ Datei\ abgeschaltet\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00306}00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ what,\ strerror(errno));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00307}00307\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00308}00308\ \ \ \ \ \ \ \ \ (void)fclose(\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00309}00309\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00310}00310\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00311}00311\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00312}00312\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00313}\mbox{\hyperlink{logging_8c_a1e3a843af39cc2e77da47909aad241d8}{00313}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a1e3a843af39cc2e77da47909aad241d8}{write\_record}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ *rec)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00314}00314\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00315}00315\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ line[\mbox{\hyperlink{logging_8c_abac02b69f1b1ad0121e588e4f6af0a16}{LOG\_LINE\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00316}00316\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00317}00317\ \ \ \ \ \textcolor{comment}{/*\ Ereignisse\ zusaetzlich\ auf\ der\ Konsole,\ damit\ der\ Bediener\ sie\ sieht.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00318}00318\ \ \ \ \ \textcolor{keywordflow}{if}\ (rec-\/>\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ ==\ \mbox{\hyperlink{logging_8h_a4950842dab5ad221fd2586ed46692d61}{LOG\_TYPE\_EVENT}})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00319}00319\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}\(\backslash\)r\(\backslash\)033[K[\%llu\ ms]\ \%s\(\backslash\)n"{}},\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})rec-\/>\mbox{\hyperlink{structlog__record__t_af0aedd0bb201dd47f89269d75f33a034}{mono\_ms}},\ rec-\/>\mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00320}00320\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00321}00321\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ !=\ NULL)\ \&\&\ (\mbox{\hyperlink{logging_8c_a928e796d4b989c16398cd1b41e8d92f4}{log\_format\_row}}(rec,\ line,\ \textcolor{keyword}{sizeof}(line))\ >\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00322}00322\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fputs(line,\ \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}})\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00323}00323\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{file\_failed}}(\textcolor{stringliteral}{"{}Schreiben"{}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00324}00324\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00325}00325\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00326}00326\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00327}00327\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00328}00328\ \textcolor{comment}{/*\ Schreibt\ den\ stdio-\/Puffer\ auf\ die\ Karte\ (fflush\ +\ fsync).\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00329}\mbox{\hyperlink{logging_8c_a9957ea1236c106f97e2eaeb434e143d1}{00329}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a9957ea1236c106f97e2eaeb434e143d1}{flush\_to\_card}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00330}00330\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00331}00331\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00332}00332\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fflush(\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00333}00333\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{file\_failed}}(\textcolor{stringliteral}{"{}fflush"{}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00334}00334\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (fsync(fileno(\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}))\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00335}00335\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1c895e460826cc1b6f904493a78068bb}{file\_failed}}(\textcolor{stringliteral}{"{}fsync"{}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00336}00336\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00337}00337\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ geschrieben\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00338}00338\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00339}00339\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00340}00340\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00341}00341\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00342}00342\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00343}00343\ \textcolor{comment}{\ *\ Leert\ alle\ Puffer\ einmal\ (je\ Puffer\ hoechstens\ LOG\_BATCH\_LEN\ Eintraege).}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00344}00344\ \textcolor{comment}{\ *\ Liefert\ true,\ wenn\ ein\ Fehlerereignis\ dabei\ war\ oder\ noch\ Eintraege}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00345}00345\ \textcolor{comment}{\ *\ uebrig\ sind\ (urgent\ bzw.\ more).}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00346}00346\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00347}\mbox{\hyperlink{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9}{00347}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9}{drain\_once}}(\textcolor{keywordtype}{bool}\ *urgent,\ \textcolor{keywordtype}{bool}\ *more)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00348}00348\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00349}00349\ \ \ \ \ \textcolor{keyword}{static}\ uint32\_t\ reported\_meas[\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00350}00350\ \ \ \ \ \textcolor{keyword}{static}\ uint32\_t\ reported\_events[\mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00351}00351\ \ \ \ \ uint32\_t\ src;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00352}00352\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00353}00353\ \ \ \ \ \textcolor{keywordflow}{for}\ (src\ =\ 0U;\ src\ <\ \mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}};\ src++)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00354}00354\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ batch[\mbox{\hyperlink{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3}{LOG\_BATCH\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00355}00355\ \ \ \ \ \ \ \ \ uint32\_t\ n\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00356}00356\ \ \ \ \ \ \ \ \ uint32\_t\ dropped\_meas\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00357}00357\ \ \ \ \ \ \ \ \ uint32\_t\ dropped\_events\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00358}00358\ \ \ \ \ \ \ \ \ uint32\_t\ left\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00359}00359\ \ \ \ \ \ \ \ \ uint32\_t\ i;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00360}00360\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00361}00361\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Unter\ dem\ Mutex\ nur\ kopieren.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00362}00362\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[src])\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00363}00363\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ ((n\ <\ \mbox{\hyperlink{logging_8c_aeed1d3738ae9502172d41ac8c34e85f3}{LOG\_BATCH\_LEN}})\ \&\&\ \mbox{\hyperlink{logging_8c_a9808746483517f98535915113c9b7cf9}{log\_ring\_pop}}(\&\mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[src],\ \&batch[n]))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00364}00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n++;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00365}00365\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00366}00366\ \ \ \ \ \ \ \ \ \ \ \ \ dropped\_meas\ =\ \mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[src].dropped\_meas;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00367}00367\ \ \ \ \ \ \ \ \ \ \ \ \ dropped\_events\ =\ \mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[src].dropped\_events;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00368}00368\ \ \ \ \ \ \ \ \ \ \ \ \ left\ =\ \mbox{\hyperlink{logging_8c_ad0dfa54cdd2e4844fa9f48ee07d43bf6}{g\_rings}}[src].count;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00369}00369\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[src]);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00370}00370\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00371}00371\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00372}00372\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ n;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00373}00373\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1e3a843af39cc2e77da47909aad241d8}{write\_record}}(\&batch[i]);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00374}00374\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (batch[i].urgent)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00375}00375\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *urgent\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00376}00376\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00377}00377\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00378}00378\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (left\ >\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00379}00379\ \ \ \ \ \ \ \ \ \ \ \ \ *more\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00380}00380\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00381}00381\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Festlegung\ 11:\ Verworfene\ Eintraege\ als\ Zaehler\ protokollieren.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00382}00382\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((dropped\_meas\ !=\ reported\_meas[src])\ ||\ (dropped\_events\ !=\ reported\_events[src]))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00383}00383\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structlog__record__t}{log\_record\_t}}\ rec;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00384}00384\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00385}00385\ \ \ \ \ \ \ \ \ \ \ \ \ (void)memset(\&rec,\ 0,\ \textcolor{keyword}{sizeof}(rec));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00386}00386\ \ \ \ \ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_a3aecf1f34a3fa436f53be50de93f3d2c}{type}}\ =\ \mbox{\hyperlink{logging_8h_a4950842dab5ad221fd2586ed46692d61}{LOG\_TYPE\_EVENT}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00387}00387\ \ \ \ \ \ \ \ \ \ \ \ \ rec.\mbox{\hyperlink{structlog__record__t_afc0e41b1ceb994dfae11f3b45dc3848a}{level\_req}}\ =\ \mbox{\hyperlink{logging_8h_a43dece650f96e7cf2a4e535c9bd4804a}{LOG\_LEVEL\_NONE}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00388}00388\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_afbfc19cab005a63b5026ac6c414c3f88}{fill\_times}}(\&rec);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00389}00389\ \ \ \ \ \ \ \ \ \ \ \ \ (void)snprintf(rec.\mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}},\ \textcolor{keyword}{sizeof}(rec.\mbox{\hyperlink{structlog__record__t_a61768e7faf66d5f84ba7064156350c73}{event}}),\ \textcolor{stringliteral}{"{}LOG\_VERWORFEN\ src=\%u\ meas=\%u\ events=\%u"{}},}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00390}00390\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{unsigned})src,\ (\textcolor{keywordtype}{unsigned})dropped\_meas,\ (\textcolor{keywordtype}{unsigned})dropped\_events);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00391}00391\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1e3a843af39cc2e77da47909aad241d8}{write\_record}}(\&rec);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00392}00392\ \ \ \ \ \ \ \ \ \ \ \ \ reported\_meas[src]\ =\ dropped\_meas;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00393}00393\ \ \ \ \ \ \ \ \ \ \ \ \ reported\_events[src]\ =\ dropped\_events;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00394}00394\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00395}00395\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00396}00396\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00397}00397\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00398}\mbox{\hyperlink{logging_8c_a285c08036e1085ea7720fc48b016547d}{00398}}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{logging_8c_a285c08036e1085ea7720fc48b016547d}{log\_thread}}(\textcolor{keywordtype}{void}\ *arg)}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00399}00399\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00400}00400\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ period\_us\ =\ (uint64\_t)\mbox{\hyperlink{pi1__config_8h_a8bdc6841a4ef7830d72b0c77995eae14}{PI1\_LOG\_PERIOD\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00401}00401\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ flush\_us\ =\ (uint64\_t)\mbox{\hyperlink{pi1__config_8h_ad6283d221cdf2f89b6c221a58f34d079}{PI1\_LOG\_FLUSH\_PERIOD\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00402}00402\ \ \ \ \ uint64\_t\ next\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00403}00403\ \ \ \ \ uint64\_t\ last\_flush\_us\ =\ next\_us;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00404}00404\ \ \ \ \ \textcolor{keywordtype}{bool}\ running\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00405}00405\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00406}00406\ \ \ \ \ (void)arg;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00407}00407\ \ \ \ \ \textcolor{keywordflow}{while}\ (running)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00408}00408\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structapp__ctrl__t}{app\_ctrl\_t}}\ ctrl;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00409}00409\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ urgent\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00410}00410\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ more\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00411}00411\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00412}00412\ \ \ \ \ \ \ \ \ (void)memset(\&ctrl,\ 0,\ \textcolor{keyword}{sizeof}(ctrl));}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00413}00413\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a7b7827a2fe931107ff8718b24049a231}{shared\_ctrl\_read}}(\&ctrl);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00414}00414\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Beim\ Beenden:\ alles\ leeren,\ was\ noch\ in\ den\ Puffern\ steht.\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00415}00415\ \ \ \ \ \ \ \ \ running\ =\ !ctrl.\mbox{\hyperlink{structapp__ctrl__t_a5357fb47f54208a848d86fa6e0ad3182}{stop\_threads}};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00416}00416\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00417}00417\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (more)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00418}00418\ \ \ \ \ \ \ \ \ \ \ \ \ more\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00419}00419\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aed8cefbe5f39b1edc9a71926c91a87b9}{drain\_once}}(\&urgent,\ \&more);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00420}00420\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (running)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00421}00421\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ more\ =\ \textcolor{keyword}{false};\ \textcolor{comment}{/*\ im\ Betrieb\ hoechstens\ ein\ Durchgang\ pro\ Takt\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00422}00422\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00423}00423\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00424}00424\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (urgent\ ||\ !running\ ||\ (\mbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}(),\ last\_flush\_us)\ >=\ flush\_us))\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00425}00425\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a9957ea1236c106f97e2eaeb434e143d1}{flush\_to\_card}}();}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00426}00426\ \ \ \ \ \ \ \ \ \ \ \ \ last\_flush\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00427}00427\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00428}00428\ \ \ \ \ \ \ \ \ (void)fflush(stdout);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00429}00429\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00430}00430\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (running)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00431}00431\ \ \ \ \ \ \ \ \ \ \ \ \ next\_us\ +=\ period\_us;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00432}00432\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (next\_us\ <=\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}())\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00433}00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ next\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ period\_us;\ \textcolor{comment}{/*\ nicht\ aufholen\ */}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00434}00434\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00435}00435\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(next\_us);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00436}00436\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00437}00437\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00438}00438\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00439}00439\ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00440}00440\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00441}\mbox{\hyperlink{logging_8c_a25f631f4888ff15a15f8df9b7758b782}{00441}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{logging_8c_a25f631f4888ff15a15f8df9b7758b782}{log\_close}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00442}00442\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00443}00443\ \ \ \ \ uint32\_t\ i;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00444}00444\ }
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00445}00445\ \ \ \ \ \mbox{\hyperlink{logging_8c_a9957ea1236c106f97e2eaeb434e143d1}{flush\_to\_card}}();}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00446}00446\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00447}00447\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fclose(\mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00448}00448\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}LOG:\ Schliessen\ der\ Datei\ fehlgeschlagen\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00449}00449\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00450}00450\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_aa89e402ac36fcbba5cf90898038cdef4}{g\_file}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00451}00451\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00452}00452\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\_rings\_ready}})\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00453}00453\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{logging_8c_a1c534887add4b81b2411cdf1c057a456}{g\_rings\_ready}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00454}00454\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ \mbox{\hyperlink{logging_8h_a0f62081f75056e0d6a2cc2564e4ef192}{LOG\_SRC\_COUNT}};\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00455}00455\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_destroy(\&\mbox{\hyperlink{logging_8c_aa1d16ec42ab46f34813dc9412855f2b0}{g\_ring\_mutex}}[i]);}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00456}00456\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00457}00457\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{logging_8c_source_l00458}00458\ \}}
+
+\end{DoxyCode}

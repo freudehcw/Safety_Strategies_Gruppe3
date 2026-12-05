@@ -6,7 +6,8 @@
 {\ttfamily \#include $<$stdatomic.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
 {\ttfamily \#include $<$time.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für shared.\+c\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für shared.\+c\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -82,7 +83,16 @@ static atomic\+\_\+bool \mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4
 {\footnotesize\ttfamily \label{shared_8c_aef56fbf3055f3f83bc98c8354025c468} 
 int32\+\_\+t init\+\_\+mutex (\begin{DoxyParamCaption}\item[{pthread\+\_\+mutex\+\_\+t \texorpdfstring{$\ast$}{*}}]{mutex}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00032}{32}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -95,7 +105,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a2abb6e7b0dab0d80cc031356416228df} 
 void shared\+\_\+comm\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00119}{119}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00020}{g\+\_\+comm}} und \mbox{\hyperlink{shared_8c_source_l00019}{g\+\_\+comm\+\_\+mutex}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00124}{log\+\_\+state()}} und \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -108,7 +131,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a} 
 void shared\+\_\+comm\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00111}{111}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00020}{g\+\_\+comm}} und \mbox{\hyperlink{shared_8c_source_l00019}{g\+\_\+comm\+\_\+mutex}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00162}{handle\+\_\+frame()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -121,14 +157,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772} 
 int32\+\_\+t shared\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00049}{49}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00020}{g\+\_\+comm}}, \mbox{\hyperlink{shared_8c_source_l00019}{g\+\_\+comm\+\_\+mutex}}, \mbox{\hyperlink{shared_8c_source_l00027}{g\+\_\+motor}}, \mbox{\hyperlink{shared_8c_source_l00026}{g\+\_\+motor\+\_\+mutex}}, \mbox{\hyperlink{shared_8c_source_l00030}{g\+\_\+running}}, \mbox{\hyperlink{shared_8c_source_l00017}{g\+\_\+sensor}}, \mbox{\hyperlink{shared_8c_source_l00016}{g\+\_\+sensor\+\_\+mutex}}, \mbox{\hyperlink{shared_8c_source_l00024}{g\+\_\+state}}, \mbox{\hyperlink{shared_8c_source_l00023}{g\+\_\+state\+\_\+cond}}, \mbox{\hyperlink{shared_8c_source_l00022}{g\+\_\+state\+\_\+mutex}}, \mbox{\hyperlink{shared_8c_source_l00029}{g\+\_\+stop\+\_\+requested}}, \mbox{\hyperlink{shared_8c_source_l00032}{init\+\_\+mutex()}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=255pt]{d1/d8c/shared_8c_a40ffccc890dc63ab9c234bb3a2e98772_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -141,7 +191,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a95cc72819e3c924523a8ac407e02b0af} 
 void shared\+\_\+motor\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00182}{182}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8h_source_l00057}{motor\+\_\+status\+\_\+t\+::applied\+\_\+level}}, \mbox{\hyperlink{shared_8c_source_l00027}{g\+\_\+motor}}, \mbox{\hyperlink{shared_8c_source_l00026}{g\+\_\+motor\+\_\+mutex}} und \mbox{\hyperlink{shared_8h_source_l00055}{MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}} und \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -154,7 +217,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a5f699b46a972a8d33e2b97adcf055484} 
 void shared\+\_\+motor\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00174}{174}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00027}{g\+\_\+motor}} und \mbox{\hyperlink{shared_8c_source_l00026}{g\+\_\+motor\+\_\+mutex}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -167,7 +243,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff} 
 void shared\+\_\+request\+\_\+stop (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00195}{195}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00029}{g\+\_\+stop\+\_\+requested}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}, \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}} und \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -180,7 +269,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a811ea7ef37e60bef3d02f6bd83268134} 
 bool shared\+\_\+running (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00210}{210}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00030}{g\+\_\+running}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}, \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}, \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}} und \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -193,7 +295,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90} 
 void shared\+\_\+sensor\+\_\+read (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{\mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00100}{100}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00017}{g\+\_\+sensor}}, \mbox{\hyperlink{shared_8c_source_l00016}{g\+\_\+sensor\+\_\+mutex}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00124}{log\+\_\+state()}}, \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}} und \mbox{\hyperlink{bt__server_8c_source_l00137}{send\+\_\+status()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -206,7 +321,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191} 
 void shared\+\_\+sensor\+\_\+write (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{idx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00091}{91}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00017}{g\+\_\+sensor}}, \mbox{\hyperlink{shared_8c_source_l00016}{g\+\_\+sensor\+\_\+mutex}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -219,7 +347,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd} 
 void shared\+\_\+set\+\_\+running (\begin{DoxyParamCaption}\item[{bool}]{running}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00205}{205}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00030}{g\+\_\+running}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -232,7 +373,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_afca9c79b735589207892c30d8e711c33} 
 void shared\+\_\+state\+\_\+read (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00139}{139}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00024}{g\+\_\+state}} und \mbox{\hyperlink{shared_8c_source_l00022}{g\+\_\+state\+\_\+mutex}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}} und \mbox{\hyperlink{bt__server_8c_source_l00137}{send\+\_\+status()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -245,7 +399,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_ac5686f0234ef0182fe3a6df3e74db656} 
 bool shared\+\_\+state\+\_\+wait (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{uint64\+\_\+t}]{deadline\+\_\+us}{, }\item[{\mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00150}{150}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00024}{g\+\_\+state}}, \mbox{\hyperlink{shared_8c_source_l00023}{g\+\_\+state\+\_\+cond}} und \mbox{\hyperlink{shared_8c_source_l00022}{g\+\_\+state\+\_\+mutex}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -258,7 +425,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a7df21bef4385e77060711271c69a8dc0} 
 void shared\+\_\+state\+\_\+write (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00130}{130}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00024}{g\+\_\+state}}, \mbox{\hyperlink{shared_8c_source_l00023}{g\+\_\+state\+\_\+cond}} und \mbox{\hyperlink{shared_8c_source_l00022}{g\+\_\+state\+\_\+mutex}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -271,7 +451,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df} 
 bool shared\+\_\+stop\+\_\+requested (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00200}{200}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8c_source_l00029}{g\+\_\+stop\+\_\+requested}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -289,11 +482,27 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03} 
 \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} g\+\_\+comm\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00020}{20}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00119}{shared\+\_\+comm\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00111}{shared\+\_\+comm\+\_\+write()}} und \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}.
+
 \Hypertarget{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}\index{shared.c@{shared.c}!g\_comm\_mutex@{g\_comm\_mutex}}
 \index{g\_comm\_mutex@{g\_comm\_mutex}!shared.c@{shared.c}}
 \doxysubsubsection{\texorpdfstring{g\_comm\_mutex}{g\_comm\_mutex}}
 {\footnotesize\ttfamily \label{shared_8c_a60695f466d63b4235c2aadeadee6f8fc} 
 pthread\+\_\+mutex\+\_\+t g\+\_\+comm\+\_\+mutex\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00019}{19}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00119}{shared\+\_\+comm\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00111}{shared\+\_\+comm\+\_\+write()}} und \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}.
 
 \Hypertarget{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}\index{shared.c@{shared.c}!g\_motor@{g\_motor}}
 \index{g\_motor@{g\_motor}!shared.c@{shared.c}}
@@ -301,11 +510,27 @@ pthread\+\_\+mutex\+\_\+t g\+\_\+comm\+\_\+mutex\hspace{0.3cm}{\ttfamily [static
 {\footnotesize\ttfamily \label{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101} 
 \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} g\+\_\+motor\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00027}{27}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00182}{shared\+\_\+motor\+\_\+read()}} und \mbox{\hyperlink{shared_8c_source_l00174}{shared\+\_\+motor\+\_\+write()}}.
+
 \Hypertarget{shared_8c_aaa67dc078a12249cbb4febce5208db79}\index{shared.c@{shared.c}!g\_motor\_mutex@{g\_motor\_mutex}}
 \index{g\_motor\_mutex@{g\_motor\_mutex}!shared.c@{shared.c}}
 \doxysubsubsection{\texorpdfstring{g\_motor\_mutex}{g\_motor\_mutex}}
 {\footnotesize\ttfamily \label{shared_8c_aaa67dc078a12249cbb4febce5208db79} 
 pthread\+\_\+mutex\+\_\+t g\+\_\+motor\+\_\+mutex\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00026}{26}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00182}{shared\+\_\+motor\+\_\+read()}} und \mbox{\hyperlink{shared_8c_source_l00174}{shared\+\_\+motor\+\_\+write()}}.
 
 \Hypertarget{shared_8c_a9c69930c0df193bba410919d3cd4f8db}\index{shared.c@{shared.c}!g\_running@{g\_running}}
 \index{g\_running@{g\_running}!shared.c@{shared.c}}
@@ -313,11 +538,27 @@ pthread\+\_\+mutex\+\_\+t g\+\_\+motor\+\_\+mutex\hspace{0.3cm}{\ttfamily [stati
 {\footnotesize\ttfamily \label{shared_8c_a9c69930c0df193bba410919d3cd4f8db} 
 atomic\+\_\+bool g\+\_\+running\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00030}{30}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}} und \mbox{\hyperlink{shared_8c_source_l00205}{shared\+\_\+set\+\_\+running()}}.
+
 \Hypertarget{shared_8c_a74a443c07f299719dc398267b4a94dad}\index{shared.c@{shared.c}!g\_sensor@{g\_sensor}}
 \index{g\_sensor@{g\_sensor}!shared.c@{shared.c}}
 \doxysubsubsection{\texorpdfstring{g\_sensor}{g\_sensor}}
 {\footnotesize\ttfamily \label{shared_8c_a74a443c07f299719dc398267b4a94dad} 
 \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} g\+\_\+sensor\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00017}{17}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00100}{shared\+\_\+sensor\+\_\+read()}} und \mbox{\hyperlink{shared_8c_source_l00091}{shared\+\_\+sensor\+\_\+write()}}.
 
 \Hypertarget{shared_8c_a1113d08b4fe2951a070f3146de83173c}\index{shared.c@{shared.c}!g\_sensor\_mutex@{g\_sensor\_mutex}}
 \index{g\_sensor\_mutex@{g\_sensor\_mutex}!shared.c@{shared.c}}
@@ -325,11 +566,27 @@ atomic\+\_\+bool g\+\_\+running\hspace{0.3cm}{\ttfamily [static]}}
 {\footnotesize\ttfamily \label{shared_8c_a1113d08b4fe2951a070f3146de83173c} 
 pthread\+\_\+mutex\+\_\+t g\+\_\+sensor\+\_\+mutex\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00016}{16}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00100}{shared\+\_\+sensor\+\_\+read()}} und \mbox{\hyperlink{shared_8c_source_l00091}{shared\+\_\+sensor\+\_\+write()}}.
+
 \Hypertarget{shared_8c_a71be016550d8398c395b2f24643fb973}\index{shared.c@{shared.c}!g\_state@{g\_state}}
 \index{g\_state@{g\_state}!shared.c@{shared.c}}
 \doxysubsubsection{\texorpdfstring{g\_state}{g\_state}}
 {\footnotesize\ttfamily \label{shared_8c_a71be016550d8398c395b2f24643fb973} 
 \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} g\+\_\+state\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00024}{24}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00139}{shared\+\_\+state\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00150}{shared\+\_\+state\+\_\+wait()}} und \mbox{\hyperlink{shared_8c_source_l00130}{shared\+\_\+state\+\_\+write()}}.
 
 \Hypertarget{shared_8c_aa854eb049a8682db70af8f18701d0ac1}\index{shared.c@{shared.c}!g\_state\_cond@{g\_state\_cond}}
 \index{g\_state\_cond@{g\_state\_cond}!shared.c@{shared.c}}
@@ -337,15 +594,39 @@ pthread\+\_\+mutex\+\_\+t g\+\_\+sensor\+\_\+mutex\mbox{[}\mbox{\hyperlink{pi2__
 {\footnotesize\ttfamily \label{shared_8c_aa854eb049a8682db70af8f18701d0ac1} 
 pthread\+\_\+cond\+\_\+t g\+\_\+state\+\_\+cond\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00023}{23}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00150}{shared\+\_\+state\+\_\+wait()}} und \mbox{\hyperlink{shared_8c_source_l00130}{shared\+\_\+state\+\_\+write()}}.
+
 \Hypertarget{shared_8c_a76a89fb42a40982c2c88645077eee110}\index{shared.c@{shared.c}!g\_state\_mutex@{g\_state\_mutex}}
 \index{g\_state\_mutex@{g\_state\_mutex}!shared.c@{shared.c}}
 \doxysubsubsection{\texorpdfstring{g\_state\_mutex}{g\_state\_mutex}}
 {\footnotesize\ttfamily \label{shared_8c_a76a89fb42a40982c2c88645077eee110} 
 pthread\+\_\+mutex\+\_\+t g\+\_\+state\+\_\+mutex\hspace{0.3cm}{\ttfamily [static]}}
 
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00022}{22}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00139}{shared\+\_\+state\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00150}{shared\+\_\+state\+\_\+wait()}} und \mbox{\hyperlink{shared_8c_source_l00130}{shared\+\_\+state\+\_\+write()}}.
+
 \Hypertarget{shared_8c_a89d621328765cf07ad066554cbf20fa0}\index{shared.c@{shared.c}!g\_stop\_requested@{g\_stop\_requested}}
 \index{g\_stop\_requested@{g\_stop\_requested}!shared.c@{shared.c}}
 \doxysubsubsection{\texorpdfstring{g\_stop\_requested}{g\_stop\_requested}}
 {\footnotesize\ttfamily \label{shared_8c_a89d621328765cf07ad066554cbf20fa0} 
 atomic\+\_\+bool g\+\_\+stop\+\_\+requested\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \mbox{\hyperlink{shared_8c_source_l00029}{29}} der Datei \mbox{\hyperlink{shared_8c_source}{shared.\+c}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}}, \mbox{\hyperlink{shared_8c_source_l00195}{shared\+\_\+request\+\_\+stop()}} und \mbox{\hyperlink{shared_8c_source_l00200}{shared\+\_\+stop\+\_\+requested()}}.
 

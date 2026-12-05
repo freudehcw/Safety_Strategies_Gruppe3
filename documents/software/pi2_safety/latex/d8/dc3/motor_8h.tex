@@ -1,14 +1,16 @@
 \doxysection{src/pi2\+\_\+safety/motor.h-\/\+Dateireferenz}
 \hypertarget{motor_8h}{}\label{motor_8h}\index{src/pi2\_safety/motor.h@{src/pi2\_safety/motor.h}}
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für motor.\+h\+:\nopagebreak
+Include-\/\+Abhängigkeitsdiagramm für motor.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=206pt]{dc/dff/motor_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -35,7 +37,20 @@ uint32\+\_\+t \mbox{\hyperlink{motor_8h_aa38a5144346732dd86bc6a05e72e1018}{motor
 {\footnotesize\ttfamily \label{motor_8h_a53cc440c8c22ea82016c872d3e4ad060} 
 uint32\+\_\+t motor\+\_\+duty\+\_\+permille (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{motor_8c_source_l00052}{52}} der Datei \mbox{\hyperlink{motor_8c_source}{motor.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}}, \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}}, \mbox{\hyperlink{pi2__config_8h_source_l00046}{MOTOR\+\_\+\+DUTY\+\_\+\+HIGH\+\_\+\+PM}}, \mbox{\hyperlink{pi2__config_8h_source_l00044}{MOTOR\+\_\+\+DUTY\+\_\+\+LOW\+\_\+\+PM}} und \mbox{\hyperlink{pi2__config_8h_source_l00045}{MOTOR\+\_\+\+DUTY\+\_\+\+MEDIUM\+\_\+\+PM}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -48,7 +63,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{motor_8h_aa38a5144346732dd86bc6a05e72e1018} 
 uint32\+\_\+t motor\+\_\+off\+\_\+failures (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{motor_8c_source_l00047}{47}} der Datei \mbox{\hyperlink{motor_8c_source}{motor.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{motor_8c_source_l00020}{g\+\_\+off\+\_\+failures}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}} und \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -61,14 +89,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
 {\footnotesize\ttfamily \label{motor_8h_ad48a5c4576d350a4db400b890d2fc0e4} 
 void \texorpdfstring{$\ast$}{*} motor\+\_\+thread (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:\nopagebreak
+
+
+Definiert in Zeile \mbox{\hyperlink{motor_8c_source_l00073}{73}} der Datei \mbox{\hyperlink{motor_8c_source}{motor.\+c}}.
+
+
+
+Benutzt \mbox{\hyperlink{shared_8h_source_l00047}{safety\+\_\+state\+\_\+t\+::generation}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{hal\+\_\+motor\+\_\+run()}}, \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}, \mbox{\hyperlink{motor_8c_source_l00052}{motor\+\_\+duty\+\_\+permille()}}, \mbox{\hyperlink{shared_8h_source_l00044}{safety\+\_\+state\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{motor_8c_source_l00025}{motor\+\_\+off()}}, \mbox{\hyperlink{pi2__config_8h_source_l00048}{MOTOR\+\_\+\+REFRESH\+\_\+\+MS}}, \mbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}, \mbox{\hyperlink{pi2__config_8h_source_l00051}{SAFETY\+\_\+\+ALIVE\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}}, \mbox{\hyperlink{shared_8c_source_l00150}{shared\+\_\+state\+\_\+wait()}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00038}{STATE\+\_\+\+BETRIEB}}, \mbox{\hyperlink{time__utils_8c_source_l00037}{time\+\_\+age\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{shared_8h_source_l00045}{safety\+\_\+state\+\_\+t\+::updated\+\_\+us}}.
+
+
+
+Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d8/dc3/motor_8h_ad48a5c4576d350a4db400b890d2fc0e4_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
