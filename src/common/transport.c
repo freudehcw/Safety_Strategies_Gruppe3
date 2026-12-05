@@ -204,6 +204,10 @@ int32_t transport_connect_poll(transport_t *t, int32_t timeout_ms)
             if ((getsockopt(t->fd, SOL_SOCKET, SO_ERROR, &so_error, &so_len) == 0) &&
                 (so_error == 0)) {
                 result = TRANSPORT_OK;
+            } else if (so_error != 0) {
+                errno = so_error; /* Grund fuer den Aufrufer (Protokollierung) */
+            } else {
+                /* getsockopt fehlgeschlagen: errno ist bereits gesetzt */
             }
         } else {
             /* poll-Fehler */
