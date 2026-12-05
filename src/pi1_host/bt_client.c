@@ -22,6 +22,7 @@
  */
 #include "bt_client.h"
 
+#include <errno.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
@@ -59,6 +60,7 @@ typedef struct {
     bool hb_running;           /* Heartbeat-Takt laeuft */
     bool link_lost_logged;     /* Ereignis "STATUS_TIMEOUT" bereits protokolliert */
     bool connect_fail_logged;  /* Fehlschlag des Verbindungsaufbaus bereits protokolliert */
+    int32_t connect_fail_err;  /* errno des zuletzt protokollierten Fehlschlags */
 } comm_t;
 
 /* ===== Hilfsfunktionen ========================================================== */
@@ -345,16 +347,26 @@ static void on_connected(comm_t *c)
     comm_log(c, "VERBUNDEN warte auf STATUS", false);
 }
 
-static void connect_failed(comm_t *c, const char_t *reason)
+/*
+ * err: errno des Fehlschlags (0 = unbekannt). Protokolliert wird der erste
+ * Fehlschlag einer Serie und jeder Wechsel des Grundes, damit ein dauerhaft
+ * fehlschlagender Aufbau das Log nicht jede Sekunde fuellt, ein neuer Grund
+ * aber sichtbar wird. Der Klartext zur Nummer steht auf der Konsole.
+ */
+static void connect_failed(comm_t *c, const char_t *reason, int32_t err)
 {
     transport_close(&c->tp);
     c->phase = PHASE_DISCONNECTED;
-    if (!c->connect_fail_logged) {
+    if (!c->connect_fail_logged || (err != c->connect_fail_err)) {
         char_t text[PI1_LOG_EVENT_TEXT_LEN];
-        /* Nur der erste Fehlschlag einer Serie wird protokolliert. */
-        (void)snprintf(text, sizeof(text), "VERBINDUNGSAUFBAU fehlgeschlagen (%s)", reason);
+        char_t msg[64];
+
+        (void)snprintf(text, sizeof(text), "VERBINDUNGSAUFBAU %s errno=%" PRId32, reason, err);
         comm_log(c, text, false);
+        (void)fprintf(stderr, "\r\033[K  Grund: %s\n",
+                      (err != 0) ? strerror_r((int)err, msg, sizeof(msg)) : "unbekannt");
         c->connect_fail_logged = true;
+        c->connect_fail_err = err;
     }
 }
 
@@ -374,7 +386,7 @@ static void step_disconnected(comm_t *c)
             c->phase = PHASE_CONNECTING;
             c->phase_since_us = now_us;
         } else {
-            connect_failed(c, "Start");
+            connect_failed(c, "Start", (int32_t)errno);
         }
     } else {
         uint64_t wake_us = now_us + ((uint64_t)PI1_POLL_TIMEOUT_MS * US_PER_MS);
@@ -391,10 +403,10 @@ static void step_connecting(comm_t *c)
     } else if (rc == TRANSPORT_PENDING) {
         if (time_age_us(time_now_us(), c->phase_since_us) >
             ((uint64_t)PI1_CONNECT_TIMEOUT_MS * US_PER_MS)) {
-            connect_failed(c, "Zeitueberschreitung");
+            connect_failed(c, "Zeitueberschreitung", (int32_t)ETIMEDOUT);
         }
     } else {
-        connect_failed(c, "abgelehnt");
+        connect_failed(c, "abgelehnt", (int32_t)errno);
     }
 }
 
