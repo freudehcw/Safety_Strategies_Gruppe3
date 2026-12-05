@@ -1,0 +1,5 @@
+@INCLUDE               = Doxyfile
+
+PROJECT_NAME           = "Pi2 Safety"
+OUTPUT_DIRECTORY       = doxygen/pi2_safety
+INPUT                  = src/common src/pi2_safety
