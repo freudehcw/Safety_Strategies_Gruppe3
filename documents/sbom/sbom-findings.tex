@@ -1,18 +1,56 @@
 \textbf{Generator:} syft 1.45.1 (CycloneDX 1.6) \\
-\textbf{Erstellungszeitpunkt:} 06.12.2026 21:12 \\
-\textbf{Erfasste Komponenten:} 3
+\textbf{Erstellungszeitpunkt:} 06.12.2026 21:57 \\
+\textbf{Erfasste Komponenten gesamt:} 16
 
-\subsection*{Komponentenübersicht}
+\subsection*{1. Software \& Build-System (Source Code, CMake \& Bibliotheken)}
 \small
-\begin{longtable}{>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.8cm}}
 \toprule
 \textbf{Komponente} & \textbf{Version} & \textbf{Typ} & \textbf{Lizenz} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\texttt{\seqsplit{/home/andreas/Git/Safety\_Strategies\_Gruppe3/.github/workflows/latex.yml}} & \texttt{-} & file & - \\
-\texttt{\seqsplit{actions/checkout}} & \texttt{v6} & library & - \\
-\texttt{\seqsplit{xu-cheng/texlive-action}} & \texttt{v3} & library & - \\
+\texttt{\seqsplit{cmake-full}} & \texttt{\seqsplit{3.31.7}} & application & BSD-3-Clause \\
+\texttt{\seqsplit{gcc15}} & \texttt{\seqsplit{15.3.0+git11272}} & application & GPL-3.0-or-later \\
+\texttt{\seqsplit{glibc}} & \texttt{\seqsplit{2.40}} & library & GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0 \\
+\texttt{\seqsplit{libbluetooth3}} & \texttt{\seqsplit{5.82}} & library & GPL-2.0-or-later \\
+\texttt{\seqsplit{libjitterentropy3}} & \texttt{\seqsplit{3.6.3}} & library & BSD-3-Clause OR GPL-2.0-or-later \\
+\texttt{\seqsplit{libopenssl3-x86-64-v3}} & \texttt{\seqsplit{3.5.0}} & library & Apache-2.0 \\
+\texttt{\seqsplit{libz1-x86-64-v3}} & \texttt{\seqsplit{1.2.13}} & library & Zlib \\
+\texttt{\seqsplit{make}} & \texttt{\seqsplit{4.4.1}} & application & GPL-3.0-or-later \\
 \end{longtable}
 \normalsize
+
+\subsection*{2. Tools \& Automatisierung (tools/ \& CI)}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+\textbf{Komponente} & \textbf{Version} & \textbf{Typ} & \textbf{Lizenz} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{\seqsplit{actions/checkout}} & \texttt{\seqsplit{v6}} & library & - \\
+\texttt{\seqsplit{cppcheck}} & \texttt{\seqsplit{2.17.1}} & application & GPL-3.0-or-later \\
+\texttt{\seqsplit{python313-base}} & \texttt{\seqsplit{3.13.13}} & application & Python-2.0 \\
+\texttt{\seqsplit{syft}} & \texttt{\seqsplit{1.45.1}} & application & Apache-2.0 \\
+\texttt{\seqsplit{xu-cheng/texlive-action}} & \texttt{\seqsplit{v3}} & library & - \\
+\end{longtable}
+\normalsize
+
+\subsection*{3. Dokumentationssystem (documents/)}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+\textbf{Komponente} & \textbf{Version} & \textbf{Typ} & \textbf{Lizenz} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{\seqsplit{doxygen}} & \texttt{\seqsplit{1.14.0}} & application & GPL-2.0-or-later \\
+\texttt{\seqsplit{graphviz}} & \texttt{\seqsplit{14.1.2}} & application & EPL-1.0 \\
+\texttt{\seqsplit{texlive-pdftex-bin}} & \texttt{\seqsplit{2025.20250308.svn74368}} & application & LPPL-1.0 \\
+\end{longtable}
+\normalsize
+

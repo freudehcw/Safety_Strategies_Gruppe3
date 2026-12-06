@@ -5,9 +5,10 @@
   <title>SBOM Report — SSM-Demonstrator</title>
   <style>
     body { font-family: sans-serif; max-width: 960px; margin: 2.5rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+    h2 { margin-top: 2rem; color: #2b5b84; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
     .meta { background: #f5f7fa; border: 1px solid #ddd; padding: 1rem 1.25rem; border-radius: 6px; margin-bottom: 1.5rem; }
     .meta a { display: inline-block; margin-top: 0.5rem; padding: 0.4rem 0.8rem; background: #2b5b84; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 1rem; }
     th, td { border: 1px solid #ddd; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
     th { background: #2b5b84; color: #fff; }
     tr:nth-child(even) { background: #fafafa; }
@@ -18,16 +19,30 @@
   <div class="meta">
     <div><strong>Projekt:</strong> Geschwindigkeitsabhängiges Schutzsystem (SSM-Demonstrator)</div>
     <div><strong>Standard:</strong> CycloneDX 1.6 | <strong>Generator:</strong> syft 1.45.1</div>
-    <div><strong>Erstellt am:</strong> 06.12.2026 21:12 | <strong>Erfasste Komponenten:</strong> 3</div>
+    <div><strong>Erstellt am:</strong> 06.12.2026 21:57 | <strong>Komponenten gesamt:</strong> 16</div>
     <a href="../sbom.cdx.json">Rohdaten herunterladen (CycloneDX JSON)</a>
   </div>
+  
+  <h2>1. Software &amp; Build-System (Source Code, CMake &amp; Bibliotheken)</h2>
   <table>
     <thead>
       <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
     </thead>
-    <tbody>
-      <tr><td><strong>/home/andreas/Git/Safety_Strategies_Gruppe3/.github/workflows/latex.yml</strong><br><small style='color:#666'>-</small></td><td>-</td><td>file</td><td>-</td></tr><tr><td><strong>actions/checkout</strong><br><small style='color:#666'>pkg:github/actions/checkout@v6</small></td><td>v6</td><td>library</td><td>-</td></tr><tr><td><strong>xu-cheng/texlive-action</strong><br><small style='color:#666'>pkg:github/xu-cheng/texlive-action@v3</small></td><td>v3</td><td>library</td><td>-</td></tr>
-    </tbody>
+    <tbody><tr><td><strong>cmake-full</strong><br><small style='color:#666'>pkg:rpm/opensuse/cmake-full@3.31.7</small></td><td>3.31.7</td><td>application</td><td>BSD-3-Clause</td></tr><tr><td><strong>gcc15</strong><br><small style='color:#666'>pkg:rpm/opensuse/gcc15@15.3.0+git11272</small></td><td>15.3.0+git11272</td><td>application</td><td>GPL-3.0-or-later</td></tr><tr><td><strong>glibc</strong><br><small style='color:#666'>pkg:rpm/opensuse/glibc@2.40</small></td><td>2.40</td><td>library</td><td>GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0</td></tr><tr><td><strong>libbluetooth3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libbluetooth3@5.82</small></td><td>5.82</td><td>library</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>libjitterentropy3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libjitterentropy3@3.6.3</small></td><td>3.6.3</td><td>library</td><td>BSD-3-Clause OR GPL-2.0-or-later</td></tr><tr><td><strong>libopenssl3-x86-64-v3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libopenssl3-x86-64-v3@3.5.0</small></td><td>3.5.0</td><td>library</td><td>Apache-2.0</td></tr><tr><td><strong>libz1-x86-64-v3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libz1-x86-64-v3@1.2.13</small></td><td>1.2.13</td><td>library</td><td>Zlib</td></tr><tr><td><strong>make</strong><br><small style='color:#666'>pkg:rpm/opensuse/make@4.4.1</small></td><td>4.4.1</td><td>application</td><td>GPL-3.0-or-later</td></tr></tbody>
+  </table>
+  <h2>2. Tools &amp; Automatisierung (tools/ &amp; CI)</h2>
+  <table>
+    <thead>
+      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
+    </thead>
+    <tbody><tr><td><strong>actions/checkout</strong><br><small style='color:#666'>pkg:github/actions/checkout@v6</small></td><td>v6</td><td>library</td><td>-</td></tr><tr><td><strong>cppcheck</strong><br><small style='color:#666'>pkg:rpm/opensuse/cppcheck@2.17.1</small></td><td>2.17.1</td><td>application</td><td>GPL-3.0-or-later</td></tr><tr><td><strong>python313-base</strong><br><small style='color:#666'>pkg:rpm/opensuse/python313-base@3.13.13</small></td><td>3.13.13</td><td>application</td><td>Python-2.0</td></tr><tr><td><strong>syft</strong><br><small style='color:#666'>pkg:rpm/opensuse/syft@1.45.1</small></td><td>1.45.1</td><td>application</td><td>Apache-2.0</td></tr><tr><td><strong>xu-cheng/texlive-action</strong><br><small style='color:#666'>pkg:github/xu-cheng/texlive-action@v3</small></td><td>v3</td><td>library</td><td>-</td></tr></tbody>
+  </table>
+  <h2>3. Dokumentationssystem (documents/)</h2>
+  <table>
+    <thead>
+      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
+    </thead>
+    <tbody><tr><td><strong>doxygen</strong><br><small style='color:#666'>pkg:rpm/opensuse/doxygen@1.14.0</small></td><td>1.14.0</td><td>application</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>graphviz</strong><br><small style='color:#666'>pkg:rpm/opensuse/graphviz@14.1.2</small></td><td>14.1.2</td><td>application</td><td>EPL-1.0</td></tr><tr><td><strong>texlive-pdftex-bin</strong><br><small style='color:#666'>pkg:rpm/opensuse/texlive-pdftex-bin@2025.20250308.svn74368</small></td><td>2025.20250308.svn74368</td><td>application</td><td>LPPL-1.0</td></tr></tbody>
   </table>
 </body>
 </html>

@@ -1,1 +1,412 @@
-{"$schema":"http://cyclonedx.org/schema/bom-1.6.schema.json","bomFormat":"CycloneDX","specVersion":"1.6","serialNumber":"urn:uuid:550c55ae-a2f7-408c-9787-d8bcea700736","version":1,"metadata":{"timestamp":"2026-12-06T21:12:34+01:00","tools":{"components":[{"type":"application","author":"anchore","name":"syft","version":"1.45.1"}]},"component":{"bom-ref":"af63bd4c8601b7f1","type":"file","name":"SSM-Demonstrator","version":"1.0.0"}},"components":[{"bom-ref":"pkg:github/actions/checkout@v6?package-id=818184246bf856ec","type":"library","name":"actions/checkout","version":"v6","cpe":"cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6:*:*:*:*:*:*:*","purl":"pkg:github/actions/checkout@v6","properties":[{"name":"syft:package:foundBy","value":"github-actions-usage-cataloger"},{"name":"syft:package:type","value":"github-action"},{"name":"syft:package:metadataType","value":"github-actions-use-statement"},{"name":"syft:location:0:path","value":"/.github/workflows/latex.yml"}]},{"bom-ref":"pkg:github/xu-cheng/texlive-action@v3?package-id=47b3321453a42ac3","type":"library","name":"xu-cheng/texlive-action","version":"v3","cpe":"cpe:2.3:a:xu-cheng\\/texlive-action:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*","purl":"pkg:github/xu-cheng/texlive-action@v3","properties":[{"name":"syft:package:foundBy","value":"github-actions-usage-cataloger"},{"name":"syft:package:type","value":"github-action"},{"name":"syft:package:metadataType","value":"github-actions-use-statement"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu-cheng\\/texlive-action:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu_cheng\\/texlive_action:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu_cheng\\/texlive_action:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu-cheng\\/texlive:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu-cheng\\/texlive:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu_cheng\\/texlive:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu_cheng\\/texlive:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"},{"name":"syft:cpe23","value":"cpe:2.3:a:xu:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"},{"name":"syft:location:0:path","value":"/.github/workflows/latex.yml"}]},{"bom-ref":"0da7aec3f14a8e22","type":"file","name":"/home/andreas/Git/Safety_Strategies_Gruppe3/.github/workflows/latex.yml","hashes":[{"alg":"SHA-1","content":"5ea83adcf6ad586823c7cb5d2c2994d86c1ddab1"},{"alg":"SHA-256","content":"dcccbf9e35284ede191b982ea30aad57385c836b83c279358446607eff8999a4"}]}]}
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:c0f9c303-6e72-4217-92bc-e4b3c00ae112",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T21:57:11+01:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.45.1"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "af63bd4c8601b7f1",
+      "type": "file",
+      "name": "SSM-Demonstrator",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:github/actions/checkout@v6?package-id=818184246bf856ec",
+      "type": "library",
+      "name": "actions/checkout",
+      "version": "v6",
+      "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v6:*:*:*:*:*:*:*",
+      "purl": "pkg:github/actions/checkout@v6",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/latex.yml"
+        }
+      ],
+      "group": "tools"
+    },
+    {
+      "bom-ref": "pkg:github/xu-cheng/texlive-action@v3?package-id=47b3321453a42ac3",
+      "type": "library",
+      "name": "xu-cheng/texlive-action",
+      "version": "v3",
+      "cpe": "cpe:2.3:a:xu-cheng\\/texlive-action:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*",
+      "purl": "pkg:github/xu-cheng/texlive-action@v3",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu-cheng\\/texlive-action:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu_cheng\\/texlive_action:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu_cheng\\/texlive_action:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu-cheng\\/texlive:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu-cheng\\/texlive:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu_cheng\\/texlive:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu_cheng\\/texlive:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu:xu-cheng\\/texlive-action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:xu:xu_cheng\\/texlive_action:v3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/latex.yml"
+        }
+      ],
+      "group": "tools"
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/libopenssl3-x86-64-v3@3.5.0",
+      "group": "software",
+      "type": "library",
+      "name": "libopenssl3-x86-64-v3",
+      "version": "3.5.0",
+      "purl": "pkg:rpm/opensuse/libopenssl3-x86-64-v3@3.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "linked by build/mock_pi2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/libbluetooth3@5.82",
+      "group": "software",
+      "type": "library",
+      "name": "libbluetooth3",
+      "version": "5.82",
+      "purl": "pkg:rpm/opensuse/libbluetooth3@5.82",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "linked by build/mock_pi2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/glibc@2.40",
+      "group": "software",
+      "type": "library",
+      "name": "glibc",
+      "version": "2.40",
+      "purl": "pkg:rpm/opensuse/glibc@2.40",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "linked by build/mock_pi2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/libjitterentropy3@3.6.3",
+      "group": "software",
+      "type": "library",
+      "name": "libjitterentropy3",
+      "version": "3.6.3",
+      "purl": "pkg:rpm/opensuse/libjitterentropy3@3.6.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause OR GPL-2.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "linked by build/mock_pi2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/libz1-x86-64-v3@1.2.13",
+      "group": "software",
+      "type": "library",
+      "name": "libz1-x86-64-v3",
+      "version": "1.2.13",
+      "purl": "pkg:rpm/opensuse/libz1-x86-64-v3@1.2.13",
+      "licenses": [
+        {
+          "license": {
+            "name": "Zlib"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "linked by build/mock_pi2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/gcc15@15.3.0+git11272",
+      "group": "software",
+      "type": "application",
+      "name": "gcc15",
+      "version": "15.3.0+git11272",
+      "purl": "pkg:rpm/opensuse/gcc15@15.3.0+git11272",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "CMakeCache Toolchain"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/make@4.4.1",
+      "group": "software",
+      "type": "application",
+      "name": "make",
+      "version": "4.4.1",
+      "purl": "pkg:rpm/opensuse/make@4.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "CMakeCache Toolchain"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/software/cmake-full@3.31.7",
+      "group": "software",
+      "type": "application",
+      "name": "cmake-full",
+      "version": "3.31.7",
+      "purl": "pkg:rpm/opensuse/cmake-full@3.31.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "CMakeCache Toolchain"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/tools/python313-base@3.13.13",
+      "group": "tools",
+      "type": "application",
+      "name": "python313-base",
+      "version": "3.13.13",
+      "purl": "pkg:rpm/opensuse/python313-base@3.13.13",
+      "licenses": [
+        {
+          "license": {
+            "name": "Python-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "tools/ Pipeline"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/tools/cppcheck@2.17.1",
+      "group": "tools",
+      "type": "application",
+      "name": "cppcheck",
+      "version": "2.17.1",
+      "purl": "pkg:rpm/opensuse/cppcheck@2.17.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "tools/ Pipeline"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/tools/syft@1.45.1",
+      "group": "tools",
+      "type": "application",
+      "name": "syft",
+      "version": "1.45.1",
+      "purl": "pkg:rpm/opensuse/syft@1.45.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "tools/ Pipeline"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/documentation/doxygen@1.14.0",
+      "group": "documentation",
+      "type": "application",
+      "name": "doxygen",
+      "version": "1.14.0",
+      "purl": "pkg:rpm/opensuse/doxygen@1.14.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "documents/"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/documentation/graphviz@14.1.2",
+      "group": "documentation",
+      "type": "application",
+      "name": "graphviz",
+      "version": "14.1.2",
+      "purl": "pkg:rpm/opensuse/graphviz@14.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "EPL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "documents/"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:rpm/opensuse/documentation/texlive-pdftex-bin@2025.20250308.svn74368",
+      "group": "documentation",
+      "type": "application",
+      "name": "texlive-pdftex-bin",
+      "version": "2025.20250308.svn74368",
+      "purl": "pkg:rpm/opensuse/texlive-pdftex-bin@2025.20250308.svn74368",
+      "licenses": [
+        {
+          "license": {
+            "name": "LPPL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scope-detail",
+          "value": "documents/"
+        }
+      ]
+    }
+  ]
+}
