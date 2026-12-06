@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
 set -e
 
-DOCSDIR="documents/software"
+DOCSDIR="documents"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 PORT="${1:-8000}"
 
-if [ ! -d "${DOCSDIR}/pi1_host/html" ] || [ ! -d "${DOCSDIR}/pi2_safety/html" ]; then
+if [ ! -d "${DOCSDIR}/software/pi1_host/html" ] || [ ! -d "${DOCSDIR}/software/pi2_safety/html" ]; then
     echo "Dokumentation noch nicht gebaut. Starte zuerst ./doxygen.sh"
     tools/doxygen.sh
+fi
+
+if [ ! -f "${DOCSDIR}/misra/misra-report.pdf" ]; then
+    echo "Misra Report noch nicht gebaut. Starte zuerst ./check-misra.sh"
+    tools/check-misra.sh
 fi
 
 echo "Webserver läuft auf http://localhost:${PORT}"
