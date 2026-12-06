@@ -18,6 +18,11 @@ if [ ! -f "${DOCSDIR}/misra/misra-report.pdf" ]; then
     tools/check-misra.sh
 fi
 
+if [ ! -f "docs/sbom/sbom-report.pdf" ] || [ ! -f "docs/sbom/report-html/index.html" ]; then
+    echo "SBOM-Report fehlt. Starte ./tools/generate-sbom.sh ..."
+    tools/generate-sbom.sh
+fi
+
 echo "Webserver läuft auf http://localhost:${PORT}"
 echo "Beenden mit Strg+C"
 python3 -m http.server "${PORT}" --directory ${DOCSDIR}
