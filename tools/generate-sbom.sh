@@ -43,8 +43,8 @@ python3 tools/sbom_json_to_reports.py "$SBOM_JSON" "$SBOM_HTML" "$SBOM_TEX"
 
 if command -v pdflatex >/dev/null 2>&1; then
     echo "~~~ Generiere SBOM PDF ~~~"
-    pdflatex -interaction=nonstopmode -output-directory="$DOCSDIR" documents/sbom-report.tex >/dev/null
-    pdflatex -interaction=nonstopmode -output-directory="$DOCSDIR" documents/sbom-report.tex >/dev/null
+    pdflatex -interaction=nonstopmode -output-directory="$DOCSDIR" ${DOCSDIR}/sbom-report.tex >/dev/null
+    pdflatex -interaction=nonstopmode -output-directory="$DOCSDIR" ${DOCSDIR}/sbom-report.tex >/dev/null
     rm -f "${DOCSDIR}"/*.aux "${DOCSDIR}"/*.log "${DOCSDIR}"/*.out
     echo "Fertig! Reports bereit unter $SBOM_HTML und $SBOM_PDF"
 fi
