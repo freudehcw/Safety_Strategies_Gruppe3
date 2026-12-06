@@ -1,0 +1,30 @@
+\textbf{Analyzer:} Cppcheck 2.17.0 (\texttt{misra.py}, reines C) \\
+\textbf{Prüfzeitpunkt:} 06.12.2026 19:00 \\
+\textbf{Geprüfte Verzeichnisse:} \path{src/common}, \path{src/bin1}, \path{src/bin2} \\
+\textbf{Gefundene Abweichungen (automatisiert):} 0
+
+\subsection*{Konfigurierte MISRA-C:2012-Richtlinien \& Prüfmethode}
+Die folgende Tabelle dokumentiert alle für den Demonstrator ausgewählten Directives und Rules sowie deren Zuordnung zur automatisierten Code-Analyse, zur Build-Pipeline oder zum manuellen Review:
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{6.6cm}}
+\toprule
+\textbf{Richtlinie} & \textbf{Kategorie} & \textbf{Prüfinstanz} & \textbf{Beschreibung} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Dir 2.1} & Required & Build-Pipeline (gcc -Wall -Wextra -Werror) & All source files shall compile without any compilation errors. \\
+\textbf{Dir 3.1} & Required & Dokumentation / Review (Doxygen \& Designdokument) & All code shall be traceable to documented requirements. \\
+\textbf{Dir 4.1} & Required & Code-Analyse (Cppcheck Core) \& Tests & Run-time failures shall be minimized. \\
+\textbf{Dir 4.6} & Advisory & Statische Code-Analyse (Cppcheck misra.py) & typedefs that indicate size and signedness should be used in place of the basic numerical types. \\
+\textbf{Dir 4.7} & Required & Statische Code-Analyse (Cppcheck misra.py) & If a function returns error information, then that error information shall be tested. \\
+\textbf{Dir 4.10} & Required & Statische Code-Analyse (Cppcheck misra.py) & Precautions shall be taken in order to prevent the contents of a header file being included more than once. \\
+\textbf{Dir 4.11} & Required & Code-Review \& Defensive Checks & The validity of values passed to library functions shall be checked. \\
+\textbf{Rule 14.2} & Required & Statische Code-Analyse (Cppcheck misra.py) & A for loop shall be well-formed. \\
+\textbf{Rule 15.1} & Advisory & Statische Code-Analyse (Cppcheck misra.py) & The goto statement should not be used. \\
+\end{longtable}
+\normalsize
+
+\subsection*{Ergebnis der statischen Code-Analyse: BESTANDEN}
+Es wurden keine automatisiert prüfbaren Verstöße gegen das konfigurierte MISRA-Regelwerk festgestellt.
