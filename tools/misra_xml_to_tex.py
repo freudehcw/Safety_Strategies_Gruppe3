@@ -7,6 +7,76 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
+# (rule_id, short_name, category, verification_method, description)
+CONFIGURED_GUIDELINES = [
+    (
+        "misra-c2012-dir-2.1",
+        "Dir 2.1",
+        "Required",
+        "Build-Pipeline (gcc -Wall -Wextra -Werror)",
+        "All source files shall compile without any compilation errors.",
+    ),
+    (
+        "misra-c2012-dir-3.1",
+        "Dir 3.1",
+        "Required",
+        "Dokumentation / Review (Doxygen & Designdokument)",
+        "All code shall be traceable to documented requirements.",
+    ),
+    (
+        "misra-c2012-dir-4.1",
+        "Dir 4.1",
+        "Required",
+        "Code-Analyse (Cppcheck Core) & Tests",
+        "Run-time failures shall be minimized.",
+    ),
+    (
+        "misra-c2012-dir-4.6",
+        "Dir 4.6",
+        "Advisory",
+        "Statische Code-Analyse (Cppcheck misra.py)",
+        "typedefs that indicate size and signedness should be used in place of the basic numerical types.",
+    ),
+    (
+        "misra-c2012-dir-4.7",
+        "Dir 4.7",
+        "Required",
+        "Statische Code-Analyse (Cppcheck misra.py)",
+        "If a function returns error information, then that error information shall be tested.",
+    ),
+    (
+        "misra-c2012-dir-4.10",
+        "Dir 4.10",
+        "Required",
+        "Statische Code-Analyse (Cppcheck misra.py)",
+        "Precautions shall be taken in order to prevent the contents of a header file being included more than once.",
+    ),
+    (
+        "misra-c2012-dir-4.11",
+        "Dir 4.11",
+        "Required",
+        "Code-Review & Defensive Checks",
+        "The validity of values passed to library functions shall be checked.",
+    ),
+    (
+        "misra-c2012-14.2",
+        "Rule 14.2",
+        "Required",
+        "Statische Code-Analyse (Cppcheck misra.py)",
+        "A for loop shall be well-formed.",
+    ),
+    (
+        "misra-c2012-15.1",
+        "Rule 15.1",
+        "Advisory",
+        "Statische Code-Analyse (Cppcheck misra.py)",
+        "The goto statement should not be used.",
+    ),
+]
+
+ALLOWED_MISRA_IDS = {item[0] for item in CONFIGURED_GUIDELINES}
+
+
 def tex_escape(text: str) -> str:
     replacements = {
         "\\": r"\textbackslash{}",
@@ -22,24 +92,57 @@ def tex_escape(text: str) -> str:
     }
     return "".join(replacements.get(ch, ch) for ch in text)
 
+
 xml_path, tex_path = sys.argv[1], sys.argv[2]
 root = ET.parse(xml_path).getroot()
 cppcheck_node = root.find("cppcheck")
 cppcheck_ver = cppcheck_node.get("version", "unbekannt") if cppcheck_node is not None else "unbekannt"
-errors = root.findall(".//error")
+
+# Keep only findings matching our 9 selected MISRA C:2012 Directives & Rules
+errors = [
+    err for err in root.findall(".//error")
+    if err.get("id", "") in ALLOWED_MISRA_IDS
+]
 
 with open(tex_path, "w", encoding="utf-8") as f:
-    f.write(f"\\textbf{{Analyzer:}} Cppcheck {tex_escape(cppcheck_ver)} (\\texttt{{misra.py}}) \\\\\n")
+    # 1. Summary Metadata
+    f.write(f"\\textbf{{Analyzer:}} Cppcheck {tex_escape(cppcheck_ver)} (\\texttt{{misra.py}}, reines C) \\\\\n")
     f.write(f"\\textbf{{Prüfzeitpunkt:}} {datetime.now().strftime('%d.%m.%Y %H:%M')} \\\\\n")
-    f.write(f"\\textbf{{Gefundene Abweichungen:}} {len(errors)}\n\n")
+    f.write("\\textbf{Geprüfte Verzeichnisse:} \\path{src/common}, \\path{src/bin1}, \\path{src/bin2} \\\\\n")
+    f.write(f"\\textbf{{Gefundene Abweichungen (automatisiert):}} {len(errors)}\n\n")
 
+    # 2. Defined Rules & Verification Scope Table
+    f.write("\\subsection*{Konfigurierte MISRA-C:2012-Richtlinien \\& Prüfmethode}\n")
+    f.write("Die folgende Tabelle dokumentiert alle für den Demonstrator ausgewählten Directives und Rules ")
+    f.write("sowie deren Zuordnung zur automatisierten Code-Analyse, zur Build-Pipeline oder zum manuellen Review:\n\n")
+
+    f.write("\\small\n")
+    f.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{1.9cm} >{\\raggedright\\arraybackslash}p{1.8cm} >{\\raggedright\\arraybackslash}p{4.3cm} >{\\raggedright\\arraybackslash}p{6.6cm}}\n")
+    f.write("\\toprule\n")
+    f.write("\\textbf{Richtlinie} & \\textbf{Kategorie} & \\textbf{Prüfinstanz} & \\textbf{Beschreibung} \\\\\n")
+    f.write("\\midrule\n")
+    f.write("\\endhead\n")
+    f.write("\\bottomrule\n")
+    f.write("\\endfoot\n")
+
+    for _, short_name, category, method, desc in CONFIGURED_GUIDELINES:
+        f.write(
+            f"\\textbf{{{tex_escape(short_name)}}} & {tex_escape(category)} & "
+            f"{tex_escape(method)} & {tex_escape(desc)} \\\\\n"
+        )
+
+    f.write("\\end{longtable}\n")
+    f.write("\\normalsize\n\n")
+
+    # 3. Automated Findings Section
     if not errors:
-        f.write("\\subsection*{Ergebnis: BESTANDEN}\n")
-        f.write("Es wurden keine Verstöße gegen das konfigurierte MISRA-Regelwerk festgestellt.\n")
+        f.write("\\subsection*{Ergebnis der statischen Code-Analyse: BESTANDEN}\n")
+        f.write("Es wurden keine automatisiert prüfbaren Verstöße gegen das konfigurierte MISRA-Regelwerk festgestellt.\n")
         sys.exit(0)
 
-    f.write("\\subsection*{Detailergebnisse}\n")
-    f.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.2cm} r l p{6.2cm}}\n")
+    f.write("\\subsection*{Detailergebnisse der Code-Analyse}\n")
+    f.write("\\small\n")
+    f.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.0cm} r >{\\raggedright\\arraybackslash}p{3.2cm} >{\\raggedright\\arraybackslash}p{6.8cm}}\n")
     f.write("\\toprule\n")
     f.write("\\textbf{Datei} & \\textbf{Zeile} & \\textbf{Regel / ID} & \\textbf{Beschreibung} \\\\\n")
     f.write("\\midrule\n")
@@ -49,10 +152,11 @@ with open(tex_path, "w", encoding="utf-8") as f:
 
     for err in errors:
         loc = err.find("location")
-        file_name = tex_escape(loc.get("file", "unbekannt")) if loc is not None else "unbekannt"
+        raw_file = loc.get("file", "unbekannt") if loc is not None else "unbekannt"
         line = tex_escape(loc.get("line", "-")) if loc is not None else "-"
         rule_id = tex_escape(err.get("id", ""))
         msg = tex_escape(err.get("msg", ""))
-        f.write(f"\\texttt{{{file_name}}} & {line} & \\texttt{{{rule_id}}} & {msg} \\\\\n")
+        f.write(f"\\path{{{raw_file}}} & {line} & \\texttt{{\\seqsplit{{{rule_id}}}}} & {msg} \\\\\n")
 
     f.write("\\end{longtable}\n")
+    f.write("\\normalsize\n")

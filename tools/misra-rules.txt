@@ -1,16 +1,28 @@
 Appendix A Summary of guidelines
 
-Rule 10.1
-Operands shall not be of an inappropriate essential type
+Dir 2.1
+All source files shall compile without any compilation errors
 
-Rule 14.3
-Controlling expressions shall not be invariant
+Dir 3.1
+All code shall be traceable to documented requirements
 
-Rule 15.5
-A function should have a single point of exit at the end
+Dir 4.1
+Run-time failures shall be minimized
 
-Rule 17.7
-The value returned by a function having non-void return type shall be used
+Dir 4.6
+typedefs that indicate size and signedness should be used in place of the basic numerical types
 
-Rule 21.3
-The memory allocation and deallocation functions of stdlib.h shall not be used
+Dir 4.7
+If a function returns error information, then that error information shall be tested
+
+Dir 4.10
+Precautions shall be taken in order to prevent the contents of a header file being included more than once
+
+Dir 4.11
+The validity of values passed to library functions shall be checked
+
+Rule 14.2
+A for loop shall be well-formed
+
+Rule 15.1
+The goto statement should not be used

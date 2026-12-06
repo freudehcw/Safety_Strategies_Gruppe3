@@ -1,0 +1,47 @@
+\documentclass[12pt,a4paper,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\geometry{left=24mm,right=24mm,top=25mm,bottom=25mm}
+% Look in documentation/images/ (and documentation/ if title.tex is there)
+\graphicspath{{documents/designdoc-safety/}{images/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    pdftitle={MISRA C:2012 Compliance Report -- SSM-Demonstrator},
+    pdfauthor={Gruppe 3}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{MISRA C:2012 Report -- SSM-Demonstrator}
+\rhead{Gruppe 3}
+\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+
+\begin{document}
+
+% Reuse your existing title page directly (adjust path if title.tex is in documentation/)
+\input{documents/misra/title.tex}
+\clearpage
+
+\section*{MISRA C:2012 Statische Codeanalyse}
+
+% Auto-generated summary and findings table from Cppcheck XML
+\input{documents/misra/misra-findings}
+
+\end{document}
