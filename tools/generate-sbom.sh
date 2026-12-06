@@ -1,41 +1,50 @@
 #!/usr/bin/env bash
 set -e
 
-DOCSDIR="documents/sbom"
-
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-mkdir -p ${DOCSDIR}/report-html
+DOCSDIR="documents/sbom"
 SBOM_JSON="${DOCSDIR}/sbom.cdx.json"
 SBOM_HTML="${DOCSDIR}/report-html/index.html"
 SBOM_TEX="${DOCSDIR}/sbom-findings.tex"
+SBOM_PDF="${DOCSDIR}/sbom-report.pdf"
 
-if ! command -v syft >/dev/null 2>&1; then
-    echo "Error: 'syft' is not installed"
-    echo "Installation: curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sudo sh -s -- -b /usr/local/bin"
-    exit 1
-fi
+mkdir -p "${DOCSDIR}/report-html"
 
-echo "~~~ Generate CycloneDX SBOM ~~~"
+echo "~~~ Basis-Scan (GitHub Actions / Manifeste) ~~~"
 syft dir:. \
-     --exclude "./docs/**" \
+     --exclude "./documents/**" \
      --exclude "./.git/**" \
+     --exclude "./build/**" \
      --source-name "SSM-Demonstrator" \
      --source-version "1.0.0" \
      -o cyclonedx-json="$SBOM_JSON"
-echo "DONE! SBOM json available at ${SBOM_JSON}"
 
-echo "~~~ Generate html report ~~~"
+echo "~~~ Suche CMake-Binaries ~~~"
+BINARIES=()
+BUILD_DIR=""
+for candidate_dir in build cmake-build-debug cmake-build-release out; do
+    if [ -d "$candidate_dir" ]; then
+        [ -z "$BUILD_DIR" ] && BUILD_DIR="$candidate_dir"
+        while IFS= read -r -d '' file; do
+            if file "$file" | grep -q "ELF.*executable"; then
+                BINARIES+=("$file")
+            fi
+        done < <(find "$candidate_dir" -maxdepth 3 -path "*/CMakeFiles" -prune -o -type f -executable -print0)
+    fi
+done
+
+echo "~~~ Update SBOM mit CMake-, Tools- und Doku-Abhängigkeiten ~~~"
+python3 tools/sbom_enrich.py "$SBOM_JSON" "${BUILD_DIR:-build}" "${BINARIES[@]}"
+
+echo "~~~ Generiere HTML- und LaTeX-Report ~~~"
 python3 tools/sbom_json_to_reports.py "$SBOM_JSON" "$SBOM_HTML" "$SBOM_TEX"
-echo "DONE! HTML report available at ${SBOM_HTML}"
 
 if command -v pdflatex >/dev/null 2>&1; then
-    echo "~~~ Compiling SBOM PDF ~~~"
-    pdflatex -interaction=nonstopmode -output-directory=${DOCSDIR} ${DOCSDIR}/sbom-report.tex >/dev/null
-    pdflatex -interaction=nonstopmode -output-directory=${DOCSDIR} ${DOCSDIR}/sbom-report.tex >/dev/null
-    rm -f ${DOCSDIR}/*.aux ${DOCSDIR}/*.log ${DOCSDIR}/*.out
-    echo "DONE! SBOM report available at ${SBOM_HTML}"
-else
-    echo "WARNING: pdflatex not found. PDF generation is skipped"
+    echo "~~~ Generiere SBOM PDF ~~~"
+    pdflatex -interaction=nonstopmode -output-directory="$DOCSDIR" documents/sbom-report.tex >/dev/null
+    pdflatex -interaction=nonstopmode -output-directory="$DOCSDIR" documents/sbom-report.tex >/dev/null
+    rm -f "${DOCSDIR}"/*.aux "${DOCSDIR}"/*.log "${DOCSDIR}"/*.out
+    echo "Fertig! Reports bereit unter $SBOM_HTML und $SBOM_PDF"
 fi
