@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>SBOM Report — SSM-Demonstrator</title>
+  <style>
+    body { font-family: sans-serif; max-width: 960px; margin: 2.5rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+    .meta { background: #f5f7fa; border: 1px solid #ddd; padding: 1rem 1.25rem; border-radius: 6px; margin-bottom: 1.5rem; }
+    .meta a { display: inline-block; margin-top: 0.5rem; padding: 0.4rem 0.8rem; background: #2b5b84; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { border: 1px solid #ddd; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: #2b5b84; color: #fff; }
+    tr:nth-child(even) { background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>Software Bill of Materials (SBOM)</h1>
+  <div class="meta">
+    <div><strong>Projekt:</strong> Geschwindigkeitsabhängiges Schutzsystem (SSM-Demonstrator)</div>
+    <div><strong>Standard:</strong> CycloneDX 1.6 | <strong>Generator:</strong> syft 1.45.1</div>
+    <div><strong>Erstellt am:</strong> 06.12.2026 20:45 | <strong>Erfasste Komponenten:</strong> 3</div>
+    <a href="../sbom.cdx.json">Rohdaten herunterladen (CycloneDX JSON)</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>/home/andreas/Git/Safety_Strategies_Gruppe3/.github/workflows/latex.yml</strong><br><small style='color:#666'>-</small></td><td>-</td><td>file</td><td>-</td></tr><tr><td><strong>actions/checkout</strong><br><small style='color:#666'>pkg:github/actions/checkout@v6</small></td><td>v6</td><td>library</td><td>-</td></tr><tr><td><strong>xu-cheng/texlive-action</strong><br><small style='color:#666'>pkg:github/xu-cheng/texlive-action@v3</small></td><td>v3</td><td>library</td><td>-</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
