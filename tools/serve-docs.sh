@@ -18,7 +18,7 @@ if [ ! -f "${DOCSDIR}/misra/misra-report.pdf" ]; then
     tools/check-misra.sh
 fi
 
-if [ ! -f "docs/sbom/sbom-report.pdf" ] || [ ! -f "docs/sbom/report-html/index.html" ]; then
+if [ ! -f "${DOCSDIR}/sbom/sbom-report.pdf" ] || [ ! -f "${DOCSDIR}/sbom/report-html/index.html" ]; then
     echo "SBOM-Report fehlt. Starte ./tools/generate-sbom.sh ..."
     tools/generate-sbom.sh
 fi
