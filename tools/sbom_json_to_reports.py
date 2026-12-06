@@ -135,7 +135,7 @@ with open(tex_out_path, "w", encoding="utf-8") as f:
             continue
 
         f.write("\\small\n")
-        f.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.8cm} >{\\raggedright\\arraybackslash}p{2.4cm} >{\\raggedright\\arraybackslash}p{2.2cm} >{\\raggedright\\arraybackslash}p{5.2cm}}\n")
+        f.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.8cm} >{\\raggedright\\arraybackslash}p{2.8cm} >{\\raggedright\\arraybackslash}p{2.2cm} >{\\raggedright\\arraybackslash}p{4.8cm}}\n")
         f.write("\\toprule\n")
         f.write("\\textbf{Komponente} & \\textbf{Version} & \\textbf{Typ} & \\textbf{Lizenz} \\\\\n")
         f.write("\\midrule\n")
@@ -148,7 +148,7 @@ with open(tex_out_path, "w", encoding="utf-8") as f:
             version = tex_escape(c.get("version", "-"))
             ctype = tex_escape(c.get("type", "-"))
             lic = tex_escape(extract_licenses(c))
-            f.write(f"\\texttt{{\\seqsplit{{{name}}}}} & \\texttt{{{version}}} & {ctype} & {lic} \\\\\n")
+            f.write(f"\\texttt{{\\seqsplit{{{name}}}}} & \\texttt{{\\seqsplit{{{version}}}}} & {ctype} & {lic} \\\\\n")
 
         f.write("\\end{longtable}\n")
         f.write("\\normalsize\n\n")
