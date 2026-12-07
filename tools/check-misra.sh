@@ -13,14 +13,17 @@ FINDINGS_TEX="${DOCSDIR}/misra-findings.tex"
 echo "~~~ Running cppcheck ... ~~~"
 cppcheck --xml --xml-version=2 \
          --language=c \
-         --std=c99 \
+         --std=c11 \
+         -D_GNU_SOURCE \
+         -DHAVE_BLUEZ \
          --inline-suppr \
          --addon=tools/misra.json \
          --suppress=missingIncludeSystem \
          --suppress=misra-config \
          --suppress=normalCheckLevelMaxBranches \
          -I src/common \
-         src/common src/pi1_host src/pi2_safety 2> "$XML_FILE" || true
+         -I src/pi1_host \
+         src/common src/pi1_host tools/mock_pi2 2> "$XML_FILE" || true
 echo "DONE! XML file ready at ${XML_FILE}"
 
 echo "~~~ Generating HTML report from Misra XML ~~~"
