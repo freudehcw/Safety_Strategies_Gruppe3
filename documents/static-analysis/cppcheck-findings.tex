@@ -1,0 +1,31 @@
+\subsection{Cppcheck}
+\begin{tabular}{@{}ll@{}}
+\textbf{Erstellungszeitpunkt:} & 07.12.2026 23:32 \\
+\textbf{Werkzeug:} & Cppcheck 2.22.0 (C11, ohne MISRA-Addon) \\
+\textbf{Geprüfte Verzeichnisse:} & \texttt{src/common}, \texttt{src/pi1\_host}, \texttt{src/pi2\_safety}, \texttt{tools/mock\_pi2} \\
+\textbf{Befunde gesamt:} & 10 (style: 10) \\
+\end{tabular}
+
+\vspace{0.5em}
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\textbf{Datei} & \textbf{Zeile} & \textbf{Severity} & \textbf{Check-ID} & \textbf{Beschreibung} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}bt\_\allowbreak{}client.c} & \texttt{82} & style & \texttt{variable\allowbreak{}Scope (CWE-398)} & The scope of the variable 'text' can be reduced. \\
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}bt\_\allowbreak{}client.c} & \texttt{112} & style & \texttt{variable\allowbreak{}Scope (CWE-398)} & The scope of the variable 'buf' can be reduced. \\
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}bt\_\allowbreak{}client.c} & \texttt{145} & style & \texttt{const\allowbreak{}Parameter\allowbreak{}Pointer (CWE-398)} & Parameter 'c' can be declared as pointer to const \\
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}bt\_\allowbreak{}client.c} & \texttt{212} & style & \texttt{variable\allowbreak{}Scope (CWE-398)} & The scope of the variable 'rc' can be reduced. \\
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}bt\_\allowbreak{}client.c} & \texttt{477} & style & \texttt{const\allowbreak{}Parameter\allowbreak{}Pointer (CWE-398)} & Parameter 'arg' can be declared as pointer to const \\
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}logging.c} & \texttt{443} & style & \texttt{variable\allowbreak{}Scope (CWE-398)} & The scope of the variable 'i' can be reduced. \\
+\texttt{src/\allowbreak{}pi1\_\allowbreak{}host/\allowbreak{}ui\_\allowbreak{}lcd.c} & \texttt{167} & style & \texttt{const\allowbreak{}Parameter\allowbreak{}Pointer (CWE-398)} & Parameter 'arg' can be declared as pointer to const \\
+\texttt{src/\allowbreak{}pi2\_\allowbreak{}safety/\allowbreak{}hal\_\allowbreak{}pigpio.c} & \texttt{36} & style & \texttt{const\allowbreak{}Parameter\allowbreak{}Callback (CWE-398)} & Parameter 'userdata' can be declared as pointer to const. However it seems that 'echo\_callback' is a callback function, if 'userdata' is declared with const you might also need to cast function pointer(s). \\
+\texttt{src/\allowbreak{}pi2\_\allowbreak{}safety/\allowbreak{}hal\_\allowbreak{}pigpio.c} & \texttt{60} & style & \texttt{variable\allowbreak{}Scope (CWE-398)} & The scope of the variable 'i' can be reduced. \\
+\texttt{src/\allowbreak{}pi2\_\allowbreak{}safety/\allowbreak{}sensors.c} & \texttt{75} & style & \texttt{const\allowbreak{}Parameter\allowbreak{}Pointer (CWE-398)} & Parameter 'arg' can be declared as pointer to const \\
+\end{longtable}
+\normalsize
+

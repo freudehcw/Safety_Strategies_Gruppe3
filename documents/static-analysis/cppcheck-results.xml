@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;text&apos; can be reduced." verbose="The scope of the variable &apos;text&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="13877706052310752238" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="82" column="12"/>
+            <symbol>text</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;buf&apos; can be reduced." verbose="The scope of the variable &apos;buf&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="15369549116023359870" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="112" column="13"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;rc&apos; can be reduced." verbose="The scope of the variable &apos;rc&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="2537251281265941051" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="212" column="13"/>
+            <symbol>rc</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;c&apos; can be declared as pointer to const" verbose="Parameter &apos;c&apos; can be declared as pointer to const" cwe="398" hash="2046588186924177419" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="145" column="29" info="Parameter &apos;c&apos; can be declared as pointer to const"/>
+            <symbol>c</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;arg&apos; can be declared as pointer to const" verbose="Parameter &apos;arg&apos; can be declared as pointer to const" cwe="398" hash="1653828857620185915" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="477" column="25" info="Parameter &apos;arg&apos; can be declared as pointer to const"/>
+            <symbol>arg</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;i&apos; can be reduced." verbose="The scope of the variable &apos;i&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="8054896367851158056" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="443" column="14"/>
+            <symbol>i</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;arg&apos; can be declared as pointer to const" verbose="Parameter &apos;arg&apos; can be declared as pointer to const" cwe="398" hash="12758358452284423453" file0="src/pi1_host/ui_lcd.c">
+            <location file="src/pi1_host/ui_lcd.c" line="167" column="28" info="Parameter &apos;arg&apos; can be declared as pointer to const"/>
+            <symbol>arg</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;i&apos; can be reduced." verbose="The scope of the variable &apos;i&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="11393830070584788350" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="60" column="14"/>
+            <symbol>i</symbol>
+        </error>
+        <error id="constParameterCallback" severity="style" msg="Parameter &apos;userdata&apos; can be declared as pointer to const. However it seems that &apos;echo_callback&apos; is a callback function, if &apos;userdata&apos; is declared with const you might also need to cast function pointer(s)." verbose="Parameter &apos;userdata&apos; can be declared as pointer to const. However it seems that &apos;echo_callback&apos; is a callback function, if &apos;userdata&apos; is declared with const you might also need to cast function pointer(s)." cwe="398" hash="5034958271702049787" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="36" column="69" info="Parameter &apos;userdata&apos; can be declared as pointer to const"/>
+            <location file="src/pi2_safety/hal_pigpio.c" line="82" column="53" info="You might need to cast the function pointer here"/>
+            <symbol>userdata</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;arg&apos; can be declared as pointer to const" verbose="Parameter &apos;arg&apos; can be declared as pointer to const" cwe="398" hash="6374901628909834409" file0="src/pi2_safety/sensors.c">
+            <location file="src/pi2_safety/sensors.c" line="75" column="27" info="Parameter &apos;arg&apos; can be declared as pointer to const"/>
+            <symbol>arg</symbol>
+        </error>
+    </errors>
+</results>
