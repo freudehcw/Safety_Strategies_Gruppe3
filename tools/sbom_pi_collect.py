@@ -64,19 +64,27 @@ def resolve_os_package(file_path: str):
             except Exception:
                 continue
 
-    # 2. openSUSE / Fedora (rpm)
+    # 2. Fedora / openSUSE / RHEL (rpm)
     if shutil.which("rpm"):
-        try:
-            info = subprocess.check_output(
-                ["rpm", "-qf", "--qf", "%{NAME}|%{VERSION}|%{LICENSE}", real_target],
-                text=True, stderr=subprocess.DEVNULL
-            ).strip()
-            pkg, ver, lic = info.split("|", 2)
-            return pkg, ver, lic, f"pkg:rpm/opensuse/{pkg}@{ver}"
-        except Exception:
-            pass
+        distro_id = "linux"
+        if os.path.exists("/etc/os-release"):
+            with open("/etc/os-release", encoding="utf-8") as osf:
+                for line in osf:
+                    if line.startswith("ID="):
+                        distro_id = line.split("=", 1)[1].strip().strip('"')
+                        break
+        for candidate in dict.fromkeys([target, real_target]):
+             try:
+                 info = subprocess.check_output(
+                     ["rpm", "-qf", "--qf", "%{NAME}|%{VERSION}|%{LICENSE}", candidate],
+                     text=True, stderr=subprocess.DEVNULL
+                 ).strip()
+                 pkg, ver, lic = info.split("|", 2)
+                 return pkg, ver, lic, f"pkg:rpm/{distro_id}/{pkg}@{ver}"
+             except Exception:
+                 continue
 
-    return os.path.basename(real_target), "-", "-", ""
+        return os.path.basename(real_target), "-", "-", ""
 
 
 def collect_pi(role: str, build_dir: str, bin_path: str, sbom_path: str) -> None:
