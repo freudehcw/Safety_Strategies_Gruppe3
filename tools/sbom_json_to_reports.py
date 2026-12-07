@@ -39,7 +39,7 @@ def render_target(role: str, title: str, docs_dir: str) -> str:
 
     if not os.path.exists(json_path):
         with open(tex_path, "w", encoding="utf-8") as f:
-            f.write(f"\\section*{{SBOM \\& CVE-Analyse: {tex_escape(title)}}}\n")
+            f.write(f"\\subsection{{{tex_escape(title)}}}\n")
             f.write(f"Hinweis: \\texttt{{{tex_escape(json_path)}}} wurde noch nicht erzeugt.\n\n")
         return f"<section><h2>{html.escape(title)}</h2><p>Noch keine JSON-Daten vorhanden ({html.escape(json_path)}).</p></section>"
 
@@ -54,7 +54,7 @@ def render_target(role: str, title: str, docs_dir: str) -> str:
 
     # 1. LaTeX-Fragment schreiben
     with open(tex_path, "w", encoding="utf-8") as out:
-        out.write(f"\\section*{{SBOM \\& CVE-Analyse: {tex_escape(title)}}}\n")
+        out.write(f"\\subsection{{{tex_escape(title)}}}\n")
         out.write("\\begin{tabular}{@{}ll@{}}\n")
         out.write(f"\\textbf{{Scan-Zeitpunkt:}} & \\texttt{{{tex_escape(ts)}}} \\\\\n")
         out.write(f"\\textbf{{Hardware / Host:}} & {tex_escape(props.get('host:hardware', '-'))} ({tex_escape(props.get('host:hostname', '-'))}) \\\\\n")
@@ -63,7 +63,7 @@ def render_target(role: str, title: str, docs_dir: str) -> str:
         out.write(f"\\textbf{{Komponenten / CVEs:}} & {len(components)} Pakete, {len(vulns)} bekannte CVEs \\\\\n")
         out.write("\\end{tabular}\n\n")
 
-        out.write("\\subsection*{Komponenten, System-Includes \\& Build-Tools}\n")
+        out.write("\\subsubsection{Komponenten, System-Includes \\& Build-Tools}\n")
         out.write("\\small\n")
         out.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.6cm} >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{2.2cm} >{\\raggedright\\arraybackslash}p{4.8cm}}\n")
         out.write("\\toprule\n\\textbf{Paket} & \\textbf{Version} & \\textbf{Bereich} & \\textbf{Lizenz} \\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n")
@@ -76,7 +76,7 @@ def render_target(role: str, title: str, docs_dir: str) -> str:
         out.write("\\end{longtable}\n\\normalsize\n\n")
 
         if role != "docs":
-            out.write("\\subsection*{CVE-Schwachstellenanalyse (Grype)}\n")
+            out.write("\\subsubsection{CVE-Schwachstellenanalyse (Grype)}\n")
             if not vulns:
                 out.write("Keine bekannten Schwachstellen (CVEs) gefunden.\n\n")
             else:
