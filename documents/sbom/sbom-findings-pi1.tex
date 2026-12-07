@@ -1,0 +1,33 @@
+\section*{SBOM \& CVE-Analyse: Raspberry Pi 1 (Host / Bedienung)}
+\begin{tabular}{@{}ll@{}}
+\textbf{Scan-Zeitpunkt:} & \texttt{2026-12-07T22:15:27+01:00} \\
+\textbf{Hardware / Host:} & x86\_64 (toolbx) \\
+\textbf{Betriebssystem:} & Fedora Linux 45 (Toolbx Container Image) \\
+\textbf{Kernel / Architektur:} & \texttt{7.3.8-300.fc45.x86\_64} (x86\_64) \\
+\textbf{Komponenten / CVEs:} & 9 Pakete, 0 bekannte CVEs \\
+\end{tabular}
+
+\subsection*{Komponenten, System-Includes \& Build-Tools}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+\textbf{Paket} & \textbf{Version} & \textbf{Bereich} & \textbf{Lizenz} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{\seqsplit{filesystem}} & \texttt{\seqsplit{3.18}} & includes & LicenseRef-Fedora-Public-Domain \\
+\texttt{\seqsplit{gcc}} & \texttt{\seqsplit{16.2.1}} & includes & GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel \\
+\texttt{\seqsplit{bluez-libs}} & \texttt{\seqsplit{5.88}} & runtime & GPL-2.0-or-later \\
+\texttt{\seqsplit{glibc}} & \texttt{\seqsplit{2.44}} & runtime & LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception \\
+\texttt{\seqsplit{openssl-libs}} & \texttt{\seqsplit{4.0.3}} & runtime & Apache-2.0 \\
+\texttt{\seqsplit{zlib-ng-compat}} & \texttt{\seqsplit{2.3.3}} & runtime & Zlib \\
+\texttt{\seqsplit{cmake}} & \texttt{\seqsplit{4.3.0}} & toolchain & BSD-3-Clause AND MIT-open-group AND Zlib AND Apache-2.0 \\
+\texttt{\seqsplit{gcc}} & \texttt{\seqsplit{16.2.1}} & toolchain & GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel \\
+\texttt{\seqsplit{make}} & \texttt{\seqsplit{4.4.1}} & toolchain & GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND FSFULLR \\
+\end{longtable}
+\normalsize
+
+\subsection*{CVE-Schwachstellenanalyse (Grype)}
+Keine bekannten Schwachstellen (CVEs) gefunden.
+

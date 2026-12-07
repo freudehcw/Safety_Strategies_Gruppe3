@@ -1,48 +1,55 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <title>SBOM Report — SSM-Demonstrator</title>
-  <style>
-    body { font-family: sans-serif; max-width: 960px; margin: 2.5rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
-    h2 { margin-top: 2rem; color: #2b5b84; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
-    .meta { background: #f5f7fa; border: 1px solid #ddd; padding: 1rem 1.25rem; border-radius: 6px; margin-bottom: 1.5rem; }
-    .meta a { display: inline-block; margin-top: 0.5rem; padding: 0.4rem 0.8rem; background: #2b5b84; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 1rem; }
-    th, td { border: 1px solid #ddd; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
-    th { background: #2b5b84; color: #fff; }
-    tr:nth-child(even) { background: #fafafa; }
-  </style>
-</head>
+<html lang="de"><head><meta charset="UTF-8"><title>SBOM & CVE Report — SafetyDemonstrator</title>
+<style>
+  body { font-family: sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  h2 { margin-top: 2.5rem; color: #2b5b84; border-bottom: 2px solid #2b5b84; padding-bottom: 0.3rem; }
+  .meta { background: #f5f7fa; border: 1px solid #ddd; padding: 0.9rem 1.2rem; border-radius: 6px; margin-bottom: 1rem; }
+  .meta a { display: inline-block; margin-top: 0.4rem; padding: 0.3rem 0.7rem; background: #2b5b84; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 1.2rem; }
+  th, td { border: 1px solid #ddd; padding: 0.55rem 0.7rem; text-align: left; }
+  th { background: #2b5b84; color: #fff; }
+  tr:nth-child(even) { background: #fafafa; }
+</style></head>
 <body>
-  <h1>Software Bill of Materials (SBOM)</h1>
-  <div class="meta">
-    <div><strong>Projekt:</strong> Geschwindigkeitsabhängiges Schutzsystem (SSM-Demonstrator)</div>
-    <div><strong>Standard:</strong> CycloneDX 1.6 | <strong>Generator:</strong> syft 1.45.1</div>
-    <div><strong>Erstellt am:</strong> 06.12.2026 21:57 | <strong>Komponenten gesamt:</strong> 16</div>
-    <a href="../sbom.cdx.json">Rohdaten herunterladen (CycloneDX JSON)</a>
-  </div>
+  <h1>Software Bill of Materials (SBOM) &amp; CVE-Analyse</h1>
   
-  <h2>1. Software &amp; Build-System (Source Code, CMake &amp; Bibliotheken)</h2>
-  <table>
-    <thead>
-      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
-    </thead>
-    <tbody><tr><td><strong>cmake-full</strong><br><small style='color:#666'>pkg:rpm/opensuse/cmake-full@3.31.7</small></td><td>3.31.7</td><td>application</td><td>BSD-3-Clause</td></tr><tr><td><strong>gcc15</strong><br><small style='color:#666'>pkg:rpm/opensuse/gcc15@15.3.0+git11272</small></td><td>15.3.0+git11272</td><td>application</td><td>GPL-3.0-or-later</td></tr><tr><td><strong>glibc</strong><br><small style='color:#666'>pkg:rpm/opensuse/glibc@2.40</small></td><td>2.40</td><td>library</td><td>GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0</td></tr><tr><td><strong>libbluetooth3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libbluetooth3@5.82</small></td><td>5.82</td><td>library</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>libjitterentropy3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libjitterentropy3@3.6.3</small></td><td>3.6.3</td><td>library</td><td>BSD-3-Clause OR GPL-2.0-or-later</td></tr><tr><td><strong>libopenssl3-x86-64-v3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libopenssl3-x86-64-v3@3.5.0</small></td><td>3.5.0</td><td>library</td><td>Apache-2.0</td></tr><tr><td><strong>libz1-x86-64-v3</strong><br><small style='color:#666'>pkg:rpm/opensuse/libz1-x86-64-v3@1.2.13</small></td><td>1.2.13</td><td>library</td><td>Zlib</td></tr><tr><td><strong>make</strong><br><small style='color:#666'>pkg:rpm/opensuse/make@4.4.1</small></td><td>4.4.1</td><td>application</td><td>GPL-3.0-or-later</td></tr></tbody>
-  </table>
-  <h2>2. Tools &amp; Automatisierung (tools/ &amp; CI)</h2>
-  <table>
-    <thead>
-      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
-    </thead>
-    <tbody><tr><td><strong>actions/checkout</strong><br><small style='color:#666'>pkg:github/actions/checkout@v6</small></td><td>v6</td><td>library</td><td>-</td></tr><tr><td><strong>cppcheck</strong><br><small style='color:#666'>pkg:rpm/opensuse/cppcheck@2.17.1</small></td><td>2.17.1</td><td>application</td><td>GPL-3.0-or-later</td></tr><tr><td><strong>python313-base</strong><br><small style='color:#666'>pkg:rpm/opensuse/python313-base@3.13.13</small></td><td>3.13.13</td><td>application</td><td>Python-2.0</td></tr><tr><td><strong>syft</strong><br><small style='color:#666'>pkg:rpm/opensuse/syft@1.45.1</small></td><td>1.45.1</td><td>application</td><td>Apache-2.0</td></tr><tr><td><strong>xu-cheng/texlive-action</strong><br><small style='color:#666'>pkg:github/xu-cheng/texlive-action@v3</small></td><td>v3</td><td>library</td><td>-</td></tr></tbody>
-  </table>
-  <h2>3. Dokumentationssystem (documents/)</h2>
-  <table>
-    <thead>
-      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
-    </thead>
-    <tbody><tr><td><strong>doxygen</strong><br><small style='color:#666'>pkg:rpm/opensuse/doxygen@1.14.0</small></td><td>1.14.0</td><td>application</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>graphviz</strong><br><small style='color:#666'>pkg:rpm/opensuse/graphviz@14.1.2</small></td><td>14.1.2</td><td>application</td><td>EPL-1.0</td></tr><tr><td><strong>texlive-pdftex-bin</strong><br><small style='color:#666'>pkg:rpm/opensuse/texlive-pdftex-bin@2025.20250308.svn74368</small></td><td>2025.20250308.svn74368</td><td>application</td><td>LPPL-1.0</td></tr></tbody>
-  </table>
-</body>
-</html>
+    <section>
+      <h2>Raspberry Pi 1 (Host / Bedienung)</h2>
+      <div class="meta">
+        <div><strong>Host / Hardware:</strong> x86_64 (toolbx)</div>
+        <div><strong>OS:</strong> Fedora Linux 45 (Toolbx Container Image) | <strong>Kernel:</strong> 7.3.8-300.fc45.x86_64 (x86_64)</div>
+        <a href="../sbom.cdx.pi1.json">CycloneDX JSON (pi1)</a>
+      </div>
+      <table><thead><tr><th>Paket</th><th>Version</th><th>Bereich</th><th>Lizenz</th></tr></thead>
+      <tbody><tr><td><strong>filesystem</strong></td><td>3.18</td><td>includes</td><td>LicenseRef-Fedora-Public-Domain</td></tr><tr><td><strong>gcc</strong></td><td>16.2.1</td><td>includes</td><td>GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel</td></tr><tr><td><strong>bluez-libs</strong></td><td>5.88</td><td>runtime</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>glibc</strong></td><td>2.44</td><td>runtime</td><td>LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception</td></tr><tr><td><strong>openssl-libs</strong></td><td>4.0.3</td><td>runtime</td><td>Apache-2.0</td></tr><tr><td><strong>zlib-ng-compat</strong></td><td>2.3.3</td><td>runtime</td><td>Zlib</td></tr><tr><td><strong>cmake</strong></td><td>4.3.0</td><td>toolchain</td><td>BSD-3-Clause AND MIT-open-group AND Zlib AND Apache-2.0</td></tr><tr><td><strong>gcc</strong></td><td>16.2.1</td><td>toolchain</td><td>GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel</td></tr><tr><td><strong>make</strong></td><td>4.4.1</td><td>toolchain</td><td>GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND FSFULLR</td></tr></tbody></table>
+      
+        <h3>CVE-Schwachstellenanalyse</h3>
+        <table><thead><tr><th>CVE-ID</th><th>Severity</th><th>Paket</th><th>Installiert</th><th>Fix</th></tr></thead>
+        <tbody><tr><td colspan="5">Keine bekannten CVEs gefunden.</td></tr></tbody></table>
+    </section>
+    <section>
+      <h2>Raspberry Pi 2 (Safety / Steuerung)</h2>
+      <div class="meta">
+        <div><strong>Host / Hardware:</strong> x86_64 (toolbx)</div>
+        <div><strong>OS:</strong> Fedora Linux 45 (Toolbx Container Image) | <strong>Kernel:</strong> 7.3.8-300.fc45.x86_64 (x86_64)</div>
+        <a href="../sbom.cdx.pi2.json">CycloneDX JSON (pi2)</a>
+      </div>
+      <table><thead><tr><th>Paket</th><th>Version</th><th>Bereich</th><th>Lizenz</th></tr></thead>
+      <tbody><tr><td><strong>filesystem</strong></td><td>3.18</td><td>includes</td><td>LicenseRef-Fedora-Public-Domain</td></tr><tr><td><strong>gcc</strong></td><td>16.2.1</td><td>includes</td><td>GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel</td></tr><tr><td><strong>bluez-libs</strong></td><td>5.88</td><td>runtime</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>glibc</strong></td><td>2.44</td><td>runtime</td><td>LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception</td></tr><tr><td><strong>openssl-libs</strong></td><td>4.0.3</td><td>runtime</td><td>Apache-2.0</td></tr><tr><td><strong>zlib-ng-compat</strong></td><td>2.3.3</td><td>runtime</td><td>Zlib</td></tr><tr><td><strong>cmake</strong></td><td>4.3.0</td><td>toolchain</td><td>BSD-3-Clause AND MIT-open-group AND Zlib AND Apache-2.0</td></tr><tr><td><strong>gcc</strong></td><td>16.2.1</td><td>toolchain</td><td>GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel</td></tr><tr><td><strong>make</strong></td><td>4.4.1</td><td>toolchain</td><td>GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND FSFULLR</td></tr></tbody></table>
+      
+        <h3>CVE-Schwachstellenanalyse</h3>
+        <table><thead><tr><th>CVE-ID</th><th>Severity</th><th>Paket</th><th>Installiert</th><th>Fix</th></tr></thead>
+        <tbody><tr><td colspan="5">Keine bekannten CVEs gefunden.</td></tr></tbody></table>
+    </section>
+    <section>
+      <h2>Dokumentations- &amp; Build-Werkzeuge (Client / CI)</h2>
+      <div class="meta">
+        <div><strong>Host / Hardware:</strong> x86_64 (toolbx)</div>
+        <div><strong>OS:</strong> Fedora Linux 45 (Toolbx Container Image) | <strong>Kernel:</strong> 7.3.8-300.fc45.x86_64 (x86_64)</div>
+        <a href="../sbom.cdx.docs.json">CycloneDX JSON (docs)</a>
+      </div>
+      <table><thead><tr><th>Paket</th><th>Version</th><th>Bereich</th><th>Lizenz</th></tr></thead>
+      <tbody><tr><td><strong>doxygen</strong></td><td>1.18.0</td><td>documentation</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>graphviz</strong></td><td>15.1.1</td><td>documentation</td><td>epl-1.0 AND cpl-1.0 AND bsd-3-clause AND mit AND gpl-3.0-or-later WITH bison-exception-2.2 AND apache-1.1 AND lgpl-2.0-or-later WITH libtool-exception AND smlnj AND hpnd-uc</td></tr><tr><td><strong>texlive-latex</strong></td><td>svn76924</td><td>documentation</td><td>LPPL-1.3c</td></tr><tr><td><strong>actions/checkout</strong></td><td>v6</td><td>tools</td><td>-</td></tr><tr><td><strong>bluez-libs</strong></td><td>5.88</td><td>tools</td><td>GPL-2.0-or-later</td></tr><tr><td><strong>glibc</strong></td><td>2.44</td><td>tools</td><td>LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception</td></tr><tr><td><strong>grype</strong></td><td>-</td><td>tools</td><td>-</td></tr><tr><td><strong>openssl-libs</strong></td><td>4.0.3</td><td>tools</td><td>Apache-2.0</td></tr><tr><td><strong>python3</strong></td><td>3.15.2</td><td>tools</td><td>Python-2.0.1</td></tr><tr><td><strong>syft</strong></td><td>-</td><td>tools</td><td>-</td></tr><tr><td><strong>xu-cheng/texlive-action</strong></td><td>v3</td><td>tools</td><td>-</td></tr><tr><td><strong>zlib-ng-compat</strong></td><td>2.3.3</td><td>tools</td><td>Zlib</td></tr></tbody></table>
+      
+    </section>
+</body></html>
