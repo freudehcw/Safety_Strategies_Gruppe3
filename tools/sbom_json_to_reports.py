@@ -5,150 +5,156 @@
 
 import html
 import json
+import os
 import sys
 from datetime import datetime
 
-SECTIONS = [
-    ("software", "1. Software & Build-System (Source Code, CMake & Bibliotheken)"),
-    ("tools", "2. Tools & Automatisierung (tools/ & CI)"),
-    ("documentation", "3. Dokumentationssystem (documents/)"),
+TARGETS = [
+    ("pi1", "Raspberry Pi 1 (Host / Bedienung)"),
+    ("pi2", "Raspberry Pi 2 (Safety / Steuerung)"),
+    ("docs", "Dokumentations- & Build-Werkzeuge (Client / CI)"),
 ]
 
 
 def tex_escape(text: str) -> str:
-    replacements = {
-        "\\": r"\textbackslash{}",
-        "&": r"\&",
-        "%": r"\%",
-        "$": r"\$",
-        "#": r"\#",
-        "_": r"\_",
-        "{": r"\{",
-        "}": r"\}",
-        "~": r"\textasciitilde{}",
-        "^": r"\textasciicircum{}",
+    repl = {
+        "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
+        "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
+        "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
     }
-    return "".join(replacements.get(ch, ch) for ch in text)
+    return "".join(repl.get(ch, ch) for ch in str(text))
 
 
-def extract_licenses(comp: dict) -> str:
-    lics = []
-    for entry in comp.get("licenses", []):
-        lic = entry.get("license", {})
-        name = lic.get("id") or lic.get("name")
-        if name:
-            lics.append(name)
-    return ", ".join(lics) if lics else "-"
+def get_lic(comp: dict) -> str:
+    lics = [
+        (e.get("license", {}).get("id") or e.get("license", {}).get("name"))
+        for e in comp.get("licenses", [])
+    ]
+    return ", ".join(x for x in lics if x) or "-"
 
 
-sbom_json_path = sys.argv[1]
-html_out_path = sys.argv[2]
-tex_out_path = sys.argv[3]
+def render_target(role: str, title: str, docs_dir: str) -> str:
+    json_path = os.path.join(docs_dir, f"sbom.cdx.{role}.json")
+    tex_path = os.path.join(docs_dir, f"sbom-findings-{role}.tex")
 
-with open(sbom_json_path, encoding="utf-8") as f:
-    data = json.load(f)
+    if not os.path.exists(json_path):
+        with open(tex_path, "w", encoding="utf-8") as f:
+            f.write(f"\\section*{{SBOM \\& CVE-Analyse: {tex_escape(title)}}}\n")
+            f.write(f"Hinweis: \\texttt{{{tex_escape(json_path)}}} wurde noch nicht erzeugt.\n\n")
+        return f"<section><h2>{html.escape(title)}</h2><p>Noch keine JSON-Daten vorhanden ({html.escape(json_path)}).</p></section>"
 
-meta = data.get("metadata", {})
-tools_info = meta.get("tools", {})
-tool_name = "Syft"
-if isinstance(tools_info, dict) and tools_info.get("components"):
-    t = tools_info["components"][0]
-    tool_name = f"{t.get('name', 'Syft')} {t.get('version', '')}".strip()
-elif isinstance(tools_info, list) and tools_info:
-    t = tools_info[0]
-    tool_name = f"{t.get('name', 'Syft')} {t.get('version', '')}".strip()
+    with open(json_path, encoding="utf-8") as f:
+        data = json.load(f)
 
-all_components = [c for c in data.get("components", []) if c.get("type") != "file"]
-timestamp = datetime.now().strftime("%d.%m.%Y %H:%M")
+    meta = data.get("metadata", {})
+    props = {p["name"]: p["value"] for p in meta.get("properties", [])}
+    ts = meta.get("timestamp", datetime.now().isoformat())
+    components = sorted(data.get("components", []), key=lambda c: (c.get("group", ""), c.get("name", "").lower()))
+    vulns = data.get("vulnerabilities", [])
 
-# 1. HTML-Report mit 3 getrennten Tabellen
-html_sections = []
-for group_key, section_title in SECTIONS:
-    items = sorted(
-        [c for c in all_components if c.get("group", "software") == group_key],
-        key=lambda c: (c.get("name") or "").lower(),
-    )
-    rows = []
-    for c in items:
-        name = html.escape(c.get("name", "-"))
-        version = html.escape(c.get("version", "-"))
-        ctype = html.escape(c.get("type", "-"))
-        lic = html.escape(extract_licenses(c))
-        purl = html.escape(c.get("purl", "-"))
-        rows.append(
-            f"<tr><td><strong>{name}</strong><br><small style='color:#666'>{purl}</small></td>"
-            f"<td>{version}</td><td>{ctype}</td><td>{lic}</td></tr>"
-        )
-    table_body = "".join(rows) if rows else '<tr><td colspan="4">Keine Komponenten in diesem Bereich erfasst.</td></tr>'
-    html_sections.append(f"""
-  <h2>{html.escape(section_title)}</h2>
-  <table>
-    <thead>
-      <tr><th>Komponente / PURL</th><th>Version</th><th>Typ</th><th>Lizenz</th></tr>
-    </thead>
-    <tbody>{table_body}</tbody>
-  </table>""")
+    # 1. LaTeX-Fragment schreiben
+    with open(tex_path, "w", encoding="utf-8") as out:
+        out.write(f"\\section*{{SBOM \\& CVE-Analyse: {tex_escape(title)}}}\n")
+        out.write("\\begin{tabular}{@{}ll@{}}\n")
+        out.write(f"\\textbf{{Scan-Zeitpunkt:}} & \\texttt{{{tex_escape(ts)}}} \\\\\n")
+        out.write(f"\\textbf{{Hardware / Host:}} & {tex_escape(props.get('host:hardware', '-'))} ({tex_escape(props.get('host:hostname', '-'))}) \\\\\n")
+        out.write(f"\\textbf{{Betriebssystem:}} & {tex_escape(props.get('host:os', '-'))} \\\\\n")
+        out.write(f"\\textbf{{Kernel / Architektur:}} & \\texttt{{{tex_escape(props.get('host:kernel', '-'))}}} ({tex_escape(props.get('host:arch', '-'))}) \\\\\n")
+        out.write(f"\\textbf{{Komponenten / CVEs:}} & {len(components)} Pakete, {len(vulns)} bekannte CVEs \\\\\n")
+        out.write("\\end{tabular}\n\n")
 
-with open(html_out_path, "w", encoding="utf-8") as f:
-    f.write(f"""<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <title>SBOM Report — SSM-Demonstrator</title>
-  <style>
-    body {{ font-family: sans-serif; max-width: 960px; margin: 2.5rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }}
-    h2 {{ margin-top: 2rem; color: #2b5b84; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }}
-    .meta {{ background: #f5f7fa; border: 1px solid #ddd; padding: 1rem 1.25rem; border-radius: 6px; margin-bottom: 1.5rem; }}
-    .meta a {{ display: inline-block; margin-top: 0.5rem; padding: 0.4rem 0.8rem; background: #2b5b84; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 1rem; }}
-    th, td {{ border: 1px solid #ddd; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }}
-    th {{ background: #2b5b84; color: #fff; }}
-    tr:nth-child(even) {{ background: #fafafa; }}
-  </style>
-</head>
+        out.write("\\subsection*{Komponenten, System-Includes \\& Build-Tools}\n")
+        out.write("\\small\n")
+        out.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.6cm} >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{2.2cm} >{\\raggedright\\arraybackslash}p{4.8cm}}\n")
+        out.write("\\toprule\n\\textbf{Paket} & \\textbf{Version} & \\textbf{Bereich} & \\textbf{Lizenz} \\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n")
+        for c in components:
+            out.write(
+                f"\\texttt{{\\seqsplit{{{tex_escape(c.get('name', '-'))}}}}} & "
+                f"\\texttt{{\\seqsplit{{{tex_escape(c.get('version', '-'))}}}}} & "
+                f"{tex_escape(c.get('group', '-'))} & {tex_escape(get_lic(c))} \\\\\n"
+            )
+        out.write("\\end{longtable}\n\\normalsize\n\n")
+
+        if role != "docs":
+            out.write("\\subsection*{CVE-Schwachstellenanalyse (Grype)}\n")
+            if not vulns:
+                out.write("Keine bekannten Schwachstellen (CVEs) gefunden.\n\n")
+            else:
+                out.write("\\small\n")
+                out.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{3.4cm} >{\\raggedright\\arraybackslash}p{2.0cm} >{\\raggedright\\arraybackslash}p{3.6cm} >{\\raggedright\\arraybackslash}p{2.6cm} >{\\raggedright\\arraybackslash}p{2.8cm}}\n")
+                out.write("\\toprule\n\\textbf{CVE-ID} & \\textbf{Severity} & \\textbf{Paket} & \\textbf{Installiert} & \\textbf{Fix-Version} \\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n")
+                for v in vulns:
+                    vprops = {p["name"]: p["value"] for p in v.get("properties", [])}
+                    sev = (v.get("ratings") or [{}])[0].get("severity", "-")
+                    out.write(
+                        f"\\texttt{{\\seqsplit{{{tex_escape(v.get('id', '-'))}}}}} & "
+                        f"{tex_escape(sev)} & "
+                        f"\\texttt{{\\seqsplit{{{tex_escape(vprops.get('package', '-'))}}}}} & "
+                        f"\\texttt{{\\seqsplit{{{tex_escape(vprops.get('installed', '-'))}}}}} & "
+                        f"\\texttt{{\\seqsplit{{{tex_escape(vprops.get('fixed', '-'))}}}}} \\\\\n"
+                    )
+                out.write("\\end{longtable}\n\\normalsize\n\n")
+
+    # 2. HTML-Sektion zurückgeben
+    comp_rows = "".join(
+        f"<tr><td><strong>{html.escape(c.get('name', '-'))}</strong></td>"
+        f"<td>{html.escape(c.get('version', '-'))}</td>"
+        f"<td>{html.escape(c.get('group', '-'))}</td>"
+        f"<td>{html.escape(get_lic(c))}</td></tr>"
+        for c in components
+    ) or '<tr><td colspan="4">Keine Komponenten</td></tr>'
+
+    cve_html = ""
+    if role != "docs":
+        cve_rows = "".join(
+            f"<tr><td>{html.escape(v.get('id', '-'))}</td>"
+            f"<td>{html.escape((v.get('ratings') or [{}])[0].get('severity', '-'))}</td>"
+            f"<td>{html.escape({p['name']: p['value'] for p in v.get('properties', [])}.get('package', '-'))}</td>"
+            f"<td>{html.escape({p['name']: p['value'] for p in v.get('properties', [])}.get('installed', '-'))}</td>"
+            f"<td>{html.escape({p['name']: p['value'] for p in v.get('properties', [])}.get('fixed', '-'))}</td></tr>"
+            for v in vulns
+        ) or '<tr><td colspan="5">Keine bekannten CVEs gefunden.</td></tr>'
+        cve_html = f"""
+        <h3>CVE-Schwachstellenanalyse</h3>
+        <table><thead><tr><th>CVE-ID</th><th>Severity</th><th>Paket</th><th>Installiert</th><th>Fix</th></tr></thead>
+        <tbody>{cve_rows}</tbody></table>"""
+
+    return f"""
+    <section>
+      <h2>{html.escape(title)}</h2>
+      <div class="meta">
+        <div><strong>Host / Hardware:</strong> {html.escape(props.get('host:hardware', '-'))} ({html.escape(props.get('host:hostname', '-'))})</div>
+        <div><strong>OS:</strong> {html.escape(props.get('host:os', '-'))} | <strong>Kernel:</strong> {html.escape(props.get('host:kernel', '-'))} ({html.escape(props.get('host:arch', '-'))})</div>
+        <a href="../sbom.cdx.{role}.json">CycloneDX JSON ({role})</a>
+      </div>
+      <table><thead><tr><th>Paket</th><th>Version</th><th>Bereich</th><th>Lizenz</th></tr></thead>
+      <tbody>{comp_rows}</tbody></table>
+      {cve_html}
+    </section>"""
+
+
+def main() -> None:
+    docs_dir, html_out = sys.argv[1:3]
+    sections_html = [render_target(role, title, docs_dir) for role, title in TARGETS]
+
+    with open(html_out, "w", encoding="utf-8") as f:
+        f.write(f"""<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><title>SBOM & CVE Report — SafetyDemonstrator</title>
+<style>
+  body {{ font-family: sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }}
+  h2 {{ margin-top: 2.5rem; color: #2b5b84; border-bottom: 2px solid #2b5b84; padding-bottom: 0.3rem; }}
+  .meta {{ background: #f5f7fa; border: 1px solid #ddd; padding: 0.9rem 1.2rem; border-radius: 6px; margin-bottom: 1rem; }}
+  .meta a {{ display: inline-block; margin-top: 0.4rem; padding: 0.3rem 0.7rem; background: #2b5b84; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.85rem; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 1.2rem; }}
+  th, td {{ border: 1px solid #ddd; padding: 0.55rem 0.7rem; text-align: left; }}
+  th {{ background: #2b5b84; color: #fff; }}
+  tr:nth-child(even) {{ background: #fafafa; }}
+</style></head>
 <body>
-  <h1>Software Bill of Materials (SBOM)</h1>
-  <div class="meta">
-    <div><strong>Projekt:</strong> Geschwindigkeitsabhängiges Schutzsystem (SSM-Demonstrator)</div>
-    <div><strong>Standard:</strong> CycloneDX {html.escape(data.get('specVersion', '1.6'))} | <strong>Generator:</strong> {html.escape(tool_name)}</div>
-    <div><strong>Erstellt am:</strong> {timestamp} | <strong>Komponenten gesamt:</strong> {len(all_components)}</div>
-    <a href="../sbom.cdx.json">Rohdaten herunterladen (CycloneDX JSON)</a>
-  </div>
-  {"".join(html_sections)}
-</body>
-</html>""")
+  <h1>Software Bill of Materials (SBOM) &amp; CVE-Analyse</h1>
+  {"".join(sections_html)}
+</body></html>""")
 
-# 2. LaTeX-Fragment mit 3 getrennten Tabellen für PDF
-with open(tex_out_path, "w", encoding="utf-8") as f:
-    f.write(f"\\textbf{{Generator:}} {tex_escape(tool_name)} (CycloneDX {tex_escape(data.get('specVersion', '1.6'))}) \\\\\n")
-    f.write(f"\\textbf{{Erstellungszeitpunkt:}} {timestamp} \\\\\n")
-    f.write(f"\\textbf{{Erfasste Komponenten gesamt:}} {len(all_components)}\n\n")
 
-    for group_key, section_title in SECTIONS:
-        items = sorted(
-            [c for c in all_components if c.get("group", "software") == group_key],
-            key=lambda c: (c.get("name") or "").lower(),
-        )
-        f.write(f"\\subsection*{{{tex_escape(section_title)}}}\n")
-        if not items:
-            f.write("Keine Komponenten in diesem Bereich erfasst.\n\n")
-            continue
-
-        f.write("\\small\n")
-        f.write("\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.8cm} >{\\raggedright\\arraybackslash}p{2.8cm} >{\\raggedright\\arraybackslash}p{2.2cm} >{\\raggedright\\arraybackslash}p{4.8cm}}\n")
-        f.write("\\toprule\n")
-        f.write("\\textbf{Komponente} & \\textbf{Version} & \\textbf{Typ} & \\textbf{Lizenz} \\\\\n")
-        f.write("\\midrule\n")
-        f.write("\\endhead\n")
-        f.write("\\bottomrule\n")
-        f.write("\\endfoot\n")
-
-        for c in items:
-            name = tex_escape(c.get("name", "-"))
-            version = tex_escape(c.get("version", "-"))
-            ctype = tex_escape(c.get("type", "-"))
-            lic = tex_escape(extract_licenses(c))
-            f.write(f"\\texttt{{\\seqsplit{{{name}}}}} & \\texttt{{\\seqsplit{{{version}}}}} & {ctype} & {lic} \\\\\n")
-
-        f.write("\\end{longtable}\n")
-        f.write("\\normalsize\n\n")
+if __name__ == "__main__":
+    main()
