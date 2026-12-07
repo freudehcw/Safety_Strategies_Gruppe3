@@ -203,7 +203,7 @@ def merge_cves(sbom_path: str, cve_path: str) -> None:
         json.dump(sbom, f, indent=2)
 
 
-def collect_docs(sbom_path: str) -> None:
+def collect_docs(sbom_path: str, tool_binaries: list[str] | None = None) -> None:
     with open(sbom_path, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -221,33 +221,47 @@ def collect_docs(sbom_path: str) -> None:
         components.append(c)
         seen.add(("tools", c.get("name")))
 
+    def add_doc_comp(group: str, info, ctype: str = "application", detail: str = ""):
+        if info and (group, info[0]) not in seen:
+            seen.add((group, info[0]))
+            comp = {
+                "bom-ref": f"{group}:{info[0]}@{info[1]}",
+                "group": group,
+                "type": ctype,
+                "name": info[0],
+                "version": info[1],
+                "purl": info[3],
+                "licenses": [{"license": {"name": info[2]}}] if info[2] != "-" else [],
+            }
+            if detail:
+                comp["properties"] = [{"name": "detail", "value": detail}]
+            components.append(comp)
+
+    # Gelinkte Libraries von C-Tools wie mock_pi2 erfassen
+    for binary in tool_binaries or []:
+        if os.path.exists(binary):
+            ldd_out = subprocess.check_output(["ldd", binary], text=True, stderr=subprocess.DEVNULL)
+            for line in ldd_out.splitlines():
+                parts = line.strip().split("=>")
+                if len(parts) == 2 and "not found" not in parts[1]:
+                    so_path = parts[1].strip().split()[0]
+                    add_doc_comp("tools", resolve_os_package(so_path), "library", f"linked by {os.path.basename(binary)}")
+
     for group, tools in [
         ("tools", ["python3", "cppcheck", "syft", "grype"]),
         ("documentation", ["doxygen", "dot", "pdflatex"]),
     ]:
         for t in tools:
-            info = resolve_os_package(t)
-            if info and (group, info[0]) not in seen:
-                seen.add((group, info[0]))
-                components.append({
-                    "bom-ref": f"{group}:{info[0]}@{info[1]}",
-                    "group": group,
-                    "type": "application",
-                    "name": info[0],
-                    "version": info[1],
-                    "purl": info[3],
-                    "licenses": [{"license": {"name": info[2]}}] if info[2] != "-" else [],
-                })
+            add_doc_comp(group, resolve_os_package(t))
 
     data["components"] = components
     with open(sbom_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
-
 if __name__ == "__main__":
     if sys.argv[1] == "--merge-cves":
         merge_cves(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "--collect-docs":
-        collect_docs(sys.argv[2])
+        collect_docs(sys.argv[2], sys.argv[3:])
     else:
         collect_pi(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])

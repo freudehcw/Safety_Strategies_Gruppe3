@@ -63,8 +63,13 @@ build_client_reports() {
     local docs_json="${DOCSDIR}/sbom.cdx.docs.json"
     local html_out="${DOCSDIR}/report-html/index.html"
     local pdf_out="${DOCSDIR}/sbom-report.pdf"
+    local tools_build="build_tools"
 
     ensure_tool syft
+
+    echo "=== [docs] Baue Testwerkzeug mock_pi2 ==="
+    cmake -S . -B "$tools_build"
+    cmake --build "$tools_build" --target mock_pi2 -j"$(nproc 2>/dev/null || echo 2)"
 
     echo "=== [docs] Erfasse Dokumentations- und CI-Umgebung ==="
     syft dir:. \
