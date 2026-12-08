@@ -1,0 +1,248 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:a34957ea-fadf-4fae-89ad-2ba37643cad3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T18:51:06+01:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "23323a602aa993fb",
+      "type": "file",
+      "name": "SSM-pi1",
+      "version": "1.0.0"
+    },
+    "properties": [
+      {
+        "name": "host:hostname",
+        "value": "raspberrypi"
+      },
+      {
+        "name": "host:hardware",
+        "value": "Raspberry Pi 5 Model B Rev 1.1"
+      },
+      {
+        "name": "host:os",
+        "value": "Debian GNU/Linux 13 (trixie)"
+      },
+      {
+        "name": "host:kernel",
+        "value": "6.12.75+rpt-rpi-2712"
+      },
+      {
+        "name": "host:arch",
+        "value": "aarch64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "runtime:libssl3t64@3.5.9-1~deb13u1+rpt1",
+      "group": "runtime",
+      "type": "library",
+      "name": "libssl3t64",
+      "version": "3.5.9-1~deb13u1+rpt1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "libcrypto.so.3"
+        }
+      ],
+      "purl": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1+rpt1"
+    },
+    {
+      "bom-ref": "runtime:libbluetooth3@5.82-1.1+rpt2",
+      "group": "runtime",
+      "type": "library",
+      "name": "libbluetooth3",
+      "version": "5.82-1.1+rpt2",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2+"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "libbluetooth.so.3"
+        }
+      ],
+      "purl": "pkg:deb/debian/libbluetooth3@5.82-1.1+rpt2"
+    },
+    {
+      "bom-ref": "runtime:libc6@2.41-12+rpt1+deb13u2",
+      "group": "runtime",
+      "type": "library",
+      "name": "libc6",
+      "version": "2.41-12+rpt1+deb13u2",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-2.1+"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "libc.so.6"
+        }
+      ],
+      "purl": "pkg:deb/debian/libc6@2.41-12+rpt1+deb13u2"
+    },
+    {
+      "bom-ref": "runtime:zlib1g@1:1.3.dfsg+really1.3.1-1+b1",
+      "group": "runtime",
+      "type": "library",
+      "name": "zlib1g",
+      "version": "1:1.3.dfsg+really1.3.1-1+b1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Zlib"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "libz.so.1"
+        }
+      ],
+      "purl": "pkg:deb/debian/zlib1g@1:1.3.dfsg+really1.3.1-1+b1"
+    },
+    {
+      "bom-ref": "runtime:libzstd1@1.5.7+dfsg-1",
+      "group": "runtime",
+      "type": "library",
+      "name": "libzstd1",
+      "version": "1.5.7+dfsg-1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-clause or GPL-2"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "libzstd.so.1"
+        }
+      ],
+      "purl": "pkg:deb/debian/libzstd1@1.5.7+dfsg-1"
+    },
+    {
+      "bom-ref": "toolchain:gcc-14-aarch64-linux-gnu@14.2.0-19",
+      "group": "toolchain",
+      "type": "application",
+      "name": "gcc-14-aarch64-linux-gnu",
+      "version": "14.2.0-19",
+      "licenses": [],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "CMAKE_C_COMPILER"
+        }
+      ],
+      "purl": "pkg:deb/debian/gcc-14-aarch64-linux-gnu@14.2.0-19"
+    },
+    {
+      "bom-ref": "toolchain:make@4.4.1-2",
+      "group": "toolchain",
+      "type": "application",
+      "name": "make",
+      "version": "4.4.1-2",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3+"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "CMAKE_MAKE_PROGRAM"
+        }
+      ],
+      "purl": "pkg:deb/debian/make@4.4.1-2"
+    },
+    {
+      "bom-ref": "includes:libssl-dev@3.5.9-1~deb13u1+rpt1",
+      "group": "includes",
+      "type": "library",
+      "name": "libssl-dev",
+      "version": "3.5.9-1~deb13u1+rpt1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "/usr/include"
+        }
+      ],
+      "purl": "pkg:deb/debian/libssl-dev@3.5.9-1~deb13u1+rpt1"
+    },
+    {
+      "bom-ref": "toolchain:cmake@3.31.6-2",
+      "group": "toolchain",
+      "type": "application",
+      "name": "cmake",
+      "version": "3.31.6-2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "CMAKE_COMMAND"
+        }
+      ],
+      "purl": "pkg:deb/debian/cmake@3.31.6-2"
+    },
+    {
+      "bom-ref": "includes:libgcc-14-dev@14.2.0-19",
+      "group": "includes",
+      "type": "library",
+      "name": "libgcc-14-dev",
+      "version": "14.2.0-19",
+      "licenses": [],
+      "properties": [
+        {
+          "name": "detail",
+          "value": "/usr/lib/gcc/aarch64-linux-gnu/14/include"
+        }
+      ],
+      "purl": "pkg:deb/debian/libgcc-14-dev@14.2.0-19"
+    }
+  ]
+}
