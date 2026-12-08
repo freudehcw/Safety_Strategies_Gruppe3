@@ -2,7 +2,10 @@
 
 Dieses Verzeichnis bündelt die Projektdokumentation des Demonstrators:
 * **`software/`:** High-Level-Architektur (Markdown) sowie die Doxygen-Konfigurationen und HTML-Ausgaben (`software/pi1_host/html/`, `software/pi2_safety/html/`).
+* **`misra/` und `static-analysis`:** Cppcheck Analysen als LaTeX-Dokumente, jeweils standalone PDFs vorhanden.
+* **`sbom/`:** Die komplette SBOM-Analyse als LaTeX und `.json` Files nach dem CycloneDX Standard, standalone PDF vorhanden.
 * **`designdoc-safety/`:** Verbindliches Gesamtdesign und Soll-Ist-Abgleich als LaTeX-Dokument (`Campus26_Gruppe3_Designdokument.pdf`).
+* **`designdoc-security/`:** Security-Analysen als LaTeX-Dokument (`Campus26_Gruppe3_Security.pdf`).
 * **`vorgaben/`:** Aufgabenstellung und verpflichtende MISRA-C:2012-Richtlinien der Lehrveranstaltung.
 
 ![Architektur-Übersicht der Dokumentations-Pipeline](pipeline-overview.jpeg)
