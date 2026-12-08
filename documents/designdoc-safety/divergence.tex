@@ -1,0 +1,72 @@
+\clearpage
+\section{Dokumentierte Abweichungen, Präzisierungen und Erweiterungen}
+\label{sec:divergence}
+
+Die folgende Tabelle dokumentiert alle Stellen, an denen die Implementierung über das ursprüngliche Designdokument hinausgeht oder technische Details präzisiert, inklusive der jeweiligen technischen Begründung:
+
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{\dimexpr 0.19\textwidth - 2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr 0.17\textwidth - 2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr 0.32\textwidth - 2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr 0.32\textwidth - 2\tabcolsep\relax}
+}
+  \toprule
+  \textbf{Bereich / Modul} & \textbf{Vorgabe im Designdokument} & \textbf{Implementierung im Code} & \textbf{Begründung / Sicherheitsnutzen} \\
+  \midrule
+  \endfirsthead
+
+  \toprule
+  \textbf{Bereich / Modul} & \textbf{Vorgabe im Designdokument} & \textbf{Implementierung im Code} & \textbf{Begründung / Sicherheitsnutzen} \\
+  \midrule
+  \endhead
+
+  \bottomrule
+  \endfoot
+
+  \bottomrule
+  \endlastfoot
+
+  \textbf{Hardware-Watchdog auf Pi 2} \newline (\texttt{watchdog.c/h}, \texttt{main\_\allowbreak pi2.c}, \texttt{safety\_\allowbreak logic.c}) &
+  Nicht im ursprünglichen Kerndesign vorgesehen (als Ergänzung im Code markiert). &
+  Öffnet \texttt{/dev/watchdog} (1\,s Timeout). Der Safety-Thread triggert \texttt{WDIOC\_\allowbreak KEEPALIVE} nur, wenn die Motorsteuerung maximal 1 Zyklus (\texttt{WATCHDOG\_\allowbreak MAX\_\allowbreak MOTOR\_\allowbreak LAG = 1}) zurückliegt. Beim regulären Beenden erfolgt ein „Magic Close“ (\texttt{'V'}). &
+  \textbf{Schutz vor Hängen/Absturz:} Da die Hardware-PWM (\texttt{pigpio}) unabhängig vom Linux-Prozess weiterläuft, würde ein Absturz des Safety- oder Motor-Threads den Motor nicht stoppen. Der Watchdog erzwingt nach 1\,s einen Hardware-Reset, wodurch alle GPIOs hochohmig werden und \texttt{STBY} über den Pull-down auf \texttt{LOW} fällt. \\
+  \midrule
+  \textbf{Zweistufiges Shutdown- \& ACK-Handling} \newline (\texttt{bt\_\allowbreak server.c}, \texttt{main\_\allowbreak pi2.c}, \texttt{bt\_\allowbreak client.c}) &
+  Pi~1 sendet \texttt{STOP} und wartet auf \texttt{ACK}; Pi~2 wechselt in \texttt{SHUTDOWN} und schaltet den Motor aus. &
+  Pi~2 sendet \texttt{MSG\_\allowbreak ACK} erst, \textbf{nachdem} der Motor-Thread (\texttt{motor\_\allowbreak status\_\allowbreak t.generation}) für eine Generation $\ge$ \texttt{SHUTDOWN} explizit \texttt{LEVEL\_\allowbreak OFF} zurückgemeldet hat (max. 500\,ms Wartezeit, \texttt{SHUTDOWN\_\allowbreak MOTOR\_\allowbreak WAIT\_\allowbreak MS}). Zudem wird vor \texttt{ACK} noch ein letzter \texttt{STATUS} (\texttt{STATE\_\allowbreak SHUTDOWN}) gesendet. Pi~1 wartet max. 2\,s (\texttt{PI1\_\allowbreak ACK\_\allowbreak TIMEOUT\_\allowbreak MS}). &
+  \textbf{Deterministische Bestätigung (SAF-09):} Ein \texttt{ACK} darf dem Bediener erst signalisieren, dass das System sicher beendet wurde, wenn die Hardware-Abschaltung (\texttt{STBY = LOW}, \texttt{PWM = 0}) tatsächlich ausgeführt und verifiziert wurde – nicht schon beim bloßen Empfang des \texttt{STOP}-Befehls. \\
+  \midrule
+  \textbf{TCP-Transport-Modus \& Test-Binary} \newline (\texttt{transport.c}, \texttt{options.c}, \texttt{main\_\allowbreak pi2.c}) &
+  Primär Bluetooth RFCOMM zwischen Pi~1 und Pi~2. &
+  Zusätzlicher TCP-Modus (\texttt{--tcp} / \texttt{--tcp-host} / \texttt{--tcp-port}) sowie separates Test-Build (\texttt{SSM\_\allowbreak TESTMODE} / \texttt{pi2\_\allowbreak app\_\allowbreak test}) mit Fehlereinspeisung (\texttt{d}, \texttt{force}, \texttt{block}, \texttt{run}, \texttt{stop}) und Test-CSV-Log. &
+  \textbf{Testbarkeit \& Verifikation:} Ermöglicht automatisierte Integrationstests (TC-01 bis TC-09) und Nachlaufmessungen (SAF-10) ohne Bluetooth-Hardware sowie auf Entwicklungs-PCs. Im regulären Produktiv-Build (\texttt{pi2\_\allowbreak app}) ist \texttt{SSM\_\allowbreak TESTMODE} vollständig auskompiliert. \\
+  \midrule
+  \textbf{Umgang mit „ungültigem Befehl“} \newline (\texttt{bt\_\allowbreak server.c}) &
+  Ungültige Nachrichten werden verworfen. &
+  Ist eine Nachricht kryptografisch authentisch (GCM-Tag, Session-ID und Sequenznummer gültig), enthält aber eine ungültige Stufe oder falsche Nachrichtenrichtung, wird zusätzlich \texttt{comm->have\_\allowbreak msg = false} gesetzt. &
+  \textbf{Sofortige Fehlerreaktion (Abschnitt 2.6):} Ein authentischer, aber fehlerhafter Befehl führt sofort im nächsten 50-ms-Zyklus zu \texttt{STATE\_\allowbreak FEHLER} / \texttt{ERR\_\allowbreak KOMMUNIKATION}, statt den Ablauf des 300-ms-Timeouts abzuwarten. \\
+  \midrule
+  \textbf{Log-Spaming-Schutz beim Verbindungsaufbau} \newline (\texttt{bt\_\allowbreak client.c}) &
+  Jede Sekunde ein Verbindungsversuch bei getrennter Verbindung. &
+  \texttt{connect\_\allowbreak failed()} protokolliert nur den ersten Fehlschlag einer Serie und jeden Wechsel von \texttt{errno} in die CSV-Datei. &
+  \textbf{Schonung der SD-Karte \& Übersichtlichkeit:} Verhindert, dass bei ausgeschaltetem Pi~2 jede Sekunde redundante Fehlerzeilen in die Log-Datei geschrieben werden, während Änderungen der Fehlerursache sofort sichtbar bleiben. \\
+  \midrule
+  \textbf{Erste \texttt{STATUS}-Nachricht (Session-Übernahme)} \newline (\texttt{bt\_\allowbreak client.c}, \texttt{session.c}) &
+  Pi~2 vergibt Session-ID beim Verbindungsaufbau, Pi~1 übernimmt sie mit dem ersten \texttt{STATUS}. &
+  Pi~1 akzeptiert im Zustand \texttt{PHASE\_\allowbreak WAIT\_\allowbreak STATUS} die \texttt{session\_\allowbreak id} und \texttt{seq} des ersten gültigen \texttt{STATUS} (innerhalb von 1\,s, \texttt{PI1\_\allowbreak FIRST\_\allowbreak STATUS\_\allowbreak TIMEOUT\_\allowbreak MS}). Ein eingespieltes altes Paket führt dazu, dass Pi~2 die nachfolgenden Heartbeats verwirft. &
+  \textbf{Replay-Schutz ohne Handshake-Overhead:} Pi~1 benötigt keinen eigenen Zufallszahlengenerator für Session-IDs; die Sicherheit bleibt gewahrt, da Pi~2 ausschließlich eigene aktive Session-IDs akzeptiert. \\
+\end{longtable}
+\normalsize
+
+\subsection{Finale Statemachine}
+Durch die Implementierung hat sich diese finale Statemachine ergeben:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/statemachine.jpeg}
+    \caption{Zustandsdiagramm mit allen Zuständen der Implementierung}
+    \label{fig:flowchart}
+\end{figure}
