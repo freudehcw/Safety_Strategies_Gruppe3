@@ -77,20 +77,22 @@ Es existieren vier gemeinsame Datensätze: `sensor_data[2]`, `comm_data`, `safet
 
 ## 5. MISRA-C:2012-Konformitätsnachweis
 
-Geprüft gegen die neun verpflichtenden Regeln gemäß Projektfestlegung (`documents/vorgaben/MISRA_C_verpflichtende_Regeln.pdf`). Geltungsbereich: `src/pi2_safety/`, `src/pi1_host/`, `src/common/` sowie `tests/`.
+Geprüft gegen die neun verpflichtenden Regeln gemäß Projektfestlegung (`documents/vorgaben/MISRA_C_verpflichtende_Regeln.pdf`), nicht gegen die gesamte Kategorie „Mandatory“ von MISRA C:2012.
+**Geltungsbereich:** `src/pi2_safety/` und `tests/test_pi2.c`. Der gemeinsame Code in `src/common/` sowie `src/pi1_host/` wurde nach denselben Prinzipien entwickelt und ergänzend mit dem `cppcheck`-MISRA-Addon geprüft (`Rule 14.2`, `Rule 15.1` ohne Befund). Befunde zu Regeln außerhalb der neun Pflichtregeln (z. B. `Rule 21.6` für `<stdio.h>`-Diagnoseausgaben) wurden gemäß Gruppenfestlegung nicht bearbeitet.
 
 | Regel | Inhalt | Status | Nachweis |
 |---|---|---|---|
 | **Dir 2.1** | Übersetzung ohne Fehler | erfüllt | GCC mit `-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Werror` ohne Fehler/Warnungen (Raspberry Pi und PC-Simulation). |
 | **Dir 3.1** | Rückverfolgbarkeit zu Anforderungen | erfüllt | Kommentare verweisen auf SAF, SEC, H, P, T und TC; Erweiterungen gegenüber dem Designdokument sind in [abweichungen.md](abweichungen.md) dokumentiert. |
-| **Dir 4.1** | Laufzeitfehler minimieren | erfüllt | Zeiger- und Bereichsprüfungen vor jedem Zugriff/Cast, keine dynamische Speicherverwaltung zur Laufzeit, automatisierte Unit-Tests (`ctest`). |
+| **Dir 4.1** | Laufzeitfehler minimieren | erfüllt | Zeiger- und Bereichsprüfungen vor jedem Zugriff/Cast, keine dynamische Speicherverwaltung im Anwendungscode zur Laufzeit (216 Unit-Test-Prüfungen in `test_pi2.c`). |
 | **Dir 4.6** | Typen mit fester Breite | erfüllt (mit Ausnahmen) | Durchgehend `<stdint.h>`-Typen, `bool`, `size_t`, `char_t` (Ausnahmen siehe unten). |
-| **Dir 4.7** | Fehlerinformationen auswerten | erfüllt (Projektliste) | Alle eigenen `int32_t`-Rückgaben sowie POSIX-, OpenSSL- und `pigpio`-Fehlercodes werden ausgewertet (Ausnahmen siehe unten). |
+| **Dir 4.7** | Fehlerinformationen auswerten | erfüllt (Projektliste) | Alle eigenen `int32_t`-Rückgaben sowie POSIX- und `pigpio`-Fehlercodes werden ausgewertet (Ausnahmen siehe unten). |
 | **Dir 4.10** | Include-Guards | erfüllt | Eindeutige `#ifndef NAME_H` / `#define NAME_H` in allen Headern. |
-| **Dir 4.11** | Bibliotheksargumente prüfen | erfüllt | Längenprüfungen vor `memcpy`/`memmove`, `strtol` mit `errno`- und Endzeigerprüfung, Bereichsprüfung vor Index- und PWM-Übergaben. |
+| **Dir 4.11** | Bibliotheksargumente prüfen | erfüllt | Längenprüfungen vor `memcpy`/`memmove`, `strtol` mit `errno`- und Endzeigerprüfung, Bereichsprüfung vor Index- und PWM-Übergaben (`1..1000`). |
 | **Rule 14.2** | Wohlgeformte `for`-Schleifen | erfüllt | Ohne Befund im `cppcheck`-MISRA-Addon sowie manueller Durchsicht. |
 | **Rule 15.1** | Kein `goto` | erfüllt | Kein `goto` im Code (`cppcheck` ohne Befund). |
 
 ### Dokumentierte Abweichungen (Deviations)
+* **Dir 4.1 (Kryptografie-Bibliothek in `common/crypto_utils.c`):** `crypto_init()` allokiert beim Programmstart einmalig zwei `EVP_CIPHER_CTX`-Strukturen über OpenSSL; während des zyklischen Betriebs findet keine Speicherallokation statt.
 * **Dir 4.6 (Standard-Basistypen):** `typedef char char_t;` in `types.h` (Ausnahme 1), `main(int argc, char **argv)` / `main(void)` (Ausnahmen 2–4) sowie durch `<signal.h>` bzw. `pigpio.h` vorgegebene Callback-Signaturen.
-* **Dir 4.7 (Ignorierte Rückgabewerte):** `printf`/`fprintf`/`fflush`/`snprintf` (reine Diagnose-/Anzeigeausgaben außerhalb der Safety-Logik), `close` im Aufräumpfad, `pthread_mutex_unlock`/`pthread_cond_broadcast` (nach erfolgreichem Lock desselben Threads), `signal`/`raise`/`gpioWrite` im Notabschaltpfad (`on_fatal`/`hal_motor_emergency_off`) sowie `memset`/`memcpy`/`memmove` (liefern den Zielzeiger).
+* **Dir 4.7 (Ignorierte Rückgabewerte):** `printf`/`fprintf`/`fflush`/`snprintf` (reine Diagnose-/Anzeigeausgaben außerhalb der Safety-Logik), `close` im Aufräumpfad, `pthread_mutex_unlock`/`pthread_cond_broadcast` (nach erfolgreichem Lock desselben Threads), `signal`/`raise`/`gpioWrite` im Notabschaltpfad (`on_fatal`/`hal_motor_emergency_off`), `shared_state_wait`/`atomic_fetch_add` (Rückgabewert ist kein Fehlercode) sowie `memset`/`memcpy`/`memmove`/`strncpy` (liefern den Zielzeiger).
