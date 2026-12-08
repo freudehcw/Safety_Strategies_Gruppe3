@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>pi1_inbetriebnahme</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<h1 id="pi-1-inbetriebnahme-schritt-für-schritt">Pi 1 – Inbetriebnahme
+Schritt für Schritt</h1>
+<p>Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude
+Opus 5.5), geprüft von: <Name></p>
+<p>Diese Anleitung führt vom frisch aufgesetzten Raspberry Pi 1 bis zum
+Gesamttest mit Pi 2. Jeder Schritt beschreibt, <strong>was</strong>
+getan wird, <strong>warum</strong>, und <strong>woran der Erfolg
+erkennbar ist</strong>[cite: 4].</p>
+<p>Befehle mit <code>pi1$</code> werden auf Pi 1 ausgeführt, mit
+<code>pi2$</code> auf Pi 2[cite: 4].</p>
+<h2 id="überblick-was-läuft-wo">Überblick: Was läuft wo?</h2>
+<pre><code> Pi 1 (pi1_app)                                    Pi 2 (pi2_app)
+ ┌─────────────────────────────┐   RFCOMM Kanal 1   ┌───────────────────────┐
+ │ input   (Tasten 1/2/3/q)    │   AES-256-GCM      │ Sensoren, Safety-Logik│
+ │ comm    (HEARTBEAT, STOP) ──┼───────────────────►│ Motor                 │
+ │         (STATUS, ACK)     ◄─┼────────────────────┤                       │
+ │ display (LCD 20x4 über I2C) │                    └───────────────────────┘
+ │ logging (CSV in ./logs)     │
+ └─────────────────────────────┘</code></pre>
+<p>Zum Testen ohne Pi-2-Hardware stehen <code>pi2_app_test</code> (mit
+Simulations-HAL) sowie <code>mock_pi2</code> über TCP zur
+Verfügung[cite: 4, 10].</p>
+<h2 id="schritt-1-pakete-installieren">Schritt 1: Pakete
+installieren</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo ./tools/setup_pi.sh</span></code></pre></div>
+<p><strong>Warum:</strong> Installiert Compiler, CMake, OpenSSL
+(<code>libssl-dev</code>), BlueZ (<code>libbluetooth-dev</code>) und
+<code>i2c-tools</code>[cite: 4].</p>
+<p><strong>Geklappt, wenn:</strong> Das Skript ohne Fehler endet und
+<code>cmake --version</code> sowie <code>i2cdetect -V</code> eine
+Version ausgeben[cite: 4].</p>
+<h2 id="schritt-2-code-holen-und-bauen">Schritt 2: Code holen und
+bauen</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> cd ~</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> git clone <span class="pp">[</span><span class="ss">https://github.com/freudehcw/Safety_Strategies_Gruppe3.git</span><span class="pp">]</span><span class="er">(</span><span class="ex">https://github.com/freudehcw/Safety_Strategies_Gruppe3.git</span><span class="kw">)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> cd Safety_Strategies_Gruppe3</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> cmake <span class="at">-S</span> . <span class="at">-B</span> build</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> cmake <span class="at">--build</span> build <span class="at">-j4</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ctest <span class="at">--test-dir</span> build <span class="at">--output-on-failure</span></span></code></pre></div>
+<p><strong>Warum:</strong> CMake baut <code>pi1_app</code>,
+<code>pi2_app</code>, <code>pi2_app_test</code>, <code>mock_pi2</code>
+sowie die Unit-Tests[cite: 4, 10].</p>
+<p><strong>Geklappt, wenn:</strong> Der Build ohne Fehler durchläuft und
+<code>ctest</code> <code>100% tests passed</code> meldet[cite: 4].</p>
+<h2 id="schritt-3-schlüssel-erzeugen-und-verteilen">Schritt 3: Schlüssel
+erzeugen und verteilen</h2>
+<p>Beide Pis benötigen <strong>denselben</strong> 32-Byte-Schlüssel
+unter <code>/etc/ssm/psk.bin</code>[cite: 4].</p>
+<p><strong>Auf Pi 1 erzeugen</strong> (Pi 1 läuft als normaler Benutzer,
+daher gehört die Datei diesem Benutzer)[cite: 4]:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo tools/gen_psk.sh /etc/ssm/psk.bin</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo chown <span class="va">$USER</span>:<span class="va">$USER</span> /etc/ssm/psk.bin</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ls <span class="at">-l</span> /etc/ssm/psk.bin</span></code></pre></div>
+<p><strong>Auf Pi 2 kopieren</strong> (Pi 2 läuft mit <code>sudo</code>,
+daher gehört die Datei dort <code>root</code>)[cite: 4]:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> scp /etc/ssm/psk.bin <span class="op">&lt;</span>benutzer<span class="op">&gt;</span>@<span class="op">&lt;</span>pi2-adresse<span class="op">&gt;</span>:/tmp/psk.bin</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo mkdir <span class="at">-p</span> /etc/ssm</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo install <span class="at">-m</span> 600 <span class="at">-o</span> root <span class="at">-g</span> root /tmp/psk.bin /etc/ssm/psk.bin</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> rm /tmp/psk.bin</span></code></pre></div>
+<p><strong>Prüfen, ob beide Schlüssel identisch sind:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sha256sum /etc/ssm/psk.bin</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo sha256sum /etc/ssm/psk.bin</span></code></pre></div>
+<p><strong>Geklappt, wenn:</strong> Beide SHA-256-Prüfsummen exakt
+übereinstimmen und die Rechte <code>-rw-------</code>
+(<code>0600</code>) gesetzt sind[cite: 4].</p>
+<p><strong>Warum diese strikte Prüfung:</strong> Das Programm bricht den
+Start ab, sobald die Datei fehlt, nicht exakt 32 Byte umfasst oder
+Gruppen- bzw. Weltrechte besitzt (Festlegung 8). Andernfalls ist der
+Schlüssel für andere Systembenutzer lesbar[cite: 4].</p>
+<h2 id="schritt-4-erster-funktionstest-auf-pi-1-über-tcp">Schritt 4:
+Erster Funktionstest auf Pi 1 (über TCP)</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 1: simulierter Pi 2</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ./build/mock_pi2</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 2: Pi 1 über TCP, Anzeige auf der Konsole</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ./build/pi1_app <span class="at">--tcp</span> <span class="at">--lcd-console</span></span></code></pre></div>
+<p><strong>Erwartete Ausgabe in Terminal 2:</strong> 1.
+<code>Log-Datei: ./logs/pi1_....csv</code>, danach die Tastenhilfe[cite:
+4]. 2. <code>VERBUNDEN warte auf STATUS</code>, danach
+<code>SESSION xxxxxxxx aufgebaut</code>[cite: 4]. 3. In der LCD-Anzeige
+steht <code>Stufe waehlen 1/2/3</code>. Ohne Stufenwahl werden noch
+keine Heartbeats gesendet[cite: 4]. 4. Nach Drücken von <code>2</code>
+wechselt die Anzeige auf
+<code>Status: BETRIEB | Soll:MEDIUM Ist:MEDIUM</code>. Mit
+<code>q</code> wird Pi 1 kontrolliert beendet
+(<code>STOP gesendet</code> <span class="math inline">→</span>
+<code>ACK empfangen</code>)[cite: 4].</p>
+<h2 id="schritt-5-lcd-anschließen-und-i2c-aktivieren">Schritt 5: LCD
+anschließen und I2C aktivieren</h2>
+<table>
+<thead>
+<tr>
+<th>LCD-Modul HW-061</th>
+<th>Raspberry Pi 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>Pin 2 (5 V)</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>Pin 6 (GND)</td>
+</tr>
+<tr>
+<td>SDA</td>
+<td>Pin 3 (GPIO 2)</td>
+</tr>
+<tr>
+<td>SCL</td>
+<td>Pin 5 (GPIO 3)[cite: 4]</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Verkabelung nur im spannungsfreien Zustand vornehmen; ein
+3,3-V-↔︎-5-V-Pegelwandler ist empfohlen[cite: 4].)</em></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo raspi-config nonint do_i2c 0</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo usermod <span class="at">-aG</span> i2c <span class="va">$USER</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo reboot</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> i2cdetect <span class="at">-y</span> 1</span></code></pre></div>
+<p><strong>Geklappt, wenn:</strong> <code>i2cdetect</code> die Adresse
+<code>27</code> (oder <code>3f</code>, dann später
+<code>--lcd-addr 0x3f</code> übergeben) anzeigt[cite: 4].</p>
+<h2 id="schritt-6-bluetooth-koppeln">Schritt 6: Bluetooth koppeln</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Auf Pi 2: Bluetooth-Adresse auslesen und sichtbar schalten</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> bluetoothctl show <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span>        <span class="co"># z. B. Controller DC:A6:32:AA:BB:CC</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> bluetoothctl</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> power on</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> agent on</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> default-agent</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> discoverable on</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> pairable on</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Auf Pi 1: Suchen, koppeln und vertrauen</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> bluetoothctl</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> power on</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> agent on</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> default-agent</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> scan on</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> scan off</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> pair DC:A6:32:AA:BB:CC</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> trust DC:A6:32:AA:BB:CC</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> quit</span></code></pre></div>
+<p>Anschließend auf Pi 2 ebenfalls
+<code>trust &lt;Adresse von Pi 1&gt;</code> ausführen und
+<code>discoverable off</code> setzen[cite: 4].</p>
+<h2 id="schritt-7-gesamttest-mit-pi-2">Schritt 7: Gesamttest mit Pi
+2</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo ./build/pi2_app</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ./build/pi1_app <span class="at">--bt-addr</span> DC:A6:32:AA:BB:CC</span></code></pre></div>
+<p>Das System arbeitet nun über Bluetooth RFCOMM (Kanal 1) mit
+AES-256-GCM-Verschlüsselung und Ausgabe auf dem I2C-LCD[cite: 4].</p>
+<h2 id="fehlersuche">Fehlersuche</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Ursache und Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rechte der Schluesseldatei weiter als 0600</code></td>
+<td><code>chmod 600 /etc/ssm/psk.bin</code></td>
+</tr>
+<tr>
+<td><code>Schluesseldatei fehlt oder ist nicht lesbar</code></td>
+<td>Pfad und Eigentümer prüfen
+(<code>ls -l /etc/ssm/psk.bin</code>)</td>
+</tr>
+<tr>
+<td><code>VERWORFEN Tag ungueltig</code></td>
+<td>Schlüssel auf Pi 1 und Pi 2 sind verschieden (<code>sha256sum</code>
+vergleichen)</td>
+</tr>
+<tr>
+<td><code>VERBINDUNGSAUFBAU fehlgeschlagen</code></td>
+<td>Läuft <code>pi2_app</code>? Stimmt <code>--bt-addr</code>? Ist
+Bluetooth gekoppelt (<code>bluetoothctl info</code>)?</td>
+</tr>
+<tr>
+<td><code>LCD_AUSFALL Initialisierung</code></td>
+<td><code>i2cdetect -y 1</code>, Verkabelung, <code>--lcd-addr</code>
+und Gruppe <code>i2c</code> prüfen</td>
+</tr>
+<tr>
+<td>Terminal zeigt keine Eingaben mehr</td>
+<td>Nach hartem Abbruch blind <code>reset</code> tippen und Enter
+drücken[cite: 4]</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

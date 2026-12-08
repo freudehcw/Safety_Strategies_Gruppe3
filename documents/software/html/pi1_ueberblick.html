@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>pi1_ueberblick</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<h1 id="pi-1-überblick-pi1_host-common">Pi 1 – Überblick
+(<code>pi1_host</code> &amp; <code>common</code>)</h1>
+<p>Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude
+Opus 5.5), geprüft von: <Name></p>
+<h2 id="aufgabe">Aufgabe</h2>
+<p>Raspberry Pi 1 (<code>pi1_app</code>) bildet die nicht
+sicherheitsrelevante Bedien-, Anzeige- und Logging-Einheit (HMI). Er
+liest die gewünschte Geschwindigkeitsstufe über die Tastatur ein, sendet
+sie zyklisch an Pi 2, zeigt den empfangenen Systemzustand auf einem
+20×4-I2C-LCD an und protokolliert Zustandswechsel, Fehlerereignisse und
+Messwerte in einer CSV-Datei[cite: 3, 4, 5].</p>
+<p>Fällt Pi 1 oder die Funkverbindung aus, schaltet Pi 2 den Motor
+selbstständig über den Kommunikations-Timeout (300 ms) ab[cite: 5,
+9].</p>
+<h2 id="module">Module</h2>
+<h3 id="host-anwendung-srcpi1_host">Host-Anwendung
+(<code>src/pi1_host/</code>)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Aufgabe</th>
+<th>Bezug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main_pi1.c</code></td>
+<td>Programmstart, Signalbehandlung
+(<code>SIGINT</code>/<code>SIGTERM</code>), Initialisierung der
+Subsysteme und geordnetes Herunterfahren</td>
+<td>Abschnitt 2.1</td>
+</tr>
+<tr>
+<td><code>options.c</code> / <code>.h</code></td>
+<td>Auswertung der Kommandozeilenparameter (<code>--bt-addr</code>,
+<code>--tcp</code>, <code>--key</code>, <code>--lcd-addr</code>,
+<code>--lcd-console</code>, <code>--log-dir</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>shared.c</code> / <code>.h</code></td>
+<td>Thread-sichere Datensätze (<code>operator_cmd</code>,
+<code>link_status</code>, <code>app_ctrl</code>) mit je einem eigenen
+<code>pthread_mutex_t</code></td>
+<td>Abschnitt 2.7</td>
+</tr>
+<tr>
+<td><code>input.c</code> / <code>.h</code></td>
+<td>Tastaturabfrage im nicht-kanonischen Terminalmodus
+(<code>termios</code> + <code>poll</code>) für
+<code>1</code>/<code>2</code>/<code>3</code> (Stufen) und <code>q</code>
+(Beenden)</td>
+<td>Abschnitt 2.5</td>
+</tr>
+<tr>
+<td><code>bt_client.c</code> / <code>.h</code></td>
+<td>Kommunikations-Thread: Verbindungsaufbau (1 s Intervall),
+Session-Übernahme aus erstem <code>STATUS</code>, <code>HEARTBEAT</code>
+alle 100 ms, <code>STOP</code>/<code>ACK</code>-Handshake</td>
+<td>SAF-05, SAF-09</td>
+</tr>
+<tr>
+<td><code>ui_lcd.c</code> / <code>.h</code></td>
+<td>Anzeige-Thread: bereitet alle 100 ms die 4×20-Zeichen-Maske auf und
+blendet Werte bei &gt; 300 ms Verbindungsausfall aus
+(<code>--</code>)</td>
+<td>Abschnitt 2.6, 2.10</td>
+</tr>
+<tr>
+<td><code>lcd_i2c.c</code> / <code>.h</code></td>
+<td>HD44780-LCD-Treiber über Linux-I2C (<code>/dev/i2c-1</code>,
+PCF8574-Expander, 4-Bit-Modus)</td>
+<td>Abschnitt 2.10</td>
+</tr>
+<tr>
+<td><code>lcd_console.c</code> / <code>.h</code></td>
+<td>Konsolen-Backend für das LCD im Simulations- und Testbetrieb
+(<code>--lcd-console</code>)</td>
+<td>Entwicklung</td>
+</tr>
+<tr>
+<td><code>logging.c</code> / <code>.h</code></td>
+<td>Logging-Thread: leert vier Thread-eigene Ringpuffer alle 100 ms in
+eine CSV-Datei (<code>./logs/pi1_*.csv</code>)</td>
+<td>Festlegung 11</td>
+</tr>
+<tr>
+<td><code>pi1_config.h</code></td>
+<td>Takte, Timeouts, Puffergrößen und Standard-I2C-Adresse
+(<code>0x27</code>)</td>
+<td>–[cite: 4, 5]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gemeinsame-basis-srccommon">Gemeinsame Basis
+(<code>src/common/</code>)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Aufgabe</th>
+<th>Bezug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crypto_utils.c</code> / <code>.h</code></td>
+<td>Laden des 256-Bit-PSK (<code>0600</code>-Prüfung), Löschen des
+Schlüssels nach Initialisierung, AES-256-GCM über OpenSSL EVP</td>
+<td>SEC-01</td>
+</tr>
+<tr>
+<td><code>session.c</code> / <code>.h</code></td>
+<td>Verwaltung von Session-ID und streng monotonen Sequenznummern
+(Verbindungsabbau bei <code>UINT32_MAX</code>)</td>
+<td>SEC-03, T2</td>
+</tr>
+<tr>
+<td><code>protocol.c</code> / <code>.h</code></td>
+<td>Binäre Nachrichten serialisieren/deserialisieren
+(<code>HEARTBEAT</code>, <code>STATUS</code>, <code>STOP</code>,
+<code>ACK</code>) und Wertebereiche prüfen</td>
+<td>SEC-02</td>
+</tr>
+<tr>
+<td><code>proto_stream.c</code> / <code>.h</code></td>
+<td>Byte-Strom in Frames zerlegen, Typ und Rahmenlänge vor der
+Entschlüsselung prüfen</td>
+<td>Abschnitt 5.2</td>
+</tr>
+<tr>
+<td><code>transport.c</code> / <code>.h</code></td>
+<td>Einheitliche Socket-Schnittstelle für Bluetooth RFCOMM (Kanal 1) und
+TCP (<code>127.0.0.1</code>)</td>
+<td>Abschnitt 2.8</td>
+</tr>
+<tr>
+<td><code>time_utils.c</code> / <code>.h</code></td>
+<td>Monotone Zeitbasis (<code>CLOCK_MONOTONIC</code>) für
+Perioden-Sleeps und Altersberechnungen</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>names.c</code> / <code>.h</code></td>
+<td>Klartextnamen für Zustände, Fehlercodes und Fahrstufen</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>config.h</code> / <code>types.h</code></td>
+<td>Systemweite Protokollkonstanten und MISRA-konforme Basistypen</td>
+<td>–[cite: 4, 5, 6]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="threads-und-gemeinsame-daten">Threads und gemeinsame Daten</h2>
+<p>Jeder Datensatz hat genau einen schreibenden Thread und einen eigenen
+<code>pthread_mutex_t</code>. Unter dem Mutex wird ausschließlich
+kopiert; kein Thread hält zwei Mutexe gleichzeitig[cite: 5].</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Takt / Trigger</th>
+<th>schreibt</th>
+<th>liest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>Ereignisgesteuert</td>
+<td><code>app_ctrl</code> (Programmende angefordert)</td>
+<td><code>link_status</code></td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td><code>poll</code> auf <code>stdin</code></td>
+<td><code>operator_cmd</code> (Sollstufe, <code>level_chosen</code>,
+<code>quit</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>comm</code> (<code>bt_client</code>)</td>
+<td>100 ms (<code>TIMER_ABSTIME</code>) / <code>poll</code> 50 ms</td>
+<td><code>link_status</code> (Verbindung, letzter <code>STATUS</code>,
+Zeitstempel)</td>
+<td><code>operator_cmd</code>, <code>app_ctrl</code></td>
+</tr>
+<tr>
+<td><code>display</code> (<code>ui_lcd</code>)</td>
+<td>100 ms</td>
+<td>– (schreibt nur geänderte Zeilen auf I2C/Konsole)</td>
+<td><code>operator_cmd</code>, <code>link_status</code></td>
+</tr>
+<tr>
+<td><code>logging</code></td>
+<td>100 ms (<code>fsync</code> jede Sekunde / sofort bei Ereignis)</td>
+<td>– (schreibt CSV-Datei)</td>
+<td>4 Thread-Ringpuffer[cite: 5]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ablauf-von-start-bis-ende">Ablauf von Start bis Ende</h2>
+<ol type="1">
+<li><strong>Start &amp; Prüfung:</strong> <code>options_parse()</code>
+liest die Argumente, <code>crypto_load_key_file()</code> prüft Existenz,
+Größe (32 Byte) und Dateirechte (<code>0600</code>) des Schlüssels[cite:
+4, 5]. Ohne gültigen Schlüssel startet Pi 1 nicht[cite: 4].</li>
+<li><strong>Initialisierung:</strong> Das Terminal wird auf den
+nicht-kanonischen Modus umgestellt, LCD (I2C oder Konsole) und
+CSV-Logger werden geöffnet, danach starten die vier Worker-Threads
+(<code>input</code>, <code>comm</code>, <code>display</code>,
+<code>logging</code>)[cite: 4, 5].</li>
+<li><strong>Warten auf Stufenwahl:</strong> Nach dem Start ist keine
+Stufe aktiv (<code>level_chosen = false</code>). Pi 1 baut die
+Verbindung zu Pi 2 auf und empfängt <code>STATUS</code>, sendet aber
+noch keine <code>HEARTBEAT</code>-Pakete[cite: 4].</li>
+<li><strong>Betrieb:</strong> Sobald der Bediener <code>1</code>,
+<code>2</code> oder <code>3</code> drückt, sendet <code>comm</code> alle
+100 ms einen <code>HEARTBEAT</code>[cite: 4, 5]. <code>display</code>
+aktualisiert das LCD; bleibt <code>STATUS</code> länger als 300 ms aus,
+erscheint „Verbindung getrennt“ und alle Werte wechseln auf
+<code>--</code> (der Socket bleibt offen, solange er nicht
+abbricht)[cite: 4, 5].</li>
+<li><strong>Kontrolliertes Beenden (<code>q</code>, <code>SIGINT</code>,
+<code>SIGTERM</code>):</strong>
+<ul>
+<li><code>main</code> setzt <code>app_ctrl</code>[cite: 5].</li>
+<li>Besteht eine aktive Session, sendet <code>comm</code>
+<code>STOP</code> und wartet höchstens 2 s auf <code>ACK</code> (ohne
+aktive Session wird „STOP nicht möglich“ protokolliert und sofort
+beendet)[cite: 4, 5].</li>
+<li>Danach enden <code>comm</code>, <code>display</code> und zuletzt
+<code>logging</code> (alle gepufferten Ereignisse werden noch auf die
+SD-Karte geschrieben)[cite: 5].</li>
+<li><code>main</code> stellt die ursprünglichen Terminal-Einstellungen
+wieder her[cite: 5].</li>
+</ul></li>
+</ol>
+<h2 id="wichtige-designentscheidungen">Wichtige
+Designentscheidungen</h2>
+<ul>
+<li><strong>Session-Übernahme mit dem ersten
+<code>STATUS</code>:</strong> Pi 1 akzeptiert im Zustand
+<code>PHASE_WAIT_STATUS</code> die Session-ID und Sequenznummer des
+ersten gültigen <code>STATUS</code> (innerhalb von 1 s nach
+Verbindungsaufbau)[cite: 5]. Spielt ein Angreifer dabei ein altes
+aufgezeichnetes Paket ein, verwirft Pi 2 alle folgenden Heartbeats wegen
+falscher Session-ID und wechselt in den sicheren Zustand
+<code>FEHLER</code>[cite: 5].</li>
+<li><strong>Thread-eigene Log-Ringpuffer:</strong> Jeder Thread schreibt
+in seinen eigenen Ringpuffer (128 Einträge). Ist ein Puffer voll, werden
+zyklische 10-Hz-Messwerte verworfen; für Zustands- und Fehlerereignisse
+sind 32 Plätze fest reserviert[cite: 5].</li>
+<li><strong>Log-Spam-Schutz beim Verbindungsaufbau:</strong> Schlägt
+<code>connect()</code> bei ausgeschaltetem Pi 2 im Sekundentakt fehl,
+wird nur der erste Fehlschlag einer Serie und jeder Wechsel von
+<code>errno</code> protokolliert.</li>
+<li><strong>Kryptografie nur im <code>comm</code>-Thread:</strong>
+<code>EVP_CIPHER_CTX</code> wird einmal in <code>crypto_init()</code>
+angelegt und ausschließlich vom Kommunikations-Thread genutzt – dadurch
+sind keine zusätzlichen Mutexe erforderlich[cite: 5].</li>
+</ul>
+</body>
+</html>

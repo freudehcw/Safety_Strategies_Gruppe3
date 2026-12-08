@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>pi2_motor_kommunikation</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<h1 id="pi-2-motorsteuerung-hal-und-kommunikation-motor.c-hal_.c-bt_server.c">Pi
+2 – Motorsteuerung, HAL und Kommunikation (<code>motor.c</code>,
+<code>hal_*.c</code>, <code>bt_server.c</code>)</h1>
+<p>Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude
+Fable 5.2 und Claude Opus 5.5), geprüft von: <Name></p>
+<hr />
+<h2 id="teil-a-motorsteuerung-hardware-schicht-und-watchdog-motor.c-hal_.c-watchdog.c">Teil
+A: Motorsteuerung, Hardware-Schicht und Watchdog (<code>motor.c</code>,
+<code>hal_*.c</code>, <code>watchdog.c</code>)</h2>
+<h3 id="ablauf-der-motorsteuerung">1. Ablauf der Motorsteuerung</h3>
+<p>Der Motorsteuerungs-Thread setzt ausschließlich die Fahrstufe um, die
+<code>safety_logic</code> in <code>safety_state</code> freigegeben hat;
+alles andere führt zu Motor AUS (SAF-01):</p>
+<ol type="1">
+<li>Wartet an der Condition-Variable von <code>safety_state</code>
+(höchstens 50 ms).</li>
+<li>Prüft zwei Bedingungen: Zustand ist <code>BETRIEB</code>
+<strong>und</strong> <code>safety_state</code> wurde vor höchstens 150
+ms (<code>SAFETY_ALIVE_TIMEOUT_MS</code>) aktualisiert.</li>
+<li>Bestimmt das Tastverhältnis über <code>motor_duty_permille()</code>
+(vorläufig: <code>LOW = 40 %</code>, <code>MEDIUM = 65 %</code>,
+<code>HIGH = 90 %</code>, sonst <code>0 %</code>).</li>
+<li>Bei <code>0 %</code> wird <code>hal_motor_off()</code> in
+<strong>jedem</strong> Durchlauf erneut aufgerufen; bei aktiver Stufe
+wird <code>hal_motor_run()</code> bei Stufenwechsel gesetzt.</li>
+<li>Meldet die tatsächlich umgesetzte Stufe und die
+<code>generation</code> in <code>motor_status</code> zurück. Schlägt das
+Abschalten fehl, wird der Zustand als „unbekannt“ gemeldet (wodurch der
+Watchdog nicht mehr bedient wird).</li>
+</ol>
+<h3 id="schaltreihenfolge-am-motortreiber-tb6612fng">2.
+Schaltreihenfolge am Motortreiber TB6612FNG</h3>
+<p><code>STBY</code> (Enable) wird beim Abschalten zuerst und beim
+Einschalten zuletzt geschaltet, damit der Treiber nie in einem
+undefinierten Zwischenzustand aktiv ist:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Vorgang</th>
+<th>Reihenfolge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abschalten</strong></td>
+<td><code>STBY = LOW</code> <span class="math inline">→</span>
+<code>PWM = 0</code> <span class="math inline">→</span>
+<code>AIN1 = LOW, AIN2 = LOW</code></td>
+</tr>
+<tr>
+<td><strong>Einschalten</strong></td>
+<td><code>AIN1 = HIGH, AIN2 = LOW</code> <span class="math inline">→</span> <code>PWM</code> setzen <span class="math inline">→</span> <code>STBY = HIGH</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-abstraktion-hal.h-und-watchdog-watchdog.c">3.
+Hardware-Abstraktion (<code>hal.h</code>) und Watchdog
+(<code>watchdog.c</code>)</h3>
+<ul>
+<li><strong><code>hal_pigpio.c</code> (Raspberry Pi):</strong> Erzeugt
+20-kHz-Hardware-PWM auf GPIO 18 (<code>gpioHardwarePWM</code>) und
+erfasst HC-SR04-Echos über Flanken-Callbacks. Eigene
+<code>pigpio</code>-Signalhandler sind via
+<code>PI_CFG_NOSIGHANDLER</code> deaktiviert, damit
+<code>SIGINT</code>/<code>SIGTERM</code> geordnet ablaufen.</li>
+<li><strong><code>hal_sim.c</code> (PC-Simulation):</strong> Wird
+automatisch gewählt, wenn <code>pigpio</code> nicht vorhanden ist, und
+gibt Motorbefehle auf der Konsole aus.</li>
+<li><strong><code>hal_motor_emergency_off()</code>:</strong> Setzt im
+Fatal-Signal-Handler (<code>SIGSEGV</code>/<code>SIGABRT</code>) direkt
+<code>STBY = LOW</code>.</li>
+<li><strong>Hardware-Watchdog (<code>watchdog.c</code>):</strong> Nutzt
+<code>/dev/watchdog</code> (<code>bcm2835_wdt</code>, 1 s Timeout,
+erfordert <code>dtparam=watchdog=on</code> und deaktiviertes
+<code>RuntimeWatchdogSec</code> in systemd). Wird vor Thread-Start
+geöffnet, im Betrieb zyklisch von <code>safety_logic</code> bedient und
+beim regulären Beenden per <code>&#39;V&#39;</code> (<em>Magic Close</em>)
+geschlossen. In der Simulation wird er nicht geöffnet.</li>
+</ul>
+<hr />
+<h2 id="teil-b-kommunikationsserver-bt_server.c">Teil B:
+Kommunikationsserver (<code>bt_server.c</code>)</h2>
+<h3 id="aufgabe-und-common-anbindung">1. Aufgabe und
+<code>common/</code>-Anbindung</h3>
+<p><code>bt_server_thread</code> nimmt genau eine Verbindung von Pi 1
+an, validiert eingehende Nachrichten, aktualisiert
+<code>comm_data</code> und sendet alle 100 ms den
+System-<code>STATUS</code> (SAF-05). Die Protokoll- und
+Kryptografieregeln stammen aus <code>src/common/</code>: *
+<code>transport</code>: RFCOMM Kanal 1 (Betrieb) oder TCP auf
+<code>127.0.0.1</code> (<code>--tcp PORT</code> für Tests). *
+<code>session</code>: Zufällige 32-Bit-Session-ID pro Verbindung,
+Replay-Prüfung und überlauffreie Sendezähler. *
+<code>proto_stream</code>: Zerlegt den Byte-Strom in Frames und baut bei
+unbekanntem Typ oder falscher Länge die Verbindung ab. *
+<code>protocol</code> &amp; <code>crypto_utils</code>:
+Big-Endian-Serialisierung und AES-256-GCM (OpenSSL EVP).</p>
+<h3 id="frame-aufbau-big-endian">2. Frame-Aufbau (Big-Endian)</h3>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Feld</th>
+<th>Größe</th>
+<th>Hinweise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Typ</td>
+<td>1 Byte</td>
+<td><code>HEARTBEAT</code>, <code>STATUS</code>, <code>STOP</code>,
+<code>ACK</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Länge <span class="math inline"><em>n</em></span></td>
+<td>2 Byte</td>
+<td>Nutzdatenlänge</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Session-ID</td>
+<td>4 Byte</td>
+<td>Teil der AAD (Bytes 0–10)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sequenznummer</td>
+<td>4 Byte</td>
+<td>Teil der AAD (Bytes 0–10)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nonce</td>
+<td>12 Byte</td>
+<td>Eindeutig pro Paket</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Nutzdaten</td>
+<td><span class="math inline"><em>n</em></span> Byte</td>
+<td>AES-256-GCM-verschlüsselt</td>
+</tr>
+<tr>
+<td><span class="math inline">23 + <em>n</em></span></td>
+<td>GCM-Tag</td>
+<td>16 Byte</td>
+<td>Authentizität &amp; Integrität</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verbindungsablauf-prüfungsreihenfolge-und-shutdownack">3.
+Verbindungsablauf, Prüfungsreihenfolge und Shutdown/ACK</h3>
+<ol type="1">
+<li><strong>Verbindungsaufbau:</strong> <code>transport_accept()</code>
+wartet max. 50 ms; bei Verbindung erzeugt
+<code>session_start_server()</code> eine neue Session-ID und sendet
+sofort einen initialen <code>STATUS</code>.</li>
+<li><strong>Strenge Prüfungsreihenfolge beim Empfang:</strong>
+<ul>
+<li><strong>Tag (<code>proto_decode</code>)</strong> <span class="math inline">→</span> <strong>Session-ID &amp; Sequenznummer
+(<code>session_check_rx</code>)</strong> <span class="math inline">→</span> <strong>Wertebereich</strong>.</li>
+<li>Schlagen Tag, Session-ID oder Sequenznummer fehl, wird die Nachricht
+verworfen (stammt nicht nachweislich von Pi 1).</li>
+<li>Sind Tag, Session-ID und Sequenznummer gültig, aber Inhalt/Typ
+unzulässig, wird die Sequenznummer übernommen (Replay-Schutz) und
+<code>comm_data</code> sofort invalidiert <span class="math inline">→</span> <code>FEHLER / KOMMUNIKATION</code> im
+nächsten 50-ms-Zyklus (Abschnitt 2.6).</li>
+</ul></li>
+<li><strong>Zyklischer <code>STATUS</code> (alle 100 ms):</strong>
+Überträgt Zustand, Fehlercode, aktive Stufe sowie <span class="math inline"><em>d</em><sub>1</sub></span> und <span class="math inline"><em>d</em><sub>2</sub></span> (<code>0xFFFF</code>
+bei ungültigem Messwert). Sendefehler bauen die Verbindung ab.</li>
+<li><strong>Kein Sequenzüberlauf:</strong> Erreicht der Sendezähler
+<span class="math inline">2<sup>32</sup> − 1</span>, beendet Pi 2 die
+Verbindung geordnet und startet eine neue Session (T2, Abschnitt
+5.2).</li>
+<li><strong>Zweistufiges Shutdown &amp; ACK:</strong> Wechselt Pi 2 in
+<code>SHUTDOWN</code>, wartet <code>bt_server</code> bis zu 500 ms auf
+die Bestätigung <code>LEVEL_OFF</code> aus <code>motor_status</code>,
+sendet einen letzten <code>STATUS</code> (<code>STATE_SHUTDOWN</code>)
+und danach – ausschließlich bei einem vorherigen <code>STOP</code> von
+Pi 1 – das <code>ACK</code> (SAF-09).</li>
+<li><strong>Kryptografie-Isolation:</strong> <code>main_pi2.c</code>
+lädt <code>/etc/ssm/psk.bin</code> einmalig beim Start
+(<code>crypto_init()</code>); ausschließlich
+<code>bt_server_thread</code> ruft <code>crypto_seal()</code> und
+<code>crypto_open()</code> auf.</li>
+</ol>
+</body>
+</html>

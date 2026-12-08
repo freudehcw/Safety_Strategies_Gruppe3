@@ -1,53 +1,80 @@
-# Dokumentations- & Sicherheitsanalyse-Workflow (SafetyDemonstrator)
+# Dokumentationssystem – Safe Speed Monitoring (SSM)
 
-Dieses Repository erzeugt vollautomatisch **SBOM- & CVE-Berichte**, **MISRA-C:2012-Analysen**, **statische Codeanalysen (Cppcheck)** sowie **Doxygen-API-Dokumentationen** als HTML-Seiten, eigenständige PDFs und einbindbare LaTeX-Fragmente (`.tex`).
+Dieses Verzeichnis bündelt die Projektdokumentation des Demonstrators:
+* **`software/`:** High-Level-Architektur (Markdown) sowie die Doxygen-Konfigurationen und HTML-Ausgaben (`software/pi1_host/html/`, `software/pi2_safety/html/`).
+* **`designdoc-safety/`:** Verbindliches Gesamtdesign und Soll-Ist-Abgleich als LaTeX-Dokument (`Campus26_Gruppe3_Designdokument.pdf`).
+* **`vorgaben/`:** Aufgabenstellung und verpflichtende MISRA-C:2012-Richtlinien der Lehrveranstaltung.
 
 ![Architektur-Übersicht der Dokumentations-Pipeline](pipeline-overview.jpeg)
 
 ---
 
-## 1. Übersicht der Skripte (`tools/`)
+## 1. Lokale Übersichtsseite und Vorschau (`index.html`)
 
-| Skript | Ausführungsort | Aufgabe | Erzeugte Artefakte |
-| :--- | :--- | :--- | :--- |
-| `tools/generate-sbom.sh pi1` | **Raspberry Pi 1** | Baut `pi1_app`, erfasst OS/Kernel, `ldd`-Libs, Includes & Toolchain | `documents/sbom/sbom.cdx.pi1.json` |
-| `tools/generate-sbom.sh pi2` | **Raspberry Pi 2** | Baut `pi2_app`, erfasst OS/Kernel, `pigpio`/`OpenSSL`/`BlueZ` & Toolchain | `documents/sbom/sbom.cdx.pi2.json` |
-| `tools/generate-sbom.sh docs` | **Client / CI** | Baut `mock_pi2`, scannt Tools/Docs, prüft Pi-JSONs mit **Grype** auf CVEs | `sbom.cdx.docs.json`, `sbom-findings-*.tex`, `sbom-report.pdf`, `report-html/` |
-| `tools/check-misra.sh` | **Client / CI** | Prüft `src/common`, `src/pi1_host` & `tools/mock_pi2` gegen MISRA-C:2012 | `documents/misra/misra-findings.tex`, `misra-report.pdf`, `report-html/` |
-| `tools/check-static.sh` | **Client / CI** | Statische C11-Analyse über **alle** 4 Quellordner (inkl. `src/pi2_safety`) | `documents/cppcheck/cppcheck-findings.tex`, `cppcheck-report.pdf`, `report-html/` |
-| `tools/doxygen.sh` | **Client / CI** | Erzeugt die Quellcode- & Architektur-Dokumentation | `documents/doxygen/html/` |
-| `tools/serve-docs.sh` | **Client** | Startet lokalen Webserver mit Übersichtsseite aller HTML- & PDF-Reports | `http://localhost:8080` |
+Da Browser lokale Suchindizes und Frames über `file://` blockieren und `python3 -m http.server` Markdown-Dateien nur als Rohtext ausliefert, werden die High-Level-Markdowns für die lokale Web-Ansicht nach HTML konvertiert und über `documents/index.html` bereitgestellt.
+
+### Vorschau starten
+1. **Doxygen- und Markdown-HTML-Seiten erzeugen:**
+   ```bash
+   cd documents/software
+   doxygen Doxyfile.pi1
+   doxygen Doxyfile.pi2
+   mkdir -p html
+   for f in *.md; do
+     pandoc "$f" -f markdown -t html5 --standalone --embed-resources -o "html/${f%.md}.html"
+   done
+   ```
+
+2. **Lokalen Webserver starten:**
+   ```bash
+   tools/serve-docs.sh
+   ```
+
+3. **Übersichtsseite im Browser öffnen:**
+   `http://localhost:8080/index.html` verlinkt alle Dokumente zentral:
+   * **High-Level-Doku (HTML):** `software/html/README.html` (sowie `abweichungen.html`, `pi1_*.html`, `pi2_*.html`)
+   * **Doxygen Pi 1 (`pi1_host`):** `software/pi1_host/html/index.html`
+   * **Doxygen Pi 2 (`pi2_safety`):** `software/pi2_safety/html/index.html`
+   * **Designdokument (PDF):** `designdoc-safety/Campus26_Gruppe3_Designdokument.pdf`
 
 ---
 
-## 2. Voraussetzungen
+## 2. Gesamter Dokumentations-Workflow und Prüfungen (Checks)
 
-### Auf den Zielsystemen (Raspberry Pi 1 & Pi 2)
-* `cmake`, `gcc`, `make`, `python3`, `curl`, `dpkg-query` (Standard unter Raspberry Pi OS)
-* `syft` (wird bei Bedarf automatisch nach `~/.local/bin` heruntergeladen)
-
-### Auf dem Analyse-Client (z. B. Fedora Toolbox, Ubuntu, CI)
-* **Build & Analyse:** `cmake`, `gcc`, `make`, `python3`, `cppcheck`, `cppcheck-htmlreport`, `doxygen`, `graphviz`
-* **SBOM & CVE:** `syft` und `grype` (werden automatisch nach `~/.local/bin` installiert)
-* **LaTeX / PDF:** `pdflatex` inklusive der Pakete `array`, `booktabs`, `longtable`, `seqsplit`, `babel-german`
-
----
-
-## 3. Schritt-für-Schritt-Ablauf
-
-### Schritt 1: SBOM-Daten auf Pi 1 und Pi 2 erfassen
-Auf dem jeweiligen Raspberry Pi per SSH im Repository-Verzeichnis ausführen:
-
+### Schritt 1: Systemabhängigkeiten installieren
+Auf Entwicklungsrechnern (Fedora, openSUSE, Debian/Ubuntu) installiert das Setup-Skript alle Werkzeuge für LaTeX, Doxygen und Pandoc:
 ```bash
-# Auf Raspberry Pi 1 (Host / Bedienung):
-./tools/generate-sbom.sh pi1
-git add documents/sbom/sbom.cdx.pi1.json
-git commit -m "chore(sbom): update Pi 1 CycloneDX SBOM"
-git push
-
-# Auf Raspberry Pi 2 (Safety / Steuerung):
-./tools/generate-sbom.sh pi2
-git add documents/sbom/sbom.cdx.pi2.json
-git commit -m "chore(sbom): update Pi 2 CycloneDX SBOM"
-git push
+./tools/setup_docs.sh
 ```
+
+### Schritt 2: Designdokument bauen (LaTeX)
+```bash
+cd documents/designdoc-safety
+make
+```
+* **Ergebnis:** `Campus26_Gruppe3_Designdokument.pdf`
+* **Check:** Im Build-Log treten keine `Undefined control sequence`- oder `Emergency stop`-Fehler auf; Tabellen und Abbildungen erscheinen ohne abgeschnittene Ränder.
+
+### Schritt 3: Designdokument Security bauen (LaTeX)
+```bash
+cd documents/designdoc-security
+make
+```
+* **Ergebnis:** `Campus26_Gruppe3_Security.pdf`
+* **Check:** Im Build-Log treten keine `Undefined control sequence`- oder `Emergency stop`-Fehler auf; Tabellen und Abbildungen erscheinen ohne abgeschnittene Ränder.
+
+### Schritt 4: Quellcode-Referenz bauen und prüfen (Doxygen)
+```bash
+cd documents/software
+doxygen Doxyfile.pi1
+doxygen Doxyfile.pi2
+```
+* **Ergebnis:** `software/pi1_host/html/index.html` und `software/pi2_safety/html/index.html`
+* **Check:** Doxygen meldet keine undokumentierten Parameter oder kaputten Querverweise (`WARN_IF_UNDOCUMENTED` / `WARN_NO_PARAMDOC`).
+
+### Schritt 5: Statische Code- und MISRA-Prüfung (Cppcheck)
+```bash
+tools/check-misra.sh
+tools/check-static.sh
+```
+* **Check:** Keine Befunde gegen die neun verpflichtenden MISRA-C:2012-Regeln (`Dir 2.1`, `3.1`, `4.1`, `4.6`, `4.7`, `4.10`, `4.11`, `Rule 14.2`, `Rule 15.1`).

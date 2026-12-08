@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>abweichungen</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<h1 id="dokumentierte-abweichungen-präzisierungen-und-erweiterungen">Dokumentierte
+Abweichungen, Präzisierungen und Erweiterungen</h1>
+<p>Dieses Dokument hält alle Stellen fest, an denen die finale
+Implementierung über das ursprüngliche Designdokument hinausgeht oder
+technische Details präzisiert, inklusive der jeweiligen Sicherheits- und
+Praxisbegründung.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bereich / Modul</th>
+<th>Vorgabe im Designdokument</th>
+<th>Implementierung im Code</th>
+<th>Begründung / Sicherheitsnutzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware-Watchdog auf Pi
+2</strong><br>(<code>watchdog.c/h</code>, <code>main_pi2.c</code>,
+<code>safety_logic.c</code>)</td>
+<td>Nicht im ursprünglichen Kerndesign vorgesehen (als Ergänzung im Code
+markiert).</td>
+<td>Öffnet <code>/dev/watchdog</code> (1 s Timeout). Der Safety-Thread
+triggert <code>WDIOC_KEEPALIVE</code> nur, wenn die Motorsteuerung
+maximal 1 Zyklus (<code>WATCHDOG_MAX_MOTOR_LAG = 1</code>) zurückliegt.
+Beim regulären Beenden erfolgt ein „Magic Close“
+(<code>&#39;V&#39;</code>).</td>
+<td><strong>Schutz vor Hängen/Absturz:</strong> Da die Hardware-PWM
+(<code>pigpio</code>) unabhängig vom Linux-Prozess weiterläuft, stoppt
+ein Absturz des Safety- oder Motor-Threads den Motor nicht. Der Watchdog
+erzwingt nach 1 s einen Hardware-Reset, wodurch alle GPIOs hochohmig
+werden und <code>STBY</code> über den Pull-down auf <code>LOW</code>
+fällt.</td>
+</tr>
+<tr>
+<td><strong>Zweistufiges Shutdown- &amp;
+ACK-Handling</strong><br>(<code>bt_server.c</code>,
+<code>main_pi2.c</code>, <code>bt_client.c</code>)</td>
+<td>Pi 1 sendet <code>STOP</code> und wartet auf <code>ACK</code>; Pi 2
+wechselt in <code>SHUTDOWN</code> und schaltet den Motor aus.</td>
+<td>Pi 2 sendet <code>MSG_ACK</code> erst, <strong>nachdem</strong> der
+Motor-Thread (<code>motor_status_t.generation</code>) für eine
+Generation <span class="math inline">≥</span> <code>SHUTDOWN</code>
+explizit <code>LEVEL_OFF</code> zurückgemeldet hat (max. 500 ms
+Wartezeit, <code>SHUTDOWN_MOTOR_WAIT_MS</code>). Zudem wird vor
+<code>ACK</code> noch ein letzter <code>STATUS</code>
+(<code>STATE_SHUTDOWN</code>) gesendet. Pi 1 wartet max. 2 s
+(<code>PI1_ACK_TIMEOUT_MS</code>).</td>
+<td><strong>Deterministische Bestätigung (SAF-09):</strong> Ein
+<code>ACK</code> signalisiert dem Bediener erst dann die sichere
+Beendigung des Systems, wenn die Hardware-Abschaltung
+(<code>STBY = LOW</code>, <code>PWM = 0</code>) tatsächlich ausgeführt
+und verifiziert ist – nicht schon beim bloßen Empfang des
+<code>STOP</code>-Befehls.</td>
+</tr>
+<tr>
+<td><strong>Eigenständige Motor-Überwachung der
+Safety-Logik</strong><br>(<code>motor.c</code>)</td>
+<td>Motorsteuerung setzt die freigegebene Stufe um.</td>
+<td>Aktualisiert die Safety-Logik <code>safety_state</code> länger als
+150 ms (<code>SAFETY_ALIVE_TIMEOUT_MS</code>) nicht, schaltet der
+Motor-Thread selbstständig ab (<code>hal_motor_off()</code>).</td>
+<td><strong>Redundante Abschaltebene:</strong> Zusätzlicher Schutz gegen
+Hängen des Safety-Threads noch vor Ablauf des
+1-s-Hardware-Watchdogs.</td>
+</tr>
+<tr>
+<td><strong>Umgang mit „ungültigem
+Befehl“</strong><br>(<code>bt_server.c</code>)</td>
+<td>Ungültige Nachrichten werden verworfen.</td>
+<td>Ist eine Nachricht kryptografisch authentisch (GCM-Tag, Session-ID
+und Sequenznummer gültig), enthält aber eine ungültige Stufe oder
+falsche Nachrichtenrichtung, wird zusätzlich
+<code>comm-&gt;have_msg = false</code> gesetzt.</td>
+<td><strong>Sofortige Fehlerreaktion (Abschnitt 2.6):</strong> Ein
+authentischer, aber fehlerhafter Befehl führt sofort im nächsten
+50-ms-Zyklus zu <code>STATE_FEHLER</code> /
+<code>ERR_KOMMUNIKATION</code>, statt den Ablauf des 300-ms-Timeouts
+abzuwarten.</td>
+</tr>
+<tr>
+<td><strong>Erste <code>STATUS</code>-Nachricht
+(Session-Übernahme)</strong><br>(<code>bt_client.c</code>,
+<code>session.c</code>)</td>
+<td>Pi 2 vergibt Session-ID beim Verbindungsaufbau, Pi 1 übernimmt sie
+mit dem ersten <code>STATUS</code>.</td>
+<td>Pi 1 akzeptiert im Zustand <code>PHASE_WAIT_STATUS</code> die
+<code>session_id</code> und <code>seq</code> des ersten gültigen
+<code>STATUS</code> (innerhalb von 1 s,
+<code>PI1_FIRST_STATUS_TIMEOUT_MS</code>). Ein eingespieltes altes Paket
+führt dazu, dass Pi 2 die nachfolgenden Heartbeats verwirft.</td>
+<td><strong>Replay-Schutz ohne Handshake-Overhead:</strong> Pi 1
+benötigt keinen eigenen Zufallszahlengenerator für Session-IDs; die
+Sicherheit bleibt gewahrt, da Pi 2 ausschließlich eigene aktive
+Session-IDs akzeptiert.</td>
+</tr>
+<tr>
+<td><strong>Log-Spam-Schutz beim
+Verbindungsaufbau</strong><br>(<code>bt_client.c</code>)</td>
+<td>Jede Sekunde ein Verbindungsversuch bei getrennter Verbindung.</td>
+<td><code>connect_failed()</code> protokolliert nur den ersten
+Fehlschlag einer Serie und jeden Wechsel von <code>errno</code> in die
+CSV-Datei.</td>
+<td><strong>Schonung der SD-Karte &amp; Übersichtlichkeit:</strong>
+Verhindert, dass bei ausgeschaltetem Pi 2 jede Sekunde redundante
+Fehlerzeilen in die Log-Datei geschrieben werden, während Änderungen der
+Fehlerursache sofort sichtbar bleiben.</td>
+</tr>
+<tr>
+<td><strong>TCP-Transport-Modus &amp;
+Test-Binary</strong><br>(<code>transport.c</code>,
+<code>options.c</code>, <code>main_pi2.c</code>)</td>
+<td>Primär Bluetooth RFCOMM zwischen Pi 1 und Pi 2.</td>
+<td>Zusätzlicher TCP-Modus (<code>--tcp</code> / <code>--tcp-host</code>
+/ <code>--tcp-port</code>) sowie separates Test-Build
+(<code>SSM_TESTMODE</code> / <code>pi2_app_test</code>) mit
+Fehlereinspeisung (<code>d</code>, <code>force</code>,
+<code>block</code>, <code>run</code>, <code>stop</code>) und
+Test-CSV-Log.</td>
+<td><strong>Testbarkeit &amp; Verifikation:</strong> Ermöglicht
+automatisierte Integrationstests (TC-01 bis TC-09) und Nachlaufmessungen
+(SAF-10) ohne Bluetooth-Hardware sowie auf Entwicklungs-PCs. Im
+regulären Produktiv-Build (<code>pi2_app</code>) ist
+<code>SSM_TESTMODE</code> vollständig auskompiliert.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

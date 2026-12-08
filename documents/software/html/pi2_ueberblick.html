@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>pi2_ueberblick</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<h1 id="pi-2-überblick-ablauf-und-misra-konformität-pi2_safety">Pi 2 –
+Überblick, Ablauf und MISRA-Konformität (<code>pi2_safety</code>)</h1>
+<p>Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude
+Fable 5.2 und Claude Opus 5.5), geprüft von: <Name></p>
+<h2 id="aufgabe-und-einordnung">1. Aufgabe und Einordnung</h2>
+<p>Raspberry Pi 2 (<code>pi2_app</code>) bildet die sicherheitsrelevante
+Echtzeitsteuerung. Er misst mit zwei Ultraschallsensoren (HC-SR04) den
+Abstand zum Gefahrenbereich, plausibilisiert die Messwerte, trifft alle
+50 ms die Safety-Entscheidung und steuert den Gleichstrommotor über den
+Motortreiber TB6612FNG. Pi 1 liefert ausschließlich die Soll-Fahrstufe
+und zeigt den Zustand an. Fällt Pi 1 oder die Verbindung aus, schaltet
+Pi 2 selbstständig ab.</p>
+<p>Verweise in den Pi-2-Dokumenten beziehen sich auf das Designdokument:
+Anforderungen (<code>SAF</code>, <code>SEC</code>), Hazards
+(<code>H</code>), Plausibilitätsprüfungen (<code>P</code>), Bedrohungen
+(<code>T</code>) und Testfälle (<code>TC</code>).</p>
+<p>Weiterführende Detaildokumente: * <a href="pi2_safety_sensoren.md">Safety-Logik und Sensoren</a> * <a href="pi2_motor_kommunikation.md">Motorsteuerung, HAL und
+Kommunikation</a> * <a href="abweichungen.md">Soll-Ist-Abgleich und
+Abweichungen zum Designdokument</a></p>
+<hr />
+<h2 id="module-und-begriffe">2. Module und Begriffe</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Aufgabe</th>
+<th>Bezug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/pi2_safety/main_pi2.c</code></td>
+<td>Startprüfungen, <code>mlockall</code>, Thread-Verwaltung, Protokoll
+der Zustandswechsel, Beenden; im Testmodus Konsole und Test-Log</td>
+<td>SAF-02, SAF-09</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/safety_logic.c</code></td>
+<td>Safety-Entscheidung je Zyklus, Quervergleich P3, Datenalter P4,
+Zustandsautomat</td>
+<td>SAF-06, SAF-08, SAF-11</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/sensors.c</code></td>
+<td>Zwei phasenversetzte Sensor-Threads, Einzelprüfungen P1 und P2</td>
+<td>SAF-03, SAF-04</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/motor.c</code></td>
+<td>Umsetzung der freigegebenen Stufe, Selbstabschaltung bei Ausbleiben
+der Safety-Logik</td>
+<td>SAF-01, SAF-07</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/bt_server.c</code></td>
+<td>Empfang, Prüfung und Versand der Nachrichten (RFCOMM / TCP)</td>
+<td>SAF-05, SEC-02, SEC-03</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/shared.c</code></td>
+<td>Gemeinsame Datensätze mit je einem Mutex
+(<code>PTHREAD_PRIO_INHERIT</code>)</td>
+<td>Abschnitt 2.7</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/watchdog.c</code></td>
+<td>Hardware-Watchdog des Raspberry Pi (<code>/dev/watchdog</code>)</td>
+<td>Ergänzung</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/hal.h</code> / <code>hal_pigpio.c</code> /
+<code>hal_sim.c</code></td>
+<td>Hardware-Abstraktion für GPIO/PWM (<code>pigpio</code>) bzw.
+PC-Simulation</td>
+<td>Abschnitt 2.13</td>
+</tr>
+<tr>
+<td><code>src/pi2_safety/pi2_config.h</code></td>
+<td>Pins, Takte, PWM-Stufen, Sicherheitsabstände,
+Thread-Prioritäten</td>
+<td>SAF-07, Abschnitt 2.13</td>
+</tr>
+<tr>
+<td><code>src/common/</code></td>
+<td>Gemeinsamer Code mit Pi 1: Nachrichtenformat, AES-256-GCM, Session,
+Transport, Klartextnamen, Zeitbasis</td>
+<td>SEC-01 bis SEC-03</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zentrale-begriffe">Zentrale Begriffe</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HAL</strong></td>
+<td>Hardware-Abstraktion: kapselt alle GPIO- und PWM-Zugriffe hinter
+<code>hal.h</code>, sodass derselbe Kern auf dem Pi und in der
+PC-Simulation läuft.</td>
+</tr>
+<tr>
+<td><strong>Snapshot</strong></td>
+<td>Lokale Kopie eines gemeinsamen Datensatzes; der Leser arbeitet
+ausschließlich auf der Kopie, der Mutex ist nur während des Kopierens
+gesperrt.</td>
+</tr>
+<tr>
+<td><strong>Generation</strong></td>
+<td>Monoton steigender Zähler in <code>safety_state</code>; daran
+erkennt die Motorsteuerung neue Entscheidungen und die Safety-Logik, ob
+der Motor-Thread Schritt hält.</td>
+</tr>
+<tr>
+<td><strong><code>SCHED_FIFO</code> &amp;
+Prioritätsvererbung</strong></td>
+<td>Echtzeit-Scheduling (höhere Priorität verdrängt niedrigere sofort)
+kombiniert mit <code>PTHREAD_PRIO_INHERIT</code> gegen
+Prioritätsinversion.</td>
+</tr>
+<tr>
+<td><strong>Magic Close</strong></td>
+<td>Das Zeichen <code>&#39;V&#39;</code> vor dem Schließen von
+<code>/dev/watchdog</code>; ohne dieses Zeichen löst der
+Hardware-Watchdog trotz Schließen einen Reset aus.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="threads-und-gemeinsame-daten">3. Threads und gemeinsame
+Daten</h2>
+<p>Es existieren vier gemeinsame Datensätze:
+<code>sensor_data[2]</code>, <code>comm_data</code>,
+<code>safety_state</code> und <code>motor_status</code>. Für alle gilt:
+* Genau ein Thread schreibt; jeder Datensatz hat einen eigenen Mutex mit
+Prioritätsvererbung. * Kein Thread hält zwei Mutexe gleichzeitig
+(Deadlock-Freiheit). * Schlägt ein Lesezugriff fehl, liefert
+<code>shared.c</code> einen genullten Datensatz („ungültig“ bzw.
+<code>INIT</code> <span class="math inline">→</span> Motor AUS). *
+<code>safety_state</code> besitzt zusätzlich eine Condition-Variable, um
+die Motorsteuerung sofort nach jedem Safety-Zyklus ohne Wartezeit zu
+wecken.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Priorität (<code>SCHED_FIFO</code>)</th>
+<th>Takt / Trigger</th>
+<th>schreibt</th>
+<th>liest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>safety_thread</code></td>
+<td>80</td>
+<td>50 ms (<code>TIMER_ABSTIME</code>)</td>
+<td><code>safety_state</code>, Watchdog</td>
+<td><code>sensor_data[2]</code>, <code>comm_data</code>,
+<code>motor_status</code></td>
+</tr>
+<tr>
+<td><code>motor_thread</code></td>
+<td>70</td>
+<td>bei neuem <code>safety_state</code> (max. 50 ms)</td>
+<td>Motorausgänge, <code>motor_status</code></td>
+<td><code>safety_state</code></td>
+</tr>
+<tr>
+<td><code>sensor_thread</code> (1 &amp; 2)</td>
+<td>60</td>
+<td>60 ms (30 ms phasenversetzt)</td>
+<td><code>sensor_data[i]</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>bt_server_thread</code></td>
+<td>40</td>
+<td><code>poll</code> (max. 50 ms) / 100 ms TX</td>
+<td><code>comm_data</code></td>
+<td><code>safety_state</code>, <code>sensor_data[2]</code>,
+<code>motor_status</code></td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>normal</td>
+<td>10 ms</td>
+<td>Konsolenlog der Zustandswechsel</td>
+<td><code>safety_state</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ablauf-von-start-bis-ende">4. Ablauf von Start bis Ende</h2>
+<ol type="1">
+<li><strong>Voraussetzungen:</strong> Prüfung der Sicherheitsabstände
+(<span class="math inline"><em>S</em><sub>LOW</sub> &lt; <em>S</em><sub>MEDIUM</sub> &lt; <em>S</em><sub>HIGH</sub></span>),
+Root-Rechte und des 32-Byte-Schlüssels (<code>--key</code>, Standard
+<code>/etc/ssm/psk.bin</code>, Rechte <code>0600</code>, SEC-01). Fehlt
+etwas, startet Pi 2 nicht.</li>
+<li><strong>Hardware:</strong> <code>hal_init()</code> setzt zuerst
+<code>STBY</code>, <code>AIN1</code>, <code>AIN2</code> und
+<code>PWM</code> auf AUS, danach werden die Sensor-Pins eingerichtet
+(SAF-02).</li>
+<li><strong>Initialisierung:</strong> Signal-Handler, gemeinsame Daten,
+lauschender Socket, Speichersperre
+(<code>mlockall(MCL_CURRENT | MCL_FUTURE)</code>) und Hardware-Watchdog
+(<code>watchdog_open()</code>).</li>
+<li><strong>Threads &amp; Betrieb:</strong> Die Echtzeit-Threads
+starten. Die Safety-Logik liefert <code>FEHLER</code>, bis beide
+Sensoren gültig sind und ein gültiger Heartbeat von Pi 1 vorliegt.
+<code>main</code> protokolliert jeden Wechsel von Zustand, Fehlercode
+oder Stufe.</li>
+<li><strong>Kontrolliertes Beenden (<code>STOP</code>,
+<code>SIGINT</code>, <code>SIGTERM</code>):</strong>
+<code>safety_logic</code> wechselt in <code>SHUTDOWN</code>, die
+Motorsteuerung schaltet ab und bestätigt <code>LEVEL_OFF</code> in
+<code>motor_status</code>. Kam das <code>STOP</code> von Pi 1, sendet
+<code>bt_server</code> erst danach das <code>ACK</code> (SAF-09).
+Abschließend werden Threads, Socket, Kryptografie, Hardware und Watchdog
+(<code>Magic Close</code>) freigegeben. Konnte der Motor nicht
+abgeschaltet werden, bleibt der Watchdog offen und erzwingt einen
+Reset.</li>
+</ol>
+<h3 id="betriebshinweise">Betriebshinweise</h3>
+<ul>
+<li>Ohne Echo innerhalb von 4 m bleibt das System in
+<code>FEHLER / SENSOR</code> (Rückwand im Messbereich
+erforderlich).</li>
+<li>Pi 1 sendet erst Heartbeats nach Stufenwahl; bis dahin steht Pi 2
+beabsichtigt in <code>FEHLER / KOMMUNIKATION</code>.</li>
+<li><code>--no-watchdog</code> ist ausschließlich für die Entwicklung
+gedacht; ohne Watchdog läuft eine aktive Hardware-PWM nach einem
+Prozessabsturz weiter.</li>
+</ul>
+<hr />
+<h2 id="misra-c2012-konformitätsnachweis">5.
+MISRA-C:2012-Konformitätsnachweis</h2>
+<p>Geprüft gegen die neun verpflichtenden Regeln gemäß Projektfestlegung
+(<code>documents/vorgaben/MISRA_C_verpflichtende_Regeln.pdf</code>),
+nicht gegen die gesamte Kategorie „Mandatory“ von MISRA C:2012.
+<strong>Geltungsbereich:</strong> <code>src/pi2_safety/</code> und
+<code>tests/test_pi2.c</code>. Der gemeinsame Code in
+<code>src/common/</code> sowie <code>src/pi1_host/</code> wurde nach
+denselben Prinzipien entwickelt und ergänzend mit dem
+<code>cppcheck</code>-MISRA-Addon geprüft (<code>Rule 14.2</code>,
+<code>Rule 15.1</code> ohne Befund). Befunde zu Regeln außerhalb der
+neun Pflichtregeln (z. B. <code>Rule 21.6</code> für
+<code>&lt;stdio.h&gt;</code>-Diagnoseausgaben) wurden gemäß
+Gruppenfestlegung nicht bearbeitet.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Inhalt</th>
+<th>Status</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dir 2.1</strong></td>
+<td>Übersetzung ohne Fehler</td>
+<td>erfüllt</td>
+<td>GCC mit
+<code>-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Werror</code> ohne
+Fehler/Warnungen (Raspberry Pi und PC-Simulation).</td>
+</tr>
+<tr>
+<td><strong>Dir 3.1</strong></td>
+<td>Rückverfolgbarkeit zu Anforderungen</td>
+<td>erfüllt</td>
+<td>Kommentare verweisen auf SAF, SEC, H, P, T und TC; Erweiterungen
+gegenüber dem Designdokument sind in <a href="abweichungen.md">abweichungen.md</a> dokumentiert.</td>
+</tr>
+<tr>
+<td><strong>Dir 4.1</strong></td>
+<td>Laufzeitfehler minimieren</td>
+<td>erfüllt</td>
+<td>Zeiger- und Bereichsprüfungen vor jedem Zugriff/Cast, keine
+dynamische Speicherverwaltung im Anwendungscode zur Laufzeit (216
+Unit-Test-Prüfungen in <code>test_pi2.c</code>).</td>
+</tr>
+<tr>
+<td><strong>Dir 4.6</strong></td>
+<td>Typen mit fester Breite</td>
+<td>erfüllt (mit Ausnahmen)</td>
+<td>Durchgehend <code>&lt;stdint.h&gt;</code>-Typen, <code>bool</code>,
+<code>size_t</code>, <code>char_t</code> (Ausnahmen siehe unten).</td>
+</tr>
+<tr>
+<td><strong>Dir 4.7</strong></td>
+<td>Fehlerinformationen auswerten</td>
+<td>erfüllt (Projektliste)</td>
+<td>Alle eigenen <code>int32_t</code>-Rückgaben sowie POSIX- und
+<code>pigpio</code>-Fehlercodes werden ausgewertet (Ausnahmen siehe
+unten).</td>
+</tr>
+<tr>
+<td><strong>Dir 4.10</strong></td>
+<td>Include-Guards</td>
+<td>erfüllt</td>
+<td>Eindeutige <code>#ifndef NAME_H</code> / <code>#define NAME_H</code>
+in allen Headern.</td>
+</tr>
+<tr>
+<td><strong>Dir 4.11</strong></td>
+<td>Bibliotheksargumente prüfen</td>
+<td>erfüllt</td>
+<td>Längenprüfungen vor <code>memcpy</code>/<code>memmove</code>,
+<code>strtol</code> mit <code>errno</code>- und Endzeigerprüfung,
+Bereichsprüfung vor Index- und PWM-Übergaben
+(<code>1..1000</code>).</td>
+</tr>
+<tr>
+<td><strong>Rule 14.2</strong></td>
+<td>Wohlgeformte <code>for</code>-Schleifen</td>
+<td>erfüllt</td>
+<td>Ohne Befund im <code>cppcheck</code>-MISRA-Addon sowie manueller
+Durchsicht.</td>
+</tr>
+<tr>
+<td><strong>Rule 15.1</strong></td>
+<td>Kein <code>goto</code></td>
+<td>erfüllt</td>
+<td>Kein <code>goto</code> im Code (<code>cppcheck</code> ohne
+Befund).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dokumentierte-abweichungen-deviations">Dokumentierte
+Abweichungen (Deviations)</h3>
+<ul>
+<li><strong>Dir 4.1 (Kryptografie-Bibliothek in
+<code>common/crypto_utils.c</code>):</strong> <code>crypto_init()</code>
+allokiert beim Programmstart einmalig zwei
+<code>EVP_CIPHER_CTX</code>-Strukturen über OpenSSL; während des
+zyklischen Betriebs findet keine Speicherallokation statt.</li>
+<li><strong>Dir 4.6 (Standard-Basistypen):</strong>
+<code>typedef char char_t;</code> in <code>types.h</code> (Ausnahme 1),
+<code>main(int argc, char **argv)</code> / <code>main(void)</code>
+(Ausnahmen 2–4) sowie durch <code>&lt;signal.h&gt;</code> bzw.
+<code>pigpio.h</code> vorgegebene Callback-Signaturen.</li>
+<li><strong>Dir 4.7 (Ignorierte Rückgabewerte):</strong>
+<code>printf</code>/<code>fprintf</code>/<code>fflush</code>/<code>snprintf</code>
+(reine Diagnose-/Anzeigeausgaben außerhalb der Safety-Logik),
+<code>close</code> im Aufräumpfad,
+<code>pthread_mutex_unlock</code>/<code>pthread_cond_broadcast</code>
+(nach erfolgreichem Lock desselben Threads),
+<code>signal</code>/<code>raise</code>/<code>gpioWrite</code> im
+Notabschaltpfad
+(<code>on_fatal</code>/<code>hal_motor_emergency_off</code>),
+<code>shared_state_wait</code>/<code>atomic_fetch_add</code>
+(Rückgabewert ist kein Fehlercode) sowie
+<code>memset</code>/<code>memcpy</code>/<code>memmove</code>/<code>strncpy</code>
+(liefern den Zielzeiger).</li>
+</ul>
+</body>
+</html>
