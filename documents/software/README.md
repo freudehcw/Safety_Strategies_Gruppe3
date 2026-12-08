@@ -1,36 +1,34 @@
-# Software-Dokumentation
+# Software-Dokumentation – Safe Speed Monitoring (SSM)
 
-Dokumentation zur Software des Demonstrators. Das verbindliche Design steht in den Designdokumenten
-(`documents/designdoc-safety/`, `documents/designdoc-security/`), die Vorgaben der Lehrveranstaltung in
-`documents/vorgaben/`. Bauen, Starten und Testen sind im `README.md` im Wurzelverzeichnis beschrieben.
+High-Level-Dokumentation zur Software des Zwei-Rechner-Sicherheitsdemonstrators. Das verbindliche Gesamtdesign steht im Designdokument (`documents/designdoc-safety/Campus26_Gruppe3_Designdokument.pdf`), die Vorgaben der Lehrveranstaltung in `documents/vorgaben/`. Installation, Build und Schnellstart sind im [`README.md`](../../README.md) im Wurzelverzeichnis beschrieben.
 
-## Aufbau
+## Systemarchitektur und Datenfluss
 
-| Ordner | Inhalt |
-|---|---|
-| `pi1/` | Raspberry Pi 1 (Bedienung, LCD, Logging, Kommunikation als Client) |
-| `pi2/` | Raspberry Pi 2 (Sensoren, Safety-Logik, Motor, Kommunikation als Server) |
-| `common/` | gemeinsamer Code beider Pis (Protokoll, Kryptografie, Session, Transport); Ordner wird mit der ersten Erklärung angelegt |
+![Architektur- und Datenflussdiagramm](dataflow.jpeg)
 
-Neue Modulerklärungen kommen als `<modul>.md` in den Ordner des jeweiligen Pi.
+## Doxygen-Code-Dokumentation (Detailtiefe)
 
-## Pi 1
+Die detaillierte Dokumentation aller Funktionen, Strukturen, Makros und Parameter wird automatisiert via Doxygen erzeugt:
+* **Raspberry Pi 1 (`pi1_host`):** [Doxygen-HTML öffnen](pi1_host/index.html)
+* **Raspberry Pi 2 (`pi2_safety`):** [Doxygen-HTML öffnen](pi2_safety/index.html)
 
+## High-Level-Dokumente (Modulübersicht)
+
+### Übergreifend
 | Datei | Inhalt |
 |---|---|
-| [plan.md](pi1/plan.md) | Plan, Module und Entscheidungen |
-| [inbetriebnahme.md](pi1/inbetriebnahme.md) | Inbetriebnahme am Raspberry Pi |
+| [abweichungen.md](abweichungen.md) | Soll-Ist-Abgleich: Dokumentierte Abweichungen, Präzisierungen und Erweiterungen gegenüber dem Designdokument |
 
-## Pi 2
+### Raspberry Pi 1 (Bedienung, LCD, Logging, Client)
+| Datei | Inhalt |
+|---|---|
+| [pi1_ueberblick.md](pi1_ueberblick.md) | Module (`pi1_host/` & `common/`), Threads, gemeinsame Daten, Ablauf und Designentscheidungen |
+| [pi1_inbetriebnahme.md](pi1_inbetriebnahme.md) | Schritt-für-Schritt-Inbetriebnahme auf Raspberry Pi 1 und Gesamttest mit Pi 2 |
 
+### Raspberry Pi 2 (Sensoren, Safety-Logik, Motor, Server)
 Zum Einlesen in dieser Reihenfolge:
-
 | Datei | Inhalt |
 |---|---|
-| [ueberblick.md](pi2/ueberblick.md) | Module, Begriffe, Threads, gemeinsame Daten, Ablauf |
-| [safety_logik.md](pi2/safety_logik.md) | Safety-Entscheidung, P3, P4, Zustände, Watchdog-Bedingung |
-| [sensoren.md](pi2/sensoren.md) | Sensor-Threads, P1, P2, Testmodus |
-| [motor_hal.md](pi2/motor_hal.md) | Motorsteuerung, Hardware-Schicht, Hardware-Watchdog |
-| [kommunikation.md](pi2/kommunikation.md) | Kommunikations-Thread, Nachrichtenprüfung, STOP und ACK |
-| [misra_konformitaet.md](pi2/misra_konformitaet.md) | Nachweis der neun verpflichtenden MISRA-Regeln |
-| [stand.md](pi2/stand.md) | offene Punkte, Abgleich mit dem Auftrag |
+| [pi2_ueberblick.md](pi2_ueberblick.md) | Systemüberblick, Module, Threads, gemeinsame Daten, Ablauf von Start bis Ende und MISRA-C:2012-Nachweis |
+| [pi2_safety_sensoren.md](pi2_safety_sensoren.md) | Safety-Logik (50-ms-Zyklus, P1–P4, Watchdog-Bedingung) und Sensorik (HC-SR04, Phasenversatz, Testmodus) |
+| [pi2_motor_kommunikation.md](pi2_motor_kommunikation.md) | Motorsteuerung, TB6612FNG-HAL, Hardware-Watchdog und Kommunikationsserver (AES-256-GCM, STOP/ACK) |
