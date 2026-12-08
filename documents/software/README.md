@@ -9,8 +9,8 @@ High-Level-Dokumentation zur Software des Zwei-Rechner-Sicherheitsdemonstrators.
 ## Doxygen-Code-Dokumentation (Detailtiefe)
 
 Die detaillierte Dokumentation aller Funktionen, Strukturen, Makros und Parameter wird automatisiert via Doxygen erzeugt:
-* **Raspberry Pi 1 (`pi1_host`):** [Doxygen-HTML öffnen](pi1_host/index.html)
-* **Raspberry Pi 2 (`pi2_safety`):** [Doxygen-HTML öffnen](pi2_safety/index.html)
+* **Raspberry Pi 1 (`pi1_host`):** [Doxygen-HTML öffnen](pi1_host/html/index.html)
+* **Raspberry Pi 2 (`pi2_safety`):** [Doxygen-HTML öffnen](pi2_safety/html/index.html)
 
 ## High-Level-Dokumente (Modulübersicht)
 
