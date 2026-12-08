@@ -2,7 +2,7 @@
 
 Dieses Repository erzeugt vollautomatisch **SBOM- & CVE-Berichte**, **MISRA-C:2012-Analysen**, **statische Codeanalysen (Cppcheck)** sowie **Doxygen-API-Dokumentationen** als HTML-Seiten, eigenständige PDFs und einbindbare LaTeX-Fragmente (`.tex`).
 
-![Architektur-Übersicht der Dokumentations-Pipeline](pipeline-overview.png)
+![Architektur-Übersicht der Dokumentations-Pipeline](pipeline-overview.jpeg)
 
 ---
 
