@@ -25,11 +25,11 @@ if command -v dnf >/dev/null 2>&1; then
         cmake \
         make \
         openssl-devel \
+	cppcheck \
+	cppcheck-htmlreport \
         texlive-scheme-medium \
         texlive-babel-german \
         texlive-booktabs \
-        texlive-tabularx \
-        texlive-longtable \
         texlive-enumitem \
         texlive-fancyhdr \
         texlive-float \
