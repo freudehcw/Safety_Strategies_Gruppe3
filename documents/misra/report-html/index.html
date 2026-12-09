@@ -71,17 +71,6 @@
         updateFileRows();
       }
 
-      function toggleClassification(cb) {
-        cb.parentElement.classList.toggle("unchecked", !cb.checked);
-        var elements = document.querySelectorAll(".class_" + cb.id);
-
-        for (var i = 0, len = elements.length; i < len; i++) {
-          elements[i].classList.toggle("classification-filtered", !cb.checked);
-        }
-
-        updateFileRows();
-      }
-
       function toggleTool(cb) {
         cb.parentElement.classList.toggle("unchecked", !cb.checked);
 
@@ -143,62 +132,11 @@
         var elements = document.querySelectorAll(".fileEntry");
 
         for (var i = 0, len = elements.length; i < len; i++) {
-          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.classification-filtered):not(.tool-filtered):not(.text-filtered)");
+          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.tool-filtered):not(.text-filtered)");
           elements[i].classList.toggle("file-filtered", !visible);
         }
       }
 
-      function reapplyFilters() {
-        // Reapply ID filters
-        var idToggles = document.querySelectorAll(".idToggle");
-        for (var i = 1; i < idToggles.length; i++) {
-          var cb = idToggles[i];
-          var elements = document.querySelectorAll("." + cb.id);
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("id-filtered", !cb.checked);
-          }
-        }
-
-        // Reapply severity filters
-        var sevToggles = document.querySelectorAll(".sev_toggle");
-        for (var i = 0; i < sevToggles.length; i++) {
-          var cb = sevToggles[i];
-            var elements = document.querySelectorAll(".sev_" + cb.id);
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("severity-filtered", !cb.checked);
-          }
-        }
-
-        // Reapply classification filters
-        var classToggles = document.querySelectorAll(".class_toggle");
-        for (var i = 0; i < classToggles.length; i++) {
-          var cb = classToggles[i];
-          var elements = document.querySelectorAll(".class_" + cb.id);
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("classification-filtered", !cb.checked);
-          }
-        }
-
-        // Reapply tool filters
-        var toolToggles = document.querySelectorAll(".tool_toggle");
-        for (var i = 0; i < toolToggles.length; i++) {
-          var cb = toolToggles[i];
-          var elements;
-          if (cb.id == "clang-tidy")
-            elements = document.querySelectorAll("[class^=clang-tidy-]");
-          else
-            elements = document.querySelectorAll(".issue:not([class^=clang-tidy-])");
-
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("tool-filtered", !cb.checked);
-          }
-        }
-
-        // Update file rows
-        updateFileRows();
-      }
-
-      window.addEventListener("pageshow", reapplyFilters);
       window.addEventListener("load", initExpandables);
     </script>
   </head>
@@ -208,11 +146,18 @@
       <h1>Cppcheck report - SSM-Demonstrator MISRA Report</h1>
       <div id="filters">
 
-        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleTool(this)" id="cppcheck" disabled>cppcheck</label>
-        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleTool(this)" id="clang-tidy" disabled>clang-tidy</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="error"disabled/>error</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="warning"disabled/>warning</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="portability"disabled/>portability</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="performance"disabled/>performance</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="style"checked/>style</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="information"disabled/>information</label>
         | 
-        <label class="severityHeader">File: <input type="search" oninput="filterFile(this.value)"></label>
-        <label class="severityHeader">Filter: <input type="search" oninput="filterText(this.value)"></label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleTool(this)" id="cppcheck"checked/>cppcheck</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleTool(this)" id="clang-tidy"disabled/>clang-tidy</label>
+        | 
+        <label class="severityHeader">File: <input type="search" oninput="filterFile(this.value)"/></label>
+        <label class="severityHeader">Filter: <input type="search" oninput="filterText(this.value)"/></label>
       </div>
 
     </div>
@@ -223,20 +168,329 @@
        <label><input type="checkbox" class="idToggle" onclick="toggleAll()" checked> Toggle all</label>
        <table>
            <tr><th>Show</th><th>#</th><th>Defect ID</th></tr>
-           <tr><td></td><td>0</td><td>total</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-17-3" name="misra-c2012-17-3" checked></td><td>74</td><td>misra-c2012-17.3</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-8-6" name="misra-c2012-8-6" checked></td><td>25</td><td>misra-c2012-8.6</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-5-9" name="misra-c2012-5-9" checked></td><td>19</td><td>misra-c2012-5.9</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-10-8" name="misra-c2012-10-8" checked></td><td>13</td><td>misra-c2012-10.8</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-15-5" name="misra-c2012-15-5" checked></td><td>12</td><td>misra-c2012-15.5</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-21-6" name="misra-c2012-21-6" checked></td><td>12</td><td>misra-c2012-21.6</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-22-10" name="misra-c2012-22-10" checked></td><td>11</td><td>misra-c2012-22.10</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-8-9" name="misra-c2012-8-9" checked></td><td>6</td><td>misra-c2012-8.9</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constParameterPointer" name="constParameterPointer" checked></td><td>5</td><td>constParameterPointer</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-8-7" name="misra-c2012-8-7" checked></td><td>5</td><td>misra-c2012-8.7</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="variableScope" name="variableScope" checked></td><td>5</td><td>variableScope</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-11-5" name="misra-c2012-11-5" checked></td><td>4</td><td>misra-c2012-11.5</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-4-1" name="misra-c2012-4-1" checked></td><td>4</td><td>misra-c2012-4.1</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-5-6" name="misra-c2012-5-6" checked></td><td>4</td><td>misra-c2012-5.6</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-5-7" name="misra-c2012-5-7" checked></td><td>4</td><td>misra-c2012-5.7</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-11-8" name="misra-c2012-11-8" checked></td><td>3</td><td>misra-c2012-11.8</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-21-10" name="misra-c2012-21-10" checked></td><td>3</td><td>misra-c2012-21.10</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-21-5" name="misra-c2012-21-5" checked></td><td>3</td><td>misra-c2012-21.5</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-12-1" name="misra-c2012-12-1" checked></td><td>2</td><td>misra-c2012-12.1</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-2-5" name="misra-c2012-2-5" checked></td><td>2</td><td>misra-c2012-2.5</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-7-1" name="misra-c2012-7-1" checked></td><td>2</td><td>misra-c2012-7.1</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-7-4" name="misra-c2012-7-4" checked></td><td>2</td><td>misra-c2012-7.4</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-8-5" name="misra-c2012-8-5" checked></td><td>2</td><td>misra-c2012-8.5</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constParameterCallback" name="constParameterCallback" checked></td><td>1</td><td>constParameterCallback</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-22-8" name="misra-c2012-22-8" checked></td><td>1</td><td>misra-c2012-22.8</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="misra-c2012-22-9" name="misra-c2012-22-9" checked></td><td>1</td><td>misra-c2012-22.9</td></tr>
+           <tr><td></td><td>225</td><td>total</td></tr>
        </table>
        <p><a href="stats.html">Statistics</a></p>
     </div>
     <div id="content_index">
 
        <table class="summaryTable">
-       <tr><th>Line</th><th>Id</th><th>CWE</th><th>Severity</th><th>Message</th><th>Timestamp</th></tr>
+       <tr><th>Line</th><th>Id</th><th>CWE</th><th>Severity</th><th>Message</th></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="0.html">src/common/app_signals.c</a></td></tr>
+         <tr class="misra-c2012-21-5 sev_style issue"><td><a href="0.html#line-8">8</a></td><td>misra-c2012-21.5</td><td></td><td>style</td><td>misra violation 2105 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="0.html#line-24">24</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="0.html#line-28">28</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="0.html#line-33">33</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="28.html">src/common/config.h</a></td></tr>
+         <tr class="misra-c2012-2-5 sev_style issue"><td><a href="28.html#line-20">20</a></td><td>misra-c2012-2.5</td><td></td><td>style</td><td>misra violation 205 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="1.html">src/common/crypto_utils.c</a></td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="1.html#line-58">58</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="1.html#line-79">79</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="1.html#line-103">103</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="1.html#line-105">105</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-7-1 sev_style issue"><td><a href="1.html#line-107">107</a></td><td>misra-c2012-7.1</td><td></td><td>style</td><td>misra violation 701 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="1.html#line-177">177</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="2.html">src/common/proto_stream.c</a></td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="2.html#line-47">47</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="3.html">src/common/protocol.c</a></td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="3.html#line-69">69</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="3.html#line-82">82</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="3.html#line-109">109</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="4.html">src/common/time_utils.c</a></td></tr>
+         <tr class="misra-c2012-21-10 sev_style issue"><td><a href="4.html#line-10">10</a></td><td>misra-c2012-21.10</td><td></td><td>style</td><td>misra violation 2110 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="4.html#line-17">17</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="4.html#line-28">28</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="4.html#line-29">29</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="5.html">src/common/transport.c</a></td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="5.html#line-68">68</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-87">87</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-103">103</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="5.html#line-105">105</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-132">132</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-157">157</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-178">178</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="5.html#line-180">180</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-227">227</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-257">257</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-282">282</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="5.html#line-333">333</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="5.html#line-361">361</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="5.html#line-369">369</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="5.html#line-403">403</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="5.html#line-441">441</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="6.html">src/pi1_host/bt_client.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="6.html#line-26">26</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="6.html#line-83">83</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;text&apos; can be reduced.</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="6.html#line-114">114</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="6.html#line-117">117</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;buf&apos; can be reduced.</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="6.html#line-150">150</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;c&apos; can be declared as pointer to const</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="6.html#line-214">214</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="6.html#line-217">217</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;rc&apos; can be reduced.</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="6.html#line-262">262</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="6.html#line-313">313</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-4-1 sev_style issue"><td><a href="6.html#line-375">375</a></td><td>misra-c2012-4.1</td><td></td><td>style</td><td>misra violation 401 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-4-1 sev_style issue"><td><a href="6.html#line-438">438</a></td><td>misra-c2012-4.1</td><td></td><td>style</td><td>misra violation 401 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="6.html#line-497">497</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;arg&apos; can be declared as pointer to const</td></tr>
+         <tr class="misra-c2012-11-5 sev_style issue"><td><a href="6.html#line-502">502</a></td><td>misra-c2012-11.5</td><td></td><td>style</td><td>misra violation 1105 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="8.html">src/pi1_host/input.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="8.html#line-16">16</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="8.html#line-34">34</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="8.html#line-37">37</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="8.html#line-46">46</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="8.html#line-59">59</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="8.html#line-115">115</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="8.html#line-119">119</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="9.html">src/pi1_host/lcd_console.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="9.html#line-14">14</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-12-1 sev_style issue"><td><a href="9.html#line-56">56</a></td><td>misra-c2012-12.1</td><td></td><td>style</td><td>misra violation 1201 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="9.html#line-89">89</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-12-1 sev_style issue"><td><a href="9.html#line-90">90</a></td><td>misra-c2012-12.1</td><td></td><td>style</td><td>misra violation 1201 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-4-1 sev_style issue"><td><a href="9.html#line-94">94</a></td><td>misra-c2012-4.1</td><td></td><td>style</td><td>misra violation 401 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="10.html">src/pi1_host/lcd_i2c.c</a></td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="10.html#line-65">65</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-9 sev_style issue"><td><a href="10.html#line-68">68</a></td><td>misra-c2012-8.9</td><td></td><td>style</td><td>misra violation 809 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="10.html#line-83">83</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="10.html#line-183">183</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="11.html">src/pi1_host/logging.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="11.html#line-15">15</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-7-4 sev_style issue"><td><a href="11.html#line-34">34</a></td><td>misra-c2012-7.4</td><td></td><td>style</td><td>misra violation 704 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-9 sev_style issue"><td><a href="11.html#line-35">35</a></td><td>misra-c2012-8.9</td><td></td><td>style</td><td>misra violation 809 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-144">144</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-177">177</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-187">187</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-238">238</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-7-4 sev_style issue"><td><a href="11.html#line-254">254</a></td><td>misra-c2012-7.4</td><td></td><td>style</td><td>misra violation 704 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-7-1 sev_style issue"><td><a href="11.html#line-257">257</a></td><td>misra-c2012-7.1</td><td></td><td>style</td><td>misra violation 701 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-257">257</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-10 sev_style issue"><td><a href="11.html#line-257">257</a></td><td>misra-c2012-22.10</td><td></td><td>style</td><td>misra violation 2210 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-260">260</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-4-1 sev_style issue"><td><a href="11.html#line-318">318</a></td><td>misra-c2012-4.1</td><td></td><td>style</td><td>misra violation 401 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-333">333</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="11.html#line-365">365</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="11.html#line-467">467</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;i&apos; can be reduced.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="7.html">src/pi1_host/logging.h</a></td></tr>
+         <tr class="misra-c2012-21-10 sev_style issue"><td><a href="7.html#line-29">29</a></td><td>misra-c2012-21.10</td><td></td><td>style</td><td>misra violation 2110 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="12.html">src/pi1_host/main_pi1.c</a></td></tr>
+         <tr class="misra-c2012-21-5 sev_style issue"><td><a href="12.html#line-24">24</a></td><td>misra-c2012-21.5</td><td></td><td>style</td><td>misra violation 2105 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="12.html#line-25">25</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-6 sev_style issue"><td><a href="12.html#line-43">43</a></td><td>misra-c2012-5.6</td><td></td><td>style</td><td>misra violation 506 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-7 sev_style issue"><td><a href="12.html#line-43">43</a></td><td>misra-c2012-5.7</td><td></td><td>style</td><td>misra violation 507 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="12.html#line-52">52</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="12.html#line-55">55</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="12.html#line-61">61</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="12.html#line-74">74</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="12.html#line-168">168</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="12.html#line-180">180</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="12.html#line-188">188</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="12.html#line-205">205</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="12.html#line-209">209</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="12.html#line-212">212</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="12.html#line-219">219</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="12.html#line-225">225</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="13.html">src/pi1_host/options.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="13.html#line-12">12</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="13.html#line-95">95</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="27.html">src/pi1_host/options.h</a></td></tr>
+         <tr class="misra-c2012-5-6 sev_style issue"><td><a href="27.html#line-30">30</a></td><td>misra-c2012-5.6</td><td></td><td>style</td><td>misra violation 506 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-7 sev_style issue"><td><a href="27.html#line-30">30</a></td><td>misra-c2012-5.7</td><td></td><td>style</td><td>misra violation 507 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="14.html">src/pi1_host/shared.c</a></td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="14.html#line-24">24</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-32">32</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-33">33</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-34">34</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-59">59</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-67">67</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-77">77</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-85">85</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-95">95</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="14.html#line-103">103</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="26.html">src/pi1_host/shared.h</a></td></tr>
+         <tr class="misra-c2012-2-5 sev_style issue"><td><a href="26.html#line-40">40</a></td><td>misra-c2012-2.5</td><td></td><td>style</td><td>misra violation 205 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-5 sev_style issue"><td><a href="26.html#line-57">57</a></td><td>misra-c2012-8.5</td><td></td><td>style</td><td>misra violation 805 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="15.html">src/pi1_host/ui_lcd.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="15.html#line-15">15</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="15.html#line-94">94</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="15.html#line-118">118</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="15.html#line-168">168</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;arg&apos; can be declared as pointer to const</td></tr>
+         <tr class="misra-c2012-11-5 sev_style issue"><td><a href="15.html#line-170">170</a></td><td>misra-c2012-11.5</td><td></td><td>style</td><td>misra violation 1105 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="16.html">src/pi2_safety/bt_server.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="16.html#line-21">21</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="16.html#line-112">112</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="16.html#line-145">145</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="16.html#line-170">170</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="16.html#line-346">346</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="17.html">src/pi2_safety/hal_pigpio.c</a></td></tr>
+         <tr class="misra-c2012-8-9 sev_style issue"><td><a href="17.html#line-26">26</a></td><td>misra-c2012-8.9</td><td></td><td>style</td><td>misra violation 809 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="17.html#line-26">26</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-9 sev_style issue"><td><a href="17.html#line-29">29</a></td><td>misra-c2012-8.9</td><td></td><td>style</td><td>misra violation 809 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="constParameterCallback sev_style issue"><td><a href="17.html#line-35">35</a></td><td>constParameterCallback</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;userdata&apos; can be declared as pointer to const. However it seems that &apos;echo_callback&apos; is a callback function, if &apos;userdata&apos; is declared with const you might also need to cast function pointer(s).</td></tr>
+         <tr class="misra-c2012-11-5 sev_style issue"><td><a href="17.html#line-37">37</a></td><td>misra-c2012-11.5</td><td></td><td>style</td><td>misra violation 1105 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="17.html#line-43">43</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="17.html#line-46">46</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-56">56</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="17.html#line-59">59</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;i&apos; can be reduced.</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="17.html#line-62">62</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-11-8 sev_style issue"><td><a href="17.html#line-82">82</a></td><td>misra-c2012-11.8</td><td></td><td>style</td><td>misra violation 1108 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-96">96</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="17.html#line-100">100</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-112">112</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-117">117</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-122">122</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-129">129</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-142">142</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-167">167</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="17.html#line-173">173</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-180">180</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="17.html#line-185">185</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="17.html#line-192">192</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="18.html">src/pi2_safety/hal_sim.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="18.html#line-12">12</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-22">22</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-33">33</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-39">39</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-44">44</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="18.html#line-46">46</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-52">52</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-57">57</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-62">62</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="18.html#line-67">67</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-75">75</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-80">80</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="18.html#line-96">96</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="19.html">src/pi2_safety/main_pi2.c</a></td></tr>
+         <tr class="misra-c2012-21-5 sev_style issue"><td><a href="19.html#line-26">26</a></td><td>misra-c2012-21.5</td><td></td><td>style</td><td>misra violation 2105 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="19.html#line-28">28</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-6 sev_style issue"><td><a href="19.html#line-62">62</a></td><td>misra-c2012-5.6</td><td></td><td>style</td><td>misra violation 506 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-7 sev_style issue"><td><a href="19.html#line-62">62</a></td><td>misra-c2012-5.7</td><td></td><td>style</td><td>misra violation 507 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-6 sev_style issue"><td><a href="19.html#line-72">72</a></td><td>misra-c2012-5.6</td><td></td><td>style</td><td>misra violation 506 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-7 sev_style issue"><td><a href="19.html#line-72">72</a></td><td>misra-c2012-5.7</td><td></td><td>style</td><td>misra violation 507 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="19.html#line-78">78</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-9 sev_style issue"><td><a href="19.html#line-79">79</a></td><td>misra-c2012-8.9</td><td></td><td>style</td><td>misra violation 809 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="19.html#line-79">79</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="19.html#line-83">83</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="19.html#line-90">90</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="19.html#line-196">196</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="19.html#line-200">200</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="19.html#line-228">228</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="19.html#line-270">270</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="19.html#line-454">454</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="19.html#line-480">480</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-11-8 sev_style issue"><td><a href="19.html#line-485">485</a></td><td>misra-c2012-11.8</td><td></td><td>style</td><td>misra violation 1108 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-11-8 sev_style issue"><td><a href="19.html#line-486">486</a></td><td>misra-c2012-11.8</td><td></td><td>style</td><td>misra violation 1108 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="19.html#line-498">498</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="19.html#line-503">503</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="19.html#line-507">507</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="20.html">src/pi2_safety/sensors.c</a></td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="20.html#line-77">77</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;arg&apos; can be declared as pointer to const</td></tr>
+         <tr class="misra-c2012-11-5 sev_style issue"><td><a href="20.html#line-79">79</a></td><td>misra-c2012-11.5</td><td></td><td>style</td><td>misra violation 1105 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="21.html">src/pi2_safety/shared.c</a></td></tr>
+         <tr class="misra-c2012-21-10 sev_style issue"><td><a href="21.html#line-13">13</a></td><td>misra-c2012-21.10</td><td></td><td>style</td><td>misra violation 2110 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-41">41</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="21.html#line-48">48</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-82">82</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-93">93</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-103">103</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-112">112</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-122">122</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-131">131</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-142">142</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-155">155</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="21.html#line-159">159</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-10-8 sev_style issue"><td><a href="21.html#line-160">160</a></td><td>misra-c2012-10.8</td><td></td><td>style</td><td>misra violation 1008 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-175">175</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="21.html#line-187">187</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="25.html">src/pi2_safety/shared.h</a></td></tr>
+         <tr class="misra-c2012-8-5 sev_style issue"><td><a href="25.html#line-62">62</a></td><td>misra-c2012-8.5</td><td></td><td>style</td><td>misra violation 805 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="22.html">src/pi2_safety/testmode.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="22.html#line-12">12</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-9 sev_style issue"><td><a href="22.html#line-30">30</a></td><td>misra-c2012-8.9</td><td></td><td>style</td><td>misra violation 809 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-7 sev_style issue"><td><a href="22.html#line-78">78</a></td><td>misra-c2012-8.7</td><td></td><td>style</td><td>misra violation 807 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-7 sev_style issue"><td><a href="22.html#line-100">100</a></td><td>misra-c2012-8.7</td><td></td><td>style</td><td>misra violation 807 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="22.html#line-105">105</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-7 sev_style issue"><td><a href="22.html#line-119">119</a></td><td>misra-c2012-8.7</td><td></td><td>style</td><td>misra violation 807 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-7 sev_style issue"><td><a href="22.html#line-134">134</a></td><td>misra-c2012-8.7</td><td></td><td>style</td><td>misra violation 807 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-7 sev_style issue"><td><a href="22.html#line-148">148</a></td><td>misra-c2012-8.7</td><td></td><td>style</td><td>misra violation 807 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="23.html">src/pi2_safety/watchdog.c</a></td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="23.html#line-23">23</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="23.html#line-34">34</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="23.html#line-46">46</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="23.html#line-64">64</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="23.html#line-79">79</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="23.html#line-82">82</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="24.html">tools/mock_pi2/mock_pi2.c</a></td></tr>
+         <tr class="misra-c2012-21-6 sev_style issue"><td><a href="24.html#line-45">45</a></td><td>misra-c2012-21.6</td><td></td><td>style</td><td>misra violation 2106 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="24.html#line-214">214</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="24.html#line-282">282</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;line&apos; can be declared as pointer to const</td></tr>
+         <tr class="misra-c2012-17-3 sev_style issue"><td><a href="24.html#line-347">347</a></td><td>misra-c2012-17.3</td><td></td><td>style</td><td>misra violation 1703 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="24.html#line-357">357</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-5-9 sev_style issue"><td><a href="24.html#line-411">411</a></td><td>misra-c2012-5.9</td><td></td><td>style</td><td>misra violation 509 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-8-6 sev_style issue"><td><a href="24.html#line-492">492</a></td><td>misra-c2012-8.6</td><td></td><td>style</td><td>misra violation 806 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-8 sev_style issue"><td><a href="24.html#line-516">516</a></td><td>misra-c2012-22.8</td><td></td><td>style</td><td>misra violation 2208 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-22-9 sev_style issue"><td><a href="24.html#line-516">516</a></td><td>misra-c2012-22.9</td><td></td><td>style</td><td>misra violation 2209 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="24.html#line-528">528</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="24.html#line-538">538</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
+         <tr class="misra-c2012-15-5 sev_style issue"><td><a href="24.html#line-550">550</a></td><td>misra-c2012-15.5</td><td></td><td>style</td><td>misra violation 1505 with no text in the supplied rule-texts-file</td></tr>
       </tbody>
        </table>
     </div>
     <div id="footer" class="footer">
       <p>
-        Created by Cppcheck 2.22.0 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.libera.chat/#cppcheck">IRC</a>)
+        Created by Cppcheck 2.17.1 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.freenode.net/cppcheck">IRC</a>)
       </p>
     </div>
     </div>

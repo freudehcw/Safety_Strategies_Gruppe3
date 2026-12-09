@@ -1,7 +1,10 @@
-\textbf{Analyzer:} Cppcheck 2.22.0 (\texttt{misra.py}, reines C) \\
-\textbf{Prüfzeitpunkt:} 07.12.2026 23:04 \\
-\textbf{Geprüfte Verzeichnisse:} \path{src/common}, \path{src/bin1}, \path{src/bin2} \\
-\textbf{Gefundene Abweichungen (automatisiert):} 0
+\textbf{Analyzer:} Cppcheck 2.17.1 (\texttt{misra.py}, reines C) \\
+\textbf{Prüfzeitpunkt:} 09.12.2026 21:15 \\
+\textbf{Geprüfte Verzeichnisse:} \path{src/common}, \path{src/pi1_host}, \path{src/pi2_safety}, \path{tools/mock_pi2} \\
+\textbf{Gefundene Abweichungen gegen die Pflichtregeln (automatisiert):} 0 \\
+\textbf{Weitere MISRA-Funde außerhalb der Pflichtregeln (nicht bearbeitet):} 214
+
+Automatisiert prüft \texttt{misra.py} von den Pflichtregeln nur Rule 14.2 und Rule 15.1. Die Directives werden durch Build, Tests und manuelles Review nachgewiesen; die Nachweise und Abweichungen stehen in \path{documents/software/pi1_ueberblick.md} und \path{documents/software/pi2_ueberblick.md}.
 
 \subsection*{Konfigurierte MISRA-C:2012-Richtlinien \& Prüfmethode}
 Die folgende Tabelle dokumentiert alle für den Demonstrator ausgewählten Directives und Rules sowie deren Zuordnung zur automatisierten Code-Analyse, zur Build-Pipeline oder zum manuellen Review:
@@ -14,12 +17,12 @@ Die folgende Tabelle dokumentiert alle für den Demonstrator ausgewählten Direc
 \endhead
 \bottomrule
 \endfoot
-\textbf{Dir 2.1} & Required & Build-Pipeline (gcc -Wall -Wextra -Werror) & All source files shall compile without any compilation errors. \\
+\textbf{Dir 2.1} & Required & Build (CMake, gcc -Wall -Wextra -Wpedantic -Wshadow -Werror) & All source files shall compile without any compilation errors. \\
 \textbf{Dir 3.1} & Required & Dokumentation / Review (Doxygen \& Designdokument) & All code shall be traceable to documented requirements. \\
 \textbf{Dir 4.1} & Required & Code-Analyse (Cppcheck Core) \& Tests & Run-time failures shall be minimized. \\
-\textbf{Dir 4.6} & Advisory & Statische Code-Analyse (Cppcheck misra.py) & typedefs that indicate size and signedness should be used in place of the basic numerical types. \\
-\textbf{Dir 4.7} & Required & Statische Code-Analyse (Cppcheck misra.py) & If a function returns error information, then that error information shall be tested. \\
-\textbf{Dir 4.10} & Required & Statische Code-Analyse (Cppcheck misra.py) & Precautions shall be taken in order to prevent the contents of a header file being included more than once. \\
+\textbf{Dir 4.6} & Advisory & Manuelles Review (Abweichungen in pi1\_ueberblick.md / pi2\_ueberblick.md) & typedefs that indicate size and signedness should be used in place of the basic numerical types. \\
+\textbf{Dir 4.7} & Required & Manuelles Review (Abweichungen in pi1\_ueberblick.md / pi2\_ueberblick.md) & If a function returns error information, then that error information shall be tested. \\
+\textbf{Dir 4.10} & Required & Manuelles Review (Include-Guards in allen Headern) & Precautions shall be taken in order to prevent the contents of a header file being included more than once. \\
 \textbf{Dir 4.11} & Required & Code-Review \& Defensive Checks & The validity of values passed to library functions shall be checked. \\
 \textbf{Rule 14.2} & Required & Statische Code-Analyse (Cppcheck misra.py) & A for loop shall be well-formed. \\
 \textbf{Rule 15.1} & Advisory & Statische Code-Analyse (Cppcheck misra.py) & The goto statement should not be used. \\
@@ -27,4 +30,4 @@ Die folgende Tabelle dokumentiert alle für den Demonstrator ausgewählten Direc
 \normalsize
 
 \subsection*{Ergebnis der statischen Code-Analyse: BESTANDEN}
-Es wurden keine automatisiert prüfbaren Verstöße gegen das konfigurierte MISRA-Regelwerk festgestellt.
+Es wurden keine Verstöße gegen die automatisiert prüfbaren Pflichtregeln (Rule 14.2, Rule 15.1) festgestellt.
