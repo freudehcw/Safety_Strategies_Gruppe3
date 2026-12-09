@@ -4,340 +4,441 @@
 %
 % Benoetigte Pakete im Hauptdokument (falls noch nicht vorhanden):
 %   \usepackage{longtable}
-%   \usepackage[table]{xcolor}     % laedt colortbl fuer \rowcolor / \cellcolor
+%   \usepackage[table]{xcolor}     % fuer \rowcolor
 %   \usepackage{graphicx}
 % Bild: images/stride_dfd.png
-% Ueberschriften: \subsection / \subsubsection unter einem \section.
-% Ist euer Dokument anders gegliedert, die Ebenen unten anpassen.
+% Gliederung: \subsection / \subsubsection unter einem \section.
 % ===================================================================
 \section{STRIDE-Analyse}
 \label{stride:top}
 
 
-\subsection{Vorgehen}\label{stride:sec1}
+\subsection{Analysierter Stand}\label{stride:sec1}
 
-Die Analyse folgt den sechs Schritten der Threat-Analysis-Folie aus der Lehrveranstaltung. Als Inspiration für konkrete Angriffsszenarien dienen die sechs Kategorien des Elevation-of-Privilege-Kartenspiels: Pro Datenflussdiagramm-Element wurde gefragt, wie ein Angreifer es täuschen, verändern, abstreiten, auslesen, lahmlegen oder zum Rechtegewinn nutzen könnte. Externe Bibliotheken werden nur über ihre API betrachtet, nicht intern (Abschnitt~\ref{stride:sec6}).
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2730\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5850\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1170\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2437\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7312\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Schritt (Vorgabe)} & \color{white}\textbf{Umsetzung} & \color{white}\textbf{Abschnitt} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Angabe} & \textbf{Wert} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Schritt (Vorgabe)} & \color{white}\textbf{Umsetzung} & \color{white}\textbf{Abschnitt} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Angabe} & \textbf{Wert} \\ \hline
 \endhead
-Define the system & Systembeschreibung, Datenflussdiagramm, Vertrauensgrenzen & \ref{stride:sec2} \\ \hline
-\rowcolor[HTML]{EEF3F6}Identify assets & Schutzwerte mit Schutzziel und Begründung & \ref{stride:sec3} \\ \hline
-Identify potential threats & Angreiferprofile, 37 konkrete STRIDE-Szenarien je Element & \ref{stride:sec4}, \ref{stride:sec5} \\ \hline
-\rowcolor[HTML]{EEF3F6}Analyze vulnerabilities & Lücken je Szenario, API-Analyse externer Bibliotheken & \ref{stride:sec5}, \ref{stride:sec6} \\ \hline
-Assess risk & Bewertung Wahrscheinlichkeit $\times$ Auswirkung, Heatmap & \ref{stride:sec7} \\ \hline
-\rowcolor[HTML]{EEF3F6}Prioritize and mitigate & Priorisierte Maßnahmen, Restrisiko & \ref{stride:sec8} \\ \hline
-Document and review & Offene Punkte, Review-Checkliste, Änderungsverlauf & \ref{stride:sec9} \\ \hline
+Repository & https://github.com/freudehcw/Safety\_Strategies\_Gruppe3 \\ \hline
+Branch & main \\ \hline
+Designdokument & Stand 10.11.2026 [3] \\ \hline
+Softwaredokumentation & Pi 1 (Stand 18.11.2026) und Pi 2 (Stand 20.11.2026) [4] \\ \hline
+\caption{Analysierter Stand}\\
 \end{longtable}}
 
+Die Threats wurden aus dem Designdokument [3] und der Dokumentation der Software von Pi 1 und Pi 2 [4] abgeleitet. Aussagen zu einzelnen Funktionen stützen sich auf diese Dokumentation. Die Angriffe wurden nicht praktisch durchgeführt.
 
-\subsection{Systembeschreibung und Datenflussdiagramm}\label{stride:sec2}
+Die Analyse folgt dem Ablauf aus der Lehrveranstaltung [2], [5]: Das System wird anhand eines Datenflussdiagramms beschrieben, danach werden die Assets festgelegt und STRIDE [7] auf die Elemente des Diagramms angewendet. Jeder Threat wird nach Eintrittswahrscheinlichkeit und Auswirkung bewertet, daraus ergeben sich Reihung und Maßnahmen. Als Checkliste für Angriffsideen diente das Kartenspiel „Elevation of Privilege“ [6]. Externe Bibliotheken werden nur über ihre Schnittstelle betrachtet (Abschnitt~\ref{stride:sec7}).
 
-\begin{figure}[htbp]
+
+\subsection{System und Datenflussdiagramm}\label{stride:sec2}
+
+Der Demonstrator schützt einen rotierenden Aktor mit einem geschwindigkeitsabhängigen Sicherheitsabstand [3]. Pi 1 nimmt die Bedienung entgegen (Stufe LOW, MEDIUM oder HIGH, Programmende), zeigt den Zustand auf einem LCD an, schreibt das Protokoll und sendet alle 100 ms einen Heartbeat mit der Sollstufe über RFCOMM (Bluetooth Classic, Kanal 1) an Pi 2. Pi 2 liest zwei Ultraschallsensoren HC-SR04, trifft alle 50 ms die Safety-Entscheidung und steuert den Motor über den Treiber TB6612FNG. Alle Nachrichten sind mit AES-256-GCM und einem gemeinsamen 256-Bit-Schlüssel (PSK) gesichert. Bleibt der Heartbeat länger als 300 ms aus, schaltet Pi 2 spätestens nach 350 ms ab.
+
+Pi 2 läuft als root, da pigpio, \texttt{SCHED\_FIFO} und der Hardware-Watchdog Rechte benötigen. Pi 1 läuft als normaler Benutzer [4]. Beide Pis sind je ein Programm mit mehreren Threads. Für die Analyse wurden die Module zu Prozessen zusammengefasst, die sich dieselbe Vertrauensstufe teilen.
+
+\begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{images/stride_dfd.png}
-\caption{Datenflussdiagramm des Demonstrators mit Vertrauensgrenzen und Angriffswegen (F0--F4 siehe Tabelle 2).}
+\includegraphics[angle=90,height=0.88\textheight]{images/stride_dfd.png}
+\caption{Datenflussdiagramm. Gestrichelte Rahmen sind Trust Boundaries, rote Pfeile verlaufen über die Funkstrecke oder die Messebene.}
 \label{stride:fig-dfd}
 \end{figure}
 
-\medskip\noindent\textbf{Tabelle 1: Elemente des Datenflussdiagramms}\par\smallskip
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0682\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3705\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3705\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0683\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2730\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6338\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Element} & \color{white}\textbf{Typ} & \color{white}\textbf{Vertrauensbereich / Bemerkung} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Element} & \textbf{Beschreibung} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Element} & \color{white}\textbf{Typ} & \color{white}\textbf{Vertrauensbereich / Bemerkung} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Element} & \textbf{Beschreibung} \\ \hline
 \endhead
-E1 & Bediener (Tastatur an Pi 1) & Externe Entität & Physischer Zugang, nicht authentisiert \\ \hline
-\rowcolor[HTML]{EEF3F6}E2 & Angreifer & Externe Entität & Funkreichweite, lokaler Zugang oder physisch \\ \hline
-P1 & UI / Eingabe (Pi 1) & Prozess & Bereich A; Stufenwahl, Programmende \\ \hline
-\rowcolor[HTML]{EEF3F6}P2 & Kommunikation Pi 1 (Heartbeat, Status) & Prozess & Bereich A; Sender mit PSK \\ \hline
-P3 & Kommunikation Pi 2 (Parser, AES-GCM) & Prozess & Bereich B; verarbeitet \textbf{nicht vertrauenswürdige} Eingaben \\ \hline
-\rowcolor[HTML]{EEF3F6}P4 & Sensor-Threads 1/2 (P1, P2) & Prozess & Bereich B; liest GPIO-Echo \\ \hline
-P5 & Safety-Logik (50 ms, SCHED\_FIFO) & Prozess & Bereich B; trifft die Schutzentscheidung \\ \hline
-\rowcolor[HTML]{EEF3F6}P6 & Motorsteuerung & Prozess & Bereich B; setzt PWM und STBY \\ \hline
-D1 & comm\_data, sensor\_data, safety\_state & Datenspeicher & Bereich B; Speicher mit Mutex je Datensatz \\ \hline
-\rowcolor[HTML]{EEF3F6}D2 & PSK-Datei (beide Pis) & Datenspeicher & Bereich A und B; Klartext auf SD-Karte \\ \hline
-D3 & CSV-Log & Datenspeicher & Bereich A; SD-Karte von Pi 1 \\ \hline
+E1 & Bediener & Wählt die Stufe und beendet das Programm an der Tastatur von Pi 1, liest die Anzeige. \\ \hline
+E2 & Angreifer & Funkreichweite, Netzwerkzugang oder physischer Zugang. \\ \hline
+E3 & Team (Inbetriebnahme) & Erzeugt den PSK, verteilt ihn per \texttt{scp} und richtet die Pis über SSH ein. \\ \hline
+E4 & Sensoren HC-SR04 & Zwei Ultraschallsensoren, Messgröße ist die Umgebung. \\ \hline
+E5 & Motortreiber TB6612FNG & Setzt PWM und STBY um, Pull-Down am STBY. \\ \hline
+E6 & Hardware-Watchdog & \texttt{/dev/watchdog} (bcm2835\_wdt), setzt den Pi bei ausbleibender Bedienung zurück. \\ \hline
+P1 & Bedienung, Anzeige, Logging & Pi 1: Tasteneingabe, LCD und Konsole, CSV-Protokoll. \\ \hline
+P2 & Kommunikation Pi 1 & Pi 1: Verbindungsaufbau, Heartbeat, STOP, Empfang von STATUS und ACK. \\ \hline
+P3 & Kommunikation Pi 2 & Pi 2: Verbindungsannahme, Rahmenprüfung, AES-GCM, STATUS und ACK. \\ \hline
+P4 & Sensor-Threads & Pi 2: Messung, Prüfungen P1 und P2. \\ \hline
+P5 & Safety-Logik & Pi 2: Entscheidung alle 50 ms, Bedienung des Watchdogs. \\ \hline
+P6 & Motorsteuerung & Pi 2: setzt die freigegebene Stufe um, Hardware-Schicht (pigpio). \\ \hline
+D1 & PSK-Datei Pi 1 & \texttt{/etc/ssm/psk.bin}, 32 Byte, Besitzer ist der Benutzer von Pi 1, Rechte 0600. \\ \hline
+D2 & PSK-Datei Pi 2 & \texttt{/etc/ssm/psk.bin}, 32 Byte, Besitzer root, Rechte 0600. \\ \hline
+D3 & Ereignisprotokoll & CSV-Datei unter \texttt{./logs} auf Pi 1. \\ \hline
+D4 & Gemeinsame Daten Pi 2 & \texttt{sensor\_data}, \texttt{comm\_data}, \texttt{safety\_state}, \texttt{motor\_status}, je ein Mutex. \\ \hline
+\caption{Elemente des Datenflussdiagramms}\\
 \end{longtable}}
 
-\medskip\noindent\textbf{Tabelle 2: Datenflüsse}\par\smallskip
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0585\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2437\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2535\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2535\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0683\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2243\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6825\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Von $\rightarrow$ Nach} & \color{white}\textbf{Kanal} & \color{white}\textbf{Inhalt} & \color{white}\textbf{Schutz} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Nr.} & \textbf{Von $\rightarrow$ Nach} & \textbf{Inhalt} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Von $\rightarrow$ Nach} & \color{white}\textbf{Kanal} & \color{white}\textbf{Inhalt} & \color{white}\textbf{Schutz} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Nr.} & \textbf{Von $\rightarrow$ Nach} & \textbf{Inhalt} \\ \hline
 \endhead
-F0 & E1 $\rightarrow$ P1 & Tastatur & Stufe, Programmende & Keiner \\ \hline
-\rowcolor[HTML]{EEF3F6}F1 & P2 $\leftrightarrow$ P3 & RFCOMM / Bluetooth & HEARTBEAT, STOP, STATUS, ACK & AES-256-GCM, Session-ID, Sequenznummer \\ \hline
-F2 & P4 $\leftrightarrow$ Sensoren & GPIO TRIG/ECHO (Pegelteiler) & Ultraschall-Messung & P1--P4 Plausibilität \\ \hline
-\rowcolor[HTML]{EEF3F6}F3 & P6 $\rightarrow$ Motortreiber & GPIO PWM, STBY & Motorstufe, Enable & Pull-Down am STBY \\ \hline
-F4 & P2 $\rightarrow$ LCD & I2C & Zustand, Stufe, dmin & Keiner (keine Safety-Funktion) \\ \hline
+F1 & P2 $\leftrightarrow$ P3 & HEARTBEAT und STOP (Pi 1 an Pi 2), STATUS und ACK (Pi 2 an Pi 1) über RFCOMM, AES-256-GCM. Der Header mit Typ, Länge, Session-ID und Sequenznummer ist im Klartext, aber authentifiziert. \\ \hline
+F2 & E1 $\leftrightarrow$ P1 & Tasten 1, 2, 3, q; Anzeige auf LCD und Konsole. \\ \hline
+F3 & P4 $\leftrightarrow$ E4 & TRIG und ECHO über GPIO. \\ \hline
+F4 & P6 $\rightarrow$ E5 & PWM und STBY. \\ \hline
+F5 & P5 $\rightarrow$ E6 & Bedienen des Watchdogs, nur wenn Safety-Logik und Motorsteuerung aktuell sind. \\ \hline
+F6 & D1 $\rightarrow$ P2, D2 $\rightarrow$ P3 & PSK lesen beim Start, Prüfung von Besitzer, Rechten und Länge. \\ \hline
+F7 & E3 $\rightarrow$ D1, D2 & Schlüsselverteilung per \texttt{scp}, Einrichtung über SSH. \\ \hline
+F8 & P3, P4 $\rightarrow$ D4 $\leftrightarrow$ P5, P6 & Datensätze von Kommunikation und Sensoren, Entscheidung und Rückmeldung (Snapshot unter Mutex). \\ \hline
+F9 & P1 $\leftrightarrow$ P2, P2 $\rightarrow$ D3 & Sollstufe und Stop an die Kommunikation, Status und Ereignisse zurück, Ereignisse und Messwerte ins Protokoll. \\ \hline
+\caption{Datenflüsse}\\
 \end{longtable}}
 
-\textbf{Vertrauensgrenzen:} (1) Funkstrecke zwischen Pi 1 und Pi 2, (2) Grenze zwischen den beiden Betriebssystemen, (3) physischer Zugang zu Gehäuse, SD-Karte und Verdrahtung, (4) physikalische Messebene (Ultraschall).
-
-
-\subsection{Schutzwerte}\label{stride:sec3}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0585\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3705\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1950\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3510\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1950\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7020\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Schutzwert} & \color{white}\textbf{Schutzziel} & \color{white}\textbf{Begründung} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Grenze} & \textbf{Bedeutung} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Schutzwert} & \color{white}\textbf{Schutzziel} & \color{white}\textbf{Begründung} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Grenze} & \textbf{Bedeutung} \\ \hline
 \endhead
-A1 & Schutzentscheidung auf Pi 2 (Safety-Logik, Grenzwerte, Binary) & Integrität & Eine Manipulation hebelt den Schutz aus; Gefahr für Personen. \\ \hline
-\rowcolor[HTML]{EEF3F6}A2 & Messwerte der Abstandssensoren & Integrität & Falsche Werte verhindern die Abschaltung. \\ \hline
-A3 & Befehle zwischen Pi 1 und Pi 2 & Integrität, Authentizität & Nur Pi 1 darf Stufe und Stop setzen. \\ \hline
-\rowcolor[HTML]{EEF3F6}A4 & Pre-Shared Key & Vertraulichkeit & Wer ihn kennt, kann sich als Pi 1 ausgeben. \\ \hline
-A5 & Verfügbarkeit des Demonstrators & Verfügbarkeit & Nachrangig; Fail-Safe hat immer Vorrang. \\ \hline
-\rowcolor[HTML]{EEF3F6}A6 & Logs und Statusanzeige & Integrität, Nachvollziehbarkeit & Grundlage für Erkennung und Beweisführung. \\ \hline
-\end{longtable}}
-
-
-\subsection{Annahmen und Angreiferprofile}\label{stride:sec4}
-
-\begin{itemize}
-  \item \textbf{AP1 -- Funk-Angreifer ohne Schlüssel:} Befindet sich in Bluetooth-Reichweite, besitzt SDR/Bluetooth-Adapter, kennt das Protokoll aus dem Designdokument.
-  \item \textbf{AP2 -- Angreifer mit Schlüssel oder gekapertem Pi 1:} Kann gültige Nachrichten erzeugen.
-  \item \textbf{AP3 -- Lokaler Angreifer auf Pi 1 oder Pi 2:} Zugang über SSH oder Standarddienste, nicht über Root.
-  \item \textbf{AP4 -- Physischer Angreifer in Reichweite der Sensoren:} Platziert Objekte, Absorber oder Ultraschallsender.
-  \item \textbf{Außerhalb des Scopes} (Abschnitt 5.4 des Designdokuments): Root-Kompromittierung, SD-Karten-Austausch, Manipulation der Verdrahtung.
-\end{itemize}
-
-\textbf{Sicherheitsgrundsatz:} Kein erfolgreicher Angriff über die Funkschnittstelle darf die lokale Safety-Funktion von Pi 2 aushebeln. Der sichere Zustand ist Motor AUS (PWM = 0, STBY = LOW).
-
-
-\subsection{STRIDE-Analyse je Element}\label{stride:sec5}
-
-\textbf{Lesehilfe:} W = Wahrscheinlichkeit (1--3), A = Auswirkung (1--3), R = W $\times$ A. Die Bewertung berücksichtigt bereits vorhandene Maßnahmen (Restrisiko). Skala siehe Abschnitt~\ref{stride:sec7}. ‚DD-T‘ verweist auf die Bedrohungen T1--T6 des Designdokuments.
-
-\subsubsection{Spoofing (Identität vortäuschen)}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3023\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2828\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|}
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endfirsthead
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endhead
-S.1 & F1 / P3 & \textbf{Port-/Socket-Squatting:} Ein fremdes Gerät verbindet sich zuerst auf den festen RFCOMM-Kanal von Pi 2 (Pi 2 ist Server). Ist nur eine Verbindung vorgesehen, bleibt Pi 1 ausgesperrt und Pi 2 im Zustand FEHLER. & AES-GCM verwirft Nachrichten ohne PSK; Pi 2 bleibt fail-safe. & Peer-Adresse nach \textit{accept()} gegen die MAC von Pi 1 prüfen (\textit{getpeername}); Link-Sicherheit mit \textit{BT\_SECURITY\_HIGH} erzwingen; Verbindung schließen, wenn innerhalb 1 s kein gültiger Frame eintrifft. & \cellcolor[HTML]{F4C7C3}3$\times$2 = \textbf{6}\newline{}hoch \\ \hline
-\rowcolor[HTML]{EEF3F6}S.2 & F1 / P2 & \textbf{Replay der ersten STATUS-Nachricht:} Nach MAC-Spoofing gibt sich der Angreifer gegenüber Pi 1 als Pi 2 aus und liefert eine aufgezeichnete erste STATUS-Nachricht mit alter Session-ID. Pi 1 sendet mit dieser Session-ID, Pi 2 verwirft alle Heartbeats. & Tag bindet Nachricht an den PSK, aber Pi 1 hat keine eigene Frischegarantie. & Client-Nonce von Pi 1 im ersten Frame; Session-ID aus beiden Nonces ableiten und ins AAD aufnehmen (Challenge-Response). & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-S.3 & F1 & \textbf{Reflection:} Eine aufgezeichnete Pi-2-Nachricht wird an Pi 2 zurückgespielt, weil beide Richtungen denselben PSK nutzen. & Nachrichtentyp steht im AAD, Pi 2 akzeptiert nur HEARTBEAT und STOP. & Richtungs-Byte im AAD oder getrennte Schlüssel je Richtung (HKDF aus dem PSK). & \cellcolor[HTML]{CFE8D5}1$\times$2 = \textbf{2}\newline{}niedrig \\ \hline
-\rowcolor[HTML]{EEF3F6}S.4 & D2 / P1 & \textbf{Schlüsseldatei-Diebstahl:} Wer die PSK-Datei lesen kann (falsche Rechte, SD-Image, Backup), gibt sich als Pi 1 aus und sendet gültige Befehle. & Schlüssel liegt nicht im Git. & Datei 0400, Eigentümer Dienstkonto, keine Backups mit Schlüssel, Rotation dokumentieren. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-S.5 & E1 / P1 & \textbf{Bediener nicht authentisiert:} Wer Zugang zur Tastatur von Pi 1 hat, wählt HIGH oder löst Shutdown aus. & Keine (Laborumgebung). & Akzeptieren und dokumentieren; Pi 2 schützt lokal weiter. & \cellcolor[HTML]{CFE8D5}2$\times$1 = \textbf{2}\newline{}niedrig \\ \hline
-\rowcolor[HTML]{EEF3F6}S.6 & Pi 1, Pi 2 & \textbf{Fernzugang außerhalb des Designs:} SSH mit Standardpasswort, aktive Netzwerkdienste (WLAN, Ethernet, VNC, avahi). Der Angreifer meldet sich als berechtigter Benutzer an. & Im Design nicht betrachtet. & SSH nur mit Schlüssel, Standardpasswörter ändern, unnötige Dienste abschalten, Firewall mit default-deny. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-S.7 & F2 / P4 & \textbf{Sensor-Spoofing:} Ein 40-kHz-Signal erzeugt künstliche Echos oder überlagert das echte Echo (DD-T6). & Zeitversetztes Triggern (nur gegen Eigeninterferenz); Minimum aus zwei Sensoren. & Zufällige Abstände zwischen Triggern, diversitäre Sensorik (H6); als Restrisiko dokumentieren. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-\end{longtable}}
-
-\subsubsection{Tampering (Manipulation)}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3023\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2828\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|}
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endfirsthead
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endhead
-T.1 & F1 & \textbf{Manipulation im Flug:} Bitflips oder gezielte Änderung von Payload und Header (Sollstufe, Länge, Sequenznummer). & AES-256-GCM, Header als AAD, Tag wird zuerst geprüft. & Rückgabewert von \textit{EVP\_DecryptFinal\_ex} strikt auswerten; Tag-Länge fest auf 16 B. & \cellcolor[HTML]{CFE8D5}1$\times$2 = \textbf{2}\newline{}niedrig \\ \hline
-\rowcolor[HTML]{EEF3F6}T.2 & P3 & \textbf{Speicherfehler im Parser:} Falsche Offsets oder Integer-Überlauf bei 23 + n + 16 oder beim Big-Endian-Lesen überschreiben Puffer, Stack oder \textit{safety\_state}. & Feste Länge je Nachrichtentyp, MISRA, cppcheck. & Fuzzing des Parsers (libFuzzer/AFL++), ASan/UBSan-Testbuild, \textit{-fstack-protector-strong}, \textit{-D\_FORTIFY\_SOURCE=2}, PIE; Längen vor der Arithmetik prüfen. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-T.3 & D1 / D2 & \textbf{Binary und Konstanten auf Pi 2 ändern} (Sicherheitsabstände, Timeouts) durch lokalen Schreibzugriff. & Git-Versionierung (nur Soll-Zustand). & Binary root-eigen und schreibgeschützt, Dienst als eigener User, SHA-256 des Binarys beim Start prüfen, Konstanten nur zur Compile-Zeit. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-\rowcolor[HTML]{EEF3F6}T.4 & F2 / P4 & \textbf{Messebene manipulieren:} Schallabsorbierendes Material (Stoff, Schaumstoff) oder eine schräge Fläche unterdrückt das Echo. Beide Sensoren sind gleich betroffen: Der Messwert fehlt (fail-safe) oder stammt von einer weiter entfernten Fläche (unsicher). & Quervergleich, Minimum, P1--P3. & Testfälle mit Textilien und schrägen Flächen, Mindest-Echoamplitude, Grenze als Restrisiko (H6) dokumentieren. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-T.5 & Build & \textbf{Supply Chain:} Ein manipulierter Commit, ein Build-Skript oder ein Paket (apt, Git) landet auf Pi 2. & Pull Request mit Review durch ein zweites Mitglied. & Signierte Commits/Tags, Branch-Protection, Paketversionen über die SBOM festhalten. & \cellcolor[HTML]{FDE9B8}1$\times$3 = \textbf{3}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}T.6 & F1 & \textbf{Replay und Verzögerung:} Ein aufgezeichneter HEARTBEAT oder STOP wird erneut eingespielt, oder Frames werden um bis zu ca. 250 ms verzögert, ohne den Timeout auszulösen. & Session-ID und Sequenznummer im AAD. Stufe und Sicherheitsabstand gehören auf Pi 2 immer zusammen. & Kein Safety-Impact durch Verzögerung; TC-09 wie geplant durchführen, Sequenznummer streng monoton prüfen. & \cellcolor[HTML]{CFE8D5}1$\times$2 = \textbf{2}\newline{}niedrig \\ \hline
-T.7 & Pi 2 & \textbf{Physische Manipulation} (SD-Karte, Verdrahtung, Gehäuse). & Pull-Down am STBY-Pin (Motor aus bei offenem Pin); laut Abschnitt 5.4 außerhalb des Scopes. & Akzeptiert; industriell Gehäuseschutz und Secure Boot. & \cellcolor[HTML]{FDE9B8}1$\times$3 = \textbf{3}\newline{}mittel \\ \hline
-\end{longtable}}
-
-\subsubsection{Repudiation (Abstreitbarkeit)}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3023\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2828\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|}
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endfirsthead
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endhead
-R.1 & D3 & \textbf{Log manipulierbar:} Das CSV-Log auf Pi 1 lässt sich nachträglich ändern. Es gibt keine Zuordnung, wer Stufenwechsel oder Shutdown ausgelöst hat. & Gepuffertes Logging. & Dateirechte 0640, Append-only (\textit{chattr +a}), optional Hash-Kette je Zeile. & \cellcolor[HTML]{CFE8D5}2$\times$1 = \textbf{2}\newline{}niedrig \\ \hline
-\rowcolor[HTML]{EEF3F6}R.2 & P3 & \textbf{Abgelehnte Nachrichten unsichtbar:} Falsches Tag, Replay oder falsche Session-ID werden verworfen, aber nicht protokolliert. & Nachrichten werden verworfen. & Zähler je Ablehnungsgrund im STATUS, Ereignis „AUTH-FEHLER“ rate-limitiert loggen. & \cellcolor[HTML]{FDE9B8}3$\times$1 = \textbf{3}\newline{}mittel \\ \hline
-R.3 & Pi 2 & \textbf{Kein Log auf Pi 2 im Normalbetrieb:} Gerade bei Verbindungsverlust fehlen Zustandswechsel und Abstände. & Nur Testmodus-Datei. & Ringpuffer für Safety-Ereignisse (außerhalb des Safety-Threads), nach Wiederverbinden nachsenden. & \cellcolor[HTML]{FDE9B8}3$\times$1 = \textbf{3}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}R.4 & Pi 1, Pi 2 & \textbf{Keine Wanduhrzeit:} Mit \textit{CLOCK\_MONOTONIC} lassen sich Ereignisse beider Geräte nicht korrelieren. & Absicht (Timeouts). & Zusätzlich \textit{CLOCK\_REALTIME} nur im Log; Zeitquelle (NTP) dokumentieren. & \cellcolor[HTML]{FDE9B8}3$\times$1 = \textbf{3}\newline{}mittel \\ \hline
-\end{longtable}}
-
-\subsubsection{Information Disclosure (Informationspreisgabe)}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3023\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2828\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|}
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endfirsthead
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endhead
-I.1 & F1 & \textbf{Header im Klartext:} Typ, Länge, Takt, Session-ID und Sequenznummer sind sichtbar; STOP und Verbindungsaufbau sind erkennbar. & Payload verschlüsselt. & Akzeptieren und dokumentieren; für die Funktion unkritisch. & \cellcolor[HTML]{CFE8D5}2$\times$1 = \textbf{2}\newline{}niedrig \\ \hline
-\rowcolor[HTML]{EEF3F6}I.2 & D2 / F1 & \textbf{Kein Forward Secrecy:} Ein geleakter PSK entschlüsselt mitgeschnittene Sitzungen. & Bewusst akzeptiert (fest gekoppelte Geräte). & Optional ECDHE, mindestens Schlüsselrotation. & \cellcolor[HTML]{CFE8D5}1$\times$2 = \textbf{2}\newline{}niedrig \\ \hline
-I.3 & D2 / P3 & \textbf{PSK im Klartext} in Datei, Prozessspeicher, Core-Dumps, Swap und Git-Historie. & \textit{.gitignore}. & Core-Dumps aus (\textit{RLIMIT\_CORE=0}), \textit{mlock} und \textit{OPENSSL\_cleanse}, Pre-Commit-Hook (z. B. gitleaks). & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}I.4 & F1 & \textbf{Sichtbarkeit:} Discoverable-Modus und Gerätename verraten Existenz und Typ des Geräts. & Feste Kopplung. & Discoverable/Pairable nach der Kopplung abschalten, neutraler Gerätename. & \cellcolor[HTML]{FDE9B8}3$\times$1 = \textbf{3}\newline{}mittel \\ \hline
-I.5 & P3 & \textbf{Timing-Seitenkanal:} Ein eigener Tag-Vergleich mit \textit{memcmp} statt über OpenSSL. & Tag-Prüfung durch OpenSSL EVP. & Nur \textit{EVP\_DecryptFinal\_ex} oder \textit{CRYPTO\_memcmp} verwenden. & \cellcolor[HTML]{CFE8D5}1$\times$2 = \textbf{2}\newline{}niedrig \\ \hline
-\end{longtable}}
-
-\subsubsection{Denial of Service (Verfügbarkeit)}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3023\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2828\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|}
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endfirsthead
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endhead
-D.1 & F1 & \textbf{Jamming} im 2,4-GHz-Band (DD-T3). & Heartbeat und 300-ms-Timeout, Motor AUS nach höchstens 350 ms. & Verfügbarkeit nicht schützbar; dokumentiert. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}D.2 & F1 / P3 & \textbf{Verbindungsabbau auf Kommando:} Ungültiger Typ oder Länge baut die Verbindung ab. Wer Bytes in den Strom injiziert (ohne Link-Verschlüsselung) oder den Slot belegt, erzwingt das bei jedem Reconnect (jede Sekunde). & Fail-safe; Pi 1 baut neu auf. & \textit{BT\_SECURITY\_HIGH}, Reconnect-Backoff, Rate-Limit in der accept-Schleife. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-D.3 & P3 & \textbf{Slowloris:} Der verbundene Peer sendet nur einen Header und hält den Rest zurück. \textit{read()} wartet auf Restbytes, gültige Heartbeats werden nicht mehr gelesen. & \textit{poll()} mit 50 ms Timeout. & Frame-Timeout (z. B. 200 ms) für unvollständige Frames, dann Verbindung schließen. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}D.4 & P5 / P6 & \textbf{Safety-Thread hängt oder stirbt} (Deadlock, Endlosschleife, Parser-Fehler): Die Motorsteuerung setzt weiter den letzten freigegebenen Wert um, der Motor läuft ungeschützt weiter. & H3 prüft nur das Alter der Sensordaten, nicht den Safety-Thread selbst. & Zeitstempel in \textit{safety\_state}, Motorthread schaltet ab, wenn älter als 150 ms; Hardware-Watchdog und systemd \textit{WatchdogSec}; Signalhandler setzt Motor AUS; Verhalten der GPIO-Pins beim Prozessende prüfen. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-D.5 & D3 & \textbf{SD-Karte läuft voll:} Bei 10 Hz und ca. 60 Byte je Zeile sind das rund 52 MB pro Tag. Pi 1 fällt aus, Heartbeats bleiben aus. & Fail-safe. & Log-Rotation, Platzprüfung, Größenlimit. & \cellcolor[HTML]{CFE8D5}2$\times$1 = \textbf{2}\newline{}niedrig \\ \hline
-\rowcolor[HTML]{EEF3F6}D.6 & F2 & \textbf{Dauerstörung der Ultraschallsensoren} erzeugt P1/P2-Fehler, der Motor bleibt aus. & Fail-safe (FEHLER, Code SENSOR). & Dokumentieren. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-D.7 & P5 & \textbf{Flattern an der Abschaltgrenze:} Ohne Hysterese und mit Wiederanlauf ohne Quittierung führt ein Objekt an der Grenze zu wiederholtem Ein/Aus. & Bewusst akzeptiert (Abschnitt 1.5). & Hysterese (z. B. 5 cm) und Mindest-Aus-Zeit vor Wiederanlauf. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}D.8 & Pi 1 / P2 & \textbf{Shutdown-Missbrauch:} Wer den PSK besitzt, sendet STOP; Pi 2 geht in den Endzustand SHUTDOWN ohne Neustart. Pi 1 wartet auf das ACK ohne Timeout. & Schlüssel erforderlich. & ACK-Timeout auf Pi 1; Neustart über systemd nur bei Fehlerexit. & \cellcolor[HTML]{CFE8D5}1$\times$2 = \textbf{2}\newline{}niedrig \\ \hline
-\end{longtable}}
-
-\subsubsection{Elevation of Privilege (Rechteausweitung)}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3023\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1658\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2828\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|}
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endfirsthead
-\hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{ID} & \color{white}\textbf{Ziel} & \color{white}\textbf{Angriffsszenario (konkret)} & \color{white}\textbf{Vorhandene Maßnahme} & \color{white}\textbf{Lücke / Empfehlung} & \color{white}\textbf{W$\times$A = R} \\ \hline
-\endhead
-E.1 & P3 & \textbf{Remote Code Execution über den RFCOMM-Parser} (Steigerung von T.2): Der Angreifer kontrolliert Pi 2 und damit die Safety-Logik. & Siehe T.2. & Fuzzing, Compiler-Härtung, minimale Rechte, seccomp-Filter. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-\rowcolor[HTML]{EEF3F6}E.2 & Pi 2 & \textbf{Betrieb als root:} GPIO und \textit{SCHED\_FIFO} verlangen Rechte; jede Schwachstelle wird zu Root. & Nicht dokumentiert. & Eigenes Dienstkonto, \textit{CAP\_SYS\_NICE} per systemd, \textit{NoNewPrivileges}, \textit{ProtectSystem=strict}. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-E.3 & F3 / D1 & \textbf{Direkter Gerätezugriff:} Jeder Benutzer in den Gruppen gpio/i2c setzt STBY und PWM selbst und umgeht die Safety-Logik. Läuft \textit{pigpiod}, ist dessen Socket standardmäßig auch remote erreichbar. & Nicht betrachtet. & Nur das Dienstkonto in der Gruppe gpio; falls pigpio: \textit{pigpiod -l}; besser libgpiod ohne Daemon. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-\rowcolor[HTML]{EEF3F6}E.4 & Pi 2 & \textbf{Testmodus als Hintertür:} Der Testmodus speist Sensorwerte ein und blockiert Threads. Ist er im Release aktivierbar (Flag, Datei, Nachricht), kann ein Angreifer Messwerte fälschen. & Nur für Tests vorgesehen. & Testmodus nur per Compile-Flag, nicht im Release, nie über Funk oder Datei aktivierbar. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
-E.5 & P1 / D2 & \textbf{Kompromittierter Pi 1} (DD-T4): Besitzt den PSK, setzt Stufen, löst Shutdown aus, zeigt falschen Status. & Lokale Abschaltung auf Pi 2, Sicherheitsabstand je Stufe. & Stufenwechsel plausibilisieren (Rate); industriell Hardware-Not-Halt. & \cellcolor[HTML]{FDE9B8}2$\times$2 = \textbf{4}\newline{}mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}E.6 & OS, Libs & \textbf{Bekannte Schwachstellen} in Kernel, BlueZ, OpenSSL, glibc ermöglichen Privilege Escalation oder Remote-Angriffe. & Nicht betrachtet. & Siehe SBOM-/CVE-Kapitel; Updates, unnötige Pakete entfernen. & \cellcolor[HTML]{F4C7C3}2$\times$3 = \textbf{6}\newline{}hoch \\ \hline
+TB1 & Funkstrecke & Alle Daten zwischen Pi 1 und Pi 2 (F1). Ein Angreifer in Funkreichweite kann mithören, selbst senden und stören. \\ \hline
+TB2 & Pi 1 & Programm läuft als normaler Benutzer. \\ \hline
+TB3 & Pi 2 & Programm läuft als root. Davor liegen die Linux-Benutzerverwaltung und SSH. \\ \hline
+TB4 & Messebene & Physische Umgebung der Sensoren, Ultraschall ist nicht authentisierbar. \\ \hline
+\caption{Trust Boundaries}\\
 \end{longtable}}
 
 
-\subsection{Analyse der externen Bibliotheken (API-Ebene)}\label{stride:sec6}
+\subsection{Assets}\label{stride:sec3}
 
-Die Bibliotheken werden nicht intern analysiert, sondern danach, wie unser Code ihre Schnittstelle benutzt und wo Fehlbenutzung eine Schwachstelle erzeugt. Bekannte CVEs der Versionen stehen im SBOM-Kapitel.
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1560\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2145\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3412\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2632\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0683\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4875\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4193\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Schnittstelle} & \color{white}\textbf{Genutzte Aufrufe} & \color{white}\textbf{Missbrauchs- oder Fehlerfall} & \color{white}\textbf{Gegenmaßnahme} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Asset} & \textbf{Schutzziel} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Schnittstelle} & \color{white}\textbf{Genutzte Aufrufe} & \color{white}\textbf{Missbrauchs- oder Fehlerfall} & \color{white}\textbf{Gegenmaßnahme} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Asset} & \textbf{Schutzziel} \\ \hline
 \endhead
-OpenSSL EVP (AES-256-GCM) & \textit{EVP\_DecryptInit\_ex}, \textit{EVP\_CIPHER\_CTX\_ctrl} (IV-Länge, Tag), \textit{EVP\_DecryptUpdate} (AAD, Daten), \textit{EVP\_DecryptFinal\_ex} & Rückgabewert von Final nicht geprüft: unauthentisierte Daten werden verarbeitet. Tag-Länge nicht fest: verkürzte Tags. Nonce-Wiederverwendung. Plaintext wird vor Tag-Prüfung verwendet. & Nur bei Rückgabe 1 weiterverarbeiten, Tag fest 16 B, Klartext erst nach Final lesen, Kontext je Nachricht freigeben, \textit{OPENSSL\_cleanse} für Schlüssel. \\ \hline
-\rowcolor[HTML]{EEF3F6}Zufall (\textit{getrandom}) & 12-Byte-Nonce je Nachricht, 4-Byte-Session-ID & Rückgabewert ignoriert (Fehler, EINTR, Kurz-Lesung): Nonce bleibt unbelegt oder konstant. Bei zufälligen 96-Bit-Nonces rät NIST zu höchstens 2\textsuperscript{32} Nachrichten je Schlüssel; bei 20 Nachrichten/s in beiden Richtungen sind das ca. 6,8 Jahre. & Rückgabe prüfen, bei Fehler Nachricht nicht senden; Schlüsselrotation spätestens nach dieser Zeit. \\ \hline
-BlueZ / Socket-API & \textit{socket(AF\_BLUETOOTH, SOCK\_STREAM, BTPROTO\_RFCOMM)}, \textit{bind}, \textit{listen}, \textit{accept}, \textit{read}, \textit{write}, \textit{poll} & \textit{accept} ohne Prüfung des Peers; kein Link-Sicherheitslevel; \textit{read} liefert Teilframes oder 0 (Verbindungsende); \textit{write} löst SIGPIPE aus; Dateideskriptoren werden nicht geschlossen. & \textit{getpeername} mit MAC-Vergleich, \textit{setsockopt(BT\_SECURITY)}, Schleife bis Frame vollständig, \textit{MSG\_NOSIGNAL}, \textit{close} bei jedem Fehlerpfad. \\ \hline
-\rowcolor[HTML]{EEF3F6}POSIX-Threads / Scheduler & \textit{pthread\_mutex} (PRIO\_INHERIT), \textit{sched\_setscheduler}, \textit{clock\_gettime} & Rückgabewerte nicht geprüft (Scheduler-Setzen scheitert ohne Rechte, Safety-Thread läuft dann mit Normalpriorität); Signalhandler nicht async-signal-safe. & Bei Fehler Start abbrechen (Motor bleibt AUS), Handler setzt nur Flag, Motor AUS im Hauptpfad. \\ \hline
-GPIO-Bibliothek (pigpio oder libgpiod, noch offen) & PWM, STBY, TRIG, ECHO & Bei pigpio: Daemon erlaubt standardmäßig Fernzugriff auf alle Pins. PWM-Pin kann nach Prozessende weiterlaufen. & \textit{pigpiod -l} oder libgpiod; Verhalten der Pins beim Prozessende testen; STBY-Pull-Down beibehalten. \\ \hline
-\rowcolor[HTML]{EEF3F6}I2C / LCD-Treiber & \textit{/dev/i2c-1}, HD44780 über PCF8574 & Statusstrings ohne Längenprüfung; Gerätezugriff für alle Benutzer der Gruppe i2c. & Nur Codes (uint8) anzeigen, feste Puffer, Gruppenrechte einschränken. \\ \hline
-Logging (libc) & \textit{fopen}, \textit{fprintf}, \textit{fflush} & Formatstring-Fehler, zu weite Dateirechte, volle Platte. & Feste Formatstrings, \textit{umask(027)}, Rotation. \\ \hline
+A1 & Schutzentscheidung auf Pi 2 (Safety-Logik, Konstanten, Programm) & Integrität. Eine Manipulation hebelt den Schutz aus. \\ \hline
+A2 & Messwerte der Abstandssensoren & Integrität und Aktualität. Falsche Werte verhindern die Abschaltung. \\ \hline
+A3 & Sollstufe, Stop-Befehl und Sitzungsdaten & Integrität und Authentizität. Nur Pi 1 darf Stufe und Stop setzen. \\ \hline
+A4 & Pre-Shared Key & Vertraulichkeit. Wer ihn kennt, kann sich als Pi 1 ausgeben. \\ \hline
+A5 & Verfügbarkeit des Demonstrators & Nachrangig. Der sichere Zustand (Motor AUS) hat immer Vorrang. \\ \hline
+A6 & Ereignisprotokoll & Integrität und Vollständigkeit, Grundlage für die Nachvollziehbarkeit. \\ \hline
+\caption{Assets}\\
 \end{longtable}}
 
 
-\subsection{Risikobewertung}\label{stride:sec7}
+\subsection{Bewertungsschema}\label{stride:sec4}
 
-\textbf{Skala:} W = 1: nur mit Zugang zu Schlüssel oder Hardware oder bei erst zu findendem Codefehler unwahrscheinlich. W = 2: mit Standardwerkzeugen und Wissen aus der Dokumentation möglich. W = 3: ohne besondere Mittel aus Funkreichweite oder bei Fehlkonfiguration trivial. A = 1: geringe Auswirkung (Information, Komfort). A = 2: Verlust der Verfügbarkeit oder Fehlbedienung bei erhaltener Safety. A = 3: Safety-Wirkung (Motor läuft trotz Hindernis) oder Kontrolle über Pi 2. R $\geq$ 6 hoch, 3--4 mittel, $\leq$ 2 niedrig.
+Jeder Threat wird qualitativ nach Eintrittswahrscheinlichkeit (L) und Auswirkung (I) auf einer Skala von 1 bis 3 bewertet. Das Risiko ergibt sich aus L $\times$ I und wird als hoch (6 bis 9), mittel (3 und 4) oder niedrig (1 und 2) eingestuft. Bewertet wird der Ist-Stand des Projekts, bereits umgesetzte Maßnahmen sind berücksichtigt.
 
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3900\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0780\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4485\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4485\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Kategorie} & \color{white}\textbf{Hoch} & \color{white}\textbf{Mittel} & \color{white}\textbf{Niedrig} & \color{white}\textbf{Gesamt} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Wert} & \textbf{Eintrittswahrscheinlichkeit (L)} & \textbf{Auswirkung (I)} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Kategorie} & \color{white}\textbf{Hoch} & \color{white}\textbf{Mittel} & \color{white}\textbf{Niedrig} & \color{white}\textbf{Gesamt} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Wert} & \textbf{Eintrittswahrscheinlichkeit (L)} & \textbf{Auswirkung (I)} \\ \hline
 \endhead
-Spoofing & 3 & 2 & 2 & 7 \\ \hline
-\rowcolor[HTML]{EEF3F6}Tampering & 3 & 2 & 2 & 7 \\ \hline
-Repudiation & 0 & 3 & 1 & 4 \\ \hline
-\rowcolor[HTML]{EEF3F6}Information Disclosure & 0 & 2 & 3 & 5 \\ \hline
-Denial of Service & 1 & 5 & 2 & 8 \\ \hline
-\rowcolor[HTML]{EEF3F6}Elevation of Privilege & 5 & 1 & 0 & 6 \\ \hline
-\textbf{Summe} & \textbf{12} & \textbf{15} & \textbf{10} & \textbf{37} \\ \hline
+1 & Zugang zu einem Gerät, einem Konto oder dem Schlüssel nötig, bzw. bisher kein Fehler bekannt. & Kein Einfluss auf die Schutzfunktion. \\ \hline
+2 & Funk- oder Netzwerkreichweite und spezielle Hardware oder ein eigenes Programm nötig. & Betrieb gestört oder Nachvollziehbarkeit eingeschränkt, Pi 2 bleibt im sicheren Zustand. \\ \hline
+3 & Funkreichweite und ein handelsübliches Gerät genügen, oder Fehlkonfiguration. & Die Schutzfunktion kann ausfallen (Motor läuft trotz Hindernis) oder der Angreifer erhält Kontrolle über Pi 2 bzw. den Schlüssel. \\ \hline
+\caption{Bewertungsskala}\\
+\end{longtable}}
+
+Der Status gibt an, ob der Threat durch das Design oder die Implementierung adressiert ist: M = mitigiert, T = teilweise mitigiert, O = offen (Restrisiko akzeptiert oder noch zu prüfen).
+
+
+\subsection{Übersicht der Threats}\label{stride:sec5}
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0585\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1365\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3802\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0683\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0877\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Kategorie} & \textbf{Element} & \textbf{Threat} & \textbf{L} & \textbf{I} & \textbf{L$\times$I} & \textbf{Status} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{ID} & \textbf{Kategorie} & \textbf{Element} & \textbf{Threat} & \textbf{L} & \textbf{I} & \textbf{L$\times$I} & \textbf{Status} \\ \hline
+\endhead
+T3 & Spoofing & TB3 Raspberry Pi & Anmeldung per SSH an Pi 1 oder Pi 2, zum Beispiel durch Erraten des Passworts. & 2 & 3 & 6 & O \\ \hline
+T6 & Tampering & F3 / E4 Sensoren & Sensoren werden abgedeckt, mit Absorber oder schräger Fläche getäuscht oder beschallt. & 2 & 3 & 6 & T \\ \hline
+T15 & Elevation of Privilege & Pi 2, GPIO & GPIO von Pi 2 werden über die Netzwerkschnittstelle von pigpio gesetzt. & 2 & 3 & 6 & O \\ \hline
+T17 & Elevation of Privilege & TB3 Raspberry Pi & Bekannte Schwachstellen in Bluetooth-Stack, Kernel oder Bibliotheken werden ausgenutzt. & 2 & 3 & 6 & T \\ \hline
+T2 & Spoofing & P2 Kommunikation Pi 1 & Aufgezeichnete erste STATUS-Nachricht wird nach einem Neuaufbau gegenüber Pi 1 eingespielt. & 2 & 2 & 4 & O \\ \hline
+T8 & Repudiation & P3, D3 Protokoll & Angriffe auf Pi 2 hinterlassen keine auswertbare Spur. & 2 & 2 & 4 & O \\ \hline
+T11 & Denial of Service & F1 Funkstrecke & Funkstörung im 2,4-GHz-Band unterbricht die Verbindung. & 2 & 2 & 4 & O \\ \hline
+T12 & Denial of Service & P3 Kommunikation Pi 2 & Einzige Verbindung von Pi 2 wird belegt oder wiederholt abgebaut. & 2 & 2 & 4 & O \\ \hline
+T16 & Elevation of Privilege & P1, P2, D1 Pi 1 & Kompromittierter Pi 1 sendet gültige Befehle mit dem PSK. & 2 & 2 & 4 & T \\ \hline
+T1 & Spoofing & P3 Kommunikation Pi 2 & Beliebiges Gerät verbindet sich auf RFCOMM-Kanal 1, da erst die Nachrichten authentifiziert werden. & 3 & 1 & 3 & T \\ \hline
+T7 & Tampering & Pi 2, Build & Programm, Bibliothek oder Konstante wird ersetzt, das Programm läuft als root aus dem Benutzerverzeichnis. & 1 & 3 & 3 & T \\ \hline
+T10 & Information Disclosure & D1, D2 PSK-Dateien & PSK wird aus Datei oder Speicher gelesen. & 1 & 3 & 3 & T \\ \hline
+T13 & Denial of Service & P5, P6 Safety, Motor & Safety-Thread hängt oder das Programm stürzt ab, die Motorausgänge bleiben im letzten Zustand. & 1 & 3 & 3 & M \\ \hline
+T14 & Elevation of Privilege & P3 Kommunikation Pi 2 & Fehler in der Rahmenverarbeitung gibt einem Angreifer root-Rechte. & 1 & 3 & 3 & T \\ \hline
+T4 & Spoofing & E1 Bediener, P1 & Stufenwahl und Programmende an der Tastatur von Pi 1 sind nicht authentisiert. & 1 & 2 & 2 & O \\ \hline
+T5 & Tampering & F1 Funkstrecke & Nachricht wird verändert, selbst erzeugt oder aufgezeichnet erneut gesendet. & 1 & 2 & 2 & M \\ \hline
+T9 & Information Disclosure & F1 Funkstrecke & Funkverkehr wird mitgeschnitten, die Header sind lesbar. & 2 & 1 & 2 & M \\ \hline
+\caption{Threats nach Risiko gereiht}\\
 \end{longtable}}
 
 
-\subsection{Priorisierte Maßnahmen und Restrisiko}\label{stride:sec8}
+\subsection{Threats im Detail}\label{stride:sec6}
 
-Von den hoch bewerteten Szenarien sind diese fünf Punkte am dringlichsten, weil sie entweder die Safety-Funktion direkt aushebeln oder viele andere Szenarien mit entschärfen:
+\subsubsection{T1 -- Anonymer Verbindungsaufbau (Spoofing)}
 
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0682\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5655\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1950\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|}
+\textbf{Threat.} Ein beliebiges Bluetooth-Gerät in Funkreichweite verbindet sich auf den RFCOMM-Kanal 1 von Pi 2, weil die Authentifizierung erst auf Anwendungsebene erfolgt.
+
+\textbf{Schwachstelle.} Pi 2 nimmt genau eine Verbindung an [4]. Eine Prüfung der Bluetooth-Adresse der Gegenstelle und eine erzwungene Sicherheitsstufe am Socket sind in der Dokumentation nicht beschrieben. Ob BlueZ vor dem Aufbau ein Pairing verlangt, hängt von der Konfiguration ab. Nach der Kopplung wird Pi 2 unsichtbar geschaltet (\texttt{discoverable off}), mit bekannter Adresse lässt es sich trotzdem ansprechen.
+
+\textbf{Bewertung.} L = 3, I = 1, Risiko = 3. Der Verbindungsaufbau gelingt mit einem handelsüblichen Laptop, sofern kein Pairing erzwungen wird. Allein bringt er nichts: Ohne PSK nimmt Pi 2 keine Nachricht an und bleibt im Zustand FEHLER, der Motor ist aus.
+
+\textbf{Ma\ss{}nahme.} Jede Nachricht wird mit AES-256-GCM geprüft, ungültige Nachrichten werden verworfen und gezählt (SEC-01, SEC-02). Dafür ist der Test TC-08 vorgesehen. Offen bleibt, dass die Verbindung selbst angenommen wird, was die Grundlage für T12 ist. Möglich wäre, die Adresse nach \texttt{accept()} mit der von Pi 1 zu vergleichen, die Sicherheitsstufe am Socket zu setzen und die Verbindung zu schließen, wenn nicht innerhalb von 1 s ein gültiger Frame eintrifft.
+
+\subsubsection{T2 -- Eingespielte erste STATUS-Nachricht (Spoofing)}
+
+\textbf{Threat.} Ein Angreifer spielt direkt nach einem Verbindungsneuaufbau eine aufgezeichnete erste STATUS-Nachricht einer früheren Sitzung gegenüber Pi 1 ein.
+
+\textbf{Schwachstelle.} Die Session-ID wird von Pi 2 vorgegeben und in der ersten STATUS-Nachricht übertragen. Pi 1 kann diese Nachricht nur über das GCM-Tag prüfen, nicht auf Aktualität [4]. Der Plan zu Pi 1 hält das als bekannte Einschränkung des Designs fest.
+
+\textbf{Bewertung.} L = 2, I = 2, Risiko = 4. Der Angreifer braucht MAC-Spoofing und muss die echte Verbindung stören. Pi 1 sendet dann mit der alten Session-ID, Pi 2 verwirft alle Heartbeats und geht in FEHLER. Das ist der sichere Zustand, betroffen ist nur die Verfügbarkeit.
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert, bewusst akzeptiert. Möglich wäre eine Zufallszahl von Pi 1 im ersten Frame (Client-Nonce), die Pi 2 in die Session-ID einbezieht.
+
+\subsubsection{T3 -- Fernzugang über SSH (Spoofing)}
+
+\textbf{Threat.} Ein Angreifer im selben Netzwerk meldet sich per SSH an einem der Pis an, etwa durch Erraten des Passworts, und erhält Zugang zum Programm, zur PSK-Datei und zu den GPIO-Pins.
+
+\textbf{Schwachstelle.} Inbetriebnahme und Schlüsselverteilung laufen über SSH (\texttt{scp}) [4]. Schlüssel-Login, Passwortregeln und eine Sperre nach Fehlversuchen sind in der Dokumentation nicht festgelegt.
+
+\textbf{Bewertung.} L = 2, I = 3, Risiko = 6. Es genügen Netzwerkzugang zum Pi und ein Programm zum Durchprobieren. Auf Pi 2 reicht ein Benutzer mit \texttt{sudo}-Rechten, um das Programm zu ersetzen oder Pins zu schalten (siehe T7, T15).
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert. Möglich: Anmeldung nur mit SSH-Schlüssel, Standardpasswort ändern, SSH nach der Inbetriebnahme abschalten, die Pis nur in einem abgeschotteten Netz betreiben.
+
+\subsubsection{T4 -- Bedienung ohne Authentisierung (Spoofing)}
+
+\textbf{Threat.} Wer Zugang zur Tastatur von Pi 1 hat, kann die Stufe HIGH wählen oder das Programm beenden.
+
+\textbf{Schwachstelle.} Die Eingabe der Tasten 1, 2, 3 und q ist nicht authentisiert [4].
+
+\textbf{Bewertung.} L = 1, I = 2, Risiko = 2. Physischer Zugang ist nötig. Pi 2 prüft den Sicherheitsabstand der gewählten Stufe unabhängig von der Eingabe (SAF-08), die Schutzfunktion bleibt erhalten.
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert, im Laborumfeld akzeptiert.
+
+\subsubsection{T5 -- Manipulation und Wiedereinspielen von Nachrichten (Tampering)}
+
+\textbf{Threat.} Ein Angreifer verändert eine Nachricht auf der Funkstrecke, schleust ein selbst erzeugtes Paket ein oder sendet eine aufgezeichnete Nachricht später erneut (Threats 1 und 2 im Designdokument [3]).
+
+\textbf{Schwachstelle.} Die Funkstrecke ist für jeden in Reichweite zugänglich, Bluetooth selbst wird nicht als Schutz vorausgesetzt.
+
+\textbf{Bewertung.} L = 1, I = 2, Risiko = 2. Ohne PSK kann kein gültiges Paket erzeugt werden. Selbst eine gültige Nachricht kann die Schutzfunktion nicht ausschalten, da Pi 2 den Sicherheitsabstand lokal prüft.
+
+\textbf{Ma\ss{}nahme.} Jede Nachricht wird mit AES-256-GCM verschlüsselt, der 128-Bit-Tag deckt den Header (Typ, Länge, Session-ID, Sequenznummer) als AAD ab. Pi 2 prüft zuerst das Tag, danach Session-ID, Sequenznummer (muss größer sein als die zuletzt akzeptierte) und Wertebereich (SEC-02, SEC-03). Pro Verbindung wird eine neue Session-ID mit \texttt{getrandom()} erzeugt. Die Sequenznummer wird nach bestandener Tag- und Session-Prüfung auch dann übernommen, wenn der Inhalt ungültig ist, damit diese Nachricht nicht wiederholt werden kann [4]. Eine bis zu 300 ms verzögerte Nachricht hat keine Wirkung, weil Stufe und Sicherheitsabstand aus derselben Nachricht stammen. Getestet wird mit TC-08 und TC-09.
+
+\subsubsection{T6 -- Täuschung der Ultraschallsensoren (Tampering)}
+
+\textbf{Threat.} Ein Angreifer deckt einen Sensor ab, hält schallabsorbierendes Material oder eine schräge Fläche davor oder beschallt beide Sensoren mit 40 kHz (Threat 6 im Designdokument [3]). Der Messwert wirkt gültig, entspricht aber nicht der tatsächlichen Lage.
+
+\textbf{Schwachstelle.} Die Kryptografie schützt erst nach dem Sensor. Beide HC-SR04 verwenden dasselbe Messprinzip, ein gemeinsamer Fehler wird vom Quervergleich nicht erkannt (Hazard H6).
+
+\textbf{Bewertung.} L = 2, I = 3, Risiko = 6. Der Angreifer muss an der Anlage sein und Material oder einen Ultraschallsender mitbringen. Bleibt ein Objekt im Gefahrenbereich unerkannt, läuft der Motor weiter.
+
+\textbf{Ma\ss{}nahme.} Teilweise mitigiert. Messbereich (P1), Änderungsrate (P2), Quervergleich (P3) und Datenalter (P4) werden geprüft, jeder fehlende oder unplausible Wert führt zu Motor AUS [4]. Das versetzte Messen (30 ms) verhindert nur Eigenstörungen. Die gleichzeitige, gleiche Täuschung beider Sensoren wird nicht erkannt und bleibt Restrisiko wie im Designdokument. Möglich: Tests mit Stoff und schrägen Flächen, diversitäre Sensorik.
+
+\subsubsection{T7 -- Manipulation von Programm und Abhängigkeiten (Tampering)}
+
+\textbf{Threat.} Ein Angreifer mit Zugriff als normaler Benutzer ersetzt das Programm oder eine Bibliothek, die Pi 2 als root ausführt, oder ändert Konstanten wie Sicherheitsabstände und Timeouts vor dem Bauen.
+
+\textbf{Schwachstelle.} Laut Inbetriebnahme wird Pi 2 aus dem Projektordner des Benutzers gestartet (\texttt{sudo ./build/pi2\_app}) [4]. Die Datei gehört dem Benutzer und wird als root ausgeführt. Wer als dieser Benutzer schreiben kann, erlangt root-Rechte und Kontrolle über die Safety-Logik.
+
+\textbf{Bewertung.} L = 1, I = 3, Risiko = 3. Zugriff auf das Benutzerkonto ist nötig (siehe T3), die Auswirkung ist maximal.
+
+\textbf{Ma\ss{}nahme.} Teilweise mitigiert. Änderungen an Safety-relevantem Code gehen über einen Pull Request mit Prüfung durch ein zweites Gruppenmitglied [3]. Die Konstanten sind zentral in \texttt{pi2\_config.h} definiert, beim Start wird S\_LOW \textless{} S\_MEDIUM \textless{} S\_HIGH geprüft. Der Testmodus ist ein eigenes Programm (\texttt{pi2\_app\_test}) und im normalen \texttt{pi2\_app} nicht enthalten. Offen: Das Programm bleibt im Besitz des Benutzers. Möglich: Installation nach \texttt{/usr/local/sbin} mit Besitzer root und Start über einen systemd-Dienst.
+
+\subsubsection{T8 -- Fehlende Spuren von Angriffen (Repudiation)}
+
+\textbf{Threat.} Ein Angriff auf Pi 2 (ungültige Nachrichten, Replay, Verbindungsversuche) hinterlässt keine Spur, die sich später auswerten lässt.
+
+\textbf{Schwachstelle.} Pi 2 verwirft ungültige Nachrichten und zählt sie, schreibt im Normalbetrieb aber kein Protokoll. Zustandswechsel erscheinen nur auf der Konsole, das Test-Log gibt es nur im Testmodus [4]. Die Zähler sind nicht Teil der STATUS-Nachricht. Pi 2 verwendet ausschließlich die monotone Uhr, Ereignisse beider Geräte lassen sich daher nicht über die Uhrzeit zuordnen. Das CSV-Protokoll auf Pi 1 ist für den Benutzer beschreibbar und gegen nachträgliche Änderung nicht geschützt.
+
+\textbf{Bewertung.} L = 2, I = 2, Risiko = 4. Die Steuerung ist nicht betroffen, die Nachvollziehbarkeit schon.
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert. Möglich: Zähler je Ablehnungsgrund (Tag, Replay, Länge) im STATUS an Pi 1 senden und dort als Ereignis protokollieren, Dateirechte 0640 für das Protokoll.
+
+\subsubsection{T9 -- Mitschneiden der Funkstrecke (Information Disclosure)}
+
+\textbf{Threat.} Ein Angreifer zeichnet den Bluetooth-Verkehr auf, um Sollstufe, Abstände und Betriebszustand auszulesen.
+
+\textbf{Schwachstelle.} Die Nutzdaten sind verschlüsselt, der Header (Typ, Länge, Session-ID, Sequenznummer) ist im Klartext, aber authentifiziert [3]. Daraus ist der Nachrichtentyp, der Takt von 100 ms und die Dauer der Sitzung ablesbar, ein STOP ist erkennbar. Da der PSK dauerhaft verwendet wird und kein Schlüsselaustausch mit Vorwärtsgeheimnis stattfindet, ließen sich aufgezeichnete Sitzungen nach einer späteren Offenlegung des PSK entschlüsseln.
+
+\textbf{Bewertung.} L = 2, I = 1, Risiko = 2. Für das Mitschneiden von Bluetooth Classic ist spezielle Hardware nötig. Die lesbaren Felder enthalten keine schützenswerten Daten.
+
+\textbf{Ma\ss{}nahme.} Mitigiert. Die Nutzdaten werden mit AES-256-GCM verschlüsselt, jede Nachricht erhält eine neue zufällige Nonce (SEC-01). Auf einen Schlüsselaustausch mit ECDHE wurde bei fest gekoppelten Geräten bewusst verzichtet [3].
+
+\subsubsection{T10 -- Offenlegung des PSK (Information Disclosure)}
+
+\textbf{Threat.} Ein Angreifer liest die PSK-Datei oder den Schlüssel aus dem Speicher. Danach kann er sich als Pi 1 ausgeben und aufgezeichnete Sitzungen entschlüsseln.
+
+\textbf{Schwachstelle.} Der Schlüssel liegt unverschlüsselt in \texttt{/etc/ssm/psk.bin}, beide Pis verwenden denselben Schlüssel für beide Richtungen. Bei der Verteilung wird die Datei per \texttt{scp} zunächst nach \texttt{/tmp} auf Pi 2 kopiert [4]. Auf Pi 1 gehört die Datei dem Benutzer, unter dem das Programm läuft, jeder Prozess dieses Benutzers kann sie lesen.
+
+\textbf{Bewertung.} L = 1, I = 3, Risiko = 3. Zugang zum Konto oder zur SD-Karte ist nötig. Mit dem Schlüssel ist die Authentifizierung wirkungslos.
+
+\textbf{Ma\ss{}nahme.} Teilweise mitigiert. Der Schlüssel wird zufällig erzeugt (\texttt{tools/gen\_psk.sh}, \texttt{/dev/urandom}), liegt nicht im Git, und beide Programme starten nicht, wenn die Datei fehlt, nicht 32 Byte hat oder Gruppe oder andere Rechte besitzt [4]. Bei der Verteilung werden nur Hashwerte verglichen. Offen: Kopie in \texttt{/tmp}, ein Schlüssel für beide Richtungen, keine Rotation. Möglich: Richtungsschlüssel per HKDF ableiten, Schlüssel nach der Inbetriebnahme erneuern.
+
+\subsubsection{T11 -- Jamming (Denial of Service)}
+
+\textbf{Threat.} Ein Angreifer stört das 2,4-GHz-Band, sodass keine Heartbeats mehr bei Pi 2 ankommen (Threat 3 im Designdokument [3]).
+
+\textbf{Schwachstelle.} Bluetooth bietet keinen Schutz gegen gezielte Funkstörung.
+
+\textbf{Bewertung.} L = 2, I = 2, Risiko = 4. Es ist ein Störsender nötig. Der Demonstrator ist dann nicht nutzbar, bleibt aber im sicheren Zustand.
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert, als Restrisiko akzeptiert. Pi 2 berechnet das Alter der letzten gültigen Nachricht in jedem 50-ms-Zyklus selbst und entzieht die Freigabe nach spätestens 350 ms (SAF-05). Die lokale Abstandsauswertung bleibt unabhängig davon aktiv (SEC-04). Die Reserve zur Grenze ist klein, in der Simulation wurden 347,4 ms gemessen [4].
+
+\subsubsection{T12 -- Belegen oder Abbauen der Verbindung (Denial of Service)}
+
+\textbf{Threat.} Ein Angreifer belegt die einzige Verbindung von Pi 2 oder baut sie wiederholt ab, sodass sich Pi 1 nicht verbinden kann.
+
+\textbf{Schwachstelle.} Pi 2 nimmt genau eine Verbindung an. Ein unbekannter Nachrichtentyp oder eine falsche Länge baut die Verbindung ab, weil der Datenstrom danach nicht mehr synchron ist. Pi 1 versucht es jede Sekunde neu, ein Angreifer kann diese Lücke nutzen [4]. Ein Peer, der nur einen Teil eines Frames sendet, belegt die Verbindung, ohne einen gültigen Heartbeat zu liefern. Ein Timeout für unvollständige Frames ist nicht beschrieben.
+
+\textbf{Bewertung.} L = 2, I = 2, Risiko = 4. Ein Laptop oder ein eigenes Programm genügt. Pi 2 bleibt in FEHLER, der Motor ist aus.
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert, die Folge ist der sichere Zustand. Möglich: Maßnahmen wie bei T1 (Adresse prüfen, Sicherheitsstufe erzwingen), ein Timeout für unvollständige Frames (zum Beispiel 200 ms) und eine kurze Wartezeit vor dem Wiederaufbau.
+
+\subsubsection{T13 -- Ausfall der Schutzfunktion durch Absturz oder hängenden Thread (Denial of Service)}
+
+\textbf{Threat.} Hängt der Safety-Thread (Deadlock, Endlosschleife) oder stürzt das Programm ab, bleiben die Motorausgänge im letzten Zustand. Die Hardware-PWM läuft unabhängig vom Prozess weiter, der Motor wäre ungeschützt.
+
+\textbf{Schwachstelle.} Das Designdokument prüft das Alter der Sensordaten (P4), nicht aber den Safety-Thread selbst. Auslöser wären ein Fehler im Code oder ein Fehler in der Rahmenverarbeitung (T14).
+
+\textbf{Bewertung.} L = 1, I = 3, Risiko = 3. Es ist kein solcher Fehler bekannt, die Auswirkung wäre aber der Verlust der Schutzfunktion.
+
+\textbf{Ma\ss{}nahme.} Mitigiert, als Ergänzung zum Designdokument. Die Motorsteuerung schaltet ab, wenn \texttt{safety\_state} 150 ms nicht aktualisiert wurde. Der Hardware-Watchdog (\texttt{/dev/watchdog}, Timeout 1 s) wird nur bedient, wenn Safety-Logik und Motorsteuerung aktuell sind und Motor AUS bestätigt ist. Ein Handler für Programmfehler setzt STBY = LOW, und der Pull-Down am STBY schaltet den Treiber nach einem Reset ab [4], [12]. Restrisiko: Mit \texttt{--no-watchdog} (nur Entwicklung) entfällt der Schutz.
+
+\subsubsection{T14 -- Fehler in der Rahmenverarbeitung bei root-Betrieb (Elevation of Privilege)}
+
+\textbf{Threat.} Ein Angreifer sendet gezielt fehlerhafte Rahmen, um einen Speicherfehler in der Empfangsverarbeitung auszunutzen und Code auszuführen.
+
+\textbf{Schwachstelle.} Pi 2 läuft als root, weil pigpio, \texttt{SCHED\_FIFO} und der Watchdog Rechte benötigen [4]. Empfangsverarbeitung und Safety-Logik teilen sich einen Prozess. Ein Fehler in P3 hätte die volle Kontrolle über Aktoren und PSK-Datei zur Folge. Typ und Länge eines Frames werden gelesen, bevor das Tag geprüft werden kann.
+
+\textbf{Bewertung.} L = 1, I = 3, Risiko = 3. Es ist kein Fehler bekannt, die Auswirkung wäre maximal.
+
+\textbf{Ma\ss{}nahme.} Teilweise mitigiert. Feste Puffergrößen, Prüfung von Typ und Länge vor dem Einlesen der Nutzdaten, Prüfung des Tags vor jeder weiteren Verarbeitung, keine dynamische Speicherverwaltung, die neun verpflichtenden MISRA-C-Regeln, cppcheck und Unit-Tests mit jedem verfälschten Byte und falschen Längen [4]. Offen: Es gibt keine Rechtetrennung und keine Fuzz-Tests. Möglich: Parser mit libFuzzer testen, Compiler-Härtung (\texttt{-fstack-protector-strong}, PIE), Dienstkonto mit Capabilities statt root.
+
+\subsubsection{T15 -- Fernzugriff auf die GPIO über pigpio (Elevation of Privilege)}
+
+\textbf{Threat.} Ein Angreifer im Netzwerk nutzt die Socket-Schnittstelle von pigpio, setzt GPIO-Pins von Pi 2 (STBY, PWM) und umgeht damit die Safety-Logik.
+
+\textbf{Schwachstelle.} pigpio startet seine Socket-Schnittstelle (Port 8888) bei \texttt{gpioInitialise()} standardmäßig und nimmt dort ohne Authentisierung Verbindungen von allen Netzwerkschnittstellen an. Abgeschaltet wird sie mit \texttt{gpioCfgInterfaces()} vor der Initialisierung [10]. Ob \texttt{hal\_pigpio.c} das tut, geht aus der Dokumentation nicht hervor.
+
+\textbf{Bewertung.} L = 2, I = 3, Risiko = 6. Netzwerkzugang zu Pi 2 und ein kleines Programm genügen. Mit gesetztem STBY und PWM läuft der Motor unabhängig von der Safety-Entscheidung.
+
+\textbf{Ma\ss{}nahme.} Nicht mitigiert. Teilweise gemildert: Die Motorsteuerung ruft im Zustand AUS in jedem Durchlauf \texttt{hal\_motor\_off()} erneut auf, fremd gesetzte Pins werden so innerhalb von 50 ms zurückgesetzt [4]. Möglich: \texttt{gpioCfgInterfaces(PI\_DISABLE\_FIFO\_IF | PI\_DISABLE\_SOCK\_IF)} vor \texttt{gpioInitialise()} und eine Prüfung mit \texttt{ss -tlnp}, ob Port 8888 offen ist.
+
+\subsubsection{T16 -- Kompromittierter Pi 1 (Elevation of Privilege)}
+
+\textbf{Threat.} Ein Angreifer übernimmt Pi 1, besitzt damit den PSK und sendet gültige Nachrichten: Stufe setzen, STOP senden, einen falschen Status anzeigen (Threat 4 im Designdokument [3]).
+
+\textbf{Schwachstelle.} Die Authentisierung beweist nur den Besitz des Schlüssels, nicht, dass ein Befehl vom Bediener stammt.
+
+\textbf{Bewertung.} L = 2, I = 2, Risiko = 4. Pi 2 entscheidet lokal und prüft den Sicherheitsabstand für jede Stufe. Ein STOP führt zu Motor AUS und zum Endzustand SHUTDOWN, die Verfügbarkeit leidet, die Safety nicht.
+
+\textbf{Ma\ss{}nahme.} Teilweise mitigiert. Pi 2 schaltet unabhängig von Pi 1 ab (SAF-08). Pi 1 zeigt „Verbindung getrennt“ an, wenn 300 ms kein gültiger STATUS eintrifft. Industriell wären ein gehärtetes Betriebssystem und ein unabhängiger Not-Halt nötig.
+
+\subsubsection{T17 -- Bekannte Schwachstellen in Bluetooth-Stack, Kernel und Bibliotheken (Elevation of Privilege)}
+
+\textbf{Threat.} Ein Angreifer nutzt eine bekannte Schwachstelle in BlueZ, im Bluetooth-Teil des Kernels, in OpenSSL oder in glibc, um Pi 2 aus Funkreichweite zu übernehmen oder zum Absturz zu bringen.
+
+\textbf{Schwachstelle.} Über die Funkschnittstelle ist der Bluetooth-Teil des Kernels (L2CAP, RFCOMM) und der Daemon \texttt{bluetoothd} ohne Authentifizierung erreichbar. Der Abgleich der Software-BOM (Kapitel 2) meldet für die erfassten Pakete keine bekannten Schwachstellen. Nicht erfasst sind der Kernel, der Daemon \texttt{bluetoothd}, pigpio und die Firmware (Abschnitt 2.5).
+
+\textbf{Bewertung.} L = 2, I = 3, Risiko = 6. Ein Kernelabsturz würde die Schutzfunktion ausschalten, bis der Watchdog nach höchstens 1 s den Pi zurücksetzt.
+
+\textbf{Ma\ss{}nahme.} Teilweise mitigiert. Pakete werden aktualisiert, die Gerätesuche läuft nur bei der Einrichtung, und der Hardware-Watchdog begrenzt die Folgen eines Kernelabsturzes (T13). Offen: Kernel-Schwachstellen sind nicht abgeglichen (Abschnitt 2.5).
+
+
+\subsection{Externe Bibliotheken (Schnittstellenebene)}\label{stride:sec7}
+
+Die Bibliotheken werden nicht intern analysiert, sondern danach, wie das Projekt ihre Schnittstelle verwendet und wo eine Fehlbenutzung eine Schwachstelle erzeugen würde. Bekannte Schwachstellen der verwendeten Versionen stehen in [11].
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1950\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3217\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3120\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Prio} & \color{white}\textbf{Maßnahme} & \color{white}\textbf{Adressiert} & \color{white}\textbf{Aufwand} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Schnittstelle} & \textbf{Verwendung} & \textbf{Mögliche Fehlbenutzung} & \textbf{Umsetzung im Projekt} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Prio} & \color{white}\textbf{Maßnahme} & \color{white}\textbf{Adressiert} & \color{white}\textbf{Aufwand} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Schnittstelle} & \textbf{Verwendung} & \textbf{Mögliche Fehlbenutzung} & \textbf{Umsetzung im Projekt} \\ \hline
 \endhead
-1 & Parser härten: Fuzzing, ASan/UBSan, Compiler-Flags, Längenprüfung vor Arithmetik & T.2, E.1 & mittel \\ \hline
-\rowcolor[HTML]{EEF3F6}2 & Watchdog für den Safety-Thread: Zeitstempel in \textit{safety\_state}, Motorthread schaltet ab; Hardware-Watchdog; Signalhandler & D.4 & gering \\ \hline
-3 & Rechte minimieren: Dienstkonto statt root, Capabilities, GPIO nur für Dienstkonto, pigpiod nur lokal & E.2, E.3, T.3 & gering \\ \hline
-\rowcolor[HTML]{EEF3F6}4 & Testmodus nur per Compile-Flag, nie im Release aktivierbar & E.4 & gering \\ \hline
-5 & Link-Sicherheit und Peer-Prüfung: \textit{BT\_SECURITY\_HIGH}, MAC-Vergleich, Frame-Timeout, Fernzugänge (SSH) absichern & S.1, S.6, D.2, D.3 & gering \\ \hline
+OpenSSL EVP (AES-256-GCM) & \texttt{EVP\_*Init\_ex}, \texttt{EVP\_CIPHER\_CTX\_ctrl}, \texttt{EVP\_*Update} (AAD, Daten), \texttt{EVP\_DecryptFinal\_ex} [9] & Rückgabewert von \texttt{EVP\_DecryptFinal\_ex} nicht ausgewertet (Klartext ohne Authentisierung), Tag nicht fest 16 Byte, Kontext von mehreren Threads genutzt. & Das Tag prüft \texttt{EVP\_DecryptFinal\_ex}, es gibt keinen eigenen Vergleich. Je ein Kontext zum Ver- und Entschlüsseln wird einmal angelegt, nur der Kommunikations-Thread nutzt die Kryptografie [4]. \\ \hline
+Zufallszahlen (\texttt{getrandom}) & 12-Byte-Nonce je Nachricht, Session-ID & Rückgabewert ignoriert (Fehler, kurze Lesung): Nonce unbelegt oder konstant. Eine wiederholte Nonce zerstört die Sicherheit von GCM. Bei zufälligen 96-Bit-Nonces begrenzt NIST die Zahl der Nachrichten je Schlüssel auf 2\textsuperscript{32} [8]. & Bei 20 Nachrichten pro Sekunde (beide Richtungen) sind das rund 6,8 Jahre. Rückgabewerte sind laut Pi-2-Dokumentation ausgewertet (Dir 4.7). Schlüsselwechsel vor Ablauf der Frist. \\ \hline
+Socket-API (RFCOMM) & \texttt{socket}, \texttt{bind}, \texttt{listen}, \texttt{accept}, \texttt{poll}, \texttt{read}, \texttt{write}, \texttt{close} & Peer-Adresse nicht geprüft, keine Sicherheitsstufe, Teilframes beim Lesen aus dem Datenstrom, nicht geschlossene Deskriptoren. & \texttt{proto\_stream} setzt Frames aus dem Datenstrom zusammen und prüft Typ und Länge zuerst, bei Fehlern wird die Verbindung abgebaut. Sendefehler bauen die Verbindung ab [4]. Prüfung der Peer-Adresse offen (T1). \\ \hline
+POSIX-Threads, Scheduler & \texttt{pthread\_mutex} (PRIO\_INHERIT), \texttt{sched\_setscheduler}, \texttt{clock\_nanosleep}, \texttt{CLOCK\_MONOTONIC} & Setzen von \texttt{SCHED\_FIFO} scheitert ohne Rechte, der Safety-Thread liefe mit Normalpriorität. Fehler beim Sperren eines Mutex. & Auf dem Raspberry Pi bricht das Programm mit Motor AUS ab, wenn \texttt{SCHED\_FIFO} nicht gesetzt werden kann. Ein fehlgeschlagener Lesezugriff liefert einen genullten Datensatz und damit Motor AUS [4]. \\ \hline
+pigpio & \texttt{gpioInitialise}, Hardware-PWM, Flanken-Callbacks, \texttt{gpioWrite} [10] & Socket- und FIFO-Schnittstelle aktiv (T15), eigene Signal-Handler von pigpio, PWM läuft nach Prozessende weiter. & Signal-Handler von pigpio sind abgeschaltet (\texttt{PI\_CFG\_NOSIGHANDLER}), ein Handler für Programmfehler setzt STBY = LOW, der Watchdog setzt den Pi zurück [4]. Schnittstellen offen (T15). \\ \hline
+Linux-Watchdog & \texttt{/dev/watchdog}: \texttt{open}, \texttt{write}, Zeichen \texttt{V} beim Schließen [12] & Schließen ohne das Zeichen \texttt{V} löst den Reset aus (beabsichtigt), systemd belegt den Watchdog, Gerät fehlt. & Das Programm bricht mit Motor AUS ab, wenn der Watchdog nicht geöffnet werden kann. Bedient wird er nur bei aktueller Motorsteuerung und bestätigtem Motor AUS [4]. \\ \hline
+I2C und LCD & \texttt{/dev/i2c-1}, eigener Treiber \texttt{lcd\_i2c.c} & Statusstrings ohne Längenprüfung, Zugriff für alle Benutzer der Gruppe i2c. & Angezeigt werden nur Zustände, Stufen und Abstände aus festen Codes. Ein Ausfall des LCD (\texttt{LCD\_AUSFALL}) lässt das Programm weiterlaufen [4]. \\ \hline
+Dateien (libc) & \texttt{fopen}, \texttt{fprintf}, \texttt{fflush} & Volle Platte, zu weite Dateirechte, Formatstring-Fehler. & Je Thread ein Ringpuffer, bei vollem Puffer werden Messwerte verworfen und gezählt, Ereignisse haben Vorrang. Ein fehlendes Log-Verzeichnis führt zu einer Warnung, nicht zum Abbruch [4]. Offen: Größenbegrenzung der Datei (bei 10 Hz und etwa 60 Byte je Zeile rund 52 MB pro Tag). \\ \hline
+\caption{Verwendete Schnittstellen und mögliche Fehlbenutzung}\\
 \end{longtable}}
 
-\textbf{Restrisiko:} Nicht behebbar ohne zusätzliche Hardware bleiben akustisches Spoofing und gemeinsame Fehler beider Sensoren (S.7, T.4; DD-T6, H6), ein kompromittierter Pi 1 (E.5, DD-T4) sowie die Manipulation von Pi 2 durch physischen Zugriff (T.7, DD-T5). Diese Punkte werden bewusst akzeptiert und im Designdokument als Restrisiko geführt.
 
-\subsubsection{Zuordnung zu den Bedrohungen des Designdokuments}
+\subsection{Ergebnis und Maßnahmen}\label{stride:sec8}
 
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3412\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6337\linewidth-2\tabcolsep\relax}|}
+Die Schutzfunktion lässt sich über die Funkstrecke nicht aushebeln. Ohne PSK nimmt Pi 2 keine Nachricht an, und auch mit gültigen Nachrichten schaltet Pi 2 lokal ab, sobald der Sicherheitsabstand unterschritten wird. Die drei im Designdokument adressierten Threats (Spoofing, Replay, Jamming) sind durch AES-256-GCM, Session-ID, Sequenznummern und den Heartbeat-Timeout abgedeckt oder führen in den sicheren Zustand.
+
+Die höchsten verbleibenden Risiken liegen nicht auf der Funkstrecke, sondern beim Zugang zu den Pis und ihrer Betriebsumgebung: SSH (T3), die Netzwerkschnittstelle von pigpio (T15), der Betrieb als root (T7, T14) und bekannte Schwachstellen im Bluetooth-Stack (T17). Dazu kommt die Täuschung der Ultraschallsensoren (T6), die ohne zusätzliche Sensorik nicht lösbar ist.
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0683\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6240\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1365\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Designdokument} & \color{white}\textbf{Entsprechung in dieser Analyse} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Prio} & \textbf{Maßnahme} & \textbf{Threats} & \textbf{Aufwand} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Designdokument} & \color{white}\textbf{Entsprechung in dieser Analyse} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Prio} & \textbf{Maßnahme} & \textbf{Threats} & \textbf{Aufwand} \\ \hline
 \endhead
-T1 Spoofing / Injection & S.1, S.2, S.3, S.4, T.1 \\ \hline
-\rowcolor[HTML]{EEF3F6}T2 Replay & T.6, S.2 \\ \hline
-T3 Jamming & D.1, D.2, D.3 \\ \hline
-\rowcolor[HTML]{EEF3F6}T4 Kompromittierter Pi 1 & E.5, S.4, D.8 \\ \hline
-T5 Manipulation Pi 2 & T.3, T.5, T.7, E.2, E.3, E.6 \\ \hline
-\rowcolor[HTML]{EEF3F6}T6 Akustisches Spoofing & S.7, T.4, D.6 \\ \hline
-\textbf{Neu gegenüber dem Designdokument} & S.6 (Fernzugang), D.4 (Safety-Thread hängt), E.3 (Gerätezugriff), E.4 (Testmodus), I.4, R.2--R.4, D.3, D.5, D.7 \\ \hline
+1 & pigpio-Schnittstellen abschalten (\texttt{gpioCfgInterfaces}) und mit \texttt{ss -tlnp} prüfen, dass Port 8888 nicht offen ist. & T15 & gering \\ \hline
+2 & SSH absichern: nur Schlüssel-Login, Standardpasswörter ändern, SSH nach der Inbetriebnahme abschalten. & T3 & gering \\ \hline
+3 & Pi 2 nicht aus dem Benutzerverzeichnis starten: Programm nach \texttt{/usr/local/sbin}, Besitzer root, Start per systemd-Dienst. & T7, T14 & mittel \\ \hline
+4 & Verbindung absichern: Peer-Adresse prüfen, Sicherheitsstufe am Socket setzen, Timeout für unvollständige Frames. & T1, T12 & gering bis mittel \\ \hline
+5 & Kernel und BlueZ aktualisieren, Gerätesuche nur bei der Einrichtung, Ergebnisse aus [11] umsetzen. & T17 & gering \\ \hline
+6 & Ablehnungszähler im STATUS und Ereignis „Auth-Fehler“ auf Pi 1 protokollieren; Client-Nonce im ersten Frame. & T8, T2 & mittel \\ \hline
+\caption{Priorisierte Maßnahmen}\\
 \end{longtable}}
 
+Als Restrisiko bleiben die Täuschung beider Sensoren (T6), Jamming (T11) und ein kompromittierter Pi 1 (T16). Sie werden wie im Designdokument [3] bewusst akzeptiert, weil sie nur mit zusätzlicher Hardware lösbar sind.
 
-\subsection{Dokumentation und Review}\label{stride:sec9}
-
-\begin{itemize}
-  \item Datenflussdiagramm mit dem Stand im Repository abgleichen (Elemente, Flüsse).
-  \item Offene Fragen klären: Akzeptiert Pi 2 nur eine Verbindung und nur die MAC von Pi 1? Unter welchem Benutzer laufen beide Programme? Welche GPIO-Bibliothek wird verwendet? Wie wird der Testmodus aktiviert?
-  \item Risikobewertung (W, A) gemeinsam bestätigen.
-  \item Zu jedem Eintrag die Fundstelle im Code ergänzen, sobald die statische Analyse vorliegt.
-  \item Git-Tag oder Commit-Hash des analysierten Stands im Titelblock eintragen.
-  \item Review durch ein zweites Gruppenmitglied vor der Abgabe über Moodle.
-\end{itemize}
-
-{\footnotesize\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1170\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1560\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5265\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1755\linewidth-2\tabcolsep\relax}|}
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4387\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5363\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Version} & \color{white}\textbf{Datum} & \color{white}\textbf{Änderung} & \color{white}\textbf{Autor} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Designdokument [3]} & \textbf{Entsprechung in dieser Analyse} \\ \hline
 \endfirsthead
 \hline
-\rowcolor[HTML]{2B3A4A}\color{white}\textbf{Version} & \color{white}\textbf{Datum} & \color{white}\textbf{Änderung} & \color{white}\textbf{Autor} \\ \hline
+\rowcolor[HTML]{DDE4EE}\textbf{Designdokument [3]} & \textbf{Entsprechung in dieser Analyse} \\ \hline
 \endhead
-0.1 & 30.11.2026 & Erster Entwurf aus dem Designdokument & Gruppe 3 \\ \hline
-\rowcolor[HTML]{EEF3F6} &  &  &  \\ \hline
+T1 Spoofing / Injection & T1, T5, T10 \\ \hline
+T2 Replay & T5, T2 \\ \hline
+T3 Jamming & T11, T12 \\ \hline
+T4 Kompromittierter Sender (Pi 1) & T16 \\ \hline
+T5 Manipulation von Software oder Konfiguration auf Pi 2 & T3, T7, T14, T17 \\ \hline
+T6 Akustische Störung der Ultraschallsensoren & T6 \\ \hline
+Neu gegenüber dem Designdokument & T3 (SSH), T7 (root aus Benutzerverzeichnis), T8 (fehlende Spuren), T13 (Ausfall der Schutzfunktion, durch Watchdog mitigiert), T15 (pigpio), T17 (Schwachstellen) \\ \hline
+\caption{Zuordnung zu den Threats des Designdokuments}\\
 \end{longtable}}
+
+
+\subsection{Quellen}\label{stride:sec9}
+
+Stand der Online-Quellen: 07.12.2026.
+
+\begin{description}\setlength\itemsep{2pt}
+  \item[{[1]}] Gruppe 3: Git-Repository Safety\_Strategies\_Gruppe3. https://github.com/freudehcw/Safety\_Strategies\_Gruppe3
+  \item[{[2]}] A. Benz: Interdisziplinäres Projekt, General information (Folien zur Lehrveranstaltung), Hochschule Campus Wien, WS 2026/27.
+  \item[{[3]}] Gruppe 3: Designdokument Geschwindigkeitsabhängiges Schutzsystem, Stand 10.11.2026.
+  \item[{[4]}] Gruppe 3: Softwaredokumentation zu Pi 1 und Pi 2 (Inbetriebnahme, Plan, Überblick, Kommunikation, Safety-Logik, Sensoren, Motor und Hardware-Schicht, MISRA-Konformität, Stand), Stand 18.--20.11.2026, Verzeichnis documents/software im Repository [1].
+  \item[{[5]}] Folien „STRIDE“ und „Threat Analysis -- Step-by-Step“ zur Lehrveranstaltung, Hochschule Campus Wien, WS 2026/27.
+  \item[{[6]}] A. Shostack / Microsoft: Elevation of Privilege (EoP) Threat Modeling Card Game. https://shostack.org/games/elevation-of-privilege
+  \item[{[7]}] A. Shostack: Threat Modeling: Designing for Security. Wiley, 2014.
+  \item[{[8]}] NIST: SP 800-38D, Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC, 2007, Abschnitt 8.3. https://doi.org/10.6028/NIST.SP.800-38D
+  \item[{[9]}] OpenSSL Wiki: EVP Authenticated Encryption and Decryption. https://wiki.openssl.org/index.php/EVP\_Authenticated\_Encryption\_and\_Decryption
+  \item[{[10]}] pigpio: C library for the Raspberry Pi GPIO, Abschnitt Interfaces und Funktion gpioCfgInterfaces. http://abyz.me.uk/rpi/pigpio/ und https://github.com/joan2937/pigpio
+  \item[{[11]}] Gruppe 3: Software-BOM mit bekannten Schwachstellen und statische Codeanalyse, Verzeichnis documents/sbom im Repository [1].
+  \item[{[12]}] The Linux Kernel documentation: The Linux Watchdog driver API. https://www.kernel.org/doc/html/latest/watchdog/watchdog-api.html
+\end{description}
