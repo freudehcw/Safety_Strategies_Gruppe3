@@ -4,7 +4,7 @@
  *
  * Ablauf (Phasen):
  *   GETRENNT   -> jede Sekunde ein Verbindungsversuch (RFCOMM oder TCP)
- *   VERBINDEN  -> nicht blockierender Verbindungsaufbau (hoechstens 5 s)
+ *   VERBINDEN  -> nicht blockierender Verbindungsaufbau (hoechstens 10 s)
  *   WARTEN     -> auf die erste STATUS-Nachricht warten und daraus die
  *                 Session-ID uebernehmen (hoechstens 1 s, sonst neu verbinden)
  *   ONLINE     -> alle 100 ms HEARTBEAT mit der Sollstufe (nur wenn eine Stufe

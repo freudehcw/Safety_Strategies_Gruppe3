@@ -12,7 +12,8 @@
 
 /* --- Kommunikation (Abschnitt 2.8, Ergaenzungen E und F im Plan) ----------- */
 #define PI1_RECONNECT_PERIOD_MS      1000U /* Abschnitt 2.8: jede Sekunde neu verbinden */
-#define PI1_CONNECT_TIMEOUT_MS       5000U /* laufenden Verbindungsaufbau abbrechen */
+#define PI1_CONNECT_TIMEOUT_MS       10000U /* laufenden Verbindungsaufbau abbrechen; laenger
+                                            * als das Bluetooth-Page-Timeout (5,12 s) */
 #define PI1_FIRST_STATUS_TIMEOUT_MS  1000U /* Plan F: erste STATUS-Nachricht bleibt aus */
 #define PI1_LINK_TIMEOUT_MS          CFG_COMM_TIMEOUT_MS /* 300 ms -> "Verbindung getrennt" */
 #define PI1_ACK_TIMEOUT_MS           2000U /* Festlegung 3: hoechstens 2 s auf ACK warten */
