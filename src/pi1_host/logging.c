@@ -346,40 +346,65 @@ static void flush_to_card(void)
  */
 static void drain_once(bool *urgent, bool *more)
 {
+    /* Statisch: 4 x 32 Eintraege waeren fuer den Thread-Stack zu gross. */
+    static log_record_t batch[LOG_SRC_COUNT][LOG_BATCH_LEN];
     static uint32_t reported_meas[LOG_SRC_COUNT];
     static uint32_t reported_events[LOG_SRC_COUNT];
+    uint32_t count[LOG_SRC_COUNT];
+    uint32_t next[LOG_SRC_COUNT];
+    uint32_t dropped_meas[LOG_SRC_COUNT];
+    uint32_t dropped_events[LOG_SRC_COUNT];
     uint32_t src;
+    bool writing = true;
 
+    /* 1. Alle Puffer kopieren; unter dem Mutex wird nur kopiert. */
     for (src = 0U; src < LOG_SRC_COUNT; src++) {
-        log_record_t batch[LOG_BATCH_LEN];
-        uint32_t n = 0U;
-        uint32_t dropped_meas = 0U;
-        uint32_t dropped_events = 0U;
-        uint32_t left = 0U;
-        uint32_t i;
-
-        /* Unter dem Mutex nur kopieren. */
+        count[src] = 0U;
+        next[src] = 0U;
+        dropped_meas[src] = reported_meas[src];
+        dropped_events[src] = reported_events[src];
         if (pthread_mutex_lock(&g_ring_mutex[src]) == 0) {
-            while ((n < LOG_BATCH_LEN) && log_ring_pop(&g_rings[src], &batch[n])) {
-                n++;
+            while ((count[src] < LOG_BATCH_LEN) && log_ring_pop(&g_rings[src], &batch[src][count[src]])) {
+                count[src]++;
             }
-            dropped_meas = g_rings[src].dropped_meas;
-            dropped_events = g_rings[src].dropped_events;
-            left = g_rings[src].count;
+            dropped_meas[src] = g_rings[src].dropped_meas;
+            dropped_events[src] = g_rings[src].dropped_events;
+            if (g_rings[src].count > 0U) {
+                *more = true;
+            }
             (void)pthread_mutex_unlock(&g_ring_mutex[src]);
         }
+    }
 
-        for (i = 0U; i < n; i++) {
-            write_record(&batch[i]);
-            if (batch[i].urgent) {
-                *urgent = true;
+    /* 2. Nach Zeit zusammenfuehren: Jeder Thread schreibt in einen eigenen
+     * Puffer; die Datei soll trotzdem zeitlich sortiert sein. Jeder Puffer ist
+     * in sich sortiert, also wird immer der fruehste naechste Eintrag
+     * geschrieben. */
+    while (writing) {
+        uint32_t best = LOG_SRC_COUNT;
+
+        for (src = 0U; src < LOG_SRC_COUNT; src++) {
+            if ((next[src] < count[src]) &&
+                ((best == LOG_SRC_COUNT) ||
+                 (batch[src][next[src]].mono_ms < batch[best][next[best]].mono_ms))) {
+                best = src;
             }
         }
-        if (left > 0U) {
-            *more = true;
+        if (best == LOG_SRC_COUNT) {
+            writing = false;
+        } else {
+            write_record(&batch[best][next[best]]);
+            if (batch[best][next[best]].urgent) {
+                *urgent = true;
+            }
+            next[best]++;
         }
-        /* Festlegung 11: Verworfene Eintraege als Zaehler protokollieren. */
-        if ((dropped_meas != reported_meas[src]) || (dropped_events != reported_events[src])) {
+    }
+
+    /* 3. Festlegung 11: Verworfene Eintraege als Zaehler protokollieren. */
+    for (src = 0U; src < LOG_SRC_COUNT; src++) {
+        if ((dropped_meas[src] != reported_meas[src]) ||
+            (dropped_events[src] != reported_events[src])) {
             log_record_t rec;
 
             (void)memset(&rec, 0, sizeof(rec));
@@ -387,10 +412,10 @@ static void drain_once(bool *urgent, bool *more)
             rec.level_req = LOG_LEVEL_NONE;
             fill_times(&rec);
             (void)snprintf(rec.event, sizeof(rec.event), "LOG_VERWORFEN src=%u meas=%u events=%u",
-                           (unsigned)src, (unsigned)dropped_meas, (unsigned)dropped_events);
+                           (unsigned)src, (unsigned)dropped_meas[src], (unsigned)dropped_events[src]);
             write_record(&rec);
-            reported_meas[src] = dropped_meas;
-            reported_events[src] = dropped_events;
+            reported_meas[src] = dropped_meas[src];
+            reported_events[src] = dropped_events[src];
         }
     }
 }

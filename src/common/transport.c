@@ -138,6 +138,28 @@ static int32_t make_rfcomm_addr(const transport_cfg_t *cfg, struct sockaddr_rc *
     }
     return result;
 }
+
+/*
+ * Verlangt fuer die Funkverbindung eine authentisierte und verschluesselte
+ * Verbindung mit MITM-geschuetztem Schluessel (BT_SECURITY_HIGH). Damit kann
+ * sich nur ein Geraet verbinden, das mit Bestaetigung des Zahlencodes
+ * gekoppelt wurde (STRIDE S.1, D.2). Beim Server gilt die Stufe fuer jede
+ * angenommene Verbindung. 0 = OK, -1 = Fehler.
+ * Quelle: BlueZ-Socket-API (bluetooth/bluetooth.h: SOL_BLUETOOTH, BT_SECURITY,
+ * struct bt_security).
+ */
+static int32_t set_rfcomm_security(int32_t fd)
+{
+    struct bt_security sec;
+    int32_t result = -1;
+
+    (void)memset(&sec, 0, sizeof(sec));
+    sec.level = (uint8_t)BT_SECURITY_HIGH;
+    if (setsockopt(fd, SOL_BLUETOOTH, BT_SECURITY, &sec, (socklen_t)sizeof(sec)) == 0) {
+        result = 0;
+    }
+    return result;
+}
 #endif
 
 static int32_t connect_rfcomm(transport_t *t, const transport_cfg_t *cfg)
@@ -152,7 +174,9 @@ static int32_t connect_rfcomm(transport_t *t, const transport_cfg_t *cfg)
         t->fd = socket(AF_BLUETOOTH, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, BTPROTO_RFCOMM);
         if (t->fd >= 0) {
             /* Wie bei TCP: nicht blockierend, Abschluss mit transport_connect_poll(). */
-            if (connect(t->fd, (const struct sockaddr *)&addr, (socklen_t)sizeof(addr)) == 0) {
+            if (set_rfcomm_security(t->fd) != 0) {
+                transport_close(t);
+            } else if (connect(t->fd, (const struct sockaddr *)&addr, (socklen_t)sizeof(addr)) == 0) {
                 result = TRANSPORT_OK;
             } else if (errno == EINPROGRESS) {
                 result = TRANSPORT_PENDING;
@@ -255,7 +279,8 @@ static int32_t listen_rfcomm(transport_t *l, const transport_cfg_t *cfg)
         if (l->fd >= 0) {
             /* Ein Client (Pi 1): Warteschlange 1. Kein SDP-Eintrag noetig, weil
              * der Kanal fest vereinbart ist (CFG_RFCOMM_CHANNEL). */
-            if ((bind(l->fd, (const struct sockaddr *)&addr, (socklen_t)sizeof(addr)) == 0) &&
+            if ((set_rfcomm_security(l->fd) == 0) &&
+                (bind(l->fd, (const struct sockaddr *)&addr, (socklen_t)sizeof(addr)) == 0) &&
                 (listen(l->fd, 1) == 0)) {
                 result = TRANSPORT_OK;
             } else {
@@ -385,5 +410,43 @@ int32_t transport_recv(transport_t *t, uint8_t *buf, size_t cap, size_t *got, in
             result = TRANSPORT_ERR;
         }
     }
+    return result;
+}
+
+bool transport_bt_addr_valid(const char_t *bt_addr)
+{
+    bool valid = false;
+
+#ifdef HAVE_BLUEZ
+    /* bachk: 0 bei gueltiger Schreibweise "AA:BB:CC:DD:EE:FF" (BlueZ) */
+    valid = (bt_addr != NULL) && (bachk(bt_addr) == 0);
+#else
+    (void)bt_addr; /* ohne BlueZ gebaut: keine Bluetooth-Adressen */
+#endif
+    return valid;
+}
+
+int32_t transport_peer_is(const transport_t *conn, const char_t *bt_addr)
+{
+    int32_t result = TRANSPORT_ERR;
+
+#ifdef HAVE_BLUEZ
+    if (transport_is_open(conn) && (conn->kind == TRANSPORT_KIND_RFCOMM) &&
+        transport_bt_addr_valid(bt_addr)) {
+        struct sockaddr_rc peer;
+        socklen_t len = (socklen_t)sizeof(peer);
+        bdaddr_t expected;
+
+        (void)memset(&peer, 0, sizeof(peer));
+        /* Adresse der Gegenstelle laut Kernel, nicht laut Gegenstelle selbst */
+        if ((getpeername(conn->fd, (struct sockaddr *)&peer, &len) == 0) &&
+            (str2ba(bt_addr, &expected) == 0)) {
+            result = (bacmp(&peer.rc_bdaddr, &expected) == 0) ? 1 : 0;
+        }
+    }
+#else
+    (void)conn;
+    (void)bt_addr; /* ohne BlueZ gebaut: keine Bluetooth-Adressen */
+#endif
     return result;
 }

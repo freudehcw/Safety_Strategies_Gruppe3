@@ -2,8 +2,10 @@
  * main_pi2.c - Raspberry Pi 2: Sensorerfassung, Safety-Logik, Motorsteuerung.
  *
  * Aufruf:
- *   pi2_app [--tcp PORT] [--key PFAD] [--no-watchdog]
+ *   pi2_app [--tcp PORT] [--peer ADRESSE] [--key PFAD] [--no-watchdog]
  *     --tcp PORT     TCP auf 127.0.0.1 statt Bluetooth-RFCOMM (Entwicklung)
+ *     --peer ADRESSE Bluetooth-Adresse von Pi 1; jede andere Gegenstelle wird
+ *                    abgewiesen (nur RFCOMM)
  *     --key PFAD     Schluesseldatei (Standard /etc/ssm/psk.bin)
  *     --no-watchdog  Hardware-Watchdog nicht verwenden (nur Entwicklung)
  *
@@ -20,7 +22,6 @@
  */
 #include <errno.h>
 #include <inttypes.h>
-#include <poll.h>
 #include <pthread.h>
 #include <sched.h>
 #include <signal.h>
@@ -31,6 +32,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 
+#include "app_signals.h"
 #include "bt_server.h"
 #include "config.h"
 #include "crypto_utils.h"
@@ -43,15 +45,19 @@
 #include "sensors.h"
 #include "shared.h"
 #include "time_utils.h"
+#include "transport.h"
 #include "types.h"
 #include "watchdog.h"
+
+#ifdef SSM_TESTMODE
+#include "testmode.h"
+#endif
 
 #define MAIN_POLL_MS         10
 /* laenger als SHUTDOWN_MOTOR_WAIT_MS, damit die Kommunikation fertig wird */
 #define SHUTDOWN_ACK_WAIT_MS 700U
 #define SIGNAL_GRACE_MS      300U
 #define THREAD_STACK_BYTES   (256U * 1024U)
-#define CONSOLE_VALUE_MAX    100000
 #define TCP_PORT_MAX         65535
 
 typedef struct {
@@ -73,9 +79,6 @@ typedef struct {
 static volatile sig_atomic_t g_signal_received = 0;
 static const uint32_t g_sensor_index[SENSOR_COUNT] = { 0U, 1U };
 
-#ifdef SSM_TESTMODE
-static FILE *g_testlog = NULL; /* nur vom Hauptprogramm verwendet */
-#endif
 
 /* Signatur durch <signal.h> vorgegeben (Dir 4.6: Bibliotheksschnittstelle). */
 static void on_terminate(int signum)
@@ -92,31 +95,6 @@ static void on_fatal(int signum)
      * keine weitere Reaktion moeglich; der Motor ist bereits abgeschaltet. */
     (void)signal(signum, SIG_DFL);
     (void)raise(signum);
-}
-
-static int32_t install_signal_handlers(void)
-{
-    static const int32_t fatal_signals[] = { SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT };
-    struct sigaction sa;
-    int32_t result = 0;
-    size_t i;
-
-    (void)memset(&sa, 0, sizeof(sa));
-    if (sigemptyset(&sa.sa_mask) != 0) {
-        result = -1;
-    }
-    sa.sa_handler = on_terminate;
-    if ((sigaction(SIGINT, &sa, NULL) != 0) || (sigaction(SIGTERM, &sa, NULL) != 0)) {
-        result = -1;
-    }
-
-    sa.sa_handler = on_fatal;
-    for (i = 0U; i < (sizeof(fatal_signals) / sizeof(fatal_signals[0])); i++) {
-        if (sigaction(fatal_signals[i], &sa, NULL) != 0) {
-            result = -1;
-        }
-    }
-    return result;
 }
 
 /* Protokolliert Zustandswechsel mit der monotonen Uhr (ausserhalb des
@@ -143,87 +121,11 @@ static void log_state(const safety_state_t *state)
     (void)fflush(stdout);
 
 #ifdef SSM_TESTMODE
-    /* Abschnitt 2.10: Test-Log mit der monotonen Uhr von Pi 2 (Zeiten in us). */
-    if (g_testlog != NULL) {
-        (void)fprintf(g_testlog,
-                      "%" PRIu64 ",%s,%s,%s,%" PRIu16 ",%" PRIu16 ",%" PRIu64 ",%" PRIu32 ",%" PRIu64 "\n",
-                      state->state_since_us, name_state(state->state), name_error(state->error),
-                      name_level(state->motor_level),
-                      s0.valid ? s0.distance_mm : (uint16_t)DIST_INVALID_MM,
-                      s1.valid ? s1.distance_mm : (uint16_t)DIST_INVALID_MM,
-                      comm.last_valid_us, state->overruns, state->max_late_us);
-        (void)fflush(g_testlog);
-    }
+    /* Abschnitt 2.10: dieselbe Zeile ins Test-Log */
+    testmode_log_row(state, &s0, &s1, &comm);
 #endif
 }
 
-#ifdef SSM_TESTMODE
-static void print_console_help(void)
-{
-    (void)printf("Testkonsole:\n"
-                 "  d <1|2> <mm>      simulierten Abstand setzen (nur Simulation, 0 = kein Echo)\n"
-                 "  force <1|2> <mm>  Rohmesswert des Sensors ersetzen (TC-01a/b, TC-02)\n"
-                 "  unforce <1|2>     Vorgabe aufheben\n"
-                 "  block <1|2> <ms>  Sensor-Thread einmalig blockieren (TC-04)\n"
-                 "  run <1|2|3> <s>   Stufe LOW/MEDIUM/HIGH fuer s Sekunden ohne Pi 1 freigeben,\n"
-                 "                    danach Motor AUS (Nachlaufmessung, SAF-10)\n"
-                 "  stop              lokaler Stop/Shutdown\n");
-    (void)fflush(stdout);
-}
-
-static void handle_console_line(const char_t *line)
-{
-    char_t cmd[16];
-    uint32_t sensor = 0U;
-    int32_t value = 0;
-    int32_t fields = sscanf(line, "%15s %" SCNu32 " %" SCNd32, cmd, &sensor, &value);
-
-    if (fields >= 1) {
-        bool sensor_ok = (fields >= 2) && (sensor >= 1U) && (sensor <= SENSOR_COUNT);
-        bool value_ok = (fields >= 3) && (value >= 0) && (value <= CONSOLE_VALUE_MAX);
-
-        if (strcmp(cmd, "stop") == 0) {
-            shared_request_stop();
-        } else if ((strcmp(cmd, "d") == 0) && sensor_ok && value_ok) {
-            if (hal_test_set_distance_mm(sensor - 1U, (uint32_t)value) != 0) {
-                (void)printf("'d' wird nur von der Simulation unterstuetzt\n");
-            }
-        } else if ((strcmp(cmd, "force") == 0) && sensor_ok && value_ok) {
-            sensors_test_force(sensor - 1U, value);
-        } else if ((strcmp(cmd, "unforce") == 0) && sensor_ok) {
-            sensors_test_force(sensor - 1U, -1);
-        } else if ((strcmp(cmd, "block") == 0) && sensor_ok && value_ok) {
-            sensors_test_block(sensor - 1U, (uint32_t)value);
-        } else if ((strcmp(cmd, "run") == 0) && (fields >= 3) && (sensor >= LEVEL_LOW) &&
-                   (sensor <= LEVEL_HIGH) && (value > 0) && (value <= TEST_RUN_MAX_SECONDS)) {
-            /* zweites Feld ist hier die Stufe, drittes die Dauer in Sekunden */
-            safety_test_run((uint8_t)sensor, (uint32_t)value * 1000U);
-        } else {
-            print_console_help();
-        }
-    }
-}
-
-/* Oeffnet das Test-Log; ohne Datei laeuft der Test mit Konsolenausgabe weiter. */
-static void open_testlog(void)
-{
-    g_testlog = fopen(TESTLOG_FILE, "w");
-    if (g_testlog == NULL) {
-        (void)fprintf(stderr, "Warnung: Test-Log %s konnte nicht angelegt werden\n", TESTLOG_FILE);
-    } else {
-        (void)fprintf(g_testlog, "state_since_us,state,error,motor,d1_mm,d2_mm,"
-                                 "last_valid_msg_us,overruns,max_late_us\n");
-    }
-}
-
-static void close_testlog(void)
-{
-    if ((g_testlog != NULL) && (fclose(g_testlog) != 0)) {
-        (void)fprintf(stderr, "Warnung: Test-Log nicht vollstaendig geschrieben\n");
-    }
-    g_testlog = NULL;
-}
-#endif /* SSM_TESTMODE */
 
 /* Wandelt eine Portnummer; false bei ungueltiger Eingabe. */
 static bool parse_port(const char_t *text, uint16_t *port)
@@ -253,6 +155,7 @@ static bool parse_options(int32_t argc, char_t *const argv[], options_t *options
 
     options->comm.use_tcp = false;
     options->comm.tcp_port = 0U;
+    (void)memset(options->comm.peer_addr, 0, sizeof(options->comm.peer_addr));
     options->key_path = CFG_PSK_DEFAULT_PATH;
     options->use_watchdog = true;
 
@@ -265,12 +168,21 @@ static bool parse_options(int32_t argc, char_t *const argv[], options_t *options
                    (argv[a + 1][0] != '\0')) {
             options->key_path = argv[a + 1];
             a += 2;
+        } else if ((strcmp(argv[a], "--peer") == 0) && ((a + 1) < argc) &&
+                   transport_bt_addr_valid(argv[a + 1])) {
+            (void)strncpy(options->comm.peer_addr, argv[a + 1],
+                          sizeof(options->comm.peer_addr) - 1U);
+            a += 2;
         } else if (strcmp(argv[a], "--no-watchdog") == 0) {
             options->use_watchdog = false;
             a += 1;
         } else {
             ok = false;
         }
+    }
+    /* Bei TCP gibt es keine Bluetooth-Adresse; die Kombination waere wirkungslos. */
+    if (options->comm.use_tcp && (options->comm.peer_addr[0] != '\0')) {
+        ok = false;
     }
     return ok;
 }
@@ -399,7 +311,9 @@ static bool init_system(const options_t *options)
     if (hal_init() != 0) {
         (void)fprintf(stderr, "Fehler: Hardware-Initialisierung (%s) fehlgeschlagen\n", hal_name());
         crypto_cleanup();
-    } else if ((hal_motor_off() != 0) || (install_signal_handlers() != 0) || (shared_init() != 0)) {
+    } else if ((hal_motor_off() != 0) ||
+               (app_install_signal_handlers(on_terminate, on_fatal) != 0) ||
+               (shared_init() != 0)) {
         (void)fprintf(stderr, "Fehler: Initialisierung fehlgeschlagen (Motor AUS, "
                               "Signal-Handler oder gemeinsame Daten)\n");
         release_after_init_failure(false);
@@ -458,32 +372,14 @@ typedef struct {
     uint32_t logged_transitions;
     uint32_t logged_off_failures;
     uint64_t signal_since_us;
-#ifdef SSM_TESTMODE
-    bool stdin_open;
-    uint32_t logged_overruns;
-#endif
 } main_loop_t;
 
 /* Wartet einen Durchlauf (10 ms); im Testmodus werden dabei Konsolenbefehle gelesen. */
-static void wait_one_round(main_loop_t *loop)
+static void wait_one_round(void)
 {
 #ifdef SSM_TESTMODE
-    if (loop->stdin_open) {
-        struct pollfd pfd = { STDIN_FILENO, POLLIN, 0 };
-
-        if (poll(&pfd, 1U, MAIN_POLL_MS) > 0) {
-            char_t line[64];
-            if (fgets(line, (int32_t)sizeof(line), stdin) != NULL) {
-                handle_console_line(line);
-            } else {
-                loop->stdin_open = false;
-            }
-        }
-    } else {
-        time_sleep_until_us(time_now_us() + ((uint64_t)MAIN_POLL_MS * TIME_US_PER_MS));
-    }
+    testmode_wait((uint32_t)MAIN_POLL_MS);
 #else
-    (void)loop;
     time_sleep_until_us(time_now_us() + ((uint64_t)MAIN_POLL_MS * TIME_US_PER_MS));
 #endif
 }
@@ -497,7 +393,7 @@ static bool main_loop_round(main_loop_t *loop, bool *failed)
     uint32_t off_failures;
     bool keep_running = true;
 
-    wait_one_round(loop);
+    wait_one_round();
 
     if ((g_signal_received != 0) && (loop->signal_since_us == 0U)) {
         shared_request_stop();
@@ -518,11 +414,7 @@ static bool main_loop_round(main_loop_t *loop, bool *failed)
         log_state(&state);
     }
 #ifdef SSM_TESTMODE
-    /* Zyklusueberschreitungen der Safety-Logik melden (SAF-06) */
-    if (state.overruns != loop->logged_overruns) {
-        loop->logged_overruns = state.overruns;
-        (void)printf("Safety-Logik: %" PRIu32 " Zyklusueberschreitung(en), groesste Verspaetung "
-                     "%" PRIu64 " us\n", state.overruns, state.max_late_us);
+    if (testmode_overruns_changed(&state)) {
         log_state(&state);
     }
 #endif
@@ -539,32 +431,6 @@ static bool main_loop_round(main_loop_t *loop, bool *failed)
     }
     return keep_running;
 }
-
-#ifdef SSM_TESTMODE
-static void testmode_begin(main_loop_t *loop)
-{
-    (void)printf("TESTMODUS: Fehlereinspeisung aktiv, nicht fuer den normalen Betrieb\n");
-    print_console_help();
-    open_testlog();
-    /* Ungepuffert, damit poll() auf stdin keine bereits gelesenen Zeilen uebersieht. */
-    if (setvbuf(stdin, NULL, _IONBF, 0) == 0) {
-        loop->stdin_open = true;
-    } else {
-        (void)fprintf(stderr, "Warnung: Testkonsole nicht verfuegbar\n");
-    }
-}
-
-static void testmode_end(void)
-{
-    safety_state_t final_state;
-
-    shared_state_read(&final_state);
-    (void)printf("Safety-Logik: %" PRIu32 " Zyklen, %" PRIu32 " Ueberschreitung(en), "
-                 "groesste Verspaetung %" PRIu64 " us\n",
-                 final_state.generation, final_state.overruns, final_state.max_late_us);
-    close_testlog();
-}
-#endif
 
 /* --- Beenden --------------------------------------------------------------- */
 
@@ -628,8 +494,14 @@ int main(int argc, char **argv)
     bool running;
 
     if (!parse_options(argc, argv, &options)) {
-        (void)fprintf(stderr, "Aufruf: %s [--tcp PORT] [--key PFAD] [--no-watchdog]\n", argv[0]);
+        (void)fprintf(stderr, "Aufruf: %s [--tcp PORT | --peer ADRESSE] [--key PFAD] [--no-watchdog]\n",
+                      argv[0]);
         return EXIT_FAILURE;
+    }
+    if (!options.comm.use_tcp && (options.comm.peer_addr[0] == '\0')) {
+        (void)fprintf(stderr, "Warnung: ohne --peer wird jede gekoppelte Gegenstelle angenommen; "
+                              "eine stille Verbindung wird nach %" PRIu32 " s getrennt\n",
+                      (uint32_t)(COMM_IDLE_TIMEOUT_MS / 1000U));
     }
     /* 1. Voraussetzungen und Initialisierung; der Motor bleibt AUS (SAF-02). */
     if (!check_preconditions(&options) || !init_system(&options)) {
@@ -640,7 +512,7 @@ int main(int argc, char **argv)
 
     (void)memset(&loop, 0, sizeof(loop));
 #ifdef SSM_TESTMODE
-    testmode_begin(&loop);
+    testmode_begin();
 #endif
 
     /* 2. Threads starten. */

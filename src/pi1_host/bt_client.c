@@ -61,6 +61,8 @@ typedef struct {
     bool link_lost_logged;     /* Ereignis "STATUS_TIMEOUT" bereits protokolliert */
     bool connect_fail_logged;  /* Fehlschlag des Verbindungsaufbaus bereits protokolliert */
     int32_t connect_fail_err;  /* errno des zuletzt protokollierten Fehlschlags */
+    uint32_t wait_tag_failures; /* Tag-Fehler vor der ersten gueltigen STATUS-Nachricht */
+    bool key_hint_shown;       /* Hinweis auf falschen Schluessel bereits ausgegeben */
 } comm_t;
 
 /* ===== Hilfsfunktionen ========================================================== */
@@ -101,7 +103,11 @@ static void disconnect(comm_t *c, const char_t *reason)
         comm_log(c, "KEIN_ACK Verbindung beendet", true);
         c->phase = PHASE_DONE;
     } else {
-        c->phase = PHASE_DISCONNECTED; /* naechster Versuch zu next_attempt_us */
+        /* Abschnitt 2.8: Der naechste Versuch folgt eine Sekunde nach dem Verlust,
+         * nicht sofort. Sonst verbindet sich Pi 1 waehrend des Beendens von Pi 2
+         * noch einmal und protokolliert den Verlust ein zweites Mal. */
+        c->next_attempt_us = time_now_us() + ((uint64_t)PI1_RECONNECT_PERIOD_MS * US_PER_MS);
+        c->phase = PHASE_DISCONNECTED;
     }
 }
 
@@ -214,6 +220,9 @@ static void handle_frame(comm_t *c, const uint8_t *buf, size_t len)
     /* 1. GCM-Tag (und Format). Inhalt erst danach verwenden (SEC-02). */
     if (proto_decode(buf, len, &f) != 0) {
         discard(c, "Tag ungueltig");
+        if (c->phase == PHASE_WAIT_STATUS) {
+            c->wait_tag_failures++;
+        }
     } else if (c->phase == PHASE_WAIT_STATUS) {
         handle_first_frame(c, &f);
     } else {
@@ -342,6 +351,7 @@ static void on_connected(comm_t *c)
     c->phase = PHASE_WAIT_STATUS;
     c->phase_since_us = time_now_us();
     c->connect_fail_logged = false;
+    c->wait_tag_failures = 0U;
     session_reset(&c->session);
     proto_stream_reset(&c->stream);
     comm_log(c, "VERBUNDEN warte auf STATUS", false);
@@ -422,7 +432,18 @@ static void step_connected(comm_t *c)
         /* Plan F: erste STATUS-Nachricht bleibt aus -> neu verbinden */
         if (time_age_us(now_us, c->phase_since_us) >
             ((uint64_t)PI1_FIRST_STATUS_TIMEOUT_MS * US_PER_MS)) {
-            disconnect(c, "keine erste STATUS-Nachricht");
+            if (c->wait_tag_failures > 0U) {
+                /* Pi 2 sendet, aber kein einziger Tag stimmt: fast immer ein
+                 * anderer Schluessel auf Pi 1 und Pi 2. */
+                if (!c->key_hint_shown) {
+                    (void)fprintf(stderr, "\r\033[K  Hinweis: Nachrichten von Pi 2 lassen sich nicht "
+                                          "pruefen. Ist auf beiden Pis dieselbe Schluesseldatei?\n");
+                    c->key_hint_shown = true;
+                }
+                disconnect(c, "Schluessel falsch?");
+            } else {
+                disconnect(c, "keine erste STATUS-Nachricht");
+            }
         }
     } else if (c->phase == PHASE_ONLINE) {
         /* Abschnitt 2.6: 300 ms ohne gueltigen STATUS -> "Verbindung getrennt".

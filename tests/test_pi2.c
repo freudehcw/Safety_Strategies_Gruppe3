@@ -496,6 +496,7 @@ static void test_watchdog_condition(void)
     st.applied_level = LEVEL_OFF;
     st.generation = 100U;
     st.updated_us = T0;
+    st.off_in_shutdown = false;
 
     /* Motorsteuerung hat die letzte oder die vorletzte Generation umgesetzt */
     CHECK(safety_motor_up_to_date(100U, &st));

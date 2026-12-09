@@ -20,7 +20,10 @@
 static _Atomic uint64_t g_start_us; /* 0 = nicht festgelegt */
 
 #ifdef SSM_TESTMODE
-static _Atomic uint32_t g_force_mm_plus1[SENSOR_COUNT]; /* 0 = keine Vorgabe, sonst mm + 1 */
+/* Vorgegebener Rohmesswert je Sensor. Der Wert wird vor dem Flag geschrieben,
+ * damit der Sensor-Thread bei gesetztem Flag nie einen alten Wert liest. */
+static atomic_bool g_force_active[SENSOR_COUNT];
+static _Atomic uint32_t g_force_mm[SENSOR_COUNT];
 static _Atomic uint32_t g_block_ms[SENSOR_COUNT];
 #endif
 
@@ -119,12 +122,9 @@ void *sensor_thread(void *arg)
             }
 
 #ifdef SSM_TESTMODE
-            {
-                uint32_t forced_plus1 = atomic_load(&g_force_mm_plus1[idx]);
-                if (forced_plus1 > 0U) {
-                    raw_mm = forced_plus1 - 1U;
-                    have_echo = true;
-                }
+            if (atomic_load(&g_force_active[idx])) {
+                raw_mm = atomic_load(&g_force_mm[idx]);
+                have_echo = true;
             }
 #endif
 
@@ -157,7 +157,12 @@ void sensors_set_start_time(uint64_t start_us)
 void sensors_test_force(uint32_t idx, int32_t mm)
 {
     if (idx < SENSOR_COUNT) {
-        atomic_store(&g_force_mm_plus1[idx], (mm < 0) ? 0U : ((uint32_t)mm + 1U));
+        if (mm < 0) {
+            atomic_store(&g_force_active[idx], false);
+        } else {
+            atomic_store(&g_force_mm[idx], (uint32_t)mm);
+            atomic_store(&g_force_active[idx], true);
+        }
     }
 }
 
