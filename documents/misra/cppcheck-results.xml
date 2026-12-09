@@ -1,6 +1,693 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <results version="2">
-    <cppcheck version="2.22.0"/>
+    <cppcheck version="2.17.1"/>
     <errors>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/app_signals.c">
+            <location file="src/common/app_signals.c" line="24" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/app_signals.c">
+            <location file="src/common/app_signals.c" line="28" column="14"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/app_signals.c">
+            <location file="src/common/app_signals.c" line="33" column="17"/>
+        </error>
+        <error id="misra-c2012-21.5" severity="style" msg="misra violation 2105 with no text in the supplied rule-texts-file" verbose="misra violation 2105 with no text in the supplied rule-texts-file" file0="src/common/app_signals.c">
+            <location file="src/common/app_signals.c" line="8" column="0"/>
+        </error>
+        <error id="misra-c2012-7.1" severity="style" msg="misra violation 701 with no text in the supplied rule-texts-file" verbose="misra violation 701 with no text in the supplied rule-texts-file" file0="src/common/crypto_utils.c">
+            <location file="src/common/crypto_utils.c" line="107" column="46"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/crypto_utils.c">
+            <location file="src/common/crypto_utils.c" line="103" column="17"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/crypto_utils.c">
+            <location file="src/common/crypto_utils.c" line="105" column="25"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/crypto_utils.c">
+            <location file="src/common/crypto_utils.c" line="177" column="14"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/crypto_utils.c">
+            <location file="src/common/crypto_utils.c" line="58" column="32"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/crypto_utils.c">
+            <location file="src/common/crypto_utils.c" line="79" column="32"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/proto_stream.c">
+            <location file="src/common/proto_stream.c" line="47" column="16"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/protocol.c">
+            <location file="src/common/protocol.c" line="69" column="26"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/protocol.c">
+            <location file="src/common/protocol.c" line="82" column="24"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/protocol.c">
+            <location file="src/common/protocol.c" line="109" column="53"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/time_utils.c">
+            <location file="src/common/time_utils.c" line="28" column="17"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/time_utils.c">
+            <location file="src/common/time_utils.c" line="29" column="18"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/time_utils.c">
+            <location file="src/common/time_utils.c" line="17" column="9"/>
+        </error>
+        <error id="misra-c2012-21.10" severity="style" msg="misra violation 2110 with no text in the supplied rule-texts-file" verbose="misra violation 2110 with no text in the supplied rule-texts-file" file0="src/common/time_utils.c">
+            <location file="src/common/time_utils.c" line="10" column="0"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="369" column="32"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="87" column="35"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="103" column="17"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="132" column="20"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="157" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="178" column="24"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="227" column="18"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="257" column="18"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="282" column="18"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="441" column="14"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="68" column="30"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="105" column="24"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="180" column="24"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="333" column="25"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="361" column="33"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/common/transport.c">
+            <location file="src/common/transport.c" line="403" column="25"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;text&apos; can be reduced." verbose="The scope of the variable &apos;text&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="83" column="12"/>
+            <symbol>text</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;buf&apos; can be reduced." verbose="The scope of the variable &apos;buf&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="117" column="13"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;rc&apos; can be reduced." verbose="The scope of the variable &apos;rc&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="217" column="13"/>
+            <symbol>rc</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;c&apos; can be declared as pointer to const" verbose="Parameter &apos;c&apos; can be declared as pointer to const" cwe="398" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="150" column="29" info="Parameter &apos;c&apos; can be declared as pointer to const"/>
+            <symbol>c</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;arg&apos; can be declared as pointer to const" verbose="Parameter &apos;arg&apos; can be declared as pointer to const" cwe="398" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="497" column="25" info="Parameter &apos;arg&apos; can be declared as pointer to const"/>
+            <symbol>arg</symbol>
+        </error>
+        <error id="misra-c2012-4.1" severity="style" msg="misra violation 401 with no text in the supplied rule-texts-file" verbose="misra violation 401 with no text in the supplied rule-texts-file" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="375" column="31"/>
+        </error>
+        <error id="misra-c2012-4.1" severity="style" msg="misra violation 401 with no text in the supplied rule-texts-file" verbose="misra violation 401 with no text in the supplied rule-texts-file" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="438" column="43"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="313" column="26"/>
+        </error>
+        <error id="misra-c2012-11.5" severity="style" msg="misra violation 1105 with no text in the supplied rule-texts-file" verbose="misra violation 1105 with no text in the supplied rule-texts-file" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="502" column="13"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/bt_client.c" line="26" column="0"/>
+        </error>
+        <error id="misra-c2012-21.10" severity="style" msg="misra violation 2110 with no text in the supplied rule-texts-file" verbose="misra violation 2110 with no text in the supplied rule-texts-file" file0="src/pi1_host/bt_client.c">
+            <location file="src/pi1_host/logging.h" line="29" column="0"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="34" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="37" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="46" column="17"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="59" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="115" column="9"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="16" column="0"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/pi1_host/input.c">
+            <location file="src/pi1_host/input.c" line="119" column="32"/>
+        </error>
+        <error id="misra-c2012-4.1" severity="style" msg="misra violation 401 with no text in the supplied rule-texts-file" verbose="misra violation 401 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_console.c">
+            <location file="src/pi1_host/lcd_console.c" line="94" column="26"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation 1201 with no text in the supplied rule-texts-file" verbose="misra violation 1201 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_console.c">
+            <location file="src/pi1_host/lcd_console.c" line="56" column="22"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation 1201 with no text in the supplied rule-texts-file" verbose="misra violation 1201 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_console.c">
+            <location file="src/pi1_host/lcd_console.c" line="90" column="41"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_console.c">
+            <location file="src/pi1_host/lcd_console.c" line="89" column="18"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_console.c">
+            <location file="src/pi1_host/lcd_console.c" line="14" column="0"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation 809 with no text in the supplied rule-texts-file" verbose="misra violation 809 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_i2c.c">
+            <location file="src/pi1_host/lcd_i2c.c" line="68" column="22"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_i2c.c">
+            <location file="src/pi1_host/lcd_i2c.c" line="183" column="17"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/pi1_host/lcd_i2c.c">
+            <location file="src/pi1_host/lcd_i2c.c" line="83" column="26"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;i&apos; can be reduced." verbose="The scope of the variable &apos;i&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="467" column="14"/>
+            <symbol>i</symbol>
+        </error>
+        <error id="misra-c2012-4.1" severity="style" msg="misra violation 401 with no text in the supplied rule-texts-file" verbose="misra violation 401 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="318" column="22"/>
+        </error>
+        <error id="misra-c2012-7.1" severity="style" msg="misra violation 701 with no text in the supplied rule-texts-file" verbose="misra violation 701 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="257" column="33"/>
+        </error>
+        <error id="misra-c2012-7.4" severity="style" msg="misra violation 704 with no text in the supplied rule-texts-file" verbose="misra violation 704 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="34" column="42"/>
+        </error>
+        <error id="misra-c2012-7.4" severity="style" msg="misra violation 704 with no text in the supplied rule-texts-file" verbose="misra violation 704 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="254" column="28"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation 809 with no text in the supplied rule-texts-file" verbose="misra violation 809 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="35" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="144" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="177" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="187" column="10"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="238" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="257" column="14"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="260" column="14"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="333" column="20"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="365" column="13"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="15" column="0"/>
+        </error>
+        <error id="misra-c2012-22.10" severity="style" msg="misra violation 2210 with no text in the supplied rule-texts-file" verbose="misra violation 2210 with no text in the supplied rule-texts-file" file0="src/pi1_host/logging.c">
+            <location file="src/pi1_host/logging.c" line="257" column="49"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="205" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="209" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="212" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="219" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="225" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="74" column="10"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="168" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="180" column="13"/>
+        </error>
+        <error id="misra-c2012-21.5" severity="style" msg="misra violation 2105 with no text in the supplied rule-texts-file" verbose="misra violation 2105 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="24" column="0"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/main_pi1.c">
+            <location file="src/pi1_host/main_pi1.c" line="25" column="0"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/options.c">
+            <location file="src/pi1_host/options.c" line="95" column="9"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/options.c">
+            <location file="src/pi1_host/options.c" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="32" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="33" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="34" column="17"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="59" column="27"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="67" column="27"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="77" column="28"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="85" column="28"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="95" column="28"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi1_host/shared.c">
+            <location file="src/pi1_host/shared.c" line="103" column="28"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;arg&apos; can be declared as pointer to const" verbose="Parameter &apos;arg&apos; can be declared as pointer to const" cwe="398" file0="src/pi1_host/ui_lcd.c">
+            <location file="src/pi1_host/ui_lcd.c" line="168" column="28" info="Parameter &apos;arg&apos; can be declared as pointer to const"/>
+            <symbol>arg</symbol>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/pi1_host/ui_lcd.c">
+            <location file="src/pi1_host/ui_lcd.c" line="118" column="28"/>
+        </error>
+        <error id="misra-c2012-11.5" severity="style" msg="misra violation 1105 with no text in the supplied rule-texts-file" verbose="misra violation 1105 with no text in the supplied rule-texts-file" file0="src/pi1_host/ui_lcd.c">
+            <location file="src/pi1_host/ui_lcd.c" line="170" column="32"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi1_host/ui_lcd.c">
+            <location file="src/pi1_host/ui_lcd.c" line="94" column="9"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi1_host/ui_lcd.c">
+            <location file="src/pi1_host/ui_lcd.c" line="15" column="0"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/pi2_safety/bt_server.c">
+            <location file="src/pi2_safety/bt_server.c" line="346" column="22"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi2_safety/bt_server.c">
+            <location file="src/pi2_safety/bt_server.c" line="21" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;i&apos; can be reduced." verbose="The scope of the variable &apos;i&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="59" column="14"/>
+            <symbol>i</symbol>
+        </error>
+        <error id="constParameterCallback" severity="style" msg="Parameter &apos;userdata&apos; can be declared as pointer to const. However it seems that &apos;echo_callback&apos; is a callback function, if &apos;userdata&apos; is declared with const you might also need to cast function pointer(s)." verbose="Parameter &apos;userdata&apos; can be declared as pointer to const. However it seems that &apos;echo_callback&apos; is a callback function, if &apos;userdata&apos; is declared with const you might also need to cast function pointer(s)." cwe="398" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="35" column="69" info="Parameter &apos;userdata&apos; can be declared as pointer to const"/>
+            <location file="src/pi2_safety/hal_pigpio.c" line="81" column="53" info="You might need to cast the function pointer here"/>
+            <symbol>userdata</symbol>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation 809 with no text in the supplied rule-texts-file" verbose="misra violation 809 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="29" column="25"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation 809 with no text in the supplied rule-texts-file" verbose="misra violation 809 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="26" column="23"/>
+        </error>
+        <error id="misra-c2012-11.5" severity="style" msg="misra violation 1105 with no text in the supplied rule-texts-file" verbose="misra violation 1105 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="37" column="31"/>
+        </error>
+        <error id="misra-c2012-11.8" severity="style" msg="misra violation 1108 with no text in the supplied rule-texts-file" verbose="misra violation 1108 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="82" column="38"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="43" column="30"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="46" column="37"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="62" column="10"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="100" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="173" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_pigpio.c">
+            <location file="src/pi2_safety/hal_pigpio.c" line="185" column="10"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_sim.c">
+            <location file="src/pi2_safety/hal_sim.c" line="46" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_sim.c">
+            <location file="src/pi2_safety/hal_sim.c" line="67" column="13"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi2_safety/hal_sim.c">
+            <location file="src/pi2_safety/hal_sim.c" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation 809 with no text in the supplied rule-texts-file" verbose="misra violation 809 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="79" column="23"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="503" column="23"/>
+        </error>
+        <error id="misra-c2012-11.8" severity="style" msg="misra violation 1108 with no text in the supplied rule-texts-file" verbose="misra violation 1108 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="485" column="29"/>
+        </error>
+        <error id="misra-c2012-11.8" severity="style" msg="misra violation 1108 with no text in the supplied rule-texts-file" verbose="misra violation 1108 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="486" column="29"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="498" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="507" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="196" column="23"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="200" column="23"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="228" column="41"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="270" column="10"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="454" column="36"/>
+        </error>
+        <error id="misra-c2012-21.5" severity="style" msg="misra violation 2105 with no text in the supplied rule-texts-file" verbose="misra violation 2105 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="26" column="0"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi2_safety/main_pi2.c">
+            <location file="src/pi2_safety/main_pi2.c" line="28" column="0"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;arg&apos; can be declared as pointer to const" verbose="Parameter &apos;arg&apos; can be declared as pointer to const" cwe="398" file0="src/pi2_safety/sensors.c">
+            <location file="src/pi2_safety/sensors.c" line="77" column="27" info="Parameter &apos;arg&apos; can be declared as pointer to const"/>
+            <symbol>arg</symbol>
+        </error>
+        <error id="misra-c2012-11.5" severity="style" msg="misra violation 1105 with no text in the supplied rule-texts-file" verbose="misra violation 1105 with no text in the supplied rule-texts-file" file0="src/pi2_safety/sensors.c">
+            <location file="src/pi2_safety/sensors.c" line="79" column="31"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="159" column="25"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation 1008 with no text in the supplied rule-texts-file" verbose="misra violation 1008 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="160" column="26"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="41" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="82" column="17"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="93" column="10"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="103" column="38"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="112" column="28"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="122" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="131" column="29"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="142" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="155" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="175" column="30"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="187" column="13"/>
+        </error>
+        <error id="misra-c2012-21.10" severity="style" msg="misra violation 2110 with no text in the supplied rule-texts-file" verbose="misra violation 2110 with no text in the supplied rule-texts-file" file0="src/pi2_safety/shared.c">
+            <location file="src/pi2_safety/shared.c" line="13" column="0"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation 809 with no text in the supplied rule-texts-file" verbose="misra violation 809 with no text in the supplied rule-texts-file" file0="src/pi2_safety/testmode.c">
+            <location file="src/pi2_safety/testmode.c" line="30" column="17"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/testmode.c">
+            <location file="src/pi2_safety/testmode.c" line="105" column="13"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="src/pi2_safety/testmode.c">
+            <location file="src/pi2_safety/testmode.c" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/watchdog.c">
+            <location file="src/pi2_safety/watchdog.c" line="34" column="14"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/watchdog.c">
+            <location file="src/pi2_safety/watchdog.c" line="46" column="18"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/watchdog.c">
+            <location file="src/pi2_safety/watchdog.c" line="64" column="40"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/watchdog.c">
+            <location file="src/pi2_safety/watchdog.c" line="79" column="13"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="src/pi2_safety/watchdog.c">
+            <location file="src/pi2_safety/watchdog.c" line="82" column="13"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;line&apos; can be declared as pointer to const" verbose="Parameter &apos;line&apos; can be declared as pointer to const" cwe="398" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="282" column="47" info="Parameter &apos;line&apos; can be declared as pointer to const"/>
+            <symbol>line</symbol>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="528" column="13"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="538" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation 1505 with no text in the supplied rule-texts-file" verbose="misra violation 1505 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="550" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation 1703 with no text in the supplied rule-texts-file" verbose="misra violation 1703 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="347" column="10"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation 2106 with no text in the supplied rule-texts-file" verbose="misra violation 2106 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="45" column="0"/>
+        </error>
+        <error id="misra-c2012-22.8" severity="style" msg="misra violation 2208 with no text in the supplied rule-texts-file" verbose="misra violation 2208 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="516" column="28"/>
+        </error>
+        <error id="misra-c2012-22.9" severity="style" msg="misra violation 2209 with no text in the supplied rule-texts-file" verbose="misra violation 2209 with no text in the supplied rule-texts-file" file0="tools/mock_pi2/mock_pi2.c">
+            <location file="tools/mock_pi2/mock_pi2.c" line="516" column="51"/>
+        </error>
+        <error id="misra-c2012-8.5" severity="style" msg="misra violation 805 with no text in the supplied rule-texts-file" verbose="misra violation 805 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/shared.h" line="62" column="9"/>
+        </error>
+        <error id="misra-c2012-8.5" severity="style" msg="misra violation 805 with no text in the supplied rule-texts-file" verbose="misra violation 805 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/shared.h" line="57" column="9"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/bt_server.c" line="112" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/bt_client.c" line="114" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/bt_server.c" line="170" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/bt_client.c" line="214" column="13"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="22" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="56" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="33" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="96" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="39" column="15"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="112" column="15"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="44" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="129" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="52" column="6"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="117" column="6"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="57" column="6"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="122" column="6"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="62" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="142" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="75" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="167" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="80" column="6"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="180" column="6"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_sim.c" line="96" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="192" column="9"/>
+        </error>
+        <error id="misra-c2012-5.6" severity="style" msg="misra violation 506 with no text in the supplied rule-texts-file" verbose="misra violation 506 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/options.h" line="30" column="1"/>
+        </error>
+        <error id="misra-c2012-5.6" severity="style" msg="misra violation 506 with no text in the supplied rule-texts-file" verbose="misra violation 506 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="72" column="1"/>
+        </error>
+        <error id="misra-c2012-5.6" severity="style" msg="misra violation 506 with no text in the supplied rule-texts-file" verbose="misra violation 506 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/main_pi1.c" line="43" column="1"/>
+        </error>
+        <error id="misra-c2012-5.6" severity="style" msg="misra violation 506 with no text in the supplied rule-texts-file" verbose="misra violation 506 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="62" column="1"/>
+        </error>
+        <error id="misra-c2012-5.7" severity="style" msg="misra violation 507 with no text in the supplied rule-texts-file" verbose="misra violation 507 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/main_pi1.c" line="43" column="16"/>
+        </error>
+        <error id="misra-c2012-5.7" severity="style" msg="misra violation 507 with no text in the supplied rule-texts-file" verbose="misra violation 507 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="62" column="16"/>
+        </error>
+        <error id="misra-c2012-5.7" severity="style" msg="misra violation 507 with no text in the supplied rule-texts-file" verbose="misra violation 507 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/options.h" line="30" column="16"/>
+        </error>
+        <error id="misra-c2012-5.7" severity="style" msg="misra violation 507 with no text in the supplied rule-texts-file" verbose="misra violation 507 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="72" column="16"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="480" column="5"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/main_pi1.c" line="188" column="5"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="79" column="23"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/hal_pigpio.c" line="26" column="23"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="78" column="30"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/main_pi1.c" line="52" column="30"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="83" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/main_pi1.c" line="55" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/main_pi2.c" line="90" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/main_pi1.c" line="61" column="13"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/shared.c" line="48" column="9"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/shared.c" line="24" column="9"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/watchdog.c" line="23" column="24"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/lcd_i2c.c" line="65" column="16"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation 806 with no text in the supplied rule-texts-file" verbose="misra violation 806 with no text in the supplied rule-texts-file">
+            <location file="tools/mock_pi2/mock_pi2.c" line="492" column="5"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="tools/mock_pi2/mock_pi2.c" line="214" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/bt_server.c" line="145" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="tools/mock_pi2/mock_pi2.c" line="357" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="tools/mock_pi2/mock_pi2.c" line="411" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation 509 with no text in the supplied rule-texts-file" verbose="misra violation 509 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/bt_client.c" line="262" column="13"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation 205 with no text in the supplied rule-texts-file" verbose="misra violation 205 with no text in the supplied rule-texts-file">
+            <location file="src/common/config.h" line="20" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation 205 with no text in the supplied rule-texts-file" verbose="misra violation 205 with no text in the supplied rule-texts-file">
+            <location file="src/pi1_host/shared.h" line="40" column="0"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation 807 with no text in the supplied rule-texts-file" verbose="misra violation 807 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/testmode.c" line="78" column="6"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation 807 with no text in the supplied rule-texts-file" verbose="misra violation 807 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/testmode.c" line="100" column="6"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation 807 with no text in the supplied rule-texts-file" verbose="misra violation 807 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/testmode.c" line="119" column="6"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation 807 with no text in the supplied rule-texts-file" verbose="misra violation 807 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/testmode.c" line="134" column="6"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation 807 with no text in the supplied rule-texts-file" verbose="misra violation 807 with no text in the supplied rule-texts-file">
+            <location file="src/pi2_safety/testmode.c" line="148" column="6"/>
+        </error>
     </errors>
 </results>

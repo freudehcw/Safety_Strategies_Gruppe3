@@ -71,17 +71,6 @@
         updateFileRows();
       }
 
-      function toggleClassification(cb) {
-        cb.parentElement.classList.toggle("unchecked", !cb.checked);
-        var elements = document.querySelectorAll(".class_" + cb.id);
-
-        for (var i = 0, len = elements.length; i < len; i++) {
-          elements[i].classList.toggle("classification-filtered", !cb.checked);
-        }
-
-        updateFileRows();
-      }
-
       function toggleTool(cb) {
         cb.parentElement.classList.toggle("unchecked", !cb.checked);
 
@@ -143,62 +132,11 @@
         var elements = document.querySelectorAll(".fileEntry");
 
         for (var i = 0, len = elements.length; i < len; i++) {
-          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.classification-filtered):not(.tool-filtered):not(.text-filtered)");
+          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.tool-filtered):not(.text-filtered)");
           elements[i].classList.toggle("file-filtered", !visible);
         }
       }
 
-      function reapplyFilters() {
-        // Reapply ID filters
-        var idToggles = document.querySelectorAll(".idToggle");
-        for (var i = 1; i < idToggles.length; i++) {
-          var cb = idToggles[i];
-          var elements = document.querySelectorAll("." + cb.id);
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("id-filtered", !cb.checked);
-          }
-        }
-
-        // Reapply severity filters
-        var sevToggles = document.querySelectorAll(".sev_toggle");
-        for (var i = 0; i < sevToggles.length; i++) {
-          var cb = sevToggles[i];
-            var elements = document.querySelectorAll(".sev_" + cb.id);
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("severity-filtered", !cb.checked);
-          }
-        }
-
-        // Reapply classification filters
-        var classToggles = document.querySelectorAll(".class_toggle");
-        for (var i = 0; i < classToggles.length; i++) {
-          var cb = classToggles[i];
-          var elements = document.querySelectorAll(".class_" + cb.id);
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("classification-filtered", !cb.checked);
-          }
-        }
-
-        // Reapply tool filters
-        var toolToggles = document.querySelectorAll(".tool_toggle");
-        for (var i = 0; i < toolToggles.length; i++) {
-          var cb = toolToggles[i];
-          var elements;
-          if (cb.id == "clang-tidy")
-            elements = document.querySelectorAll("[class^=clang-tidy-]");
-          else
-            elements = document.querySelectorAll(".issue:not([class^=clang-tidy-])");
-
-          for (var j = 0; j < elements.length; j++) {
-            elements[j].classList.toggle("tool-filtered", !cb.checked);
-          }
-        }
-
-        // Update file rows
-        updateFileRows();
-      }
-
-      window.addEventListener("pageshow", reapplyFilters);
       window.addEventListener("load", initExpandables);
     </script>
   </head>
@@ -214,11 +152,23 @@
 
     </div>
     <div id="content_index">
+<p><span class="statHeader">Top 10 files for style severity, total findings: 225</span><br>
+&#160;&#160;&#160;23&#160;<a href="17.html">  src/pi2_safety/hal_pigpio.c</a><br>
+&#160;&#160;&#160;22&#160;<a href="19.html">  src/pi2_safety/main_pi2.c</a><br>
+&#160;&#160;&#160;16&#160;<a href="12.html">  src/pi1_host/main_pi1.c</a><br>
+&#160;&#160;&#160;16&#160;<a href="11.html">  src/pi1_host/logging.c</a><br>
+&#160;&#160;&#160;16&#160;<a href="5.html">  src/common/transport.c</a><br>
+&#160;&#160;&#160;15&#160;<a href="21.html">  src/pi2_safety/shared.c</a><br>
+&#160;&#160;&#160;13&#160;<a href="18.html">  src/pi2_safety/hal_sim.c</a><br>
+&#160;&#160;&#160;13&#160;<a href="6.html">  src/pi1_host/bt_client.c</a><br>
+&#160;&#160;&#160;12&#160;<a href="24.html">  tools/mock_pi2/mock_pi2.c</a><br>
+&#160;&#160;&#160;10&#160;<a href="14.html">  src/pi1_host/shared.c</a><br>
+</p>
 
     </div>
     <div id="footer" class="footer">
       <p>
-        Created by Cppcheck 2.22.0 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.libera.chat/#cppcheck">IRC</a>)
+        Created by Cppcheck 2.17.1 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.freenode.net/cppcheck">IRC</a>)
       </p>
     </div>
     </div>
