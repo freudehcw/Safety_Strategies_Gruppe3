@@ -65,6 +65,7 @@ endif()
 find_package(OpenSSL REQUIRED)
 
 add_library(common STATIC
+    src/common/app_signals.c
     src/common/crypto_utils.c
     src/common/names.c
     src/common/protocol.c
@@ -126,6 +127,7 @@ add_pi2_app(${PI2_APP_NAME} pi2_core)
 add_pi2_core(pi2_core_test)
 target_compile_definitions(pi2_core_test PUBLIC SSM_TESTMODE)
 add_pi2_app(${PI2_APP_NAME}_test pi2_core_test)
+target_sources(${PI2_APP_NAME}_test PRIVATE src/pi2_safety/testmode.c)
 
 # ---------------------------------------------------------------
 # Raspberry Pi 1 (Host/Bedienung)
@@ -166,6 +168,19 @@ add_test(NAME common_unit_tests COMMAND test_common)
 add_executable(test_pi1 tests/test_pi1.c)
 target_link_libraries(test_pi1 pi1_core)
 add_test(NAME pi1_unit_tests COMMAND test_pi1)
+
+# Integrationstests (tests/e2e/run_e2e.py): die echten Programme ueber TCP
+# gegeneinander. Nur mit simulierter Hardware, weil die Tests Abstaende ueber
+# die Testkonsole vorgeben. Dauer etwa 20 s; einzeln: ctest -L e2e
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(Python3_Interpreter_FOUND AND PI2_HAL_SELECTED STREQUAL "sim" AND TARGET ${PI1_APP_NAME})
+    add_test(NAME e2e_integration
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/run_e2e.py
+                     --build-dir ${CMAKE_CURRENT_BINARY_DIR}
+                     --pi1 ${PI1_APP_NAME} --pi2 ${PI2_APP_NAME}_test)
+    # 77 = uebersprungen (Python-Paket cryptography fehlt)
+    set_tests_properties(e2e_integration PROPERTIES LABELS e2e TIMEOUT 180 SKIP_RETURN_CODE 77)
+endif()
 
 # ---------------------------------------------------------------
 # Statische Analyse: make cppcheck (cppcheck mit MISRA-Addon)
