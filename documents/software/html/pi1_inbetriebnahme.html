@@ -240,9 +240,9 @@ Opus 5.5), geprüft von: <Name></p>
 <p>Diese Anleitung führt vom frisch aufgesetzten Raspberry Pi 1 bis zum
 Gesamttest mit Pi 2. Jeder Schritt beschreibt, <strong>was</strong>
 getan wird, <strong>warum</strong>, und <strong>woran der Erfolg
-erkennbar ist</strong>[cite: 4].</p>
+erkennbar ist</strong>.</p>
 <p>Befehle mit <code>pi1$</code> werden auf Pi 1 ausgeführt, mit
-<code>pi2$</code> auf Pi 2[cite: 4].</p>
+<code>pi2$</code> auf Pi 2.</p>
 <h2 id="überblick-was-läuft-wo">Überblick: Was läuft wo?</h2>
 <pre><code> Pi 1 (pi1_app)                                    Pi 2 (pi2_app)
  ┌─────────────────────────────┐   RFCOMM Kanal 1   ┌───────────────────────┐
@@ -254,16 +254,16 @@ erkennbar ist</strong>[cite: 4].</p>
  └─────────────────────────────┘</code></pre>
 <p>Zum Testen ohne Pi-2-Hardware stehen <code>pi2_app_test</code> (mit
 Simulations-HAL) sowie <code>mock_pi2</code> über TCP zur
-Verfügung[cite: 4, 10].</p>
+Verfügung.</p>
 <h2 id="schritt-1-pakete-installieren">Schritt 1: Pakete
 installieren</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo ./tools/setup_pi.sh</span></code></pre></div>
 <p><strong>Warum:</strong> Installiert Compiler, CMake, OpenSSL
 (<code>libssl-dev</code>), BlueZ (<code>libbluetooth-dev</code>) und
-<code>i2c-tools</code>[cite: 4].</p>
+<code>i2c-tools</code>.</p>
 <p><strong>Geklappt, wenn:</strong> Das Skript ohne Fehler endet und
 <code>cmake --version</code> sowie <code>i2cdetect -V</code> eine
-Version ausgeben[cite: 4].</p>
+Version ausgeben.</p>
 <h2 id="schritt-2-code-holen-und-bauen">Schritt 2: Code holen und
 bauen</h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> cd ~</span>
@@ -274,20 +274,20 @@ bauen</h2>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ctest <span class="at">--test-dir</span> build <span class="at">--output-on-failure</span></span></code></pre></div>
 <p><strong>Warum:</strong> CMake baut <code>pi1_app</code>,
 <code>pi2_app</code>, <code>pi2_app_test</code>, <code>mock_pi2</code>
-sowie die Unit-Tests[cite: 4, 10].</p>
+sowie die Unit-Tests.</p>
 <p><strong>Geklappt, wenn:</strong> Der Build ohne Fehler durchläuft und
-<code>ctest</code> <code>100% tests passed</code> meldet[cite: 4].</p>
+<code>ctest</code> <code>100% tests passed</code> meldet.</p>
 <h2 id="schritt-3-schlüssel-erzeugen-und-verteilen">Schritt 3: Schlüssel
 erzeugen und verteilen</h2>
 <p>Beide Pis benötigen <strong>denselben</strong> 32-Byte-Schlüssel
-unter <code>/etc/ssm/psk.bin</code>[cite: 4].</p>
+unter <code>/etc/ssm/psk.bin</code>.</p>
 <p><strong>Auf Pi 1 erzeugen</strong> (Pi 1 läuft als normaler Benutzer,
-daher gehört die Datei diesem Benutzer)[cite: 4]:</p>
+daher gehört die Datei diesem Benutzer):</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo tools/gen_psk.sh /etc/ssm/psk.bin</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo chown <span class="va">$USER</span>:<span class="va">$USER</span> /etc/ssm/psk.bin</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ls <span class="at">-l</span> /etc/ssm/psk.bin</span></code></pre></div>
 <p><strong>Auf Pi 2 kopieren</strong> (Pi 2 läuft mit <code>sudo</code>,
-daher gehört die Datei dort <code>root</code>)[cite: 4]:</p>
+daher gehört die Datei dort <code>root</code>):</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> scp /etc/ssm/psk.bin <span class="op">&lt;</span>benutzer<span class="op">&gt;</span>@<span class="op">&lt;</span>pi2-adresse<span class="op">&gt;</span>:/tmp/psk.bin</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo mkdir <span class="at">-p</span> /etc/ssm</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo install <span class="at">-m</span> 600 <span class="at">-o</span> root <span class="at">-g</span> root /tmp/psk.bin /etc/ssm/psk.bin</span>
@@ -297,11 +297,11 @@ daher gehört die Datei dort <code>root</code>)[cite: 4]:</p>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo sha256sum /etc/ssm/psk.bin</span></code></pre></div>
 <p><strong>Geklappt, wenn:</strong> Beide SHA-256-Prüfsummen exakt
 übereinstimmen und die Rechte <code>-rw-------</code>
-(<code>0600</code>) gesetzt sind[cite: 4].</p>
+(<code>0600</code>) gesetzt sind.</p>
 <p><strong>Warum diese strikte Prüfung:</strong> Das Programm bricht den
 Start ab, sobald die Datei fehlt, nicht exakt 32 Byte umfasst oder
 Gruppen- bzw. Weltrechte besitzt (Festlegung 8). Andernfalls ist der
-Schlüssel für andere Systembenutzer lesbar[cite: 4].</p>
+Schlüssel für andere Systembenutzer lesbar.</p>
 <h2 id="schritt-4-erster-funktionstest-auf-pi-1-über-tcp">Schritt 4:
 Erster Funktionstest auf Pi 1 (über TCP)</h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 1: simulierter Pi 2</span></span>
@@ -309,16 +309,15 @@ Erster Funktionstest auf Pi 1 (über TCP)</h2>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 2: Pi 1 über TCP, Anzeige auf der Konsole</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ./build/pi1_app <span class="at">--tcp</span> <span class="at">--lcd-console</span></span></code></pre></div>
 <p><strong>Erwartete Ausgabe in Terminal 2:</strong> 1.
-<code>Log-Datei: ./logs/pi1_....csv</code>, danach die Tastenhilfe[cite:
-4]. 2. <code>VERBUNDEN warte auf STATUS</code>, danach
-<code>SESSION xxxxxxxx aufgebaut</code>[cite: 4]. 3. In der LCD-Anzeige
+<code>Log-Datei: ./logs/pi1_....csv</code>, danach die Tastenhilfe. 2. <code>VERBUNDEN warte auf STATUS</code>, danach
+<code>SESSION xxxxxxxx aufgebaut</code>. 3. In der LCD-Anzeige
 steht <code>Stufe waehlen 1/2/3</code>. Ohne Stufenwahl werden noch
-keine Heartbeats gesendet[cite: 4]. 4. Nach Drücken von <code>2</code>
+keine Heartbeats gesendet. 4. Nach Drücken von <code>2</code>
 wechselt die Anzeige auf
 <code>Status: BETRIEB | Soll:MEDIUM Ist:MEDIUM</code>. Mit
 <code>q</code> wird Pi 1 kontrolliert beendet
 (<code>STOP gesendet</code> <span class="math inline">→</span>
-<code>ACK empfangen</code>)[cite: 4].</p>
+<code>ACK empfangen</code>).</p>
 <h2 id="schritt-5-lcd-anschließen-und-i2c-aktivieren">Schritt 5: LCD
 anschließen und I2C aktivieren</h2>
 <table>
@@ -343,19 +342,19 @@ anschließen und I2C aktivieren</h2>
 </tr>
 <tr>
 <td>SCL</td>
-<td>Pin 5 (GPIO 3)[cite: 4]</td>
+<td>Pin 5 (GPIO 3)</td>
 </tr>
 </tbody>
 </table>
 <p><em>(Verkabelung nur im spannungsfreien Zustand vornehmen; ein
-3,3-V-↔︎-5-V-Pegelwandler ist empfohlen[cite: 4].)</em></p>
+3,3-V-↔︎-5-V-Pegelwandler ist empfohlen.)</em></p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo raspi-config nonint do_i2c 0</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo usermod <span class="at">-aG</span> i2c <span class="va">$USER</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> sudo reboot</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> i2cdetect <span class="at">-y</span> 1</span></code></pre></div>
 <p><strong>Geklappt, wenn:</strong> <code>i2cdetect</code> die Adresse
 <code>27</code> (oder <code>3f</code>, dann später
-<code>--lcd-addr 0x3f</code> übergeben) anzeigt[cite: 4].</p>
+<code>--lcd-addr 0x3f</code> übergeben) anzeigt.</p>
 <h2 id="schritt-6-bluetooth-koppeln">Schritt 6: Bluetooth koppeln</h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Auf Pi 2: Bluetooth-Adresse auslesen und sichtbar schalten</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> bluetoothctl show <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span>        <span class="co"># z. B. Controller DC:A6:32:AA:BB:CC</span></span>
@@ -378,13 +377,13 @@ anschließen und I2C aktivieren</h2>
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="ex">[bluetooth]#</span> quit</span></code></pre></div>
 <p>Anschließend auf Pi 2 ebenfalls
 <code>trust &lt;Adresse von Pi 1&gt;</code> ausführen und
-<code>discoverable off</code> setzen[cite: 4].</p>
+<code>discoverable off</code> setzen.</p>
 <h2 id="schritt-7-gesamttest-mit-pi-2">Schritt 7: Gesamttest mit Pi
 2</h2>
 <div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pi2$</span> sudo ./build/pi2_app</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pi1$</span> ./build/pi1_app <span class="at">--bt-addr</span> DC:A6:32:AA:BB:CC</span></code></pre></div>
 <p>Das System arbeitet nun über Bluetooth RFCOMM (Kanal 1) mit
-AES-256-GCM-Verschlüsselung und Ausgabe auf dem I2C-LCD[cite: 4].</p>
+AES-256-GCM-Verschlüsselung und Ausgabe auf dem I2C-LCD.</p>
 <h2 id="fehlersuche">Fehlersuche</h2>
 <table>
 <colgroup>
@@ -425,7 +424,7 @@ und Gruppe <code>i2c</code> prüfen</td>
 <tr>
 <td>Terminal zeigt keine Eingaben mehr</td>
 <td>Nach hartem Abbruch blind <code>reset</code> tippen und Enter
-drücken[cite: 4]</td>
+drücken</td>
 </tr>
 </tbody>
 </table>

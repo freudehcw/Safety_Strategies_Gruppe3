@@ -27,6 +27,7 @@ Repository & https://github.com/freudehcw/Safety\_Strategies\_Gruppe3 \\ \hline
 Branch & main \\ \hline
 Designdokument & Stand 10.11.2026 [3] \\ \hline
 Softwaredokumentation & Pi 1 (Stand 18.11.2026) und Pi 2 (Stand 20.11.2026) [4] \\ \hline
+Nachtrag & 09.12.2026: Maßnahmen zu T1 und T12 umgesetzt (Sicherheitsstufe, Adressprüfung, Zeitgrenzen der Verbindung), Status angepasst \\ \hline
 \caption{Analysierter Stand}\\
 \end{longtable}}
 
@@ -169,9 +170,9 @@ T17 & Elevation of Privilege & TB3 Raspberry Pi & Bekannte Schwachstellen in Blu
 T2 & Spoofing & P2 Kommunikation Pi 1 & Aufgezeichnete erste STATUS-Nachricht wird nach einem Neuaufbau gegenüber Pi 1 eingespielt. & 2 & 2 & 4 & O \\ \hline
 T8 & Repudiation & P3, D3 Protokoll & Angriffe auf Pi 2 hinterlassen keine auswertbare Spur. & 2 & 2 & 4 & O \\ \hline
 T11 & Denial of Service & F1 Funkstrecke & Funkstörung im 2,4-GHz-Band unterbricht die Verbindung. & 2 & 2 & 4 & O \\ \hline
-T12 & Denial of Service & P3 Kommunikation Pi 2 & Einzige Verbindung von Pi 2 wird belegt oder wiederholt abgebaut. & 2 & 2 & 4 & O \\ \hline
+T12 & Denial of Service & P3 Kommunikation Pi 2 & Einzige Verbindung von Pi 2 wird belegt oder wiederholt abgebaut. & 2 & 2 & 4 & M \\ \hline
 T16 & Elevation of Privilege & P1, P2, D1 Pi 1 & Kompromittierter Pi 1 sendet gültige Befehle mit dem PSK. & 2 & 2 & 4 & T \\ \hline
-T1 & Spoofing & P3 Kommunikation Pi 2 & Beliebiges Gerät verbindet sich auf RFCOMM-Kanal 1, da erst die Nachrichten authentifiziert werden. & 3 & 1 & 3 & T \\ \hline
+T1 & Spoofing & P3 Kommunikation Pi 2 & Beliebiges Gerät verbindet sich auf RFCOMM-Kanal 1, da erst die Nachrichten authentifiziert werden. & 3 & 1 & 3 & M \\ \hline
 T7 & Tampering & Pi 2, Build & Programm, Bibliothek oder Konstante wird ersetzt, das Programm läuft als root aus dem Benutzerverzeichnis. & 1 & 3 & 3 & T \\ \hline
 T10 & Information Disclosure & D1, D2 PSK-Dateien & PSK wird aus Datei oder Speicher gelesen. & 1 & 3 & 3 & T \\ \hline
 T13 & Denial of Service & P5, P6 Safety, Motor & Safety-Thread hängt oder das Programm stürzt ab, die Motorausgänge bleiben im letzten Zustand. & 1 & 3 & 3 & M \\ \hline
@@ -189,11 +190,11 @@ T9 & Information Disclosure & F1 Funkstrecke & Funkverkehr wird mitgeschnitten, 
 
 \textbf{Threat.} Ein beliebiges Bluetooth-Gerät in Funkreichweite verbindet sich auf den RFCOMM-Kanal 1 von Pi 2, weil die Authentifizierung erst auf Anwendungsebene erfolgt.
 
-\textbf{Schwachstelle.} Pi 2 nimmt genau eine Verbindung an [4]. Eine Prüfung der Bluetooth-Adresse der Gegenstelle und eine erzwungene Sicherheitsstufe am Socket sind in der Dokumentation nicht beschrieben. Ob BlueZ vor dem Aufbau ein Pairing verlangt, hängt von der Konfiguration ab. Nach der Kopplung wird Pi 2 unsichtbar geschaltet (\texttt{discoverable off}), mit bekannter Adresse lässt es sich trotzdem ansprechen.
+\textbf{Schwachstelle.} Pi 2 nimmt genau eine Verbindung an [4]. Ohne Prüfung der Bluetooth-Adresse der Gegenstelle und ohne erzwungene Sicherheitsstufe am Socket hängt es von der Konfiguration von BlueZ ab, ob vor dem Aufbau ein Pairing verlangt wird. Nach der Kopplung wird Pi 2 unsichtbar geschaltet (\texttt{discoverable off}), mit bekannter Adresse lässt es sich trotzdem ansprechen.
 
 \textbf{Bewertung.} L = 3, I = 1, Risiko = 3. Der Verbindungsaufbau gelingt mit einem handelsüblichen Laptop, sofern kein Pairing erzwungen wird. Allein bringt er nichts: Ohne PSK nimmt Pi 2 keine Nachricht an und bleibt im Zustand FEHLER, der Motor ist aus.
 
-\textbf{Ma\ss{}nahme.} Jede Nachricht wird mit AES-256-GCM geprüft, ungültige Nachrichten werden verworfen und gezählt (SEC-01, SEC-02). Dafür ist der Test TC-08 vorgesehen. Offen bleibt, dass die Verbindung selbst angenommen wird, was die Grundlage für T12 ist. Möglich wäre, die Adresse nach \texttt{accept()} mit der von Pi 1 zu vergleichen, die Sicherheitsstufe am Socket zu setzen und die Verbindung zu schließen, wenn nicht innerhalb von 1 s ein gültiger Frame eintrifft.
+\textbf{Ma\ss{}nahme.} Jede Nachricht wird mit AES-256-GCM geprüft, ungültige Nachrichten werden verworfen und gezählt (SEC-01, SEC-02, Test TC-08). Seit dem 09.12.2026 zusätzlich: Die RFCOMM-Sockets beider Pis verlangen \texttt{BT\_SECURITY\_HIGH}, eine Verbindung ist also nur zwischen Geräten möglich, die mit Bestätigung des Zahlencodes gekoppelt wurden. Mit der Option \texttt{--peer} vergleicht Pi 2 die Adresse der Gegenstelle laut Kernel mit der von Pi 1 und trennt jede andere sofort [4]. Der Threat ist damit mitigiert, sofern \texttt{--peer} gesetzt ist; ohne die Option warnt Pi 2 beim Start.
 
 \subsubsection{T2 -- Eingespielte erste STATUS-Nachricht (Spoofing)}
 
@@ -299,11 +300,11 @@ T9 & Information Disclosure & F1 Funkstrecke & Funkverkehr wird mitgeschnitten, 
 
 \textbf{Threat.} Ein Angreifer belegt die einzige Verbindung von Pi 2 oder baut sie wiederholt ab, sodass sich Pi 1 nicht verbinden kann.
 
-\textbf{Schwachstelle.} Pi 2 nimmt genau eine Verbindung an. Ein unbekannter Nachrichtentyp oder eine falsche Länge baut die Verbindung ab, weil der Datenstrom danach nicht mehr synchron ist. Pi 1 versucht es jede Sekunde neu, ein Angreifer kann diese Lücke nutzen [4]. Ein Peer, der nur einen Teil eines Frames sendet, belegt die Verbindung, ohne einen gültigen Heartbeat zu liefern. Ein Timeout für unvollständige Frames ist nicht beschrieben.
+\textbf{Schwachstelle.} Pi 2 nimmt genau eine Verbindung an. Ein unbekannter Nachrichtentyp oder eine falsche Länge baut die Verbindung ab, weil der Datenstrom danach nicht mehr synchron ist. Pi 1 versucht es jede Sekunde neu, ein Angreifer kann diese Lücke nutzen [4]. Ein Peer, der nur einen Teil eines Frames sendet, belegt die Verbindung, ohne einen gültigen Heartbeat zu liefern.
 
 \textbf{Bewertung.} L = 2, I = 2, Risiko = 4. Ein Laptop oder ein eigenes Programm genügt. Pi 2 bleibt in FEHLER, der Motor ist aus.
 
-\textbf{Ma\ss{}nahme.} Nicht mitigiert, die Folge ist der sichere Zustand. Möglich: Maßnahmen wie bei T1 (Adresse prüfen, Sicherheitsstufe erzwingen), ein Timeout für unvollständige Frames (zum Beispiel 200 ms) und eine kurze Wartezeit vor dem Wiederaufbau.
+\textbf{Ma\ss{}nahme.} Die Folge ist in jedem Fall der sichere Zustand. Seit dem 09.12.2026 umgesetzt: die Maßnahmen aus T1 (Sicherheitsstufe, Adressprüfung), sodass ein fremdes Gerät weder die Verbindung belegen noch Bytes in den Datenstrom einschleusen kann; ein Frame, der 200 ms unvollständig bleibt, baut die Verbindung ab; ohne \texttt{--peer} wird eine Verbindung abgebaut, über die 5 s lang keine gültige Nachricht kommt; Pi 1 wartet nach einem Verbindungsverlust 1 s bis zum nächsten Versuch [4]. Nicht verhindert werden kann das Stören der Funkstrecke selbst (T11).
 
 \subsubsection{T13 -- Ausfall der Schutzfunktion durch Absturz oder hängenden Thread (Denial of Service)}
 
@@ -370,7 +371,7 @@ Die Bibliotheken werden nicht intern analysiert, sondern danach, wie das Projekt
 \endhead
 OpenSSL EVP (AES-256-GCM) & \texttt{EVP\_*Init\_ex}, \texttt{EVP\_CIPHER\_CTX\_ctrl}, \texttt{EVP\_*Update} (AAD, Daten), \texttt{EVP\_DecryptFinal\_ex} [9] & Rückgabewert von \texttt{EVP\_DecryptFinal\_ex} nicht ausgewertet (Klartext ohne Authentisierung), Tag nicht fest 16 Byte, Kontext von mehreren Threads genutzt. & Das Tag prüft \texttt{EVP\_DecryptFinal\_ex}, es gibt keinen eigenen Vergleich. Je ein Kontext zum Ver- und Entschlüsseln wird einmal angelegt, nur der Kommunikations-Thread nutzt die Kryptografie [4]. \\ \hline
 Zufallszahlen (\texttt{getrandom}) & 12-Byte-Nonce je Nachricht, Session-ID & Rückgabewert ignoriert (Fehler, kurze Lesung): Nonce unbelegt oder konstant. Eine wiederholte Nonce zerstört die Sicherheit von GCM. Bei zufälligen 96-Bit-Nonces begrenzt NIST die Zahl der Nachrichten je Schlüssel auf 2\textsuperscript{32} [8]. & Bei 20 Nachrichten pro Sekunde (beide Richtungen) sind das rund 6,8 Jahre. Rückgabewerte sind laut Pi-2-Dokumentation ausgewertet (Dir 4.7). Schlüsselwechsel vor Ablauf der Frist. \\ \hline
-Socket-API (RFCOMM) & \texttt{socket}, \texttt{bind}, \texttt{listen}, \texttt{accept}, \texttt{poll}, \texttt{read}, \texttt{write}, \texttt{close} & Peer-Adresse nicht geprüft, keine Sicherheitsstufe, Teilframes beim Lesen aus dem Datenstrom, nicht geschlossene Deskriptoren. & \texttt{proto\_stream} setzt Frames aus dem Datenstrom zusammen und prüft Typ und Länge zuerst, bei Fehlern wird die Verbindung abgebaut. Sendefehler bauen die Verbindung ab [4]. Prüfung der Peer-Adresse offen (T1). \\ \hline
+Socket-API (RFCOMM) & \texttt{socket}, \texttt{bind}, \texttt{listen}, \texttt{accept}, \texttt{poll}, \texttt{read}, \texttt{write}, \texttt{close} & Peer-Adresse nicht geprüft, keine Sicherheitsstufe, Teilframes beim Lesen aus dem Datenstrom, nicht geschlossene Deskriptoren. & \texttt{proto\_stream} setzt Frames aus dem Datenstrom zusammen und prüft Typ und Länge zuerst, bei Fehlern wird die Verbindung abgebaut. Sendefehler bauen die Verbindung ab [4]. Seit 09.12.2026: \texttt{BT\_SECURITY\_HIGH} per \texttt{setsockopt}, Prüfung der Peer-Adresse mit \texttt{getpeername} (Option \texttt{--peer}), Abbau bei unvollständigen Frames (T1, T12). \\ \hline
 POSIX-Threads, Scheduler & \texttt{pthread\_mutex} (PRIO\_INHERIT), \texttt{sched\_setscheduler}, \texttt{clock\_nanosleep}, \texttt{CLOCK\_MONOTONIC} & Setzen von \texttt{SCHED\_FIFO} scheitert ohne Rechte, der Safety-Thread liefe mit Normalpriorität. Fehler beim Sperren eines Mutex. & Auf dem Raspberry Pi bricht das Programm mit Motor AUS ab, wenn \texttt{SCHED\_FIFO} nicht gesetzt werden kann. Ein fehlgeschlagener Lesezugriff liefert einen genullten Datensatz und damit Motor AUS [4]. \\ \hline
 pigpio & \texttt{gpioInitialise}, Hardware-PWM, Flanken-Callbacks, \texttt{gpioWrite} [10] & Socket- und FIFO-Schnittstelle aktiv (T15), eigene Signal-Handler von pigpio, PWM läuft nach Prozessende weiter. & Signal-Handler von pigpio sind abgeschaltet (\texttt{PI\_CFG\_NOSIGHANDLER}), ein Handler für Programmfehler setzt STBY = LOW, der Watchdog setzt den Pi zurück [4]. Schnittstellen offen (T15). \\ \hline
 Linux-Watchdog & \texttt{/dev/watchdog}: \texttt{open}, \texttt{write}, Zeichen \texttt{V} beim Schließen [12] & Schließen ohne das Zeichen \texttt{V} löst den Reset aus (beabsichtigt), systemd belegt den Watchdog, Gerät fehlt. & Das Programm bricht mit Motor AUS ab, wenn der Watchdog nicht geöffnet werden kann. Bedient wird er nur bei aktueller Motorsteuerung und bestätigtem Motor AUS [4]. \\ \hline
@@ -397,7 +398,7 @@ Die höchsten verbleibenden Risiken liegen nicht auf der Funkstrecke, sondern be
 1 & pigpio-Schnittstellen abschalten (\texttt{gpioCfgInterfaces}) und mit \texttt{ss -tlnp} prüfen, dass Port 8888 nicht offen ist. & T15 & gering \\ \hline
 2 & SSH absichern: nur Schlüssel-Login, Standardpasswörter ändern, SSH nach der Inbetriebnahme abschalten. & T3 & gering \\ \hline
 3 & Pi 2 nicht aus dem Benutzerverzeichnis starten: Programm nach \texttt{/usr/local/sbin}, Besitzer root, Start per systemd-Dienst. & T7, T14 & mittel \\ \hline
-4 & Verbindung absichern: Peer-Adresse prüfen, Sicherheitsstufe am Socket setzen, Timeout für unvollständige Frames. & T1, T12 & gering bis mittel \\ \hline
+4 & Verbindung absichern: Peer-Adresse prüfen, Sicherheitsstufe am Socket setzen, Timeout für unvollständige Frames. \textit{Umgesetzt am 09.12.2026.} & T1, T12 & gering bis mittel \\ \hline
 5 & Kernel und BlueZ aktualisieren, Gerätesuche nur bei der Einrichtung, Ergebnisse aus [11] umsetzen. & T17 & gering \\ \hline
 6 & Ablehnungszähler im STATUS und Ereignis „Auth-Fehler“ auf Pi 1 protokollieren; Client-Nonce im ersten Frame. & T8, T2 & mittel \\ \hline
 \caption{Priorisierte Maßnahmen}\\

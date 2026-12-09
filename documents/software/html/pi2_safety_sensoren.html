@@ -178,24 +178,24 @@ Fable 5.2 und Claude Opus 5.5), geprüft von: <Name></p>
 (<code>safety_logic.c</code>)</h2>
 <h3 id="aufgabe-und-testbarkeit">1. Aufgabe und Testbarkeit</h3>
 <p>Der Safety-Thread bestimmt alle 50 ms den Zustand von Pi 2 und die
-freigegebene Fahrstufe (SAF-06)[cite: 9]. Die Entscheidungslogik ist in
+freigegebene Fahrstufe (SAF-06). Die Entscheidungslogik ist in
 <code>safety_evaluate()</code> gekapselt – diese reine Funktion greift
 weder auf Hardware noch auf die Systemuhr oder Mutexe zu und ist
 vollständig über Unit-Tests (<code>tests/test_pi2.c</code>)
-abgedeckt[cite: 9].</p>
+abgedeckt.</p>
 <h3 id="ablauf-eines-50-ms-zyklus">2. Ablauf eines 50-ms-Zyklus</h3>
 <ol type="1">
 <li><strong>Watchdog:</strong> Bedient <code>/dev/watchdog</code>
 (<code>WDIOC_KEEPALIVE</code>), sofern die Motorsteuerung aktuell
-ist[cite: 9].</li>
+ist.</li>
 <li><strong>Snapshots &amp; Zeit:</strong> Kopiert
 <code>sensor_data[0]</code>, <code>sensor_data[1]</code> und
 <code>comm_data</code> und liest danach die monotone Zeit
 (<code>CLOCK_MONOTONIC</code>), damit kein Zeitstempel in der Zukunft
-liegt[cite: 9].</li>
+liegt.</li>
 <li><strong>Auswertung:</strong> <code>safety_evaluate()</code> prüft in
 der strengen Reihenfolge des Designdokuments (SAF-06, Abschnitt
-2.3)[cite: 9]:</li>
+2.3):</li>
 </ol>
 <table>
 <colgroup>
@@ -245,7 +245,7 @@ gewählten Stufe bestimmen</td>
 <tr>
 <td>–</td>
 <td>Alle Prüfungen bestanden</td>
-<td><code>BETRIEB</code> mit der Sollstufe[cite: 9]</td>
+<td><code>BETRIEB</code> mit der Sollstufe</td>
 </tr>
 </tbody>
 </table>
@@ -253,8 +253,7 @@ gewählten Stufe bestimmen</td>
 <li><strong>Freigabe &amp; Takt:</strong> Schreibt
 <code>safety_state</code>, weckt die Motorsteuerung per
 Condition-Variable und schläft bis zum nächsten absoluten Zeitpunkt
-(<code>clock_nanosleep</code> mit <code>TIMER_ABSTIME</code>)[cite:
-9].</li>
+(<code>clock_nanosleep</code> mit <code>TIMER_ABSTIME</code>).</li>
 </ol>
 <h3 id="wichtige-entscheidungen-und-watchdog-bedingung">3. Wichtige
 Entscheidungen und Watchdog-Bedingung</h3>
@@ -262,35 +261,35 @@ Entscheidungen und Watchdog-Bedingung</h3>
 <li><strong>Fail-Safe-Grundstellung:</strong>
 <code>safety_evaluate()</code> initialisiert das Ergebnis mit
 <code>FEHLER / SENSOR / AUS</code>. Eine Fahrstufe wird ausschließlich
-im letzten Pfad eingetragen (SAF-01)[cite: 9].</li>
+im letzten Pfad eingetragen (SAF-01).</li>
 <li><strong>Kein Speichern von Fehlern:</strong> Der Zustand wird in
 jedem Zyklus neu ermittelt. Sind alle Bedingungen wieder erfüllt, läuft
-der Motor ohne Quittierung wieder an (SAF-11)[cite: 9].
-<code>SHUTDOWN</code> hingegen ist ein Endzustand[cite: 9].</li>
+der Motor ohne Quittierung wieder an (SAF-11).
+<code>SHUTDOWN</code> hingegen ist ein Endzustand.</li>
 <li><strong>Quervergleich P3 auf Basis neuer Messwerte:</strong> Jeder
 Messwert trägt einen Zähler <code>seq</code>. P3 wird nur bewertet, wenn
 beide Werte gültig sind und seit der letzten Bewertung mindestens ein
-Sensor einen neuen Wert geliefert hat[cite: 9]. Zwei Bewertungen mit
+Sensor einen neuen Wert geliefert hat. Zwei Bewertungen mit
 <span class="math inline">|<em>d</em><sub>1</sub> − <em>d</em><sub>2</sub>| &gt; 50 mm</span>
 hintereinander verletzen P3; eine Bewertung ohne Abweichung setzt den
-Zähler zurück (siehe <a href="abweichungen.md">abweichungen.md</a>)[cite: 9].</li>
+Zähler zurück (siehe <a href="abweichungen.md">abweichungen.md</a>).</li>
 <li><strong>Vorläufige Sicherheitsabstände:</strong> In
 <code>pi2_config.h</code> sind vorläufig 30, 50 und 80 cm hinterlegt
-(SAF-07)[cite: 9]. Beim Start prüft <code>safety_config_valid()</code>,
-dass sie streng monoton wachsen[cite: 9].</li>
+(SAF-07). Beim Start prüft <code>safety_config_valid()</code>,
+dass sie streng monoton wachsen.</li>
 <li><strong>Grenzwerte &amp; Reaktionszeit:</strong> Die Grenzen (300
 ms, 150 ms, 50 mm, <span class="math inline"><em>d</em><sub>min</sub> = <em>S</em></span>) sind
-einschließlich[cite: 9]. Bei Kommunikationsverlust beträgt die maximale
+einschließlich. Bei Kommunikationsverlust beträgt die maximale
 Reaktionszeit <span class="math inline">300 ms + 50 ms = 350 ms</span>
-(SAF-05)[cite: 9].</li>
+(SAF-05).</li>
 </ul>
 <h4 id="watchdog-bedingung-safety_motor_up_to_date">Watchdog-Bedingung
 (<code>safety_motor_up_to_date()</code>)</h4>
 <p>Vergleicht die zuletzt geschriebene Generation von
 <code>safety_state</code> mit der Rückmeldung in
-<code>motor_status</code>[cite: 9]. Der Watchdog wird nur getriggert,
+<code>motor_status</code>. Der Watchdog wird nur getriggert,
 wenn die Motorsteuerung maximal einen Zyklus (50 ms) zurückliegt und
-nicht „unbekannt“ meldet[cite: 9]:</p>
+nicht „unbekannt“ meldet:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -320,7 +319,7 @@ Hardware-Reset nach 1 s</td>
 </tr>
 <tr>
 <td>Watchdog-Trigger schlägt fehl</td>
-<td>Safety-Logik fordert sofort kontrolliertes Beenden an[cite: 9]</td>
+<td>Safety-Logik fordert sofort kontrolliertes Beenden an</td>
 </tr>
 </tbody>
 </table>
@@ -330,14 +329,14 @@ Zykluszeitüberwachung und Nachlaufmessung</h3>
 <li><strong>Jitter-Erfassung:</strong> <code>safety_thread</code>
 erfasst die maximale Startverzögerung (<code>max_late_us</code>) und
 Zyklusüberschreitungen (<code>overruns</code>) in
-<code>safety_state</code> (SAF-06)[cite: 9].</li>
+<code>safety_state</code> (SAF-06).</li>
 <li><strong>Nachlaufmessung
 (<code>run &lt;1|2|3&gt; &lt;s&gt;</code>):</strong> Ersetzt in
 <code>pi2_app_test</code> für die gewählte Dauer den Befehl von Pi 1 bei
-aktiven Sicherheitsprüfungen[cite: 9]. Nach Ablauf folgt
+aktiven Sicherheitsprüfungen. Nach Ablauf folgt
 <code>FEHLER / KOMMUNIKATION</code> und Motor AUS; der exakte
 Abschaltzeitpunkt wird im Test-Log für die Nachlaufmessung festgehalten
-(SAF-10)[cite: 9].</li>
+(SAF-10).</li>
 </ul>
 <hr />
 <h2 id="teil-b-sensoren-sensors.c">Teil B: Sensoren
@@ -347,25 +346,24 @@ Abschaltzeitpunkt wird im Test-Log für die Nachlaufmessung festgehalten
 <p>Zwei unabhängige Sensor-Threads lesen je einen HC-SR04 aus, prüfen
 den Messwert gegen <strong>P1</strong> und <strong>P2</strong> und
 schreiben Abstand, Gültigkeit, Zeitstempel und <code>seq</code> nach
-<code>sensor_data[i]</code> (SAF-03, SAF-04)[cite: 10]:</p>
+<code>sensor_data[i]</code> (SAF-03, SAF-04):</p>
 <ol type="1">
 <li><strong>Phasenversatz:</strong> Beide Threads starten von einem
 gemeinsamen Startzeitpunkt (<code>sensors_set_start_time()</code>),
 Sensor 2 liegt exakt 30 ms hinter Sensor 1, damit sich die
-Ultraschallimpulse nicht gegenseitig stören[cite: 10].</li>
+Ultraschallimpulse nicht gegenseitig stören.</li>
 <li><strong>Trigger &amp; Echo-Fenster:</strong> Thread merkt sich die
 monotone Startzeit <code>t0</code>, löst mit
 <code>hal_sonar_trigger()</code> einen 10-µs-Impuls aus und wartet ein
 festes Messfenster von 25 ms ab (ein Echo aus 400 cm benötigt ca. 23,3
-ms)[cite: 10].</li>
-<li><strong>Ganzzahlige Umrechnung:</strong> <span class="math inline"><em>d</em> [mm] = (<em>t</em><sub>Echo</sub> [<em>μ</em>s] ⋅ 343)/2000</span>[cite:
-10].</li>
+ms).</li>
+<li><strong>Ganzzahlige Umrechnung:</strong> <span class="math inline"><em>d</em> [mm] = (<em>t</em><sub>Echo</sub> [<em>μ</em>s] ⋅ 343)/2000</span>.</li>
 <li><strong>Plausibilisierung &amp; Speichern:</strong>
 <code>sensor_check_sample()</code> prüft P1 und P2; das Ergebnis wird
 mit <code>t0</code> und erhöhtem Zähler <code>seq</code> (beginnend bei
-1; 0 = noch nie gemessen) gespeichert[cite: 10]. Verpasste Takte werden
+1; 0 = noch nie gemessen) gespeichert. Verpasste Takte werden
 nicht nachgeholt, sondern von der aktuellen Zeit aus neu
-aufgesetzt[cite: 10].</li>
+aufgesetzt.</li>
 </ol>
 <h3 id="plausibilitätsprüfungen-p1-p2">2. Plausibilitätsprüfungen (P1
 &amp; P2)</h3>
@@ -388,31 +386,28 @@ aufgesetzt[cite: 10].</li>
 <tr>
 <td><strong>P2 (Änderungsrate)</strong></td>
 <td>Änderung gegenüber dem Bezugswert <span class="math inline"> &gt; 2 mm/ms</span> (ganzzahlig: <span class="math inline">|<em>Δ</em><em>d</em>|⋅1000 &gt; 2 ⋅ <em>Δ</em><em>t</em></span>
-mit <span class="math inline"><em>Δ</em><em>t</em></span> in <span class="math inline"><em>μ</em>s</span>)[cite: 10]</td>
+mit <span class="math inline"><em>Δ</em><em>t</em></span> in <span class="math inline"><em>μ</em>s</span>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>Bezugswert für P2:</strong> Referenz ist stets die letzte
 Messung, die <strong>P1</strong> bestanden hat (auch wenn sie selbst P2
-verletzt hat, siehe <a href="abweichungen.md">abweichungen.md</a>)[cite:
-10]. Nach einem P1-Fehler oder beim allerersten Messwert entfällt P2
-einmalig[cite: 10].</li>
+verletzt hat, siehe <a href="abweichungen.md">abweichungen.md</a>). Nach einem P1-Fehler oder beim allerersten Messwert entfällt P2
+einmalig.</li>
 <li><strong>Konservatives Datenalter:</strong> Da <code>t0</code> den
 <em>Beginn</em> der Messung markiert, ist das berechnete Datenalter (P4)
 konservativ größer als bei einer Zeitstempelung am Messungsende.</li>
 <li><strong>Schnell bewegte Objekte:</strong> Bei 60 ms Periode erlaubt
 P2 maximal 120 mm Abstandsänderung; ein seitlich eintretendes Objekt
 löst daher zunächst <code>FEHLER / SENSOR</code> und im Folgeschritt
-<code>OBJEKT_STOPP</code> aus (Motor ist in beiden Fällen AUS)[cite:
-10]. Durch den 30-ms-Versatz weichen <span class="math inline"><em>d</em><sub>1</sub></span> und <span class="math inline"><em>d</em><sub>2</sub></span> bei schnellen
-Objektbewegungen um mehrere Zentimeter voneinander ab (bei <span class="math inline">2 m/s</span> um <span class="math inline">6 cm</span>) und lösen P3 aus[cite: 10].</li>
+<code>OBJEKT_STOPP</code> aus (Motor ist in beiden Fällen AUS). Durch den 30-ms-Versatz weichen <span class="math inline"><em>d</em><sub>1</sub></span> und <span class="math inline"><em>d</em><sub>2</sub></span> bei schnellen
+Objektbewegungen um mehrere Zentimeter voneinander ab (bei <span class="math inline">2 m/s</span> um <span class="math inline">6 cm</span>) und lösen P3 aus.</li>
 </ul>
 <h3 id="testmodus-pi2_app_test">3. Testmodus
 (<code>pi2_app_test</code>)</h3>
 <p>Nur im Test-Build (<code>SSM_TESTMODE</code>) stehen über
-<code>stdin</code> folgende Fehlereinspeisungen zur Verfügung[cite:
-10]:</p>
+<code>stdin</code> folgende Fehlereinspeisungen zur Verfügung:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -445,7 +440,7 @@ Objektbewegungen um mehrere Zentimeter voneinander ab (bei <span class="math inl
 <tr>
 <td><code>d &lt;1\|2&gt; &lt;mm&gt;</code></td>
 <td>Setzt den simulierten Abstand (<code>0</code> = kein Echo)</td>
-<td>TC-05[cite: 10]</td>
+<td>TC-05</td>
 </tr>
 </tbody>
 </table>

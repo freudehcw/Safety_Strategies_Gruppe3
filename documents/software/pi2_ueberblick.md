@@ -19,16 +19,17 @@ Weiterführende Detaildokumente:
 
 | Datei | Aufgabe | Bezug |
 |---|---|---|
-| `src/pi2_safety/main_pi2.c` | Startprüfungen, `mlockall`, Thread-Verwaltung, Protokoll der Zustandswechsel, Beenden; im Testmodus Konsole und Test-Log | SAF-02, SAF-09 |
+| `src/pi2_safety/main_pi2.c` | Startprüfungen, `mlockall`, Thread-Verwaltung, Protokoll der Zustandswechsel, Beenden | SAF-02, SAF-09 |
+| `src/pi2_safety/testmode.c` | Nur in `pi2_app_test`: Testkonsole (Fehlereinspeisung, Nachlaufmessung) und Test-Log | Abschnitt 2.10, SAF-06, SAF-10 |
 | `src/pi2_safety/safety_logic.c` | Safety-Entscheidung je Zyklus, Quervergleich P3, Datenalter P4, Zustandsautomat | SAF-06, SAF-08, SAF-11 |
 | `src/pi2_safety/sensors.c` | Zwei phasenversetzte Sensor-Threads, Einzelprüfungen P1 und P2 | SAF-03, SAF-04 |
 | `src/pi2_safety/motor.c` | Umsetzung der freigegebenen Stufe, Selbstabschaltung bei Ausbleiben der Safety-Logik | SAF-01, SAF-07 |
-| `src/pi2_safety/bt_server.c` | Empfang, Prüfung und Versand der Nachrichten (RFCOMM / TCP) | SAF-05, SEC-02, SEC-03 |
+| `src/pi2_safety/bt_server.c` | Empfang, Prüfung und Versand der Nachrichten (RFCOMM / TCP), Adressprüfung der Gegenstelle, Zeitgrenzen der Verbindung | SAF-05, SEC-02, SEC-03 |
 | `src/pi2_safety/shared.c` | Gemeinsame Datensätze mit je einem Mutex (`PTHREAD_PRIO_INHERIT`) | Abschnitt 2.7 |
 | `src/pi2_safety/watchdog.c` | Hardware-Watchdog des Raspberry Pi (`/dev/watchdog`) | Ergänzung |
 | `src/pi2_safety/hal.h` / `hal_pigpio.c` / `hal_sim.c` | Hardware-Abstraktion für GPIO/PWM (`pigpio`) bzw. PC-Simulation | Abschnitt 2.13 |
 | `src/pi2_safety/pi2_config.h` | Pins, Takte, PWM-Stufen, Sicherheitsabstände, Thread-Prioritäten | SAF-07, Abschnitt 2.13 |
-| `src/common/` | Gemeinsamer Code mit Pi 1: Nachrichtenformat, AES-256-GCM, Session, Transport, Klartextnamen, Zeitbasis | SEC-01 bis SEC-03 |
+| `src/common/` | Gemeinsamer Code mit Pi 1: Nachrichtenformat, AES-256-GCM, Session, Transport (inkl. Bluetooth-Sicherheitsstufe), Signal-Handler, Klartextnamen, Zeitbasis | SEC-01 bis SEC-03 |
 
 ### Zentrale Begriffe
 
@@ -62,11 +63,12 @@ Es existieren vier gemeinsame Datensätze: `sensor_data[2]`, `comm_data`, `safet
 
 ## 4. Ablauf von Start bis Ende
 
-1. **Voraussetzungen:** Prüfung der Sicherheitsabstände ($S_{\text{LOW}} < S_{\text{MEDIUM}} < S_{\text{HIGH}}$), Root-Rechte und des 32-Byte-Schlüssels (`--key`, Standard `/etc/ssm/psk.bin`, Rechte `0600`, SEC-01). Fehlt etwas, startet Pi 2 nicht.
-2. **Hardware:** `hal_init()` setzt zuerst `STBY`, `AIN1`, `AIN2` und `PWM` auf AUS, danach werden die Sensor-Pins eingerichtet (SAF-02).
-3. **Initialisierung:** Signal-Handler, gemeinsame Daten, lauschender Socket, Speichersperre (`mlockall(MCL_CURRENT | MCL_FUTURE)`) und Hardware-Watchdog (`watchdog_open()`).
-4. **Threads & Betrieb:** Die Echtzeit-Threads starten. Die Safety-Logik liefert `FEHLER`, bis beide Sensoren gültig sind und ein gültiger Heartbeat von Pi 1 vorliegt. `main` protokolliert jeden Wechsel von Zustand, Fehlercode oder Stufe.
-5. **Kontrolliertes Beenden (`STOP`, `SIGINT`, `SIGTERM`):** `safety_logic` wechselt in `SHUTDOWN`, die Motorsteuerung schaltet ab und bestätigt `LEVEL_OFF` in `motor_status`. Kam das `STOP` von Pi 1, sendet `bt_server` erst danach das `ACK` (SAF-09). Abschließend werden Threads, Socket, Kryptografie, Hardware und Watchdog (`Magic Close`) freigegeben. Konnte der Motor nicht abgeschaltet werden, bleibt der Watchdog offen und erzwingt einen Reset.
+1. **Aufruf:** `pi2_app [--tcp PORT | --peer ADRESSE] [--key PFAD] [--no-watchdog]`. Im Betrieb über Bluetooth gehört `--peer <Adresse von Pi 1>` dazu; ohne startet Pi 2 mit Warnung.
+2. **Voraussetzungen:** Prüfung der Sicherheitsabstände ($S_{\text{LOW}} < S_{\text{MEDIUM}} < S_{\text{HIGH}}$), Root-Rechte und des 32-Byte-Schlüssels (`--key`, Standard `/etc/ssm/psk.bin`, Rechte `0600`, SEC-01). Fehlt etwas, startet Pi 2 nicht.
+3. **Hardware:** `hal_init()` setzt zuerst `STBY`, `AIN1`, `AIN2` und `PWM` auf AUS, danach werden die Sensor-Pins eingerichtet (SAF-02).
+4. **Initialisierung:** Signal-Handler, gemeinsame Daten, lauschender Socket, Speichersperre (`mlockall(MCL_CURRENT | MCL_FUTURE)`) und Hardware-Watchdog (`watchdog_open()`).
+5. **Threads & Betrieb:** Die Echtzeit-Threads starten. Die Safety-Logik liefert `FEHLER`, bis beide Sensoren gültig sind und ein gültiger Heartbeat von Pi 1 vorliegt. `main` protokolliert jeden Wechsel von Zustand, Fehlercode oder Stufe.
+6. **Kontrolliertes Beenden (`STOP`, `SIGINT`, `SIGTERM`):** `safety_logic` wechselt in `SHUTDOWN`, die Motorsteuerung schaltet ab und bestätigt `LEVEL_OFF` in `motor_status`. Kam das `STOP` von Pi 1, sendet `bt_server` erst danach das `ACK` (SAF-09). Abschließend werden Threads, Socket, Kryptografie, Hardware und Watchdog (`Magic Close`) freigegeben. Konnte der Motor nicht abgeschaltet werden, bleibt der Watchdog offen und erzwingt einen Reset.
 
 ### Betriebshinweise
 * Ohne Echo innerhalb von 4 m bleibt das System in `FEHLER / SENSOR` (Rückwand im Messbereich erforderlich).
@@ -84,12 +86,12 @@ Geprüft gegen die neun verpflichtenden Regeln gemäß Projektfestlegung (`docum
 |---|---|---|---|
 | **Dir 2.1** | Übersetzung ohne Fehler | erfüllt | GCC mit `-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Werror` ohne Fehler/Warnungen (Raspberry Pi und PC-Simulation). |
 | **Dir 3.1** | Rückverfolgbarkeit zu Anforderungen | erfüllt | Kommentare verweisen auf SAF, SEC, H, P, T und TC; Erweiterungen gegenüber dem Designdokument sind in [abweichungen.md](abweichungen.md) dokumentiert. |
-| **Dir 4.1** | Laufzeitfehler minimieren | erfüllt | Zeiger- und Bereichsprüfungen vor jedem Zugriff/Cast, keine dynamische Speicherverwaltung im Anwendungscode zur Laufzeit (216 Unit-Test-Prüfungen in `test_pi2.c`). |
+| **Dir 4.1** | Laufzeitfehler minimieren | erfüllt | Zeiger- und Bereichsprüfungen vor jedem Zugriff/Cast, keine dynamische Speicherverwaltung im Anwendungscode zur Laufzeit (216 Unit-Test-Prüfungen in `test_pi2.c`, 18 Integrationstests in `tests/e2e/run_e2e.py`). |
 | **Dir 4.6** | Typen mit fester Breite | erfüllt (mit Ausnahmen) | Durchgehend `<stdint.h>`-Typen, `bool`, `size_t`, `char_t` (Ausnahmen siehe unten). |
 | **Dir 4.7** | Fehlerinformationen auswerten | erfüllt (Projektliste) | Alle eigenen `int32_t`-Rückgaben sowie POSIX- und `pigpio`-Fehlercodes werden ausgewertet (Ausnahmen siehe unten). |
 | **Dir 4.10** | Include-Guards | erfüllt | Eindeutige `#ifndef NAME_H` / `#define NAME_H` in allen Headern. |
 | **Dir 4.11** | Bibliotheksargumente prüfen | erfüllt | Längenprüfungen vor `memcpy`/`memmove`, `strtol` mit `errno`- und Endzeigerprüfung, Bereichsprüfung vor Index- und PWM-Übergaben (`1..1000`). |
-| **Rule 14.2** | Wohlgeformte `for`-Schleifen | erfüllt | Ohne Befund im `cppcheck`-MISRA-Addon sowie manueller Durchsicht. |
+| **Rule 14.2** | Wohlgeformte `for`-Schleifen | erfüllt | Ohne Befund im `cppcheck`-MISRA-Addon sowie manueller Durchsicht. Die zuvor in `main_pi1.c` vorhandene Schleife mit `&& (result == 0)` in der Bedingung ist mit `common/app_signals.c` entfallen. |
 | **Rule 15.1** | Kein `goto` | erfüllt | Kein `goto` im Code (`cppcheck` ohne Befund). |
 
 ### Dokumentierte Abweichungen (Deviations)
