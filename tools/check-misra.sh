@@ -9,6 +9,8 @@ cd "$REPO_ROOT"
 mkdir -p ${DOCSDIR}
 XML_FILE="${DOCSDIR}/cppcheck-results.xml"
 FINDINGS_TEX="${DOCSDIR}/misra-findings.tex"
+# Gepruefte Verzeichnisse (auch fuer den Bericht)
+SRC_DIRS="src/common src/pi1_host src/pi2_safety tools/mock_pi2"
 
 echo "~~~ Running cppcheck ... ~~~"
 cppcheck --xml --xml-version=2 \
@@ -23,8 +25,19 @@ cppcheck --xml --xml-version=2 \
          --suppress=normalCheckLevelMaxBranches \
          -I src/common \
          -I src/pi1_host \
-         src/common src/pi1_host tools/mock_pi2 2> "$XML_FILE" || true
+         -I src/pi2_safety \
+         ${SRC_DIRS} 2> "$XML_FILE" || true
 echo "DONE! XML file ready at ${XML_FILE}"
+
+# Plausibilitaetspruefung: Laeuft das Addon nicht (z. B. python3 fehlt), bleibt
+# die XML ohne MISRA-Eintraege und der Bericht wuerde faelschlich "bestanden"
+# melden. Der Code enthaelt bewusst Funde ausserhalb der Pflichtregeln
+# (z. B. Rule 21.6 fuer <stdio.h>), daher muss es mindestens einen geben.
+if grep -q -e 'id="internalError"' -e 'id="failedToExecuteAddon"' "$XML_FILE" ||
+   ! grep -q 'id="misra-c2012-' "$XML_FILE"; then
+    echo "FEHLER: MISRA-Addon nicht oder nicht vollstaendig gelaufen, siehe ${XML_FILE}" >&2
+    exit 1
+fi
 
 echo "~~~ Generating HTML report from Misra XML ~~~"
 cppcheck-htmlreport --file="$XML_FILE" \
@@ -34,7 +47,7 @@ cppcheck-htmlreport --file="$XML_FILE" \
 echo "DONE! HTML report ready at ${DOCSDIR}/report-html/index.html"
 
 echo "~~~ Exporting Misra XML to .tex ~~~"
-python3 tools/misra_xml_to_tex.py "$XML_FILE" "$FINDINGS_TEX"
+python3 tools/misra_xml_to_tex.py "$XML_FILE" "$FINDINGS_TEX" "$SRC_DIRS"
 echo "DONE! TeX file ready at ${FINDINGS_TEX}"
 
 if command -v pdflatex >/dev/null 2>&1; then

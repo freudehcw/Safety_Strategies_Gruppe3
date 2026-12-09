@@ -71,3 +71,32 @@ Jeder Datensatz hat genau einen schreibenden Thread und einen eigenen `pthread_m
 * **Hinweis bei falschem Schlüssel:** Scheitern in einer neuen Verbindung alle Nachrichten von Pi 2 an der Tag-Prüfung, trennt Pi 1 mit dem Grund `Schluessel falsch?` und gibt einmalig einen Hinweis auf der Konsole aus.
 * **Bluetooth-Sicherheitsstufe:** Der RFCOMM-Socket verlangt `BT_SECURITY_HIGH` (in `common/transport.c`); die Pis müssen mit Bestätigung des Zahlencodes gekoppelt sein (siehe [pi1_inbetriebnahme.md](pi1_inbetriebnahme.md), Schritt 6).
 * **Kryptografie nur im `comm`-Thread:** `EVP_CIPHER_CTX` wird einmal in `crypto_init()` angelegt und ausschließlich vom Kommunikations-Thread genutzt – dadurch sind keine zusätzlichen Mutexe erforderlich.
+
+## MISRA-C:2012-Konformitätsnachweis
+
+Geprüft gegen die neun verpflichtenden Regeln gemäß Projektfestlegung (`documents/vorgaben/MISRA_C_verpflichtende_Regeln.pdf`), wie bei Pi 2 (siehe [pi2_ueberblick.md](pi2_ueberblick.md), Abschnitt 5). **Geltungsbereich:** `src/pi1_host/`, `src/common/` und `tools/mock_pi2/`. Automatisiert prüft das `cppcheck`-MISRA-Addon (`tools/check-misra.sh`) davon nur Rule 14.2 und Rule 15.1; die Directives sind durch Build, Tests und Review belegt.
+
+| Regel | Inhalt | Status | Nachweis |
+|---|---|---|---|
+| **Dir 2.1** | Übersetzung ohne Fehler | erfüllt | GCC mit `-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Werror` (CMake) ohne Fehler/Warnungen auf Pi 1 und in der PC-Simulation. |
+| **Dir 3.1** | Rückverfolgbarkeit zu Anforderungen | erfüllt | Kommentare verweisen auf SAF, SEC, Abschnitte und Festlegungen des Designdokuments; Erweiterungen stehen in [abweichungen.md](abweichungen.md). |
+| **Dir 4.1** | Laufzeitfehler minimieren | erfüllt | Zeiger-, Längen- und Bereichsprüfungen vor jedem Zugriff, Frame-Länge vor der Entschlüsselung geprüft, keine dynamische Speicherverwaltung im zyklischen Betrieb; Unit-Tests `test_common`, `test_pi1` und Integrationstests `tests/e2e/run_e2e.py`. |
+| **Dir 4.6** | Typen mit fester Breite | erfüllt (mit Ausnahmen) | Durchgehend `<stdint.h>`-Typen, `bool`, `size_t`, `char_t` (Ausnahmen siehe unten). |
+| **Dir 4.7** | Fehlerinformationen auswerten | erfüllt (Projektliste) | Eigene `int32_t`-Rückgaben, POSIX-, BlueZ- und OpenSSL-Fehlercodes werden ausgewertet (Ausnahmen siehe unten). |
+| **Dir 4.10** | Include-Guards | erfüllt | `#ifndef NAME_H` / `#define NAME_H` in allen Headern. |
+| **Dir 4.11** | Bibliotheksargumente prüfen | erfüllt | Längenprüfungen vor `memcpy`/`memmove`, `strtoll` mit `errno`- und Endzeigerprüfung, Bluetooth-Adresse vor `str2ba` geprüft, RFCOMM-Kanal `1..30`, Puffergrößen bei `snprintf`/`strerror_r`. |
+| **Rule 14.2** | Wohlgeformte `for`-Schleifen | erfüllt | Zweiter Ausdruck enthält nur Schleifenzähler und bool-Flags; die Schleife in `ui_lcd.c` (`output_lines`) nutzt dafür das Flag `ok` statt `result == 0`. |
+| **Rule 15.1** | Kein `goto` | erfüllt | Kein `goto` im Code. |
+
+### Dokumentierte Abweichungen (Deviations)
+* **Dir 4.1 (Kryptografie-Bibliothek):** wie bei Pi 2 – `crypto_init()` legt beim Start einmalig zwei `EVP_CIPHER_CTX` über OpenSSL an; im zyklischen Betrieb wird kein Speicher angefordert.
+* **Dir 4.6 (Standard-Basistypen), nur wo eine fremde Schnittstelle sie vorgibt:**
+  * OpenSSL EVP: `int outl` und `(int)`-Casts für Längen in `crypto_utils.c` (Längen sind vorher auf ≤ Frame-Größe begrenzt).
+  * Socket-API: `int so_error` (`getsockopt`) und `int one` (`setsockopt`) in `transport.c`.
+  * `ioctl(..., I2C_SLAVE, (unsigned long)addr)` in `lcd_i2c.c`, `strerror_r((int)err, ...)` in `bt_client.c`.
+  * `<signal.h>`: Handler `void f(int signum)` in `main_pi1.c` und `app_signals.h`; `main(int argc, char **argv)`.
+  * `strtoll`: Ergebnis als `long long` in `options.c`, danach auf den Zielbereich geprüft.
+  * `setvbuf`: Puffer `static char g_stdio_buf[]` in `logging.c`.
+  * `printf`-Familie: Casts auf `unsigned`, `long`, `unsigned long long` passend zum Formatbezeichner (`%u`, `%ld`, `%llu`) in `logging.c`, `options.c`, `ui_lcd.c`.
+  * Testwerkzeug `tools/mock_pi2` (läuft nur auf dem Entwicklungsrechner): `unsigned` für `sscanf("%u")`, `long` aus `strtol`, `(int)` für `fgets`, `double` für die Zeitausgabe.
+* **Dir 4.7 (bewusst ignorierte Rückgabewerte):** `printf`/`fprintf`/`snprintf`/`fflush`/`strftime` (Anzeige- und Diagnoseausgaben, Puffer vorher ausreichend groß), `close`/`fclose`/`pthread_mutex_destroy` im Aufräumpfad, `pthread_mutex_unlock` (nach erfolgreichem Lock desselben Threads), `tcsetattr` beim Wiederherstellen des Terminals (Ende bzw. Signal-Handler), `poll(NULL, 0, …)` als reine Wartezeit, `signal`/`raise` in `on_fatal`, `log_ring_push` (Verwerfen wird im Ringpuffer gezählt und protokolliert) sowie `memset`/`memcpy`/`memmove` (liefern den Zielzeiger).

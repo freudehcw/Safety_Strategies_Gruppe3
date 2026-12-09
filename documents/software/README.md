@@ -23,7 +23,9 @@ Die detaillierte Dokumentation aller Funktionen, Strukturen, Makros und Paramete
 ### Raspberry Pi 1 (Bedienung, LCD, Logging, Client)
 | Datei | Inhalt |
 |---|---|
-| [pi1_ueberblick.md](pi1_ueberblick.md) | Module (`pi1_host/` & `common/`), Threads, gemeinsame Daten, Ablauf und Designentscheidungen |
+| [pi1_ueberblick.md](pi1_ueberblick.md) | Module (`pi1_host/` & `common/`), Threads, gemeinsame Daten, Ablauf, Designentscheidungen und MISRA-C:2012-Nachweis |
+| [pi1_kommunikation.md](pi1_kommunikation.md) | Kommunikations-Thread (Phasen, Prüfreihenfolge, Session, AES-256-GCM, RFCOMM) mit Prüfungsfragen |
+| [pi1_bedienung_anzeige_logging.md](pi1_bedienung_anzeige_logging.md) | Tastaturbedienung, LCD-Anzeige (HD44780/PCF8574) und CSV-Logging mit Prüfungsfragen |
 | [pi1_inbetriebnahme.md](pi1_inbetriebnahme.md) | Schritt-für-Schritt-Inbetriebnahme auf Raspberry Pi 1 und Gesamttest mit Pi 2 |
 
 ### Raspberry Pi 2 (Sensoren, Safety-Logik, Motor, Server)
