@@ -5,8 +5,7 @@
  * Quelle fuer den Zufall der Session-ID: getrandom(2), Linux man-pages
  * (ueber crypto_random() in crypto_utils.c).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "session.h"
 

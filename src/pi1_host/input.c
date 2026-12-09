@@ -7,8 +7,7 @@
  * Taste 1-3 gedrueckt wurde, bleibt level_chosen = false und der
  * Kommunikations-Thread sendet keine Heartbeats (Pi 2 bleibt sicher in FEHLER).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "input.h"
 

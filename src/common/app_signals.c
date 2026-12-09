@@ -1,8 +1,7 @@
 /*
  * app_signals.c - Gemeinsame Einrichtung der Signal-Handler (siehe app_signals.h).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "app_signals.h"
 

@@ -7,8 +7,7 @@
  * blockiert nie dauerhaft). send() mit MSG_NOSIGNAL, damit eine getrennte
  * Verbindung kein SIGPIPE ausloest.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "transport.h"
 

@@ -25,7 +25,7 @@
  * nicht threadsicher; nur der Kommunikations-Thread verwendet seal/open.
  *
  * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5;
- * Erstfassung Claude Fable 5.2), geprueft von: <Name>
+ * Erstfassung Claude Fable 5.2).
  */
 #include "crypto_utils.h"
 

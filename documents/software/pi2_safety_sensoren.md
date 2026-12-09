@@ -1,6 +1,6 @@
 # Pi 2 – Safety-Logik und Sensoren (`safety_logic.c`, `sensors.c`)
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5).
 
 ---
 

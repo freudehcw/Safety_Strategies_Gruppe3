@@ -24,7 +24,7 @@
  * crypto_random() ist davon nicht betroffen und darf ueberall verwendet werden.
  *
  * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5;
- * Erstfassung Claude Fable 5.2), geprueft von: <Name>
+ * Erstfassung Claude Fable 5.2).
  */
 #ifndef CRYPTO_UTILS_H
 #define CRYPTO_UTILS_H

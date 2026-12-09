@@ -107,12 +107,10 @@ make
 
 ## Einsatz von Sprachmodellen
 
-Teile des Codes und der Dokumentation wurden mit Unterstützung von Sprachmodellen erstellt. Werkzeug und Modell stehen im Kopfkommentar jeder betroffenen Datei, zusammen mit dem Vermerk `geprueft von: <Name>` für die Durchsicht durch ein Gruppenmitglied.
+Teile des Codes und der Dokumentation wurden mit Unterstützung von Sprachmodellen erstellt. Werkzeug und Modell stehen im Kopfkommentar jeder betroffenen Datei.
 
 | Teil | Werkzeug und Modell | Prüfung |
 |---|---|---|
 | `src/pi2_safety/`, `tests/test_pi2.c`, `tests/e2e/`, `tools/pi1_sim.py`, `src/common/app_signals.*` | Claude Code mit Claude Fable 5.2 und Claude Opus 5.5 | Build mit `-Werror`, Unit- und Integrationstests (`ctest`), cppcheck mit MISRA-Addon, Betrieb am Aufbau |
 | `src/pi1_host/`, übrige Dateien in `src/common/`, `tools/mock_pi2/` | Claude Code mit Claude Opus 5.5 | Build mit `-Werror`, Unit-Tests, cppcheck mit MISRA-Addon, Betrieb am Aufbau |
 | Dokumentation unter `documents/software/` | Claude Code (siehe Kopf der jeweiligen Datei) | Durchsicht durch die Gruppe |
-
-Die Durchsicht durch ein zweites Gruppenmitglied ist noch offen (Platzhalter `<Name>`).

@@ -11,8 +11,7 @@
  * Werte sind in NIST SP 800-38D referenziert. Kryptografie: OpenSSL EVP
  * (https://www.openssl.org) ueber crypto_utils.c.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include <stdio.h>
 #include <stdlib.h>

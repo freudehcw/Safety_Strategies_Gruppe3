@@ -15,8 +15,7 @@
  * Der Thread ist der einzige Schreiber von link_status und der einzige
  * Nutzer von crypto_seal/crypto_open (siehe crypto_utils.h).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_BT_CLIENT_H
 #define PI1_BT_CLIENT_H

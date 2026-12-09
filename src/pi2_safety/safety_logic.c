@@ -2,8 +2,7 @@
  * safety_logic.c - Safety-Entscheidung je Zyklus (safety_evaluate) und der
  * Safety-Logik-Thread, der sie alle 50 ms ausfuehrt.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include "safety_logic.h"
 

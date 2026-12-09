@@ -3,7 +3,7 @@
  * vom Hauptprogramm-Thread aufgerufen, nie aus dem Safety-Logik-Thread.
  *
  * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2
- * und Claude Opus 5.5), geprueft von: <Name>
+ * und Claude Opus 5.5).
  */
 #include "testmode.h"
 

@@ -2,8 +2,7 @@
  * motor.c - Motorsteuerungs-Thread: setzt die von der Safety-Logik
  * freigegebene Stufe um, sonst Motor AUS.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include "motor.h"
 

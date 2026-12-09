@@ -3,8 +3,7 @@
  * (Kodierung laut Designdokument Tabelle 11). Verwendet von Pi 1 (LCD, Log)
  * und Pi 2 (Protokoll der Zustandswechsel).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef NAMES_H
 #define NAMES_H

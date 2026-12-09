@@ -12,7 +12,7 @@
  * proto_encode/proto_decode. Nur dieser Thread verwendet die Kryptografie.
  *
  * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2
- * und Claude Opus 5.5), geprueft von: <Name>
+ * und Claude Opus 5.5).
  */
 #include "bt_server.h"
 

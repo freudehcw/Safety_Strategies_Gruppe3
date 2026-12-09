@@ -11,8 +11,7 @@
  *   23     Nutzdaten      n B
  *   23+n   Tag           16 B
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef PROTOCOL_H
 #define PROTOCOL_H

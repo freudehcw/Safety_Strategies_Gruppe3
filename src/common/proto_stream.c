@@ -2,8 +2,7 @@
  * proto_stream.c - Zerlegt den Byte-Datenstrom in Frames
  * (Designdokument Abschnitt 2.8). Beschreibung siehe proto_stream.h.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "proto_stream.h"
 

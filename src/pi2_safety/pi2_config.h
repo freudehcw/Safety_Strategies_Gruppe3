@@ -3,8 +3,7 @@
  * siehe Designdokument Abschnitt "Pinout"), Zeitverhalten der Threads und
  * Motoransteuerung.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef PI2_CONFIG_H
 #define PI2_CONFIG_H

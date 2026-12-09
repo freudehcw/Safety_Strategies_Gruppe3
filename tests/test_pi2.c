@@ -6,8 +6,7 @@
  * P2 und P3 folgen den Klarstellungen 4 und 5 aus pi2_agent_prompt.md.
  * Die Testnamen verweisen auf die Testfaelle TC-xx des Designdokuments.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include <inttypes.h>
 #include <stdbool.h>

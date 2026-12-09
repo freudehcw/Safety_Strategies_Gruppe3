@@ -1,6 +1,6 @@
 # Pi 1 – Bedienung, Anzeige und Logging (`input.c`, `ui_lcd.c`, `lcd_i2c.c`, `logging.c`)
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
 Keine dieser Funktionen ist sicherheitsrelevant: Fällt eine davon aus, bleibt die Abschaltung durch Pi 2 unverändert wirksam.
 

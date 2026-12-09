@@ -7,8 +7,7 @@
  * sofort, ohne Enter). input_terminal_restore() stellt den alten Zustand
  * wieder her und muss beim Beenden in JEDEM Fall aufgerufen werden.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_INPUT_H
 #define PI1_INPUT_H

@@ -5,8 +5,7 @@
  *   hal_pigpio.c - reale Hardware ueber pigpio (Raspberry Pi 4B)
  *   hal_sim.c    - Simulation fuer Entwicklung und Tests ohne Hardware
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef HAL_H
 #define HAL_H

@@ -7,8 +7,7 @@
  * TB6612FNG Kanal A: Hardware-PWM an PWMA, Richtung ueber AIN1/AIN2,
  * STBY als Enable.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include "hal.h"
 

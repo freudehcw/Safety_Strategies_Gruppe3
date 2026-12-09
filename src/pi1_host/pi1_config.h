@@ -3,8 +3,7 @@
  * Werte (Takte, Timeouts, Typcodes) stehen in src/common/config.h und
  * src/common/protocol.h.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_CONFIG_H
 #define PI1_CONFIG_H

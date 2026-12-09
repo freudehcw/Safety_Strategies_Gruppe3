@@ -15,8 +15,7 @@
  * RFCOMM-Verbindungsaufbau kann mehrere Sekunden dauern und darf den
  * Kommunikations-Thread nicht aufhalten.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef TRANSPORT_H
 #define TRANSPORT_H
