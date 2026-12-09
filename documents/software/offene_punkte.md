@@ -18,7 +18,6 @@ Stand: 09.12.2026. Erledigte Punkte werden hier gestrichen bzw. in die jeweilige
 
 | Punkt | Beschreibung |
 |---|---|
-| Timeout Verbindungsaufbau Pi 1 | `PI1_CONNECT_TIMEOUT_MS` = 5 s liegt knapp unter dem Bluetooth-Page-Timeout (5,12 s). Ein Verbindungsaufbau kann so abgebrochen werden, kurz bevor er gelingen würde. Entscheidung offen (z. B. 10 s). |
 | `connectable` auf Pi 2 | `sudo btmgmt connectable on` gilt nur bis zum Neustart und muss derzeit von Hand gesetzt werden ([pi1_inbetriebnahme.md](pi1_inbetriebnahme.md), Schritt 7). |
 | MISRA-Bericht neu erzeugen | `tools/check-misra.sh` prüft jetzt auch `src/pi2_safety`; der Bericht in `documents/misra/` muss auf dem Pi neu erzeugt werden (cppcheck nötig). |
 

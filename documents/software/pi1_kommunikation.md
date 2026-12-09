@@ -21,7 +21,7 @@ Die verwendeten Bausteine aus `src/common/`:
 | Phase | Was passiert | Übergang |
 |---|---|---|
 | `DISCONNECTED` | wartet bis zum nächsten Versuch (1 s nach dem letzten Versuch bzw. Verlust) | Versuch starten → `CONNECTING` |
-| `CONNECTING` | nicht blockierendes `connect()`, Abschluss über `poll()` | verbunden → `WAIT_STATUS`; Fehler oder 5 s → `DISCONNECTED` |
+| `CONNECTING` | nicht blockierendes `connect()`, Abschluss über `poll()` | verbunden → `WAIT_STATUS`; Fehler oder 10 s → `DISCONNECTED` |
 | `WAIT_STATUS` | wartet auf den ersten gültigen `STATUS` und übernimmt daraus Session-ID und Sequenznummer | gültig → `ONLINE`; nach 1 s ohne → `DISCONNECTED` |
 | `ONLINE` | `HEARTBEAT` alle 100 ms, sobald eine Stufe gewählt ist; jeder `STATUS` aktualisiert `link_status` | Socket-Fehler → `DISCONNECTED`; Programmende → `STOPPING` |
 | `STOPPING` | `STOP` senden, höchstens 2 s auf `ACK` warten | `ACK` oder Zeitablauf → `DONE` |

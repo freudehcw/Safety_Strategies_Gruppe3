@@ -2,8 +2,7 @@
 """Einfache Gegenstelle fuer Pi 2: simuliert Pi 1 (Heartbeat, Stufe, Stop).
 
 Nur ein Entwicklungs- und Testwerkzeug, kein Ersatz fuer die Pi-1-Software.
-Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
-geprueft von: <Name>
+Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
 Das Frame-Format entspricht src/common/protocol.h. Die Nutzdaten werden wie in
 src/common/crypto_utils.c mit AES-256-GCM geschuetzt (Bytes 0-10 als AAD,
 96-Bit-Nonce, 128-Bit-Tag). Quelle: Python-Paket "cryptography"
