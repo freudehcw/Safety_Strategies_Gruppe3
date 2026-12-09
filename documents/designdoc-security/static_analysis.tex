@@ -1,4 +1,166 @@
-\clearpage
+% ===================================================================
+% static_analysis.tex  -  Statische Codeanalyse, SSM-Demonstrator Gruppe 3
+% Wird im Hauptdokument per \input{static_analysis} eingebunden.
+%
+% Benoetigte Pakete im Hauptdokument (falls noch nicht vorhanden):
+%   \usepackage{longtable}
+%   \usepackage[table]{xcolor}     % fuer \rowcolor
+% Gliederung: \subsection / \subsubsection unter einem \section.
+% ===================================================================
 \section{Statische Codeanalyse}
-\label{sec:static}
-\input{../static-analysis/cppcheck-findings}
+\label{sa:top}
+
+
+\subsection{Werkzeug und Durchführung}\label{sa:sec1}
+
+Für die statische Analyse wurde cppcheck [3] verwendet, eines der in der Lehrveranstaltung zugelassenen Werkzeuge [2]. Die Befunde stammen ausschließlich aus dem Werkzeug. Sie werden hier priorisiert, die fünf mit dem höchsten Risiko werden begründet und für jeden Befund wird entschieden, ob er behoben wird.
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2632\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7117\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Angabe} & \textbf{Wert} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Angabe} & \textbf{Wert} \\ \hline
+\endhead
+Werkzeug & Cppcheck 2.22.0, Sprachstandard C11 \\ \hline
+Geprüfter Code & \texttt{src/common}, \texttt{src/pi1\_host}, \texttt{src/pi2\_safety}, \texttt{tools/mock\_pi2} \\ \hline
+Nicht Teil dieses Laufs & Unit-Tests (\texttt{tests/}) und fremde Bibliotheken (OpenSSL, BlueZ, pigpio, siehe [11]) \\ \hline
+MISRA-Addon & In diesem Lauf nicht aktiviert. Die Konformität zu den neun verpflichtenden MISRA-C-Regeln ist gesondert dokumentiert [6]. \\ \hline
+Zeitpunkt & 07.12.2026, 23:32 \\ \hline
+\caption{Durchführung der statischen Analyse}\\
+\end{longtable}}
+
+Der Lauf meldet 10 Befunde, alle mit der Schwere style: 5 $\times$ variableScope, 4 $\times$ constParameterPointer und 1 $\times$ constParameterCallback. Befunde der Schwere error oder warning gibt es nicht. Auch Meldungen zu Pufferüberläufen, Formatstrings, nicht initialisierten Variablen oder Speicherlecks wurden nicht erzeugt. Alle Befunde sind von cppcheck der CWE-398 (Hinweis auf schlechte Codequalität) zugeordnet. Dass keine Fehler gemeldet werden, belegt nicht, dass es keine gibt (Abschnitt~\ref{sa:sec5}).
+
+
+\subsection{Bewertung und Priorisierung}\label{sa:sec2}
+
+Als Risikowert dient das Produkt aus der Schwere laut cppcheck und der Lage des Codes im System. Die Schwere wird übernommen (error = 3, warning = 2, style = 1). Die Lage berücksichtigt, wie nah der Code an der Schutzfunktion oder an nicht vertrauenswürdigen Eingaben liegt. Bei gleichem Risiko stehen Befunde, die das Verhalten zur Laufzeit beeinflussen könnten, vor rein kosmetischen.
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3412\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5363\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Wert} & \textbf{Schwere laut cppcheck} & \textbf{Lage des Codes} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Wert} & \textbf{Schwere laut cppcheck} & \textbf{Lage des Codes} \\ \hline
+\endhead
+3 & error & Safety-Pfad auf Pi 2 oder Rahmenverarbeitung (\texttt{src/pi2\_safety}, \texttt{src/common}) \\ \hline
+2 & warning & Verarbeitung von Funkdaten auf Pi 1 (\texttt{src/pi1\_host/bt\_client.c}) \\ \hline
+1 & style & Übriger Code (Anzeige, Protokoll, Testwerkzeuge) \\ \hline
+\caption{Bewertungsskala}\\
+\end{longtable}}
+
+
+\subsection{Befunde}\label{sa:sec3}
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0488\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1950\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2243\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2340\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0975\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0877\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0877\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Nr.} & \textbf{Datei:Zeile} & \textbf{Check-ID} & \textbf{Meldung} & \textbf{Schwere} & \textbf{Lage} & \textbf{Risiko} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Nr.} & \textbf{Datei:Zeile} & \textbf{Check-ID} & \textbf{Meldung} & \textbf{Schwere} & \textbf{Lage} & \textbf{Risiko} \\ \hline
+\endhead
+1 & \texttt{hal\_pigpio.c:36} & constParameterCallback & Parameter \texttt{userdata} kann als Zeiger auf const deklariert werden. Es handelt sich um eine Callback-Funktion, der Funktionszeiger müsste gecastet werden. & 1 & 3 & 3 \\ \hline
+2 & \texttt{sensors.c:75} & constParameterPointer & Parameter \texttt{arg} kann als Zeiger auf const deklariert werden. & 1 & 3 & 3 \\ \hline
+3 & \texttt{hal\_pigpio.c:60} & variableScope & Gültigkeitsbereich der Variable \texttt{i} kann verkleinert werden. & 1 & 3 & 3 \\ \hline
+4 & \texttt{bt\_client.c:145} & constParameterPointer & Parameter \texttt{c} kann als Zeiger auf const deklariert werden. & 1 & 2 & 2 \\ \hline
+5 & \texttt{bt\_client.c:112} & variableScope & Gültigkeitsbereich der Variable \texttt{buf} kann verkleinert werden. & 1 & 2 & 2 \\ \hline
+6 & \texttt{bt\_client.c:477} & constParameterPointer & Parameter \texttt{arg} kann als Zeiger auf const deklariert werden. & 1 & 2 & 2 \\ \hline
+7 & \texttt{bt\_client.c:82} & variableScope & Gültigkeitsbereich der Variable \texttt{text} kann verkleinert werden. & 1 & 2 & 2 \\ \hline
+8 & \texttt{bt\_client.c:212} & variableScope & Gültigkeitsbereich der Variable \texttt{rc} kann verkleinert werden. & 1 & 2 & 2 \\ \hline
+9 & \texttt{ui\_lcd.c:167} & constParameterPointer & Parameter \texttt{arg} kann als Zeiger auf const deklariert werden. & 1 & 1 & 1 \\ \hline
+10 & \texttt{logging.c:443} & variableScope & Gültigkeitsbereich der Variable \texttt{i} kann verkleinert werden. & 1 & 1 & 1 \\ \hline
+\caption{Alle Befunde von cppcheck, nach Risiko gereiht}\\
+\end{longtable}}
+
+
+\subsection{Argumentation der Top 5}\label{sa:sec4}
+
+\subsubsection{Nr. 1 -- constParameterCallback, hal\_pigpio.c:36 (Pi 2)}
+
+\textbf{Meldung.} cppcheck meldet für die Funktion \texttt{echo\_callback}, dass der Parameter \texttt{userdata} als Zeiger auf const deklariert werden könnte. Zugleich weist cppcheck selbst darauf hin, dass es sich um eine Callback-Funktion handelt und bei einer const-Deklaration der Funktionszeiger gecastet werden müsste.
+
+\textbf{Einstufung.} False Positive, wird nicht geändert.
+
+\textbf{Begründung.} \texttt{echo\_callback} wird bei pigpio als Alert-Callback registriert. Die Signatur ist von pigpio vorgegeben: \texttt{void (*)(int gpio, int level, uint32\_t tick, void *userdata)} [7]. In der MISRA-Dokumentation von Pi 2 ist sie ebenfalls als vorgegebene Signatur geführt [6]. Mit \texttt{const void *} wäre es ein anderer Funktionstyp. Der dann nötige Cast des Funktionszeigers würde beim Aufruf durch pigpio zu undefiniertem Verhalten führen (ISO/IEC 9899:2011, 6.5.2.2 [9]) und ist nach MISRA C:2012 Rule 11.1 nicht zulässig [4]. Der Callback gehört zur Echo-Messung der Abstandssensoren und damit zum Safety-Pfad (SAF-03). Das Risiko einer Änderung ist daher größer als der Nutzen.
+
+\subsubsection{Nr. 2 -- constParameterPointer, sensors.c:75 (Pi 2), gleichartig bt\_client.c:477 und ui\_lcd.c:167}
+
+\textbf{Meldung.} Der Parameter \texttt{arg} könnte als Zeiger auf const deklariert werden.
+
+\textbf{Einstufung.} False Positive, wird nicht geändert.
+
+\textbf{Begründung.} Die drei Funktionen sind Einstiegsfunktionen von Threads (Sensor-Thread auf Pi 2, Kommunikations- und Anzeige-Thread auf Pi 1) [6]. \texttt{pthread\_create} verlangt für die Startfunktion die Signatur \texttt{void *(*)(void *)} [8]. Der Parameter kann daher nicht als const deklariert werden, ohne den Typ der Funktion zu ändern. Die Abweichung von MISRA C:2012 Rule 8.13 (Advisory, Zeiger auf const) [4] ist durch die Schnittstelle vorgegeben.
+
+\subsubsection{Nr. 3 -- variableScope, hal\_pigpio.c:60 (Pi 2)}
+
+\textbf{Meldung.} Der Gültigkeitsbereich der Variable \texttt{i} könnte verkleinert werden.
+
+\textbf{Einstufung.} Zutreffend, ohne Auswirkung auf das Verhalten. Wird nicht behoben, die Abweichung ist akzeptiert.
+
+\textbf{Begründung.} Die Variable ist am Funktionsanfang deklariert, wird laut cppcheck aber nur in einem inneren Block verwendet. Das ist ein Stilbefund (CWE-398) ohne Sicherheitswirkung und kein Verstoß gegen eine der verpflichtenden MISRA-Regeln. \texttt{hal\_pigpio.c} gehört zum Safety-Pfad und lässt sich nur am Raspberry Pi bauen [6]. Eine Änderung würde nach den Regeln des Projekts einen Pull Request mit Prüfung durch ein zweites Gruppenmitglied [5] und einen erneuten Test am Aufbau erfordern. Da der Befund das Verhalten nicht beeinflusst, überwiegt das Risiko einer Änderung am bereits getesteten Safety-Pfad den Nutzen.
+
+\subsubsection{Nr. 4 -- constParameterPointer, bt\_client.c:145 (Pi 1)}
+
+\textbf{Meldung.} Der Parameter \texttt{c} könnte als Zeiger auf const deklariert werden.
+
+\textbf{Einstufung.} Zutreffend. Wird nicht behoben, die Abweichung ist akzeptiert.
+
+\textbf{Begründung.} Die Funktion liest laut cppcheck nur über den Zeiger und schreibt nicht. Die Signatur ist hier nicht durch pthread oder pigpio vorgegeben, die Funktion ist intern. Der Befund ist eine Abweichung von MISRA C:2012 Rule 8.13 (Advisory) [4], die nicht zu den verpflichtenden Regeln des Projekts gehört [6]. Ein \texttt{const} ließe sich ergänzen, ändert aber nichts am Verhalten. Die Abweichung wird aus denselben Gründen wie bei Nr. 3 nicht mehr geändert.
+
+\subsubsection{Nr. 5 -- variableScope, bt\_client.c:112 (Pi 1)}
+
+\textbf{Meldung.} Der Gültigkeitsbereich der Variable \texttt{buf} könnte verkleinert werden.
+
+\textbf{Einstufung.} Zutreffend. Wird nicht behoben, die Abweichung ist akzeptiert.
+
+\textbf{Begründung.} \texttt{buf} ist ein Puffer in der Kommunikation von Pi 1, die Daten von der Funkstrecke verarbeitet. Der Befund ist ein Stilbefund, cppcheck meldet weder einen Pufferüberlauf noch eine Verwendung ohne Initialisierung. Ein kleinerer Gültigkeitsbereich wäre sauberer, ändert aber nichts am Verhalten des Puffers. Der Befund wird aus denselben Gründen wie bei Nr. 3 nicht mehr geändert.
+
+\textbf{Übrige Befunde.} Nr. 6 und Nr. 9 sind gleichartig zu Nr. 2 (Thread-Einstiegsfunktionen) und werden nicht geändert. Nr. 7, Nr. 8 und Nr. 10 sind wie Nr. 3 und Nr. 5 reine Stilbefunde ohne Einfluss auf das Verhalten und ohne Bezug zur Schutzfunktion. Sie werden wie Nr. 3 bis 5 nicht behoben.
+
+{\footnotesize\sloppy\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3900\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4387\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Einstufung} & \textbf{Anzahl} & \textbf{Befunde} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[HTML]{DDE4EE}\textbf{Einstufung} & \textbf{Anzahl} & \textbf{Befunde} \\ \hline
+\endhead
+False Positive, nicht geändert & 4 & Nr. 1, 2, 6, 9 \\ \hline
+Zutreffend, nicht behoben (Abweichung akzeptiert) & 6 & Nr. 3, 4, 5, 7, 8, 10 \\ \hline
+\caption{Ergebnis der Einstufung}\\
+\end{longtable}}
+
+
+\subsection{Aussagekraft und Grenzen}\label{sa:sec5}
+
+Die Analyse hat keinen Befund mit Sicherheitswirkung ergeben. Das Ergebnis ist aber begrenzt aussagekräftig:
+
+\begin{itemize}
+  \item cppcheck erkennt typische Fehlermuster im Quelltext. Es prüft weder das Zusammenspiel der Threads noch die Logik des Protokolls oder das Zeitverhalten.
+  \item Der Lauf verwendet das MISRA-Addon nicht. Die Konformität zu den verpflichtenden MISRA-C-Regeln ist gesondert dokumentiert [6] und nicht Teil dieses Berichts.
+  \item Unit-Tests und fremde Bibliotheken wurden nicht analysiert. Bekannte Schwachstellen der Bibliotheken stehen in der Software-BOM [11].
+  \item Der Frame-Parser verarbeitet Daten vor der Authentifizierung und läuft auf Pi 2 mit root-Rechten (Threat T14 in der STRIDE-Analyse [10]). Dafür ist die statische Analyse allein nicht ausreichend. Ergänzend sind ein Fuzz-Test des Parsers und ein Testlauf mit AddressSanitizer und UndefinedBehaviorSanitizer sinnvoll.
+\end{itemize}
+
+
+\subsection{Quellen}\label{sa:sec6}
+
+Stand der Online-Quellen: 08.12.2026.
+
+\begin{description}\setlength\itemsep{2pt}
+  \item[{[1]}] Gruppe 3: Git-Repository Safety\_Strategies\_Gruppe3. https://github.com/freudehcw/Safety\_Strategies\_Gruppe3
+  \item[{[2]}] A. Benz: Interdisziplinäres Projekt, General information (Folien zur Lehrveranstaltung), Hochschule Campus Wien, WS 2026/27.
+  \item[{[3]}] Cppcheck: A tool for static C/C++ code analysis, Version 2.22.0. https://cppcheck.sourceforge.io
+  \item[{[4]}] MISRA Consortium: MISRA C:2012, Guidelines for the use of the C language in critical systems (Rule 8.13, Rule 11.1).
+  \item[{[5]}] Gruppe 3: Designdokument Geschwindigkeitsabhängiges Schutzsystem, Stand 10.11.2026, Abschnitt 2.12 (Programmierrichtlinien und Versionskontrolle).
+  \item[{[6]}] Gruppe 3: Softwaredokumentation zu Pi 1 und Pi 2 (Überblick, Sensoren, Motor und Hardware-Schicht, MISRA-Konformität, Stand), Stand 18.--20.11.2026, Verzeichnis documents/software im Repository [1].
+  \item[{[7]}] pigpio: C library for the Raspberry Pi GPIO, Funktion gpioSetAlertFuncEx. http://abyz.me.uk/rpi/pigpio/ und https://github.com/joan2937/pigpio
+  \item[{[8]}] The Linux man-pages project: pthread\_create(3). https://man7.org/linux/man-pages/man3/pthread\_create.3.html
+  \item[{[9]}] ISO/IEC 9899:2011: Programming languages -- C, Abschnitt 6.5.2.2 (Function calls).
+  \item[{[10]}] Gruppe 3: STRIDE-Analyse, Verzeichnis documents/designdoc-security im Repository [1].
+  \item[{[11]}] Gruppe 3: Software-BOM mit bekannten Schwachstellen, Verzeichnis documents/sbom im Repository [1].
+\end{description}
