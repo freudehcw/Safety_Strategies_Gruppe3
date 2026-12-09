@@ -505,14 +505,20 @@ int main(int argc, char **argv)
     cfg.tcp_port = (uint16_t)MOCK_DEFAULT_PORT;
     (void)snprintf(key_path, sizeof(key_path), "%s", CFG_PSK_DEFAULT_PATH);
 
-    for (a = 1; a < argc; a++) {
+    /* while statt for: Optionen mit Wert ueberspringen zwei Argumente, der
+     * Zaehler einer for-Schleife darf im Rumpf nicht veraendert werden
+     * (MISRA Rule 14.2). */
+    a = 1;
+    while (a < argc) {
+        int32_t step = 1;
+
         if ((strcmp(argv[a], "--port") == 0) && ((a + 1) < argc)) {
             long p = strtol(argv[a + 1], NULL, 10);
             cfg.tcp_port = ((p > 0) && (p <= 65535)) ? (uint16_t)p : 0U;
-            a++;
+            step = 2;
         } else if ((strcmp(argv[a], "--key") == 0) && ((a + 1) < argc)) {
             (void)snprintf(key_path, sizeof(key_path), "%s", argv[a + 1]);
-            a++;
+            step = 2;
         } else if (strcmp(argv[a], "--verbose") == 0) {
             m.verbose = true;
         } else if (strcmp(argv[a], "--no-ack") == 0) {
@@ -521,6 +527,7 @@ int main(int argc, char **argv)
             (void)fprintf(stderr, "Aufruf: %s [--port 5555] [--key PFAD] [--verbose] [--no-ack]\n", argv[0]);
             return EXIT_FAILURE;
         }
+        a += step;
     }
 
     rc = crypto_load_key_file(key_path, key);
