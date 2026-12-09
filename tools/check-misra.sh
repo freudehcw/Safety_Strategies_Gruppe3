@@ -18,6 +18,7 @@ cppcheck --xml --xml-version=2 \
          --std=c11 \
          -D_GNU_SOURCE \
          -DHAVE_BLUEZ \
+         --enable=style \
          --inline-suppr \
          --addon=tools/misra.json \
          --suppress=missingIncludeSystem \
