@@ -11,8 +11,7 @@
  *
  * Der Puffer ist statisch im Struct, es gibt keine dynamische Speicherverwaltung.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PROTO_STREAM_H
 #define PROTO_STREAM_H

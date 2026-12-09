@@ -2,8 +2,7 @@
  * lcd_backend.h - Ausgabe der vier Anzeigezeilen: Konsole (lcd_console.c)
  * oder LCD 20x4 HD44780 ueber I2C-Backpack PCF8574 (lcd_i2c.c, Festlegung 9).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_LCD_BACKEND_H
 #define PI1_LCD_BACKEND_H

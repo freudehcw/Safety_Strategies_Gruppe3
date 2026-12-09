@@ -6,7 +6,7 @@
  * normale pi2_app enthaelt diesen Code nicht.
  *
  * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2
- * und Claude Opus 5.5), geprueft von: <Name>
+ * und Claude Opus 5.5).
  */
 #ifndef TESTMODE_H
 #define TESTMODE_H

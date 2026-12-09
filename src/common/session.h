@@ -11,8 +11,7 @@
  * Die Funktionen werten nur Zahlen aus. Das GCM-Tag muss VORHER gueltig
  * sein (Pruefreihenfolge Tag, Session-ID, Sequenznummer, Wertebereich).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef SESSION_H
 #define SESSION_H

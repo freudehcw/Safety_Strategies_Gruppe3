@@ -18,8 +18,7 @@
  * (CLOCK_REALTIME, der Pi hat keine Echtzeituhr). Ungueltige Abstaende
  * (0xFFFF) bleiben leer.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_LOGGING_H
 #define PI1_LOGGING_H

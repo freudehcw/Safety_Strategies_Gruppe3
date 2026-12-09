@@ -6,8 +6,7 @@
  * wird nicht kopiert: Ein Leser behaelt dann seinen Startwert, der so
  * gewaehlt ist, dass nichts passiert (keine Stufe, keine Verbindung).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "shared.h"
 

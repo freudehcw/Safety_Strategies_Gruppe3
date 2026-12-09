@@ -1,8 +1,7 @@
 /*
  * names.c - Klartextnamen fuer Zustand, Fehlercode und Stufe.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "names.h"
 

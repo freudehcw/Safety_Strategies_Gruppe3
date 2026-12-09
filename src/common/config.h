@@ -4,8 +4,7 @@
  * Alle Werte sind Design-Startwerte aus dem Designdokument (Abschnitt
  * "Zentrale Designparameter") und muessen am realen Aufbau verifiziert werden.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef CONFIG_H
 #define CONFIG_H

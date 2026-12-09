@@ -17,8 +17,7 @@
  * Zustandswechsel protokollieren -> bei Stop/Shutdown zuerst Motor AUS, dann
  * Threads und Programm beenden.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5).
  */
 #include <errno.h>
 #include <inttypes.h>

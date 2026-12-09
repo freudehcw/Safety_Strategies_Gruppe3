@@ -1,6 +1,6 @@
 # Offene Punkte
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
 Stand: 09.12.2026. Erledigte Punkte werden hier gestrichen bzw. in die jeweilige Dokumentation übernommen.
 
@@ -26,6 +26,4 @@ Stand: 09.12.2026. Erledigte Punkte werden hier gestrichen bzw. in die jeweilige
 
 | Punkt | Beschreibung |
 |---|---|
-| STRIDE-Text | Nennt für schweigende Verbindungen ca. 1 s; umgesetzt sind 5 s ohne `--peer` und 200 ms für einen angefangenen Frame (siehe [abweichungen.md](abweichungen.md)). |
-| Review-Vermerk | In den Quell- und Doku-Dateien steht noch `geprueft von: <Name>`. |
 | README Hardware-Tests | Der Hinweis, dass Bluetooth nicht abgedeckt ist, wird nach dem dokumentierten Gesamttest angepasst. |

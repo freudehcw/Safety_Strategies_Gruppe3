@@ -13,8 +13,7 @@
  *   3  d_min: <x.y> cm              ("--" wenn kein gueltiger Wert)
  *   4  Fehlercode, "Verbindung getrennt" oder Stand des Programmendes
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_UI_LCD_H
 #define PI1_UI_LCD_H

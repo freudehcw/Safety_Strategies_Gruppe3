@@ -6,8 +6,7 @@
  * kein Terminal (z. B. Umleitung in eine Datei), wird nur bei einer Aenderung
  * eine neue Zeile ausgegeben.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "lcd_backend.h"
 

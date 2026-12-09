@@ -2,8 +2,7 @@
  * shared.c - Gemeinsame Datensaetze von Pi 2 mit je einem Mutex
  * (Regeln siehe shared.h).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include "shared.h"
 

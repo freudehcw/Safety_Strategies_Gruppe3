@@ -1,6 +1,6 @@
 # Pi 1 – Kommunikation (`bt_client.c` und `common/`)
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
 ## 1. Aufgabe
 

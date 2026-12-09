@@ -6,8 +6,7 @@
  * an. Der Watchdog setzt den Pi dann nach WATCHDOG_TIMEOUT_S zurueck; nach dem
  * Reset sind die GPIOs Eingaenge und STBY liegt ueber den Pull-down auf LOW.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef WATCHDOG_H
 #define WATCHDOG_H

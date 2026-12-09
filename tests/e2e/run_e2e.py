@@ -18,8 +18,7 @@ Ohne Echtzeit-Prioritaet koennen Zeiten auf einem ausgelasteten PC schwanken.
 Die Grenze von 350 ms (TC-03) fuehrt deshalb nur zu einer Warnung, ueber 400 ms
 zu einem Fehler; mit --strict-timing ist 350 ms eine harte Grenze.
 
-Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
-geprueft von: <Name>
+Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 """
 import argparse
 import csv

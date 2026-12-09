@@ -37,8 +37,7 @@
  * Kryptografie: OpenSSL EVP (https://www.openssl.org), AES-256-GCM nach
  * NIST SP 800-38D, Nonce aus getrandom(2); siehe src/common/crypto_utils.c.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include <errno.h>
 #include <inttypes.h>

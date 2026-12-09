@@ -4,8 +4,7 @@
  * safety_evaluate() ist eine reine Funktion ohne Hardware-, Zeit- oder
  * Thread-Abhaengigkeit und wird in tests/ direkt geprueft.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef SAFETY_LOGIC_H
 #define SAFETY_LOGIC_H

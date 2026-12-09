@@ -6,8 +6,7 @@
  * ist eine Warteschlange. Der erzeugende Thread haengt an, der Logging-Thread
  * entnimmt; beides nur unter dem Mutex dieses Puffers und nur als Kopie.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "logging.h"
 

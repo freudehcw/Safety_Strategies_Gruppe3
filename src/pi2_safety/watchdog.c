@@ -2,8 +2,7 @@
  * watchdog.c - Hardware-Watchdog ueber die Linux-Watchdog-Schnittstelle
  * (Treiber bcm2835_wdt, siehe watchdog.h).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include "watchdog.h"
 

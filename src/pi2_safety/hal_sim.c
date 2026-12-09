@@ -3,8 +3,7 @@
  * Der Abstand je Sensor wird ueber hal_test_set_distance_mm() vorgegeben, die
  * Motoransteuerung wird nur protokolliert.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #include "hal.h"
 

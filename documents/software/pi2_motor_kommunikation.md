@@ -1,6 +1,6 @@
 # Pi 2 – Motorsteuerung, HAL und Kommunikation (`motor.c`, `hal_*.c`, `bt_server.c`)
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5).
 
 ---
 

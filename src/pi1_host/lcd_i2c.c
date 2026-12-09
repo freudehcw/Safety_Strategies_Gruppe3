@@ -24,8 +24,7 @@
  *
  * Nur der Anzeige-Thread verwendet diese Datei; deshalb ist kein Mutex noetig.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "lcd_backend.h"
 

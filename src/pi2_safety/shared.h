@@ -10,8 +10,7 @@
  *  - Schlaegt ein Lesezugriff fehl, wird ein genullter Datensatz geliefert
  *    (valid = false, Zustand INIT), also die sichere Seite.
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).
  */
 #ifndef SHARED_H
 #define SHARED_H

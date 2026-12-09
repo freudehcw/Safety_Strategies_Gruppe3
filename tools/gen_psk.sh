@@ -5,8 +5,7 @@
 # Aufruf: tools/gen_psk.sh [ZIELDATEI]   (Standard: /etc/ssm/psk.bin)
 # Danach dieselbe Datei auf den anderen Pi kopieren (z. B. scp), nie ins Git.
 #
-# Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
-# geprueft von: <Name>
+# Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 set -eu
 
 TARGET="${1:-/etc/ssm/psk.bin}"

@@ -8,8 +8,7 @@
  * Fehler des LCD werden einmal protokolliert; danach laeuft das Programm ohne
  * LCD weiter (Abschnitt 2.10: Ausfall des LCD darf das Programm nicht anhalten).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "ui_lcd.h"
 

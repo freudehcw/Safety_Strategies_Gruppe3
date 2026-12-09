@@ -7,8 +7,7 @@
  * Handler selbst bleiben im jeweiligen Programm, weil sie dort Verschiedenes
  * tun (Pi 2: Motor AUS, Pi 1: Terminal wiederherstellen).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef APP_SIGNALS_H
 #define APP_SIGNALS_H

@@ -13,8 +13,7 @@
  *   app_ctrl       main            comm, input, display, logging
  *   link_status    comm            main, display
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #ifndef PI1_SHARED_H
 #define PI1_SHARED_H

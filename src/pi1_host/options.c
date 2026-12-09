@@ -4,8 +4,7 @@
  * Bewusst ohne getopt: eine einfache Schleife ueber argv, jede Option mit
  * Pruefung des Wertebereichs (Dir 4.11: Argumente pruefen).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).
  */
 #include "options.h"
 

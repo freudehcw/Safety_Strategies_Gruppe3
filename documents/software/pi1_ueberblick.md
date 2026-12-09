@@ -1,6 +1,6 @@
 # Pi 1 – Überblick (`pi1_host` & `common`)
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
 ## Aufgabe
 

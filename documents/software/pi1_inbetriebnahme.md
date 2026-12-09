@@ -1,6 +1,6 @@
 # Pi 1 – Inbetriebnahme Schritt für Schritt
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
 Diese Anleitung führt vom frisch aufgesetzten Raspberry Pi 1 bis zum Gesamttest mit Pi 2. Jeder Schritt beschreibt, **was** getan wird, **warum**, und **woran der Erfolg erkennbar ist**.
 

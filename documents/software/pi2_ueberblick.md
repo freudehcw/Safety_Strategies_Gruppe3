@@ -1,6 +1,6 @@
 # Pi 2 – Überblick, Ablauf und MISRA-Konformität (`pi2_safety`)
 
-Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5), geprüft von: <Name>
+Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Fable 5.2 und Claude Opus 5.5).
 
 ## 1. Aufgabe und Einordnung
 

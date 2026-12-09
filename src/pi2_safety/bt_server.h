@@ -5,7 +5,7 @@
  * (Entwicklung ohne Bluetooth, z. B. mit tools/pi1_sim.py).
  *
  * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2
- * und Claude Opus 5.5), geprueft von: <Name>
+ * und Claude Opus 5.5).
  */
 #ifndef BT_SERVER_H
 #define BT_SERVER_H
