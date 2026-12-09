@@ -4,8 +4,8 @@
  * Transport: RFCOMM ueber BlueZ (Normalbetrieb) oder TCP auf localhost
  * (Entwicklung ohne Bluetooth, z. B. mit tools/pi1_sim.py).
  *
- * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),
- * geprueft von: <Name>
+ * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2
+ * und Claude Opus 5.5), geprueft von: <Name>
  */
 #ifndef BT_SERVER_H
 #define BT_SERVER_H
@@ -13,9 +13,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "transport.h"
+#include "types.h"
+
 typedef struct {
     bool use_tcp;      /* true: TCP auf 127.0.0.1 statt RFCOMM */
     uint16_t tcp_port;
+    /* RFCOMM: nur diese Gegenstelle annehmen ("AA:BB:CC:DD:EE:FF"); leer = jede
+     * gekoppelte Gegenstelle. */
+    char_t peer_addr[TRANSPORT_BTADDR_LEN];
 } bt_server_cfg_t;
 
 /* Oeffnet den lauschenden Socket. 0 = OK, -1 = Fehler. */

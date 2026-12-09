@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "app_signals.h"
 #include "bt_client.h"
 #include "crypto_utils.h"
 #include "input.h"
@@ -63,28 +64,6 @@ static void on_fatal(int signum)
     input_terminal_restore_from_signal();
     (void)signal(signum, SIG_DFL);
     (void)raise(signum);
-}
-
-static int32_t install_signal_handlers(void)
-{
-    static const int32_t fatal_signals[] = { SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT };
-    struct sigaction sa;
-    int32_t result = 0;
-    size_t i;
-
-    (void)memset(&sa, 0, sizeof(sa));
-    sa.sa_handler = on_terminate;
-    if ((sigemptyset(&sa.sa_mask) != 0) ||
-        (sigaction(SIGINT, &sa, NULL) != 0) || (sigaction(SIGTERM, &sa, NULL) != 0)) {
-        result = -1;
-    }
-    sa.sa_handler = on_fatal;
-    for (i = 0U; (i < (sizeof(fatal_signals) / sizeof(fatal_signals[0]))) && (result == 0); i++) {
-        if (sigaction(fatal_signals[i], &sa, NULL) != 0) {
-            result = -1;
-        }
-    }
-    return result;
 }
 
 /* Blockiert (block = true) bzw. erlaubt SIGINT und SIGTERM im aufrufenden Thread. */
@@ -235,7 +214,7 @@ int main(int argc, char **argv)
     }
 
     /* 2. Gemeinsame Daten, Logging, Signale */
-    if ((shared_init() != 0) || (install_signal_handlers() != 0)) {
+    if ((shared_init() != 0) || (app_install_signal_handlers(on_terminate, on_fatal) != 0)) {
         (void)fprintf(stderr, "Fehler: Initialisierung (Mutexe/Signale) fehlgeschlagen\n");
         crypto_cleanup();
         return EXIT_FAILURE;

@@ -57,6 +57,7 @@ typedef struct {
     uint8_t applied_level; /* tatsaechlich umgesetzte Stufe; LEVEL_OFF = Motor AUS */
     uint32_t generation;   /* Generation von safety_state, die umgesetzt wurde */
     uint64_t updated_us;   /* Zeitpunkt der Umsetzung */
+    bool off_in_shutdown;  /* Motor AUS im Zustand SHUTDOWN umgesetzt (Bedingung fuer ACK) */
 } motor_status_t;
 
 int32_t shared_init(void); /* 0 = OK */

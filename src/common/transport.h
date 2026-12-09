@@ -6,6 +6,9 @@
  * simulierter Pi 2, genau eine Verbindung). Protokoll und Kryptografie sind
  * fuer beide Uebertragungsarten identisch und liegen nicht hier.
  *
+ * RFCOMM-Sockets verlangen BT_SECURITY_HIGH: Verbindungen sind nur zwischen
+ * Geraeten moeglich, die mit Bestaetigung des Zahlencodes gekoppelt wurden.
+ *
  * Kein Aufruf blockiert laenger als der uebergebene Timeout. Sockets sind
  * nicht blockierend; gewartet wird nur mit poll(). Deshalb ist auch der
  * Verbindungsaufbau zweigeteilt (transport_connect_start/_poll): Ein
@@ -101,5 +104,19 @@ int32_t transport_send(transport_t *t, const uint8_t *buf, size_t len, int32_t t
  * TRANSPORT_OK (got = Anzahl, 0 bei Timeout), TRANSPORT_CLOSED oder TRANSPORT_ERR.
  */
 int32_t transport_recv(transport_t *t, uint8_t *buf, size_t cap, size_t *got, int32_t timeout_ms);
+
+/* --- Bluetooth-Adressen ----------------------------------------------------- */
+
+/* true, wenn bt_addr eine gueltige Bluetooth-Adresse "AA:BB:CC:DD:EE:FF" ist.
+ * Ohne BlueZ gebaut immer false. */
+bool transport_bt_addr_valid(const char_t *bt_addr);
+
+/*
+ * Vergleicht die Adresse der Gegenstelle einer RFCOMM-Verbindung mit bt_addr
+ * (die Adresse stammt vom Kernel, nicht aus einer Nachricht).
+ * 1 = gleich, 0 = andere Gegenstelle, TRANSPORT_ERR = nicht pruefbar
+ * (keine RFCOMM-Verbindung, ungueltige Adresse oder ohne BlueZ gebaut).
+ */
+int32_t transport_peer_is(const transport_t *conn, const char_t *bt_addr);
 
 #endif /* TRANSPORT_H */

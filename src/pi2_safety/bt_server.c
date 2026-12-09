@@ -22,6 +22,7 @@
 #include <string.h>
 
 #include "config.h"
+#include "pi2_config.h"
 #include "proto_stream.h"
 #include "protocol.h"
 #include "session.h"
@@ -39,17 +40,20 @@ typedef struct {
     proto_stream_t stream;  /* noch nicht verarbeitete empfangene Bytes */
     uint32_t discarded;     /* verworfene Nachrichten dieser Verbindung */
     uint64_t next_status_us;
+    bool peer_verified;     /* Gegenstelle per Adresse als Pi 1 bestaetigt */
+    uint64_t last_auth_us;  /* Verbindungsaufbau oder letzte echte Nachricht */
+    uint64_t partial_since_us; /* seit wann ein unvollstaendiger Frame wartet; 0 = keiner */
 } connection_t;
 
 typedef struct {
     bool seen;              /* Zustand SHUTDOWN wurde bemerkt */
     bool done;              /* ACK gesendet oder aufgegeben */
-    uint32_t generation;    /* erste Generation von safety_state im Zustand SHUTDOWN */
     uint64_t since_us;      /* Zeitpunkt, an dem SHUTDOWN bemerkt wurde */
 } shutdown_t;
 
 static transport_t g_listener;
 static atomic_bool g_shutdown_acked;
+static char_t g_peer_addr[TRANSPORT_BTADDR_LEN]; /* leer = keine Adresspruefung */
 
 /* --- Verbindungsaufbau -------------------------------------------------- */
 
@@ -59,6 +63,7 @@ int32_t bt_server_init(const bt_server_cfg_t *cfg)
 
     atomic_store(&g_shutdown_acked, false);
     transport_init(&g_listener);
+    (void)memset(g_peer_addr, 0, sizeof(g_peer_addr));
     if (cfg != NULL) {
         transport_cfg_t tcfg;
 
@@ -71,6 +76,9 @@ int32_t bt_server_init(const bt_server_cfg_t *cfg)
             (void)strncpy(tcfg.host, TCP_BIND_HOST, sizeof(tcfg.host) - 1U);
         } else {
             tcfg.kind = TRANSPORT_KIND_RFCOMM;
+            /* Adresspruefung nur bei RFCOMM; bei TCP gibt es keine Bluetooth-Adresse */
+            (void)memcpy(g_peer_addr, cfg->peer_addr, sizeof(g_peer_addr));
+            g_peer_addr[sizeof(g_peer_addr) - 1U] = '\0';
         }
         if (transport_listen(&g_listener, &tcfg) == TRANSPORT_OK) {
             result = 0;
@@ -169,6 +177,9 @@ static void handle_frame(connection_t *conn, comm_data_t *comm, const uint8_t *b
      * und Sequenznummer (session_check_rx), zuletzt der Wertebereich. */
     if ((proto_decode(buf, len, &frame) == 0) &&
         (session_check_rx(&conn->session, frame.session_id, frame.seq) == SESSION_OK)) {
+        /* Echte Nachricht von Pi 1 (Schluessel und Session stimmen), auch wenn
+         * der Inhalt ungueltig sein sollte: Die Verbindung ist nicht still. */
+        conn->last_auth_us = time_now_us();
         switch (frame.type) {
         case MSG_HEARTBEAT:
             if (proto_level_valid(frame.payload[0])) {
@@ -240,15 +251,71 @@ static void receive_data(connection_t *conn, comm_data_t *comm, int32_t timeout_
         if (next == PROTO_STREAM_DESYNC) {
             /* Abschnitt 2.8: unbekannter Typ oder falsche Laenge */
             conn_close(conn, "Datenstrom nicht synchron");
+        } else if (conn->stream.len == 0U) {
+            conn->partial_since_us = 0U;
+        } else if (conn->partial_since_us == 0U) {
+            conn->partial_since_us = time_now_us(); /* ein Frame ist angefangen */
+        } else {
+            /* Frame weiterhin unvollstaendig; Frist laeuft seit partial_since_us */
         }
     }
 }
 
+/*
+ * Baut die Verbindung ab, wenn ein angefangener Frame zu lange unvollstaendig
+ * bleibt (STRIDE D.3) oder, ohne bestaetigte Gegenstelle, zu lange keine echte
+ * Nachricht kommt (STRIDE D.2). Der Motor ist davon nicht betroffen: Ohne
+ * gueltige Nachricht ist er nach spaetestens 350 ms ohnehin AUS (SAF-05).
+ */
+static void check_link_timeouts(connection_t *conn)
+{
+    uint64_t now_us = time_now_us();
+
+    if ((conn->partial_since_us != 0U) &&
+        (time_age_us(now_us, conn->partial_since_us) >
+         ((uint64_t)COMM_PARTIAL_FRAME_TIMEOUT_MS * TIME_US_PER_MS))) {
+        conn_close(conn, "Frame unvollstaendig");
+    } else if (!conn->peer_verified &&
+               (time_age_us(now_us, conn->last_auth_us) >
+                ((uint64_t)COMM_IDLE_TIMEOUT_MS * TIME_US_PER_MS))) {
+        conn_close(conn, "keine gueltige Nachricht");
+    } else {
+        /* Verbindung bleibt */
+    }
+}
+
+/*
+ * STRIDE S.6: Ist eine Adresse fuer Pi 1 vorgegeben, wird jede andere
+ * Gegenstelle sofort getrennt. Liefert true, wenn die Verbindung bleiben darf.
+ */
+static bool check_peer(connection_t *conn)
+{
+    bool keep = true;
+
+    conn->peer_verified = false;
+    if (g_peer_addr[0] != '\0') {
+        int32_t rc = transport_peer_is(&conn->link, g_peer_addr);
+
+        if (rc == 1) {
+            conn->peer_verified = true;
+        } else {
+            (void)fprintf(stderr, "[comm] Verbindung abgewiesen: %s\n",
+                          (rc == 0) ? "Gegenstelle ist nicht Pi 1" : "Adresse nicht pruefbar");
+            transport_close(&conn->link);
+            keep = false;
+        }
+    }
+    return keep;
+}
+
 static void accept_connection(connection_t *conn, int32_t timeout_ms)
 {
-    if (transport_accept(&g_listener, &conn->link, timeout_ms) == TRANSPORT_OK) {
+    if ((transport_accept(&g_listener, &conn->link, timeout_ms) == TRANSPORT_OK) &&
+        check_peer(conn)) {
         proto_stream_reset(&conn->stream);
         conn->discarded = 0U;
+        conn->last_auth_us = time_now_us();
+        conn->partial_since_us = 0U;
         if (session_start_server(&conn->session) != SESSION_OK) {
             conn_close(conn, "keine Session-ID");
         } else {
@@ -284,7 +351,7 @@ static int32_t receive_timeout_ms(const connection_t *conn)
 }
 
 /* SAF-09: Im Zustand SHUTDOWN wird das ACK erst gesendet, wenn die
- * Motorsteuerung fuer eine Generation ab SHUTDOWN "Motor AUS" gemeldet hat.
+ * Motorsteuerung gemeldet hat, dass sie den Motor in SHUTDOWN abgeschaltet hat.
  * Bleibt das laenger als SHUTDOWN_MOTOR_WAIT_MS aus, wird kein ACK gesendet.
  * Das ACK beantwortet nur ein STOP von Pi 1 (stop_received). Endet Pi 2 aus
  * eigenem Grund (Signal), erhaelt Pi 1 nur den letzten STATUS mit SHUTDOWN. */
@@ -295,19 +362,14 @@ static void handle_shutdown(connection_t *conn, shutdown_t *sd, bool stop_receiv
     shared_state_read(&state);
     if ((state.state == STATE_SHUTDOWN) && !sd->done) {
         motor_status_t motor;
-        bool motor_is_off;
 
         if (!sd->seen) {
             sd->seen = true;
-            sd->generation = state.generation;
             sd->since_us = time_now_us();
         }
         shared_motor_read(&motor);
-        /* Differenz ueberlaufsicher: Generation liegt bei oder nach SHUTDOWN */
-        motor_is_off = (motor.applied_level == LEVEL_OFF) &&
-                       ((uint32_t)(motor.generation - sd->generation) < 0x80000000UL);
 
-        if (motor_is_off) {
+        if (motor.off_in_shutdown) {
             /* Letzter STATUS (SHUTDOWN), danach ACK. Scheitert das Senden, ist
              * die Verbindung bereits abgebaut und es gibt nichts zu bestaetigen. */
             if (transport_is_open(&conn->link) && send_status(conn) && stop_received &&
@@ -346,7 +408,7 @@ void *bt_server_thread(void *arg)
 {
     connection_t conn;
     comm_data_t comm; /* einziger Schreiber von comm_data */
-    shutdown_t sd = { false, false, 0U, 0U };
+    shutdown_t sd = { false, false, 0U };
 
     (void)arg;
     (void)memset(&conn, 0, sizeof(conn));
@@ -360,8 +422,15 @@ void *bt_server_thread(void *arg)
     while (shared_running()) {
         if (transport_is_open(&conn.link)) {
             receive_data(&conn, &comm, receive_timeout_ms(&conn));
-        } else {
+        }
+        if (transport_is_open(&conn.link)) {
+            check_link_timeouts(&conn);
+        } else if (!sd.seen) {
             accept_connection(&conn, CFG_COMM_POLL_TIMEOUT_MS);
+        } else {
+            /* SHUTDOWN: keine neue Verbindung mehr annehmen, nur noch beenden */
+            time_sleep_until_us(time_now_us() +
+                                ((uint64_t)CFG_COMM_POLL_TIMEOUT_MS * TIME_US_PER_MS));
         }
         handle_shutdown(&conn, &sd, comm.stop);
         send_periodic_status(&conn);

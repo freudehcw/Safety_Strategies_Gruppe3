@@ -71,6 +71,16 @@
  * das ACK entfaellt. */
 #define SHUTDOWN_MOTOR_WAIT_MS 500U
 
+/* --- Kommunikation ---------------------------------------------------------- */
+/* Ein angefangener Frame muss so schnell vollstaendig sein, sonst wird die
+ * Verbindung abgebaut (STRIDE D.3, gezielt zurueckgehaltene Restbytes). */
+#define COMM_PARTIAL_FRAME_TIMEOUT_MS 200U
+/* Ohne bestaetigte Gegenstelle (--peer): Kommt so lange keine echte Nachricht,
+ * wird die Verbindung abgebaut, damit ein schweigendes Geraet den einzigen
+ * Verbindungsplatz nicht dauerhaft belegt (STRIDE D.2). Pi 1 sendet erst nach
+ * der Stufenwahl, deshalb deutlich laenger als der Kommunikations-Timeout. */
+#define COMM_IDLE_TIMEOUT_MS 5000U
+
 /* --- Thread-Prioritaeten (SCHED_FIFO) ------------------------------------ */
 #define PRIO_SAFETY 80
 #define PRIO_MOTOR  70

@@ -33,14 +33,16 @@ static uint8_t motor_off(void)
     return applied;
 }
 
-/* Meldet die umgesetzte Stufe zurueck (fuer ACK und Watchdog). */
-static void report_status(uint8_t applied, uint32_t generation)
+/* Meldet die umgesetzte Stufe zurueck: Generation fuer den Watchdog,
+ * off_in_shutdown fuer das ACK (SAF-09). */
+static void report_status(uint8_t applied, uint32_t generation, bool off_in_shutdown)
 {
     motor_status_t status;
 
     status.applied_level = applied;
     status.generation = generation;
     status.updated_us = time_now_us();
+    status.off_in_shutdown = off_in_shutdown;
     shared_motor_write(&status);
 }
 
@@ -79,7 +81,7 @@ void *motor_thread(void *arg)
 
     (void)arg;
     applied = motor_off();
-    report_status(applied, generation);
+    report_status(applied, generation, false);
 
     while (shared_running()) {
         safety_state_t state;
@@ -111,10 +113,12 @@ void *motor_thread(void *arg)
         } else {
             /* Stufe unveraendert: Ausgang bleibt */
         }
-        report_status(applied, generation);
+        /* Erst wenn der Motor in SHUTDOWN tatsaechlich AUS ist, darf Pi 2 das ACK senden. */
+        report_status(applied, generation,
+                      (state.state == STATE_SHUTDOWN) && (applied == LEVEL_OFF));
     }
 
     applied = motor_off();
-    report_status(applied, generation);
+    report_status(applied, generation, applied == LEVEL_OFF);
     return NULL;
 }
