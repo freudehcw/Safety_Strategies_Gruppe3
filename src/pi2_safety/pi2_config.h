@@ -37,7 +37,10 @@
 #define SONAR_MM_DEN 2000U
 
 /* --- Motor --------------------------------------------------------------- */
-#define MOTOR_PWM_FREQ_HZ 20000U
+/* 10 kHz statt 20 kHz: Am Aufbau (TB6612FNG ueber Breadboard) blieb der Motor
+ * bei 20 kHz nach einiger Zeit stehen, bei 10 kHz und 5 kHz lief er zuverlaessig
+ * (Test 09.12.2026). Kein Parameter des Designdokuments. */
+#define MOTOR_PWM_FREQ_HZ 10000U
 /* VORLAEUFIG, nach SAF-10 am Aufbau festlegen: Tastverhaeltnis je Stufe in
  * Promille (Ansteuerungsklassen, keine Drehzahl, siehe H5). */
 #define MOTOR_DUTY_LOW_PM    400U
