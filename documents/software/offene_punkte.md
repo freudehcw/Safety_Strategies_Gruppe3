@@ -4,12 +4,6 @@ Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
 Stand: 09.12.2026. Erledigte Punkte werden hier gestrichen bzw. in die jeweilige Dokumentation übernommen. Ergebnisse des Gesamttests: [testprotokoll.md](testprotokoll.md).
 
-## Messungen am Aufbau
-
-| Punkt | Bezug | Stand |
-|---|---|---|
-| Nachlaufzeit genauer messen (mehrere Messungen, alle Stufen) und Geschwindigkeit des Motors messen | SAF-10 | Bisher eine Schätzung auf HIGH (≈ 0,3–0,4 s); die Bewertung der Sicherheitsabstände beruht auf einer angenommenen Geschwindigkeit |
-
 ## Technische Punkte
 
 | Punkt | Beschreibung |

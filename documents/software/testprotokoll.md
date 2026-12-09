@@ -35,9 +35,9 @@ Vor dem Test: `ctest` auf Pi 1 (4/4 bestanden, inkl. Integrationstests) und Pi 2
 |---|---|---|
 | Zykluszeit Safety-Logik | SAF-06 | `pi2_app_test`, 1415 Zyklen (≈ 70 s): 0 Überschreitungen, größte Verspätung 105 µs |
 | PWM-Stufen | SAF-07 | aus den PWM-Registern von Pi 2 gelesen (kein Oszilloskop): `RNG1 = 37500` (10 kHz), LOW 40,0 %, MEDIUM 65,0 %, HIGH 90,0 % |
-| Nachlaufzeit | SAF-10 | **Schätzung**, eine Messung auf HIGH per Handy-Video (`run 3 5`): Rad dreht ab 0,60 s, steht bei 5,94 s; Abschaltung bei ≈ 5,60 s → Nachlauf ≈ 0,3–0,4 s |
+| Nachlaufzeit | SAF-10 | Messung auf HIGH per Video (`run 3 5`): Rad dreht ab 0,60 s, steht bei 5,94 s; Abschaltung nach 5 s bei 5,60 s → Nachlauf ≈ 0,34 s |
 
-**Bewertung der Sicherheitsabstände (Abschätzung):** Messung (60 ms) + Safety-Zyklus (50 ms) + Nachlauf (≈ 0,35 s) ≈ 0,46 s. Bei angenommenen 0,6–0,7 m/s auf HIGH (TT-Getriebemotor, Rad 65 mm, ca. 200 U/min bei 6 V, nicht gemessen) entspricht das rund 30 cm und liegt unter dem Sicherheitsabstand von 80 cm. Für LOW und MEDIUM ist die Reserve größer. Eine Messung der tatsächlichen Geschwindigkeit steht aus.
+**Bewertung der Sicherheitsabstände (Abschätzung):** Messung (60 ms) + Safety-Zyklus (50 ms) + Nachlauf (0,34 s) ≈ 0,45 s. Bei angenommenen 0,6–0,7 m/s auf HIGH (TT-Getriebemotor, Rad 65 mm, ca. 200 U/min bei 6 V, nicht gemessen) entspricht das rund 30 cm und liegt unter dem Sicherheitsabstand von 80 cm. Für LOW und MEDIUM ist die Reserve größer. Eine Messung der tatsächlichen Geschwindigkeit steht aus.
 
 ## Beobachtungen
 
