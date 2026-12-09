@@ -4,7 +4,7 @@
 \textbf{Hardware / Host:} & Raspberry Pi 5 Model B Rev 1.1 (raspberrypi) \\
 \textbf{Betriebssystem:} & Debian GNU/Linux 13 (trixie) \\
 \textbf{Kernel / Architektur:} & \texttt{6.12.75+rpt-rpi-2712} (aarch64) \\
-\textbf{Komponenten / CVEs:} & 10 Pakete, 0 bekannte CVEs \\
+\textbf{Komponenten / CVEs:} & 10 Pakete, 1 bekannte CVEs \\
 \end{tabular}
 
 \subsubsection{Komponenten, System-Includes \& Build-Tools}
@@ -30,5 +30,15 @@
 \normalsize
 
 \subsubsection{CVE-Schwachstellenanalyse (Grype)}
-Keine bekannten Schwachstellen (CVEs) gefunden.
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+\textbf{CVE-ID} & \textbf{Severity} & \textbf{Paket} & \textbf{Installiert} & \textbf{Fix-Version} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{\seqsplit{CVE-2025-9301}} & negligible & \texttt{\seqsplit{cmake}} & \texttt{\seqsplit{3.31.6-2}} & \texttt{\seqsplit{-}} \\
+\end{longtable}
+\normalsize
 
