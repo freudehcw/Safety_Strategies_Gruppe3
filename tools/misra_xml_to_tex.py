@@ -13,7 +13,7 @@ CONFIGURED_GUIDELINES = [
         "misra-c2012-dir-2.1",
         "Dir 2.1",
         "Required",
-        "Build-Pipeline (gcc -Wall -Wextra -Werror)",
+        "Build (CMake, gcc -Wall -Wextra -Wpedantic -Wshadow -Werror)",
         "All source files shall compile without any compilation errors.",
     ),
     (
@@ -34,21 +34,21 @@ CONFIGURED_GUIDELINES = [
         "misra-c2012-dir-4.6",
         "Dir 4.6",
         "Advisory",
-        "Statische Code-Analyse (Cppcheck misra.py)",
+        "Manuelles Review (Abweichungen in pi1_ueberblick.md / pi2_ueberblick.md)",
         "typedefs that indicate size and signedness should be used in place of the basic numerical types.",
     ),
     (
         "misra-c2012-dir-4.7",
         "Dir 4.7",
         "Required",
-        "Statische Code-Analyse (Cppcheck misra.py)",
+        "Manuelles Review (Abweichungen in pi1_ueberblick.md / pi2_ueberblick.md)",
         "If a function returns error information, then that error information shall be tested.",
     ),
     (
         "misra-c2012-dir-4.10",
         "Dir 4.10",
         "Required",
-        "Statische Code-Analyse (Cppcheck misra.py)",
+        "Manuelles Review (Include-Guards in allen Headern)",
         "Precautions shall be taken in order to prevent the contents of a header file being included more than once.",
     ),
     (
@@ -94,6 +94,8 @@ def tex_escape(text: str) -> str:
 
 
 xml_path, tex_path = sys.argv[1], sys.argv[2]
+# Optional: gepruefte Verzeichnisse, wie sie check-misra.sh uebergibt
+src_dirs = sys.argv[3].split() if len(sys.argv) > 3 else []
 root = ET.parse(xml_path).getroot()
 cppcheck_node = root.find("cppcheck")
 cppcheck_ver = cppcheck_node.get("version", "unbekannt") if cppcheck_node is not None else "unbekannt"
@@ -103,13 +105,24 @@ errors = [
     err for err in root.findall(".//error")
     if err.get("id", "") in ALLOWED_MISRA_IDS
 ]
+# MISRA-Funde zu Regeln ausserhalb der neun Pflichtregeln (nur gezaehlt)
+other_misra = [
+    err for err in root.findall(".//error")
+    if err.get("id", "").startswith("misra-c2012-") and err.get("id", "") not in ALLOWED_MISRA_IDS
+]
 
 with open(tex_path, "w", encoding="utf-8") as f:
     # 1. Summary Metadata
     f.write(f"\\textbf{{Analyzer:}} Cppcheck {tex_escape(cppcheck_ver)} (\\texttt{{misra.py}}, reines C) \\\\\n")
     f.write(f"\\textbf{{Prüfzeitpunkt:}} {datetime.now().strftime('%d.%m.%Y %H:%M')} \\\\\n")
-    f.write("\\textbf{Geprüfte Verzeichnisse:} \\path{src/common}, \\path{src/bin1}, \\path{src/bin2} \\\\\n")
-    f.write(f"\\textbf{{Gefundene Abweichungen (automatisiert):}} {len(errors)}\n\n")
+    dirs_tex = ", ".join(f"\\path{{{d}}}" for d in src_dirs) if src_dirs else "nicht angegeben"
+    f.write(f"\\textbf{{Geprüfte Verzeichnisse:}} {dirs_tex} \\\\\n")
+    f.write(f"\\textbf{{Gefundene Abweichungen gegen die Pflichtregeln (automatisiert):}} {len(errors)} \\\\\n")
+    f.write(f"\\textbf{{Weitere MISRA-Funde außerhalb der Pflichtregeln (nicht bearbeitet):}} {len(other_misra)}\n\n")
+    f.write("Automatisiert prüft \\texttt{misra.py} von den Pflichtregeln nur Rule 14.2 und Rule 15.1. ")
+    f.write("Die Directives werden durch Build, Tests und manuelles Review nachgewiesen; ")
+    f.write("die Nachweise und Abweichungen stehen in \\path{documents/software/pi1_ueberblick.md} ")
+    f.write("und \\path{documents/software/pi2_ueberblick.md}.\n\n")
 
     # 2. Defined Rules & Verification Scope Table
     f.write("\\subsection*{Konfigurierte MISRA-C:2012-Richtlinien \\& Prüfmethode}\n")
@@ -137,7 +150,7 @@ with open(tex_path, "w", encoding="utf-8") as f:
     # 3. Automated Findings Section
     if not errors:
         f.write("\\subsection*{Ergebnis der statischen Code-Analyse: BESTANDEN}\n")
-        f.write("Es wurden keine automatisiert prüfbaren Verstöße gegen das konfigurierte MISRA-Regelwerk festgestellt.\n")
+        f.write("Es wurden keine Verstöße gegen die automatisiert prüfbaren Pflichtregeln (Rule 14.2, Rule 15.1) festgestellt.\n")
         sys.exit(0)
 
     f.write("\\subsection*{Detailergebnisse der Code-Analyse}\n")
@@ -156,7 +169,7 @@ with open(tex_path, "w", encoding="utf-8") as f:
         line = tex_escape(loc.get("line", "-")) if loc is not None else "-"
         rule_id = tex_escape(err.get("id", ""))
         msg = tex_escape(err.get("msg", ""))
-        f.write(f"\\path{{{raw_file}}} & {line} & \\texttt{{\\seqsplit{{{rule_id}}}}} & {msg} \\\\\n")
+        f.write(f"\\path{{{raw_file}}} & {line} & \\texttt{{{rule_id}}} & {msg} \\\\\n")
 
     f.write("\\end{longtable}\n")
     f.write("\\normalsize\n")

@@ -147,6 +147,13 @@ pi1$ bluetoothctl show | head -1        # z. B. Controller DC:A6:32:11:22:33
 
 ## Schritt 7: Gesamttest mit Pi 2
 
+Pi 2 muss für eingehende Verbindungen erreichbar sein (`connectable`). Ohne diese Einstellung scheitert der Verbindungsaufbau von Pi 1 mit `errno=112` (`Host is down`), obwohl die Pis gekoppelt sind. Die Einstellung geht beim Neustart verloren und muss daher nach jedem Neustart von Pi 2 erneut gesetzt werden:
+
+```bash
+pi2$ sudo btmgmt connectable on
+pi2$ sudo btmgmt info | grep "current settings"   # muss "connectable" enthalten
+```
+
 ```bash
 pi2$ sudo ./build/pi2_app --peer DC:A6:32:11:22:33     # Adresse von Pi 1
 pi1$ ./build/pi1_app --bt-addr DC:A6:32:AA:BB:CC       # Adresse von Pi 2
@@ -163,6 +170,8 @@ Das System arbeitet nun über Bluetooth RFCOMM (Kanal 1) mit verschlüsselter, a
 | `VERWORFEN Tag ungueltig`, `VERBINDUNG_VERLOREN Schluessel falsch?` | Schlüssel auf Pi 1 und Pi 2 sind verschieden (`sha256sum /etc/ssm/psk.bin` auf beiden vergleichen) |
 | `VERBINDUNGSAUFBAU fehlgeschlagen` | Läuft `pi2_app`? Stimmt `--bt-addr`? Ist Bluetooth gekoppelt (`bluetoothctl info`)? |
 | `VERBINDUNGSAUFBAU` schlägt trotz Kopplung fehl | Kopplung ohne Bestätigung des Zahlencodes; `BT_SECURITY_HIGH` verlangt eine Kopplung mit Zahlencode. Auf beiden Pis `remove` und neu koppeln (Schritt 6). Der genaue Fehlercode steht als `errno` im Log. |
+| `VERBINDUNGSAUFBAU ... errno=112` (`Host is down`) | Pi 2 ist nicht `connectable`: auf Pi 2 `sudo btmgmt connectable on` (Schritt 7) |
+| `VERBINDUNGSAUFBAU ... errno=13` (`Permission denied`) | Veraltete Kopplung (z. B. nach Neuinstallation einer Seite): auf beiden Pis `remove <Adresse>` und neu koppeln (Schritt 6) |
 | Pi 2: `Verbindung abgewiesen: Gegenstelle ist nicht Pi 1` | `--peer` enthält nicht die Adresse von Pi 1 (`bluetoothctl show` auf Pi 1) |
 | `LCD_AUSFALL Initialisierung` | `i2cdetect -y 1`, Verkabelung, `--lcd-addr` und Gruppe `i2c` prüfen |
 | Terminal zeigt keine Eingaben mehr | Nach hartem Abbruch blind `reset` tippen und Enter drücken |

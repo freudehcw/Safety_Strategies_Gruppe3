@@ -143,9 +143,10 @@ static int32_t output_lines(bool console, char_t lines[PI1_LCD_ROWS][DISPLAY_LIN
                             char_t shown[PI1_LCD_ROWS][DISPLAY_LINE_LEN])
 {
     int32_t result = 0;
+    bool ok = true; /* Schleifen-Flag (MISRA Rule 14.2) */
     uint8_t row;
 
-    for (row = 0U; (row < PI1_LCD_ROWS) && (result == 0); row++) {
+    for (row = 0U; ok && (row < PI1_LCD_ROWS); row++) {
         if (console) {
             result = lcd_console_write_line(row, lines[row]);
         } else if (strcmp(lines[row], shown[row]) != 0) {
@@ -157,6 +158,7 @@ static int32_t output_lines(bool console, char_t lines[PI1_LCD_ROWS][DISPLAY_LIN
         } else {
             /* Zeile unveraendert */
         }
+        ok = (result == 0);
     }
     if (console) {
         lcd_console_refresh();
