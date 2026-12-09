@@ -147,6 +147,17 @@ pi1$ bluetoothctl show | head -1        # z. B. Controller DC:A6:32:11:22:33
 
 ## Schritt 7: Gesamttest mit Pi 2
 
+**Voraussetzungen auf Pi 2** (einmalig, `tools/setup_pi.sh` erledigt das erste automatisch):
+
+* **Hardware-Watchdog freigeben:** Raspberry Pi OS „Trixie“ belegt `/dev/watchdog` über systemd. Dann bricht `pi2_app` mit `Hardware-Watchdog (/dev/watchdog) nicht verfuegbar` ab.
+  ```bash
+  pi2$ sudo mkdir -p /etc/systemd/system.conf.d
+  pi2$ printf '[Manager]\nRuntimeWatchdogSec=0\n' | sudo tee /etc/systemd/system.conf.d/ssm-watchdog.conf
+  pi2$ sudo systemctl daemon-reexec
+  pi2$ systemctl show -p RuntimeWatchdogUSec     # muss 0 sein
+  ```
+* **Genug Platz auf der SD-Karte:** mindestens 16-GB-Karte verwenden. Ist die Karte voll, brechen `git` und der Build mittendrin ab (`df -h /` prüfen). Platz schaffen z. B. mit `sudo apt clean` und durch Löschen alter VS-Code-Server-Versionen unter `~/.vscode-server/cli/servers/` (nicht die gerade verwendete).
+
 Pi 2 muss für eingehende Verbindungen erreichbar sein (`connectable`). Ohne diese Einstellung scheitert der Verbindungsaufbau von Pi 1 mit `errno=112` (`Host is down`), obwohl die Pis gekoppelt sind. Die Einstellung geht beim Neustart verloren und muss daher nach jedem Neustart von Pi 2 erneut gesetzt werden:
 
 ```bash
@@ -172,6 +183,9 @@ Das System arbeitet nun über Bluetooth RFCOMM (Kanal 1) mit verschlüsselter, a
 | `VERBINDUNGSAUFBAU` schlägt trotz Kopplung fehl | Kopplung ohne Bestätigung des Zahlencodes; `BT_SECURITY_HIGH` verlangt eine Kopplung mit Zahlencode. Auf beiden Pis `remove` und neu koppeln (Schritt 6). Der genaue Fehlercode steht als `errno` im Log. |
 | `VERBINDUNGSAUFBAU ... errno=112` (`Host is down`) | Pi 2 ist nicht `connectable`: auf Pi 2 `sudo btmgmt connectable on` (Schritt 7) |
 | `VERBINDUNGSAUFBAU ... errno=13` (`Permission denied`) | Veraltete Kopplung (z. B. nach Neuinstallation einer Seite): auf beiden Pis `remove <Adresse>` und neu koppeln (Schritt 6) |
+| Pi 2: `Hardware-Watchdog (/dev/watchdog) nicht verfuegbar` | systemd belegt den Watchdog (`systemctl show -p RuntimeWatchdogUSec` ≠ 0): Voraussetzungen in Schritt 7 |
+| Pi 2: `FEHLER / SENSOR`, obwohl frei | Wackelkontakt an einem HC-SR04 oder am Spannungsteiler; Sensoren parallel ausrichten. Werte stehen im Log von Pi 1 (Spalten `d1_mm`, `d2_mm`) |
+| Motor bleibt trotz `BETRIEB` stehen oder brummt | Batterieleitungen fest (gelötet)? Frequenz `MOTOR_PWM_FREQ_HZ` (10 kHz) prüfen, siehe [abweichungen.md](abweichungen.md) |
 | Pi 2: `Verbindung abgewiesen: Gegenstelle ist nicht Pi 1` | `--peer` enthält nicht die Adresse von Pi 1 (`bluetoothctl show` auf Pi 1) |
 | `LCD_AUSFALL Initialisierung` | `i2cdetect -y 1`, Verkabelung, `--lcd-addr` und Gruppe `i2c` prüfen |
 | Terminal zeigt keine Eingaben mehr | Nach hartem Abbruch blind `reset` tippen und Enter drücken |

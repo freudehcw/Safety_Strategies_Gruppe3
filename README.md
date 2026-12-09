@@ -95,7 +95,7 @@ Die Integrationstests (`tests/e2e/run_e2e.py`) starten die echten Programme übe
 | TC-09 Replay | `test_common` (Session) | `test_tc09_replay`, `test_pi1_verwirft` |
 | Formatfehler, stille Verbindung | – | `test_formatfehler`, `test_stille_verbindung` |
 
-Nicht abgedeckt sind echte Sensoren, Motor, Hardware-Watchdog und Bluetooth; diese Punkte werden am Aufbau geprüft (siehe offene Punkte).
+Nicht abgedeckt sind echte Sensoren, Motor, Hardware-Watchdog und Bluetooth; diese Punkte wurden am Aufbau geprüft, siehe [`documents/software/testprotokoll.md`](documents/software/testprotokoll.md).
 
 ### 4. LaTeX-Designdokument bauen
 ```bash

@@ -19,6 +19,7 @@ Die detaillierte Dokumentation aller Funktionen, Strukturen, Makros und Paramete
 |---|---|
 | [abweichungen.md](abweichungen.md) | Soll-Ist-Abgleich: Dokumentierte Abweichungen, Präzisierungen und Erweiterungen gegenüber dem Designdokument |
 | [offene_punkte.md](offene_punkte.md) | Offene Messungen am Aufbau, offene Doku-Aufgaben und bewusst nicht umgesetzte Punkte |
+| [testprotokoll.md](testprotokoll.md) | Gesamttest am Aufbau vom 09.12.2026: TC-01 bis TC-09, Zykluszeit, PWM-Stufen, Nachlauf (Schätzung) |
 
 ### Raspberry Pi 1 (Bedienung, LCD, Logging, Client)
 | Datei | Inhalt |

@@ -2,27 +2,23 @@
 
 Erstellt mit Unterstützung eines Sprachmodells (Claude Code, Claude Opus 5.5).
 
-Stand: 09.12.2026. Erledigte Punkte werden hier gestrichen bzw. in die jeweilige Dokumentation übernommen.
+Stand: 09.12.2026. Erledigte Punkte werden hier gestrichen bzw. in die jeweilige Dokumentation übernommen. Ergebnisse des Gesamttests: [testprotokoll.md](testprotokoll.md).
 
-## Messungen und Tests am Aufbau
+## Messungen am Aufbau
 
 | Punkt | Bezug | Stand |
 |---|---|---|
-| Gesamttest TC-01 bis TC-09 auf echter Hardware (Pi 1 ↔ Pi 2 über Bluetooth) mit Protokoll | Testplan Designdokument | Grundfunktion erfolgreich, Protokoll fehlt |
-| Reaktionszeit bei Verbindungsverlust messen (TC-03, ≤ 350 ms) | SAF-05 | offen |
-| Zykluszeiten im Dauerbetrieb aufzeichnen (Safety-Zyklus 50 ms, Messperiode 60 ms) | SAF-06 | offen |
-| PWM-Stufen 40 / 65 / 90 % am Motor nachweisen | SAF-07 | Stufen laufen (mit Elko), Messung fehlt |
-| Nachlaufzeit des Motors messen und Sicherheitsabstände 30 / 50 / 80 cm bestätigen | SAF-10 | offen |
+| Nachlaufzeit genauer messen (mehrere Messungen, alle Stufen) und Geschwindigkeit des Motors messen | SAF-10 | Bisher eine Schätzung auf HIGH (≈ 0,3–0,4 s); die Bewertung der Sicherheitsabstände beruht auf einer angenommenen Geschwindigkeit |
 
 ## Technische Punkte
 
 | Punkt | Beschreibung |
 |---|---|
 | `connectable` auf Pi 2 | `sudo btmgmt connectable on` gilt nur bis zum Neustart und muss derzeit von Hand gesetzt werden ([pi1_inbetriebnahme.md](pi1_inbetriebnahme.md), Schritt 7). |
-| MISRA-Bericht neu erzeugen | `tools/check-misra.sh` prüft jetzt auch `src/pi2_safety`; der Bericht in `documents/misra/` muss auf dem Pi neu erzeugt werden (cppcheck nötig). |
 
-## Dokumentation
+## Dokumentation und Abschluss
 
 | Punkt | Beschreibung |
 |---|---|
-| README Hardware-Tests | Der Hinweis, dass Bluetooth nicht abgedeckt ist, wird nach dem dokumentierten Gesamttest angepasst. |
+| Doxygen-Dokumentation neu erzeugen | `tools/doxygen.sh` mit doxygen 1.14 (Version der bisherigen Ausgabe); die erzeugte Doku enthält noch die alten Platzhalter `<Name>`. |
+| Merge `bt-changes` → `main` | Pull Request mit Prüfung durch ein zweites Gruppenmitglied. |

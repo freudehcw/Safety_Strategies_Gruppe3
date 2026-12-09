@@ -69,6 +69,16 @@ if [ ! -e /dev/watchdog ]; then
     echo "WARNUNG: /dev/watchdog nicht gefunden. Bitte 'dtparam=watchdog=on' in /boot/firmware/config.txt aktivieren."
 fi
 
+# systemd darf den Hardware-Watchdog nicht selbst belegen, sonst kann pi2_app
+# /dev/watchdog nicht oeffnen (Raspberry Pi OS "Trixie": RuntimeWatchdogSec=1min).
+WATCHDOG_CONF="/etc/systemd/system.conf.d/ssm-watchdog.conf"
+if [ ! -e "$WATCHDOG_CONF" ]; then
+    echo "Gebe den Hardware-Watchdog fuer pi2_app frei ($WATCHDOG_CONF)..."
+    mkdir -p /etc/systemd/system.conf.d
+    printf '[Manager]\nRuntimeWatchdogSec=0\n' > "$WATCHDOG_CONF"
+    systemctl daemon-reexec
+fi
+
 if [ ! -e /dev/i2c-1 ]; then
     echo "HINWEIS (nur Pi 1): /dev/i2c-1 nicht gefunden. Fuer das LCD I2C via raspi-config aktivieren."
 fi
