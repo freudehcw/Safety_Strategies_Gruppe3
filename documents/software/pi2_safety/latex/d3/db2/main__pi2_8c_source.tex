@@ -1,30 +1,30 @@
 \doxysection{main\+\_\+pi2.\+c}
 \hypertarget{main__pi2_8c_source}{}\label{main__pi2_8c_source}\index{src/pi2\_safety/main\_pi2.c@{src/pi2\_safety/main\_pi2.c}}
-\mbox{\hyperlink{main__pi2_8c}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{main__pi2_8c}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00002}00002\ \textcolor{comment}{\ *\ main\_pi2.c\ -\/\ Raspberry\ Pi\ 2:\ Sensorerfassung,\ Safety-\/Logik,\ Motorsteuerung.}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00003}00003\ \textcolor{comment}{\ *}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00004}00004\ \textcolor{comment}{\ *\ Aufruf:}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00005}00005\ \textcolor{comment}{\ *\ \ \ pi2\_app\ [-\/-\/tcp\ PORT]\ [-\/-\/key\ PFAD]\ [-\/-\/no-\/watchdog]}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00005}00005\ \textcolor{comment}{\ *\ \ \ pi2\_app\ [-\/-\/tcp\ PORT]\ [-\/-\/peer\ ADRESSE]\ [-\/-\/key\ PFAD]\ [-\/-\/no-\/watchdog]}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00006}00006\ \textcolor{comment}{\ *\ \ \ \ \ -\/-\/tcp\ PORT\ \ \ \ \ TCP\ auf\ 127.0.0.1\ statt\ Bluetooth-\/RFCOMM\ (Entwicklung)}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00007}00007\ \textcolor{comment}{\ *\ \ \ \ \ -\/-\/key\ PFAD\ \ \ \ \ Schluesseldatei\ (Standard\ /etc/ssm/psk.bin)}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00008}00008\ \textcolor{comment}{\ *\ \ \ \ \ -\/-\/no-\/watchdog\ \ Hardware-\/Watchdog\ nicht\ verwenden\ (nur\ Entwicklung)}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00009}00009\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00010}00010\ \textcolor{comment}{\ *\ Testmodus:\ Wird\ mit\ SSM\_TESTMODE\ gebaut\ (Ziel\ pi2\_app\_test),\ nimmt\ das}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00011}00011\ \textcolor{comment}{\ *\ Programm\ Befehle\ zur\ Fehlereinspeisung\ auf\ der\ Standardeingabe\ an\ und}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00012}00012\ \textcolor{comment}{\ *\ schreibt\ ein\ Test-\/Log.\ Im\ normalen\ Build\ ist\ dieser\ Code\ nicht\ enthalten.}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00013}00013\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00014}00014\ \textcolor{comment}{\ *\ Ablauf\ (SAF-\/02,\ SAF-\/09):\ Motor\ AUS\ -\/>\ Initialisierung\ -\/>\ Threads\ starten\ -\/>}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00015}00015\ \textcolor{comment}{\ *\ Zustandswechsel\ protokollieren\ -\/>\ bei\ Stop/Shutdown\ zuerst\ Motor\ AUS,\ dann}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00016}00016\ \textcolor{comment}{\ *\ Threads\ und\ Programm\ beenden.}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00017}00017\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00018}00018\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2\ und\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00019}00019\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00020}00020\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <errno.h>}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00023}00023\ \textcolor{preprocessor}{\#include\ <poll.h>}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00007}00007\ \textcolor{comment}{\ *\ \ \ \ \ -\/-\/peer\ ADRESSE\ Bluetooth-\/Adresse\ von\ Pi\ 1;\ jede\ andere\ Gegenstelle\ wird}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00008}00008\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ abgewiesen\ (nur\ RFCOMM)}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00009}00009\ \textcolor{comment}{\ *\ \ \ \ \ -\/-\/key\ PFAD\ \ \ \ \ Schluesseldatei\ (Standard\ /etc/ssm/psk.bin)}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00010}00010\ \textcolor{comment}{\ *\ \ \ \ \ -\/-\/no-\/watchdog\ \ Hardware-\/Watchdog\ nicht\ verwenden\ (nur\ Entwicklung)}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00011}00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00012}00012\ \textcolor{comment}{\ *\ Testmodus:\ Wird\ mit\ SSM\_TESTMODE\ gebaut\ (Ziel\ pi2\_app\_test),\ nimmt\ das}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00013}00013\ \textcolor{comment}{\ *\ Programm\ Befehle\ zur\ Fehlereinspeisung\ auf\ der\ Standardeingabe\ an\ und}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00014}00014\ \textcolor{comment}{\ *\ schreibt\ ein\ Test-\/Log.\ Im\ normalen\ Build\ ist\ dieser\ Code\ nicht\ enthalten.}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00015}00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00016}00016\ \textcolor{comment}{\ *\ Ablauf\ (SAF-\/02,\ SAF-\/09):\ Motor\ AUS\ -\/>\ Initialisierung\ -\/>\ Threads\ starten\ -\/>}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00017}00017\ \textcolor{comment}{\ *\ Zustandswechsel\ protokollieren\ -\/>\ bei\ Stop/Shutdown\ zuerst\ Motor\ AUS,\ dann}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00018}00018\ \textcolor{comment}{\ *\ Threads\ und\ Programm\ beenden.}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00019}00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00020}00020\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2\ und\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00021}00021\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <errno.h>}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00023}00023\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00024}00024\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00025}00025\ \textcolor{preprocessor}{\#include\ <sched.h>}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00026}00026\ \textcolor{preprocessor}{\#include\ <signal.h>}}
@@ -35,632 +35,503 @@
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00031}00031\ \textcolor{preprocessor}{\#include\ <sys/mman.h>}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00032}00032\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00033}00033\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00034}00034\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bt__server_8h}{bt\_server.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00035}00035\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{config_8h}{config.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00036}00036\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{crypto__utils_8h}{crypto\_utils.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00037}00037\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hal_8h}{hal.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00038}00038\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{motor_8h}{motor.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00039}00039\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{names_8h}{names.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00040}00040\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00041}00041\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00042}00042\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{safety__logic_8h}{safety\_logic.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00043}00043\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sensors_8h}{sensors.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00044}00044\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00045}00045\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00046}00046\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00047}00047\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{watchdog_8h}{watchdog.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00048}00048\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00049}\mbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{00049}}\ \textcolor{preprocessor}{\#define\ MAIN\_POLL\_MS\ \ \ \ \ \ \ \ \ 10}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00050}00050\ \textcolor{comment}{/*\ laenger\ als\ SHUTDOWN\_MOTOR\_WAIT\_MS,\ damit\ die\ Kommunikation\ fertig\ wird\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00051}\mbox{\hyperlink{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}{00051}}\ \textcolor{preprocessor}{\#define\ SHUTDOWN\_ACK\_WAIT\_MS\ 700U}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00052}\mbox{\hyperlink{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}{00052}}\ \textcolor{preprocessor}{\#define\ SIGNAL\_GRACE\_MS\ \ \ \ \ \ 300U}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00053}\mbox{\hyperlink{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}{00053}}\ \textcolor{preprocessor}{\#define\ THREAD\_STACK\_BYTES\ \ \ (256U\ *\ 1024U)}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00054}\mbox{\hyperlink{main__pi2_8c_a9fa897e7b9d0520e860137b7d06ba5ff}{00054}}\ \textcolor{preprocessor}{\#define\ CONSOLE\_VALUE\_MAX\ \ \ \ 100000}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00055}\mbox{\hyperlink{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}{00055}}\ \textcolor{preprocessor}{\#define\ TCP\_PORT\_MAX\ \ \ \ \ \ \ \ \ 65535}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00056}00056\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00057}\mbox{\hyperlink{structthread__desc__t}{00057}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00058}\mbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{00058}}\ \ \ \ \ pthread\_t\ \mbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{handle}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00059}\mbox{\hyperlink{structthread__desc__t_a4350f146541f4f30279b27b9378d3f65}{00059}}\ \ \ \ \ \textcolor{keywordtype}{void}\ *(*entry)(\textcolor{keywordtype}{void}\ *);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00060}\mbox{\hyperlink{structthread__desc__t_a067e38e4ea4ab0a9d7d4d672cf28c93e}{00060}}\ \ \ \ \ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{structthread__desc__t_a067e38e4ea4ab0a9d7d4d672cf28c93e}{arg}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00061}\mbox{\hyperlink{structthread__desc__t_a2cf81ddf03eac6900fc2dec56782fda5}{00061}}\ \ \ \ \ int32\_t\ \mbox{\hyperlink{structthread__desc__t_a2cf81ddf03eac6900fc2dec56782fda5}{priority}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00062}\mbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{00062}}\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{name}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00063}\mbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{00063}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{started}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00064}\mbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{00064}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{realtime}};\ \textcolor{comment}{/*\ SCHED\_FIFO\ gesetzt\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00065}00065\ \}\ \mbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00066}00066\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00067}\mbox{\hyperlink{structoptions__t}{00067}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00068}\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{00068}}\ \ \ \ \ \mbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}}\ \mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00069}\mbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{00069}}\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00070}\mbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{00070}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00071}00071\ \}\ \mbox{\hyperlink{structoptions__t}{options\_t}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00072}00072\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00073}\mbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{00073}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{volatile}\ sig\_atomic\_t\ \mbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\_signal\_received}}\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00074}\mbox{\hyperlink{main__pi2_8c_a859925e42678bfa6188f70db7712fa47}{00074}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint32\_t\ \mbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\_sensor\_index}}[\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}]\ =\ \{\ 0U,\ 1U\ \};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00075}00075\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00076}00076\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00077}00077\ \textcolor{keyword}{static}\ FILE\ *g\_testlog\ =\ NULL;\ \textcolor{comment}{/*\ nur\ vom\ Hauptprogramm\ verwendet\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00078}00078\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00079}00079\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00080}00080\ \textcolor{comment}{/*\ Signatur\ durch\ <signal.h>\ vorgegeben\ (Dir\ 4.6:\ Bibliotheksschnittstelle).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00081}\mbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{00081}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{on\_terminate}}(\textcolor{keywordtype}{int}\ signum)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00082}00082\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00083}00083\ \ \ \ \ (void)signum;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00084}00084\ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\_signal\_received}}\ =\ 1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00085}00085\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00086}00086\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00087}00087\ \textcolor{comment}{/*\ Programmfehler\ (z.\ B.\ SIGSEGV):\ Enable\ sofort\ wegnehmen,\ dann\ abbrechen.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00088}\mbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{00088}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{on\_fatal}}(\textcolor{keywordtype}{int}\ signum)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00089}00089\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00090}00090\ \ \ \ \ \mbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\_motor\_emergency\_off}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00091}00091\ \ \ \ \ \textcolor{comment}{/*\ Dir\ 4.7:\ bewusst\ ungeprueft\ -\/\ im\ Fehlerpfad\ eines\ Signal-\/Handlers\ ist}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00092}00092\ \textcolor{comment}{\ \ \ \ \ *\ keine\ weitere\ Reaktion\ moeglich;\ der\ Motor\ ist\ bereits\ abgeschaltet.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00093}00093\ \ \ \ \ (void)signal(signum,\ SIG\_DFL);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00094}00094\ \ \ \ \ (void)raise(signum);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00095}00095\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00096}00096\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00097}\mbox{\hyperlink{main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e}{00097}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e}{install\_signal\_handlers}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00098}00098\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00099}00099\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ int32\_t\ fatal\_signals[]\ =\ \{\ SIGSEGV,\ SIGBUS,\ SIGFPE,\ SIGILL,\ SIGABRT\ \};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00100}00100\ \ \ \ \ \textcolor{keyword}{struct\ }sigaction\ sa;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00101}00101\ \ \ \ \ int32\_t\ result\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00102}00102\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00103}00103\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00104}00104\ \ \ \ \ (void)memset(\&sa,\ 0,\ \textcolor{keyword}{sizeof}(sa));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00105}00105\ \ \ \ \ \textcolor{keywordflow}{if}\ (sigemptyset(\&sa.sa\_mask)\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00107}00107\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00108}00108\ \ \ \ \ sa.sa\_handler\ =\ \mbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{on\_terminate}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00109}00109\ \ \ \ \ \textcolor{keywordflow}{if}\ ((sigaction(SIGINT,\ \&sa,\ NULL)\ !=\ 0)\ ||\ (sigaction(SIGTERM,\ \&sa,\ NULL)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00110}00110\ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00111}00111\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00112}00112\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00113}00113\ \ \ \ \ sa.sa\_handler\ =\ \mbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{on\_fatal}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00114}00114\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ (\textcolor{keyword}{sizeof}(fatal\_signals)\ /\ \textcolor{keyword}{sizeof}(fatal\_signals[0]));\ i++)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00115}00115\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sigaction(fatal\_signals[i],\ \&sa,\ NULL)\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00117}00117\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00118}00118\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00119}00119\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00120}00120\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00034}00034\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{app__signals_8h}{app\_signals.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00035}00035\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{bt__server_8h}{bt\_server.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00036}00036\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00037}00037\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{crypto__utils_8h}{crypto\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00038}00038\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{hal_8h}{hal.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00039}00039\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{motor_8h}{motor.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00040}00040\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{names_8h}{names.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00041}00041\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00042}00042\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00043}00043\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{safety__logic_8h}{safety\_logic.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00044}00044\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{sensors_8h}{sensors.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00045}00045\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00046}00046\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00047}00047\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{transport_8h}{transport.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00048}00048\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00049}00049\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{watchdog_8h}{watchdog.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00051}00051\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00052}00052\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{testmode_8h}{testmode.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00053}00053\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00055}\doxymbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{00055}}\ \textcolor{preprocessor}{\#define\ MAIN\_POLL\_MS\ \ \ \ \ \ \ \ \ 10}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00056}00056\ \textcolor{comment}{/*\ laenger\ als\ SHUTDOWN\_MOTOR\_WAIT\_MS,\ damit\ die\ Kommunikation\ fertig\ wird\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00057}\doxymbox{\hyperlink{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}{00057}}\ \textcolor{preprocessor}{\#define\ SHUTDOWN\_ACK\_WAIT\_MS\ 700U}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00058}\doxymbox{\hyperlink{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}{00058}}\ \textcolor{preprocessor}{\#define\ SIGNAL\_GRACE\_MS\ \ \ \ \ \ 300U}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00059}\doxymbox{\hyperlink{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}{00059}}\ \textcolor{preprocessor}{\#define\ THREAD\_STACK\_BYTES\ \ \ (256U\ *\ 1024U)}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00060}\doxymbox{\hyperlink{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}{00060}}\ \textcolor{preprocessor}{\#define\ TCP\_PORT\_MAX\ \ \ \ \ \ \ \ \ 65535}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00062}\doxymbox{\hyperlink{structthread__desc__t}{00062}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00063}\doxymbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{00063}}\ \ \ \ \ pthread\_t\ \doxymbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{handle}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00064}\doxymbox{\hyperlink{structthread__desc__t_a6934dcd4d6e760c762ac44ef022e6262}{00064}}\ \ \ \ \ \textcolor{keywordtype}{void}\ *(*entry)(\textcolor{keywordtype}{void}\ *);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00065}\doxymbox{\hyperlink{structthread__desc__t_a067e38e4ea4ab0a9d7d4d672cf28c93e}{00065}}\ \ \ \ \ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{structthread__desc__t_a067e38e4ea4ab0a9d7d4d672cf28c93e}{arg}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00066}\doxymbox{\hyperlink{structthread__desc__t_a2cf81ddf03eac6900fc2dec56782fda5}{00066}}\ \ \ \ \ int32\_t\ \doxymbox{\hyperlink{structthread__desc__t_a2cf81ddf03eac6900fc2dec56782fda5}{priority}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00067}\doxymbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{00067}}\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{name}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00068}\doxymbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{00068}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{started}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00069}\doxymbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{00069}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{realtime}};\ \textcolor{comment}{/*\ SCHED\_FIFO\ gesetzt\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00070}00070\ \}\ \doxymbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00072}\doxymbox{\hyperlink{structoptions__t}{00072}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00073}\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{00073}}\ \ \ \ \ \doxymbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}}\ \doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00074}\doxymbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{00074}}\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00075}\doxymbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{00075}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00076}00076\ \}\ \doxymbox{\hyperlink{structoptions__t}{options\_t}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00078}\doxymbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{00078}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{volatile}\ sig\_atomic\_t\ \doxymbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\_signal\_received}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00079}\doxymbox{\hyperlink{main__pi2_8c_a859925e42678bfa6188f70db7712fa47}{00079}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint32\_t\ \doxymbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\_sensor\_index}}[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}]\ =\ \{\ 0U,\ 1U\ \};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00082}00082\ \textcolor{comment}{/*\ Signatur\ durch\ <signal.h>\ vorgegeben\ (Dir\ 4.6:\ Bibliotheksschnittstelle).\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00083}\doxymbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{00083}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{on\_terminate}}(\textcolor{keywordtype}{int}\ signum)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00084}00084\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00085}00085\ \ \ \ \ (void)signum;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00086}00086\ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\_signal\_received}}\ =\ 1;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00087}00087\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00089}00089\ \textcolor{comment}{/*\ Programmfehler\ (z.\ B.\ SIGSEGV):\ Enable\ sofort\ wegnehmen,\ dann\ abbrechen.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00090}\doxymbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{00090}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{on\_fatal}}(\textcolor{keywordtype}{int}\ signum)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00091}00091\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00092}00092\ \ \ \ \ \doxymbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\_motor\_emergency\_off}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00093}00093\ \ \ \ \ \textcolor{comment}{/*\ Dir\ 4.7:\ bewusst\ ungeprueft\ -\/\ im\ Fehlerpfad\ eines\ Signal-\/Handlers\ ist}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00094}00094\ \textcolor{comment}{\ \ \ \ \ *\ keine\ weitere\ Reaktion\ moeglich;\ der\ Motor\ ist\ bereits\ abgeschaltet.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00095}00095\ \ \ \ \ (void)signal(signum,\ SIG\_DFL);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00096}00096\ \ \ \ \ (void)raise(signum);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00097}00097\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00099}00099\ \textcolor{comment}{/*\ Protokolliert\ Zustandswechsel\ mit\ der\ monotonen\ Uhr\ (ausserhalb\ des}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00100}00100\ \textcolor{comment}{\ *\ Safety-\/Logik-\/Threads),\ z.\ B.\ zur\ Messung\ von\ Reaktionszeiten.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00101}\doxymbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{00101}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\_state}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00102}00102\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00103}00103\ \ \ \ \ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s0;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00104}00104\ \ \ \ \ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s1;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00105}00105\ \ \ \ \ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ comm;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00107}00107\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(0U,\ \&s0);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00108}00108\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(1U,\ \&s1);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00109}00109\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{shared\_comm\_read}}(\&comm);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00111}00111\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}[\%7"{}}\ PRIu64\ \textcolor{stringliteral}{"{}.\%03"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ ms]\ \%-\/12s\ Fehler=\%-\/13s\ Motor=\%-\/6s\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d1=\%5"{}}\ PRIu16\ \textcolor{stringliteral}{"{}\ mm\ d2=\%5"{}}\ PRIu16\ \textcolor{stringliteral}{"{}\ mm\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}letzte\ gueltige\ Nachricht=\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}.\%03"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ ms\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}}\ /\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}},\ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}}\ \%\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(state-\/>\doxymbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}),\ \doxymbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(state-\/>\doxymbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}}),}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(state-\/>\doxymbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}}),}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s0.\doxymbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s0.\doxymbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s1.\doxymbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s1.\doxymbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ comm.\doxymbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ /\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}},\ comm.\doxymbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ \%\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00120}00120\ \ \ \ \ (void)fflush(stdout);}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00121}00121\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00122}00122\ \textcolor{comment}{/*\ Protokolliert\ Zustandswechsel\ mit\ der\ monotonen\ Uhr\ (ausserhalb\ des}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00123}00123\ \textcolor{comment}{\ *\ Safety-\/Logik-\/Threads),\ z.\ B.\ zur\ Messung\ von\ Reaktionszeiten.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00124}\mbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{00124}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\_state}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00125}00125\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00126}00126\ \ \ \ \ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s0;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00127}00127\ \ \ \ \ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00128}00128\ \ \ \ \ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ comm;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00129}00129\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00130}00130\ \ \ \ \ \mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(0U,\ \&s0);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00131}00131\ \ \ \ \ \mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(1U,\ \&s1);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00132}00132\ \ \ \ \ \mbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{shared\_comm\_read}}(\&comm);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00122}00122\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00123}00123\ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.10:\ dieselbe\ Zeile\ ins\ Test-\/Log\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00124}00124\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a44f17d051a4d9d182697f3a457b98b83}{testmode\_log\_row}}(state,\ \&s0,\ \&s1,\ \&comm);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00125}00125\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00126}00126\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00129}00129\ \textcolor{comment}{/*\ Wandelt\ eine\ Portnummer;\ false\ bei\ ungueltiger\ Eingabe.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00130}\doxymbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{00130}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{parse\_port}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text,\ uint16\_t\ *port)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00131}00131\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00132}00132\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00133}00133\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00134}00134\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}[\%7"{}}\ PRIu64\ \textcolor{stringliteral}{"{}.\%03"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ ms]\ \%-\/12s\ Fehler=\%-\/13s\ Motor=\%-\/6s\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}d1=\%5"{}}\ PRIu16\ \textcolor{stringliteral}{"{}\ mm\ d2=\%5"{}}\ PRIu16\ \textcolor{stringliteral}{"{}\ mm\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}letzte\ gueltige\ Nachricht=\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}.\%03"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ ms\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state-\/>\mbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}}\ /\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}},\ state-\/>\mbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}}\ \%\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(state-\/>\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}),\ \mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(state-\/>\mbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}}),}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(state-\/>\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}}),}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s0.\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s0.\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s1.\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s1.\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ comm.\mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ /\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}},\ comm.\mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ \%\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00143}00143\ \ \ \ \ (void)fflush(stdout);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00144}00144\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00145}00145\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00146}00146\ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.10:\ Test-\/Log\ mit\ der\ monotonen\ Uhr\ von\ Pi\ 2\ (Zeiten\ in\ us).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00147}00147\ \ \ \ \ \textcolor{keywordflow}{if}\ (g\_testlog\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00148}00148\ \ \ \ \ \ \ \ \ (void)fprintf(g\_testlog,}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{},\%s,\%s,\%s,\%"{}}\ PRIu16\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu16\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu32\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00150}00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state-\/>\mbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}},\ \mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(state-\/>\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}),\ \mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(state-\/>\mbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}}),}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(state-\/>\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}}),}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s0.\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s0.\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s1.\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s1.\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ comm.\mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}},\ state-\/>\mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}},\ state-\/>\mbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ (void)fflush(g\_testlog);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00156}00156\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00157}00157\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00158}00158\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00159}00159\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00160}00160\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00161}00161\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ print\_console\_help(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00162}00162\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00163}00163\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Testkonsole:\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ d\ <1|2>\ <mm>\ \ \ \ \ \ simulierten\ Abstand\ setzen\ (nur\ Simulation,\ 0\ =\ kein\ Echo)\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ force\ <1|2>\ <mm>\ \ Rohmesswert\ des\ Sensors\ ersetzen\ (TC-\/01a/b,\ TC-\/02)\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ unforce\ <1|2>\ \ \ \ \ Vorgabe\ aufheben\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ block\ <1|2>\ <ms>\ \ Sensor-\/Thread\ einmalig\ blockieren\ (TC-\/04)\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ run\ <1|2|3>\ <s>\ \ \ Stufe\ LOW/MEDIUM/HIGH\ fuer\ s\ Sekunden\ ohne\ Pi\ 1\ freigeben,\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ danach\ Motor\ AUS\ (Nachlaufmessung,\ SAF-\/10)\(\backslash\)n"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ stop\ \ \ \ \ \ \ \ \ \ \ \ \ \ lokaler\ Stop/Shutdown\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00171}00171\ \ \ \ \ (void)fflush(stdout);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00172}00172\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00173}00173\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00174}00174\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_console\_line(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *line)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00175}00175\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00176}00176\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ cmd[16];}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00177}00177\ \ \ \ \ uint32\_t\ sensor\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00178}00178\ \ \ \ \ int32\_t\ value\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00179}00179\ \ \ \ \ int32\_t\ fields\ =\ sscanf(line,\ \textcolor{stringliteral}{"{}\%15s\ \%"{}}\ SCNu32\ \textcolor{stringliteral}{"{}\ \%"{}}\ SCNd32,\ cmd,\ \&sensor,\ \&value);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00180}00180\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00181}00181\ \ \ \ \ \textcolor{keywordflow}{if}\ (fields\ >=\ 1)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00182}00182\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ sensor\_ok\ =\ (fields\ >=\ 2)\ \&\&\ (sensor\ >=\ 1U)\ \&\&\ (sensor\ <=\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00183}00183\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ value\_ok\ =\ (fields\ >=\ 3)\ \&\&\ (value\ >=\ 0)\ \&\&\ (value\ <=\ \mbox{\hyperlink{main__pi2_8c_a9fa897e7b9d0520e860137b7d06ba5ff}{CONSOLE\_VALUE\_MAX}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00184}00184\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(cmd,\ \textcolor{stringliteral}{"{}stop"{}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00187}00187\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}d"{}})\ ==\ 0)\ \&\&\ sensor\_ok\ \&\&\ value\_ok)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\_test\_set\_distance\_mm}}(sensor\ -\/\ 1U,\ (uint32\_t)value)\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}'d'\ wird\ nur\ von\ der\ Simulation\ unterstuetzt\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00191}00191\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}force"{}})\ ==\ 0)\ \&\&\ sensor\_ok\ \&\&\ value\_ok)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ sensors\_test\_force(sensor\ -\/\ 1U,\ value);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00193}00193\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}unforce"{}})\ ==\ 0)\ \&\&\ sensor\_ok)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ sensors\_test\_force(sensor\ -\/\ 1U,\ -\/1);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00195}00195\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}block"{}})\ ==\ 0)\ \&\&\ sensor\_ok\ \&\&\ value\_ok)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ sensors\_test\_block(sensor\ -\/\ 1U,\ (uint32\_t)value);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00197}00197\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}run"{}})\ ==\ 0)\ \&\&\ (fields\ >=\ 3)\ \&\&\ (sensor\ >=\ \mbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{LEVEL\_LOW}})\ \&\&}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (sensor\ <=\ \mbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{LEVEL\_HIGH}})\ \&\&\ (value\ >\ 0)\ \&\&\ (value\ <=\ \mbox{\hyperlink{pi2__config_8h_a870f573a81f7557ec99242ea7f241aff}{TEST\_RUN\_MAX\_SECONDS}}))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ zweites\ Feld\ ist\ hier\ die\ Stufe,\ drittes\ die\ Dauer\ in\ Sekunden\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ safety\_test\_run((uint8\_t)sensor,\ (uint32\_t)value\ *\ 1000U);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00201}00201\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ print\_console\_help();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00203}00203\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00204}00204\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00205}00205\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{if}\ ((text\ !=\ NULL)\ \&\&\ (port\ !=\ NULL)\ \&\&\ (text[0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'}))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00135}00135\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *end\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00136}00136\ \ \ \ \ \ \ \ \ int64\_t\ value;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00138}00138\ \ \ \ \ \ \ \ \ errno\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00139}00139\ \ \ \ \ \ \ \ \ value\ =\ strtol(text,\ \&end,\ 10);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((errno\ ==\ 0)\ \&\&\ (end\ !=\ NULL)\ \&\&\ (*end\ ==\ \textcolor{charliteral}{'\(\backslash\)0'})\ \&\&}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ (value\ >\ 0)\ \&\&\ (value\ <=\ \doxymbox{\hyperlink{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}{TCP\_PORT\_MAX}}))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ *port\ =\ (uint16\_t)value;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00144}00144\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00145}00145\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00146}00146\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00147}00147\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00149}00149\ \textcolor{comment}{/*\ Wertet\ die\ Kommandozeile\ aus;\ false\ bei\ unbekanntem\ oder\ ungueltigem\ Argument.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00150}\doxymbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{00150}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{parse\_options}}(int32\_t\ argc,\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\textcolor{keyword}{const}\ argv[],\ \doxymbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00151}00151\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00152}00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00153}00153\ \ \ \ \ int32\_t\ a\ =\ 1;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00155}00155\ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00156}00156\ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00157}00157\ \ \ \ \ (void)memset(options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}},\ 0,\ \textcolor{keyword}{sizeof}(options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}}));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00158}00158\ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}}\ =\ \doxymbox{\hyperlink{config_8h_abc89018603564b52265ec75bd2343927}{CFG\_PSK\_DEFAULT\_PATH}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00159}00159\ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00160}00160\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00161}00161\ \ \ \ \ \textcolor{keywordflow}{while}\ (ok\ \&\&\ (a\ <\ argc))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00162}00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/tcp"{}})\ ==\ 0)\ \&\&\ ((a\ +\ 1)\ <\ argc))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \doxymbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{parse\_port}}(argv[a\ +\ 1],\ \&options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ =\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 2;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00166}00166\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/key"{}})\ ==\ 0)\ \&\&\ ((a\ +\ 1)\ <\ argc)\ \&\&}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (argv[a\ +\ 1][0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'}))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}}\ =\ argv[a\ +\ 1];}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 2;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00170}00170\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/peer"{}})\ ==\ 0)\ \&\&\ ((a\ +\ 1)\ <\ argc)\ \&\&}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00171}00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{transport_8c_a16e9a26eb80cf2fd2041f7c0e6e2f00b}{transport\_bt\_addr\_valid}}(argv[a\ +\ 1]))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00172}00172\ \ \ \ \ \ \ \ \ \ \ \ \ (void)strncpy(options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}},\ argv[a\ +\ 1],}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}})\ -\/\ 1U);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00174}00174\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 2;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00175}00175\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/no-\/watchdog"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 1;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00178}00178\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00180}00180\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00181}00181\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00182}00182\ \ \ \ \ \textcolor{comment}{/*\ Bei\ TCP\ gibt\ es\ keine\ Bluetooth-\/Adresse;\ die\ Kombination\ waere\ wirkungslos.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00183}00183\ \ \ \ \ \textcolor{keywordflow}{if}\ (options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ \&\&\ (options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}}[0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'}))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00184}00184\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00185}00185\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00186}00186\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00187}00187\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00189}\doxymbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{00189}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{start\_thread}}(\doxymbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ *desc)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00190}00190\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00191}00191\ \ \ \ \ pthread\_attr\_t\ attr;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00192}00192\ \ \ \ \ \textcolor{keywordtype}{bool}\ have\_attr\ =\ (pthread\_attr\_init(\&attr)\ ==\ 0);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00193}00193\ \ \ \ \ int32\_t\ rc;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00195}00195\ \ \ \ \ \textcolor{comment}{/*\ Feste\ Stackgroesse:\ begrenzt\ den\ mit\ mlockall\ gesperrten\ Speicher.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00196}00196\ \ \ \ \ \textcolor{keywordflow}{if}\ (have\_attr\ \&\&\ (pthread\_attr\_setstacksize(\&attr,\ \doxymbox{\hyperlink{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}{THREAD\_STACK\_BYTES}})\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00197}00197\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Stackgroesse\ fuer\ Thread\ '\%s'\ nicht\ gesetzt\(\backslash\)n"{}},\ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{name}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00198}00198\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00199}00199\ \ \ \ \ rc\ =\ pthread\_create(\&desc-\/>\doxymbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{handle}},\ have\_attr\ ?\ \&attr\ :\ NULL,\ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a6934dcd4d6e760c762ac44ef022e6262}{entry}},\ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a067e38e4ea4ab0a9d7d4d672cf28c93e}{arg}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00200}00200\ \ \ \ \ \textcolor{keywordflow}{if}\ (have\_attr\ \&\&\ (pthread\_attr\_destroy(\&attr)\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00201}00201\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Thread-\/Attribute\ nicht\ freigegeben\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00202}00202\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00204}00204\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00205}00205\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }sched\_param\ param;}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00206}00206\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00207}00207\ \textcolor{comment}{/*\ Oeffnet\ das\ Test-\/Log;\ ohne\ Datei\ laeuft\ der\ Test\ mit\ Konsolenausgabe\ weiter.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00208}00208\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ open\_testlog(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00209}00209\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00210}00210\ \ \ \ \ g\_testlog\ =\ fopen(\mbox{\hyperlink{pi2__config_8h_a48c6f3cb6ddc60a9ce7c50b6feb86545}{TESTLOG\_FILE}},\ \textcolor{stringliteral}{"{}w"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00211}00211\ \ \ \ \ \textcolor{keywordflow}{if}\ (g\_testlog\ ==\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00212}00212\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Test-\/Log\ \%s\ konnte\ nicht\ angelegt\ werden\(\backslash\)n"{}},\ \mbox{\hyperlink{pi2__config_8h_a48c6f3cb6ddc60a9ce7c50b6feb86545}{TESTLOG\_FILE}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00213}00213\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00214}00214\ \ \ \ \ \ \ \ \ (void)fprintf(g\_testlog,\ \textcolor{stringliteral}{"{}state\_since\_us,state,error,motor,d1\_mm,d2\_mm,"{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}last\_valid\_msg\_us,overruns,max\_late\_us\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00216}00216\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00217}00217\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00218}00218\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00219}00219\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ close\_testlog(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00220}00220\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00221}00221\ \ \ \ \ \textcolor{keywordflow}{if}\ ((g\_testlog\ !=\ NULL)\ \&\&\ (fclose(g\_testlog)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00222}00222\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Test-\/Log\ nicht\ vollstaendig\ geschrieben\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00223}00223\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00224}00224\ \ \ \ \ g\_testlog\ =\ NULL;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00225}00225\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00226}00226\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SSM\_TESTMODE\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00227}00227\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00228}00228\ \textcolor{comment}{/*\ Wandelt\ eine\ Portnummer;\ false\ bei\ ungueltiger\ Eingabe.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00229}\mbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{00229}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{parse\_port}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text,\ uint16\_t\ *port)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00230}00230\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00231}00231\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00232}00232\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00233}00233\ \ \ \ \ \textcolor{keywordflow}{if}\ ((text\ !=\ NULL)\ \&\&\ (port\ !=\ NULL)\ \&\&\ (text[0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'}))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00234}00234\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *end\ =\ NULL;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00235}00235\ \ \ \ \ \ \ \ \ int64\_t\ value;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00236}00236\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00237}00237\ \ \ \ \ \ \ \ \ errno\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00238}00238\ \ \ \ \ \ \ \ \ value\ =\ strtol(text,\ \&end,\ 10);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00239}00239\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((errno\ ==\ 0)\ \&\&\ (end\ !=\ NULL)\ \&\&\ (*end\ ==\ \textcolor{charliteral}{'\(\backslash\)0'})\ \&\&}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ (value\ >\ 0)\ \&\&\ (value\ <=\ \mbox{\hyperlink{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}{TCP\_PORT\_MAX}}))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ *port\ =\ (uint16\_t)value;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00243}00243\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00244}00244\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00245}00245\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00246}00246\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00247}00247\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00248}00248\ \textcolor{comment}{/*\ Wertet\ die\ Kommandozeile\ aus;\ false\ bei\ unbekanntem\ oder\ ungueltigem\ Argument.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00249}\mbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{00249}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{parse\_options}}(int32\_t\ argc,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\textcolor{keyword}{const}\ argv[],\ \mbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00250}00250\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00251}00251\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00252}00252\ \ \ \ \ int32\_t\ a\ =\ 1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00253}00253\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00254}00254\ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00255}00255\ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\mbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}}\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00256}00256\ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}}\ =\ \mbox{\hyperlink{config_8h_abc89018603564b52265ec75bd2343927}{CFG\_PSK\_DEFAULT\_PATH}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00257}00257\ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00258}00258\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00259}00259\ \ \ \ \ \textcolor{keywordflow}{while}\ (ok\ \&\&\ (a\ <\ argc))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00260}00260\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/tcp"{}})\ ==\ 0)\ \&\&\ ((a\ +\ 1)\ <\ argc))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00261}00261\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \mbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{parse\_port}}(argv[a\ +\ 1],\ \&options-\/>\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\mbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00262}00262\ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ =\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00263}00263\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 2;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00264}00264\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/key"{}})\ ==\ 0)\ \&\&\ ((a\ +\ 1)\ <\ argc)\ \&\&}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00265}00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (argv[a\ +\ 1][0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'}))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00266}00266\ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}}\ =\ argv[a\ +\ 1];}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00267}00267\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 2;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00268}00268\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(argv[a],\ \textcolor{stringliteral}{"{}-\/-\/no-\/watchdog"{}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00269}00269\ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}}\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00270}00270\ \ \ \ \ \ \ \ \ \ \ \ \ a\ +=\ 1;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00271}00271\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00272}00272\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00273}00273\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00274}00274\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00275}00275\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00276}00276\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00277}00277\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00278}\mbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{00278}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{start\_thread}}(\mbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ *desc)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00279}00279\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00280}00280\ \ \ \ \ pthread\_attr\_t\ attr;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00281}00281\ \ \ \ \ \textcolor{keywordtype}{bool}\ have\_attr\ =\ (pthread\_attr\_init(\&attr)\ ==\ 0);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00282}00282\ \ \ \ \ int32\_t\ rc;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00283}00283\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00284}00284\ \ \ \ \ \textcolor{comment}{/*\ Feste\ Stackgroesse:\ begrenzt\ den\ mit\ mlockall\ gesperrten\ Speicher.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00285}00285\ \ \ \ \ \textcolor{keywordflow}{if}\ (have\_attr\ \&\&\ (pthread\_attr\_setstacksize(\&attr,\ \mbox{\hyperlink{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}{THREAD\_STACK\_BYTES}})\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00286}00286\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Stackgroesse\ fuer\ Thread\ '\%s'\ nicht\ gesetzt\(\backslash\)n"{}},\ desc-\/>\mbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{name}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00287}00287\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00288}00288\ \ \ \ \ rc\ =\ pthread\_create(\&desc-\/>\mbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{handle}},\ have\_attr\ ?\ \&attr\ :\ NULL,\ desc-\/>\mbox{\hyperlink{structthread__desc__t_a4350f146541f4f30279b27b9378d3f65}{entry}},\ desc-\/>\mbox{\hyperlink{structthread__desc__t_a067e38e4ea4ab0a9d7d4d672cf28c93e}{arg}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00289}00289\ \ \ \ \ \textcolor{keywordflow}{if}\ (have\_attr\ \&\&\ (pthread\_attr\_destroy(\&attr)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00290}00290\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Thread-\/Attribute\ nicht\ freigegeben\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00291}00291\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00292}00292\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00293}00293\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00294}00294\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }sched\_param\ param;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00295}00295\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00296}00296\ \ \ \ \ \ \ \ \ desc-\/>\mbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{started}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00297}00297\ \ \ \ \ \ \ \ \ (void)memset(\&param,\ 0,\ \textcolor{keyword}{sizeof}(param));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00298}00298\ \ \ \ \ \ \ \ \ param.sched\_priority\ =\ desc-\/>\mbox{\hyperlink{structthread__desc__t_a2cf81ddf03eac6900fc2dec56782fda5}{priority}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00299}00299\ \ \ \ \ \ \ \ \ desc-\/>\mbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{realtime}}\ =\ (pthread\_setschedparam(desc-\/>\mbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{handle}},\ SCHED\_FIFO,\ \&param)\ ==\ 0);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00300}00300\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00301}00301\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Thread\ '\%s'\ konnte\ nicht\ gestartet\ werden\(\backslash\)n"{}},\ desc-\/>\mbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{name}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00302}00302\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00303}00303\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00304}00304\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00305}00305\ \textcolor{comment}{/*\ -\/-\/-\/\ Start\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00306}00306\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00307}00307\ \textcolor{comment}{/*\ Prueft\ alles,\ was\ vor\ dem\ ersten\ Hardwarezugriff\ feststehen\ muss.\ Bei\ einem}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00308}00308\ \textcolor{comment}{\ *\ Fehler\ wird\ nicht\ gestartet;\ die\ Ausgaenge\ bleiben\ unberuehrt.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00309}\mbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{00309}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{check\_preconditions}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00310}00310\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00311}00311\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00312}00312\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00313}00313\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7}{safety\_config\_valid}}())\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00314}00314\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ SAF-\/07:\ Die\ Sicherheitsabstaende\ muessen\ mit\ der\ Stufe\ wachsen.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00315}00315\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Konfiguration\ ungueltig,\ verlangt\ ist\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00316}00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}0\ <\ S\_LOW\ <\ S\_MEDIUM\ <\ S\_HIGH\ (pi2\_config.h)\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00317}00317\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}()\ \&\&\ (geteuid()\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00318}00318\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Reale\ Hardware\ braucht\ Root-\/Rechte\ (GPIO,\ SCHED\_FIFO,\ mlockall,\ Watchdog).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00319}00319\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Root-\/Rechte\ noetig\ (Start\ mit\ sudo).\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00320}00320\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Das\ Programm\ wurde\ nicht\ gestartet,\ der\ Motor\ bleibt\ AUS.\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00321}00321\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00322}00322\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ SEC-\/01:\ Pre-\/Shared-\/Key\ laden\ und\ AES-\/256-\/GCM\ initialisieren\ (OpenSSL\ EVP,}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00323}00323\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ https://www.openssl.org,\ siehe\ src/common/crypto\_utils.c).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00324}00324\ \ \ \ \ \ \ \ \ uint8\_t\ key[\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}];}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00325}00325\ \ \ \ \ \ \ \ \ int32\_t\ key\_rc\ =\ \mbox{\hyperlink{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\_load\_key\_file}}(options-\/>\mbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}},\ key);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00326}00326\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00327}00327\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((key\_rc\ !=\ \mbox{\hyperlink{crypto__utils_8h_a671a1e6d1b09d2d9efda73c490810c80}{CRYPTO\_KEY\_OK}})\ ||\ (\mbox{\hyperlink{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\_init}}(key)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00328}00328\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ \%s\ (\%s)\(\backslash\)n"{}},\ options-\/>\mbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00329}00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (key\_rc\ !=\ \mbox{\hyperlink{crypto__utils_8h_a671a1e6d1b09d2d9efda73c490810c80}{CRYPTO\_KEY\_OK}})\ ?\ \mbox{\hyperlink{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\_key\_error\_text}}(key\_rc)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00330}00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}OpenSSL-\/Initialisierung\ fehlgeschlagen"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00331}00331\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00332}00332\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00333}00333\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00334}00334\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007}{crypto\_wipe}}(key,\ \textcolor{keyword}{sizeof}(key));\ \textcolor{comment}{/*\ Schluessel\ liegt\ danach\ nur\ noch\ in\ OpenSSL\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00335}00335\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00336}00336\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00337}00337\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00338}00338\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00339}00339\ \textcolor{comment}{/*\ Gibt\ bei\ einem\ Startfehler\ alles\ frei,\ was\ bis\ dahin\ angelegt\ wurde.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00340}\mbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{00340}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keywordtype}{bool}\ comm\_open)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00341}00341\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00342}00342\ \ \ \ \ \textcolor{keywordflow}{if}\ (comm\_open)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00343}00343\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00344}00344\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00345}00345\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}()\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00346}00346\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Hardware\ konnte\ nicht\ freigegeben\ werden\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00347}00347\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00348}00348\ \ \ \ \ \mbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00349}00349\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00350}00350\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00351}00351\ \textcolor{comment}{/*\ Sperrt\ den\ Speicher\ (keine\ Verzoegerung\ durch\ Auslagern).\ Nur\ mit\ root:}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00352}00352\ \textcolor{comment}{\ *\ ohne\ root\ wuerde\ das\ Limit\ RLIMIT\_MEMLOCK\ spaetere\ Allokationen\ (z.\ B.}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00353}00353\ \textcolor{comment}{\ *\ Thread-\/Stacks)\ fehlschlagen\ lassen.\ Auf\ realer\ Hardware\ ist\ ein}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00354}00354\ \textcolor{comment}{\ *\ Fehlschlag\ ein\ Startfehler,\ in\ der\ Simulation\ nur\ eine\ Warnung.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00355}\mbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{00355}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{lock\_memory}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00356}00356\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00357}00357\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00358}00358\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00359}00359\ \ \ \ \ \textcolor{keywordflow}{if}\ ((geteuid()\ !=\ 0)\ ||\ (mlockall(MCL\_CURRENT\ |\ MCL\_FUTURE)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00360}00360\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}())\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00361}00361\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Speicher\ nicht\ gesperrt\ (mlockall,\ root\ noetig)\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00362}00362\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00363}00363\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Speicher\ konnte\ nicht\ gesperrt\ werden\ (mlockall)\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00364}00364\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00365}00365\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00366}00366\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00367}00367\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00368}00368\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00369}00369\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00370}00370\ \textcolor{comment}{/*\ Oeffnet\ den\ Hardware-\/Watchdog\ direkt\ vor\ dem\ Start\ der\ Threads,\ damit\ die}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00371}00371\ \textcolor{comment}{\ *\ Safety-\/Logik\ ihn\ sofort\ bedient.\ In\ der\ Simulation\ gibt\ es\ keinen.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00372}\mbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{00372}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{open\_watchdog}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00373}00373\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00374}00374\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00207}00207\ \ \ \ \ \ \ \ \ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{started}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00208}00208\ \ \ \ \ \ \ \ \ (void)memset(\&param,\ 0,\ \textcolor{keyword}{sizeof}(param));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00209}00209\ \ \ \ \ \ \ \ \ param.sched\_priority\ =\ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a2cf81ddf03eac6900fc2dec56782fda5}{priority}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00210}00210\ \ \ \ \ \ \ \ \ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{realtime}}\ =\ (pthread\_setschedparam(desc-\/>\doxymbox{\hyperlink{structthread__desc__t_afa841cf4344575c1ff2415c754420562}{handle}},\ SCHED\_FIFO,\ \&param)\ ==\ 0);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00211}00211\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00212}00212\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Thread\ '\%s'\ konnte\ nicht\ gestartet\ werden\(\backslash\)n"{}},\ desc-\/>\doxymbox{\hyperlink{structthread__desc__t_a4adbfe1632c19882c47f27b2fab979f2}{name}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00213}00213\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00214}00214\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00215}00215\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00216}00216\ \textcolor{comment}{/*\ -\/-\/-\/\ Start\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00217}00217\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00218}00218\ \textcolor{comment}{/*\ Prueft\ alles,\ was\ vor\ dem\ ersten\ Hardwarezugriff\ feststehen\ muss.\ Bei\ einem}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00219}00219\ \textcolor{comment}{\ *\ Fehler\ wird\ nicht\ gestartet;\ die\ Ausgaenge\ bleiben\ unberuehrt.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00220}\doxymbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{00220}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{check\_preconditions}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00221}00221\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00222}00222\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00223}00223\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00224}00224\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7}{safety\_config\_valid}}())\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00225}00225\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ SAF-\/07:\ Die\ Sicherheitsabstaende\ muessen\ mit\ der\ Stufe\ wachsen.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00226}00226\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Konfiguration\ ungueltig,\ verlangt\ ist\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}0\ <\ S\_LOW\ <\ S\_MEDIUM\ <\ S\_HIGH\ (pi2\_config.h)\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00228}00228\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}()\ \&\&\ (geteuid()\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00229}00229\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Reale\ Hardware\ braucht\ Root-\/Rechte\ (GPIO,\ SCHED\_FIFO,\ mlockall,\ Watchdog).\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00230}00230\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Root-\/Rechte\ noetig\ (Start\ mit\ sudo).\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Das\ Programm\ wurde\ nicht\ gestartet,\ der\ Motor\ bleibt\ AUS.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00232}00232\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00233}00233\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ SEC-\/01:\ Pre-\/Shared-\/Key\ laden\ und\ AES-\/256-\/GCM\ initialisieren\ (OpenSSL\ EVP,}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00234}00234\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ https://www.openssl.org,\ siehe\ src/common/crypto\_utils.c).\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00235}00235\ \ \ \ \ \ \ \ \ uint8\_t\ key[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00236}00236\ \ \ \ \ \ \ \ \ int32\_t\ key\_rc\ =\ \doxymbox{\hyperlink{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\_load\_key\_file}}(options-\/>\doxymbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}},\ key);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00237}00237\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00238}00238\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((key\_rc\ !=\ \doxymbox{\hyperlink{crypto__utils_8h_a671a1e6d1b09d2d9efda73c490810c80}{CRYPTO\_KEY\_OK}})\ ||\ (\doxymbox{\hyperlink{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\_init}}(key)\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00239}00239\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ \%s\ (\%s)\(\backslash\)n"{}},\ options-\/>\doxymbox{\hyperlink{structoptions__t_a78cbcc99db0b21068f9d799548c441a3}{key\_path}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (key\_rc\ !=\ \doxymbox{\hyperlink{crypto__utils_8h_a671a1e6d1b09d2d9efda73c490810c80}{CRYPTO\_KEY\_OK}})\ ?\ \doxymbox{\hyperlink{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\_key\_error\_text}}(key\_rc)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}OpenSSL-\/Initialisierung\ fehlgeschlagen"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00242}00242\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00244}00244\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00245}00245\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007}{crypto\_wipe}}(key,\ \textcolor{keyword}{sizeof}(key));\ \textcolor{comment}{/*\ Schluessel\ liegt\ danach\ nur\ noch\ in\ OpenSSL\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00246}00246\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00247}00247\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00248}00248\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00249}00249\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00250}00250\ \textcolor{comment}{/*\ Gibt\ bei\ einem\ Startfehler\ alles\ frei,\ was\ bis\ dahin\ angelegt\ wurde.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00251}\doxymbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{00251}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keywordtype}{bool}\ comm\_open)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00252}00252\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00253}00253\ \ \ \ \ \textcolor{keywordflow}{if}\ (comm\_open)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00254}00254\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00255}00255\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00256}00256\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00257}00257\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Hardware\ konnte\ nicht\ freigegeben\ werden\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00258}00258\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00259}00259\ \ \ \ \ \doxymbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00260}00260\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00261}00261\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00262}00262\ \textcolor{comment}{/*\ Sperrt\ den\ Speicher\ (keine\ Verzoegerung\ durch\ Auslagern).\ Nur\ mit\ root:}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00263}00263\ \textcolor{comment}{\ *\ ohne\ root\ wuerde\ das\ Limit\ RLIMIT\_MEMLOCK\ spaetere\ Allokationen\ (z.\ B.}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00264}00264\ \textcolor{comment}{\ *\ Thread-\/Stacks)\ fehlschlagen\ lassen.\ Auf\ realer\ Hardware\ ist\ ein}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00265}00265\ \textcolor{comment}{\ *\ Fehlschlag\ ein\ Startfehler,\ in\ der\ Simulation\ nur\ eine\ Warnung.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00266}\doxymbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{00266}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{lock\_memory}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00267}00267\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00268}00268\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00270}00270\ \ \ \ \ \textcolor{keywordflow}{if}\ ((geteuid()\ !=\ 0)\ ||\ (mlockall(MCL\_CURRENT\ |\ MCL\_FUTURE)\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00271}00271\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}())\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00272}00272\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Speicher\ nicht\ gesperrt\ (mlockall,\ root\ noetig)\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00273}00273\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00274}00274\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Speicher\ konnte\ nicht\ gesperrt\ werden\ (mlockall)\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00275}00275\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00276}00276\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00277}00277\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00278}00278\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00279}00279\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00280}00280\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00281}00281\ \textcolor{comment}{/*\ Oeffnet\ den\ Hardware-\/Watchdog\ direkt\ vor\ dem\ Start\ der\ Threads,\ damit\ die}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00282}00282\ \textcolor{comment}{\ *\ Safety-\/Logik\ ihn\ sofort\ bedient.\ In\ der\ Simulation\ gibt\ es\ keinen.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00283}\doxymbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{00283}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{open\_watchdog}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00284}00284\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00285}00285\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00286}00286\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00287}00287\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}())\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00288}00288\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Hardware-\/Watchdog:\ nicht\ aktiv\ (Simulation)\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00289}00289\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!options-\/>\doxymbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}})\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00290}00290\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}WARNUNG:\ Hardware-\/Watchdog\ abgeschaltet\ (-\/-\/no-\/watchdog);\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00291}00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}bei\ einem\ Absturz\ kann\ der\ Motor\ weiterlaufen\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00292}00292\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{watchdog_8c_ae79447c3022419cacc52a58e027a4e47}{watchdog\_open}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00293}00293\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Hardware-\/Watchdog\ (\%s)\ nicht\ verfuegbar.\ Moegliche\ Ursachen:\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00294}00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}keine\ Root-\/Rechte,\ dtparam=watchdog=on\ fehlt\ oder\ systemd\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00295}00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}verwendet\ ihn\ bereits\ (RuntimeWatchdogSec)\(\backslash\)n"{}},\ \doxymbox{\hyperlink{pi2__config_8h_a9f70c4d2fe6167738b61853391aac7a7}{WATCHDOG\_DEVICE}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00296}00296\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00297}00297\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00298}00298\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Hardware-\/Watchdog:\ aktiv,\ Timeout\ \%"{}}\ PRId32\ \textcolor{stringliteral}{"{}\ s\(\backslash\)n"{}},\ (int32\_t)\doxymbox{\hyperlink{pi2__config_8h_aa59765e367668f09bc38cfbe5e31ad13}{WATCHDOG\_TIMEOUT\_S}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00299}00299\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00300}00300\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00301}00301\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00302}00302\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00303}00303\ \textcolor{comment}{/*\ Initialisierung\ in\ der\ Reihenfolge\ von\ SAF-\/02:\ zuerst\ Hardware\ mit\ Motor}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00304}00304\ \textcolor{comment}{\ *\ AUS,\ dann\ Signale,\ gemeinsame\ Daten,\ Kommunikation,\ Speicher,\ Watchdog.}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00305}00305\ \textcolor{comment}{\ *\ Bei\ einem\ Fehler\ ist\ danach\ alles\ wieder\ freigegeben.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00306}\doxymbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{00306}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{init\_system}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00307}00307\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00308}00308\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00309}00309\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00310}00310\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\_init}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00311}00311\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Hardware-\/Initialisierung\ (\%s)\ fehlgeschlagen\(\backslash\)n"{}},\ \doxymbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}());}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00312}00312\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00313}00313\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ ||}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00314}00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{app__signals_8c_a621e1e77c89a5f87413d989ad7f61eca}{app\_install\_signal\_handlers}}(\doxymbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{on\_terminate}},\ \doxymbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{on\_fatal}})\ !=\ 0)\ ||}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00315}00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}()\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00316}00316\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Initialisierung\ fehlgeschlagen\ (Motor\ AUS,\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00317}00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Signal-\/Handler\ oder\ gemeinsame\ Daten)\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00318}00318\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00319}00319\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\_server\_init}}(\&options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00320}00320\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Kommunikation\ (\%s)\ konnte\ nicht\ gestartet\ werden\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00321}00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ ?\ \textcolor{stringliteral}{"{}TCP"{}}\ :\ \textcolor{stringliteral}{"{}RFCOMM"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00322}00322\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00323}00323\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{lock\_memory}}()\ ||\ !\doxymbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{open\_watchdog}}(options))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00324}00324\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00325}00325\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00326}00326\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00327}00327\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00328}00328\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00329}00329\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00330}00330\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00331}00331\ \textcolor{comment}{/*\ Startet\ alle\ Threads.\ false,\ wenn\ einer\ nicht\ startet\ oder\ auf\ realer}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00332}00332\ \textcolor{comment}{\ *\ Hardware\ SCHED\_FIFO\ fehlt\ (dann\ ist\ der\ 50-\/ms-\/Zyklus\ nicht\ gesichert).\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00333}\doxymbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{00333}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{start\_all\_threads}}(\doxymbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ threads[],\ \textcolor{keywordtype}{size\_t}\ count)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00334}00334\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00335}00335\ \ \ \ \ \textcolor{keywordtype}{bool}\ all\_started\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00336}00336\ \ \ \ \ \textcolor{keywordtype}{bool}\ all\_realtime\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00337}00337\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00338}00338\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00339}00339\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00340}00340\ \ \ \ \ \textcolor{comment}{/*\ Beide\ Sensor-\/Threads\ erhalten\ denselben\ Startzeitpunkt.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00341}00341\ \ \ \ \ \doxymbox{\hyperlink{sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e}{sensors\_set\_start\_time}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\doxymbox{\hyperlink{pi2__config_8h_a9b370f43429ce57eddb2c6e0387cc51e}{SENSOR\_START\_DELAY\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00342}00342\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00343}00343\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{start\_thread}}(\&threads[i]);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00344}00344\ \ \ \ \ \ \ \ \ all\_started\ =\ all\_started\ \&\&\ threads[i].\doxymbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{started}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00345}00345\ \ \ \ \ \ \ \ \ all\_realtime\ =\ all\_realtime\ \&\&\ threads[i].\doxymbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{realtime}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00346}00346\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00347}00347\ \ \ \ \ \textcolor{keywordflow}{if}\ (!all\_started)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00348}00348\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00349}00349\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!all\_realtime)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00350}00350\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}())\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00351}00351\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ SCHED\_FIFO\ nicht\ moeglich\ (root\ noetig);\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00352}00352\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Zeitverhalten\ nicht\ garantiert\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00353}00353\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00354}00354\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ SCHED\_FIFO\ konnte\ nicht\ gesetzt\ werden;\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00355}00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}das\ Programm\ wird\ mit\ Motor\ AUS\ beendet\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00356}00356\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00357}00357\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00358}00358\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00359}00359\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ alle\ Threads\ laufen\ mit\ SCHED\_FIFO\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00360}00360\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00361}00361\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ok)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00362}00362\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00363}00363\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00364}00364\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00365}00365\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00366}00366\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00367}00367\ \textcolor{comment}{/*\ -\/-\/-\/\ Betrieb\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00368}00368\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00369}00369\ \textcolor{comment}{/*\ Zustand\ der\ Hauptschleife\ zwischen\ zwei\ Durchlaeufen.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00370}\doxymbox{\hyperlink{structmain__loop__t}{00370}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00371}\doxymbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{00371}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{logged\_transitions}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00372}\doxymbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{00372}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{logged\_off\_failures}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00373}\doxymbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{00373}}\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00374}00374\ \}\ \doxymbox{\hyperlink{structmain__loop__t}{main\_loop\_t}};}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00375}00375\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00376}00376\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}())\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00377}00377\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Hardware-\/Watchdog:\ nicht\ aktiv\ (Simulation)\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00378}00378\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!options-\/>\mbox{\hyperlink{structoptions__t_ae40d73272e7afd5c7285a26b683cea31}{use\_watchdog}})\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00379}00379\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}WARNUNG:\ Hardware-\/Watchdog\ abgeschaltet\ (-\/-\/no-\/watchdog);\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00380}00380\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}bei\ einem\ Absturz\ kann\ der\ Motor\ weiterlaufen\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00381}00381\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{watchdog_8c_ae79447c3022419cacc52a58e027a4e47}{watchdog\_open}}()\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00382}00382\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Hardware-\/Watchdog\ (\%s)\ nicht\ verfuegbar.\ Moegliche\ Ursachen:\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00383}00383\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}keine\ Root-\/Rechte,\ dtparam=watchdog=on\ fehlt\ oder\ systemd\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00384}00384\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}verwendet\ ihn\ bereits\ (RuntimeWatchdogSec)\(\backslash\)n"{}},\ \mbox{\hyperlink{pi2__config_8h_a9f70c4d2fe6167738b61853391aac7a7}{WATCHDOG\_DEVICE}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00385}00385\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00386}00386\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00387}00387\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Hardware-\/Watchdog:\ aktiv,\ Timeout\ \%"{}}\ PRId32\ \textcolor{stringliteral}{"{}\ s\(\backslash\)n"{}},\ (int32\_t)\mbox{\hyperlink{pi2__config_8h_aa59765e367668f09bc38cfbe5e31ad13}{WATCHDOG\_TIMEOUT\_S}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00388}00388\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00389}00389\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00390}00390\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00391}00391\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00392}00392\ \textcolor{comment}{/*\ Initialisierung\ in\ der\ Reihenfolge\ von\ SAF-\/02:\ zuerst\ Hardware\ mit\ Motor}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00393}00393\ \textcolor{comment}{\ *\ AUS,\ dann\ Signale,\ gemeinsame\ Daten,\ Kommunikation,\ Speicher,\ Watchdog.}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00394}00394\ \textcolor{comment}{\ *\ Bei\ einem\ Fehler\ ist\ danach\ alles\ wieder\ freigegeben.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00395}\mbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{00395}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{init\_system}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structoptions__t}{options\_t}}\ *options)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00396}00396\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00397}00397\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00398}00398\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00399}00399\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\_init}}()\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00400}00400\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Hardware-\/Initialisierung\ (\%s)\ fehlgeschlagen\(\backslash\)n"{}},\ \mbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}());}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00401}00401\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00402}00402\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ ||\ (\mbox{\hyperlink{main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e}{install\_signal\_handlers}}()\ !=\ 0)\ ||\ (\mbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}()\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00403}00403\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Initialisierung\ fehlgeschlagen\ (Motor\ AUS,\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00404}00404\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Signal-\/Handler\ oder\ gemeinsame\ Daten)\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00405}00405\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keyword}{false});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00406}00406\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\_server\_init}}(\&options-\/>\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}})\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00407}00407\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Kommunikation\ (\%s)\ konnte\ nicht\ gestartet\ werden\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00408}00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options-\/>\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ ?\ \textcolor{stringliteral}{"{}TCP"{}}\ :\ \textcolor{stringliteral}{"{}RFCOMM"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00409}00409\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keyword}{false});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00410}00410\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{lock\_memory}}()\ ||\ !\mbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{open\_watchdog}}(options))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00411}00411\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\_after\_init\_failure}}(\textcolor{keyword}{true});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00412}00412\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00413}00413\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00376}00376\ \textcolor{comment}{/*\ Wartet\ einen\ Durchlauf\ (10\ ms);\ im\ Testmodus\ werden\ dabei\ Konsolenbefehle\ gelesen.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00377}\doxymbox{\hyperlink{main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d}{00377}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d}{wait\_one\_round}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00378}00378\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00379}00379\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00380}00380\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a944e073e759b7c94195ed9ff0912cf7e}{testmode\_wait}}((uint32\_t)\doxymbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00381}00381\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00382}00382\ \ \ \ \ \doxymbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\doxymbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00383}00383\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00384}00384\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00385}00385\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00386}00386\ \textcolor{comment}{/*\ Ein\ Durchlauf\ der\ Hauptschleife:\ Signale,\ Fehler\ der\ Motorsteuerung\ und}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00387}00387\ \textcolor{comment}{\ *\ Zustandswechsel\ auswerten.\ Liefert\ false,\ sobald\ das\ Programm\ enden\ soll;}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00388}00388\ \textcolor{comment}{\ *\ *failed\ wird\ bei\ einem\ Fehler\ gesetzt.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00389}\doxymbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{00389}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{main\_loop\_round}}(\doxymbox{\hyperlink{structmain__loop__t}{main\_loop\_t}}\ *loop,\ \textcolor{keywordtype}{bool}\ *failed)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00390}00390\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00391}00391\ \ \ \ \ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00392}00392\ \ \ \ \ uint32\_t\ off\_failures;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00393}00393\ \ \ \ \ \textcolor{keywordtype}{bool}\ keep\_running\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00394}00394\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00395}00395\ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d}{wait\_one\_round}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00396}00396\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00397}00397\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\_signal\_received}}\ !=\ 0)\ \&\&\ (loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}}\ ==\ 0U))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00398}00398\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00399}00399\ \ \ \ \ \ \ \ \ loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00400}00400\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00401}00401\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00402}00402\ \ \ \ \ off\_failures\ =\ \doxymbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00403}00403\ \ \ \ \ \textcolor{keywordflow}{if}\ (off\_failures\ !=\ loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{logged\_off\_failures}})\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00404}00404\ \ \ \ \ \ \ \ \ loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{logged\_off\_failures}}\ =\ off\_failures;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00405}00405\ \ \ \ \ \ \ \ \ *failed\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00406}00406\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Motor\ AUS\ konnte\ nicht\ gesetzt\ werden\ (\%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}x)\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00407}00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ off\_failures);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00408}00408\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00409}00409\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00410}00410\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&state);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00411}00411\ \ \ \ \ \textcolor{keywordflow}{if}\ (state.\doxymbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{transitions}}\ !=\ loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{logged\_transitions}})\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00412}00412\ \ \ \ \ \ \ \ \ loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{logged\_transitions}}\ =\ state.\doxymbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{transitions}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00413}00413\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\_state}}(\&state);}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00414}00414\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00415}00415\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00416}00416\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00417}00417\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00418}00418\ \textcolor{comment}{/*\ Startet\ alle\ Threads.\ false,\ wenn\ einer\ nicht\ startet\ oder\ auf\ realer}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00419}00419\ \textcolor{comment}{\ *\ Hardware\ SCHED\_FIFO\ fehlt\ (dann\ ist\ der\ 50-\/ms-\/Zyklus\ nicht\ gesichert).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00420}\mbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{00420}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{start\_all\_threads}}(\mbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ threads[],\ \textcolor{keywordtype}{size\_t}\ count)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00421}00421\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00422}00422\ \ \ \ \ \textcolor{keywordtype}{bool}\ all\_started\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00423}00423\ \ \ \ \ \textcolor{keywordtype}{bool}\ all\_realtime\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00424}00424\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00425}00425\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00426}00426\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00427}00427\ \ \ \ \ \textcolor{comment}{/*\ Beide\ Sensor-\/Threads\ erhalten\ denselben\ Startzeitpunkt.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00428}00428\ \ \ \ \ \mbox{\hyperlink{sensors_8c_ac366789ab6c02a0dce5bc7b319d27d8e}{sensors\_set\_start\_time}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\mbox{\hyperlink{pi2__config_8h_a9b370f43429ce57eddb2c6e0387cc51e}{SENSOR\_START\_DELAY\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00429}00429\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ count;\ i++)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00430}00430\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{start\_thread}}(\&threads[i]);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00431}00431\ \ \ \ \ \ \ \ \ all\_started\ =\ all\_started\ \&\&\ threads[i].\mbox{\hyperlink{structthread__desc__t_a1c09faa4c728b9bc1c9076cb678d07d0}{started}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00432}00432\ \ \ \ \ \ \ \ \ all\_realtime\ =\ all\_realtime\ \&\&\ threads[i].\mbox{\hyperlink{structthread__desc__t_a67b7a3125430eaa6876f8cf0d1365381}{realtime}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00433}00433\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00434}00434\ \ \ \ \ \textcolor{keywordflow}{if}\ (!all\_started)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00435}00435\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00436}00436\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!all\_realtime)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00437}00437\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}())\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00438}00438\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ SCHED\_FIFO\ nicht\ moeglich\ (root\ noetig);\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00439}00439\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Zeitverhalten\ nicht\ garantiert\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00440}00440\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00441}00441\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ SCHED\_FIFO\ konnte\ nicht\ gesetzt\ werden;\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00442}00442\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}das\ Programm\ wird\ mit\ Motor\ AUS\ beendet\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00443}00443\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00444}00444\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00445}00445\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00446}00446\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ alle\ Threads\ laufen\ mit\ SCHED\_FIFO\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00415}00415\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00416}00416\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{testmode_8c_a1f4a55ac0690bf21fc804c731c9f2236}{testmode\_overruns\_changed}}(\&state))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00417}00417\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\_state}}(\&state);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00418}00418\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00419}00419\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00420}00420\ \ \ \ \ \textcolor{keywordflow}{if}\ (state.\doxymbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}\ ==\ \doxymbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{STATE\_SHUTDOWN}})\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00421}00421\ \ \ \ \ \ \ \ \ keep\_running\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00422}00422\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}}\ !=\ 0U)\ \&\&}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00423}00423\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}(),\ loop-\/>\doxymbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}})\ >}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00424}00424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\doxymbox{\hyperlink{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}{SIGNAL\_GRACE\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}})))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00425}00425\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Reagiert\ die\ Safety-\/Logik\ nicht\ auf\ die\ Stop-\/Anforderung,\ trotzdem\ beenden.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00426}00426\ \ \ \ \ \ \ \ \ *failed\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00427}00427\ \ \ \ \ \ \ \ \ keep\_running\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00428}00428\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00429}00429\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ weiterlaufen\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00430}00430\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00431}00431\ \ \ \ \ \textcolor{keywordflow}{return}\ keep\_running;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00432}00432\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00433}00433\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00434}00434\ \textcolor{comment}{/*\ -\/-\/-\/\ Beenden\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00435}00435\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00436}00436\ \textcolor{comment}{/*\ SAF-\/09:\ zuerst\ Motor\ AUS,\ dann\ auf\ das\ ACK\ der\ Kommunikation\ warten,\ erst}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00437}00437\ \textcolor{comment}{\ *\ danach\ Threads\ beenden\ und\ Ressourcen\ freigeben.\ Liefert\ false\ bei\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00438}\doxymbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{00438}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{shutdown\_system}}(\doxymbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ threads[],\ \textcolor{keywordtype}{size\_t}\ count)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00439}00439\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00440}00440\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00441}00441\ \ \ \ \ uint64\_t\ deadline\_us;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00442}00442\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00443}00443\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00444}00444\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00445}00445\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Motor\ AUS\ konnte\ nicht\ gesetzt\ werden\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00446}00446\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00447}00447\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00448}00448\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ok)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00449}00449\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00450}00450\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00451}00451\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00452}00452\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00453}00453\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00454}00454\ \textcolor{comment}{/*\ -\/-\/-\/\ Betrieb\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00455}00455\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00456}00456\ \textcolor{comment}{/*\ Zustand\ der\ Hauptschleife\ zwischen\ zwei\ Durchlaeufen.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00457}\mbox{\hyperlink{structmain__loop__t}{00457}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00458}\mbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{00458}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{logged\_transitions}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00459}\mbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{00459}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{logged\_off\_failures}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00460}\mbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{00460}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00448}00448\ \ \ \ \ deadline\_us\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\doxymbox{\hyperlink{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}{SHUTDOWN\_ACK\_WAIT\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00449}00449\ \ \ \ \ \textcolor{keywordflow}{while}\ (!\doxymbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\_server\_shutdown\_acked}}()\ \&\&\ (\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ <\ deadline\_us))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00450}00450\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\doxymbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00451}00451\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00452}00452\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{shared\_set\_running}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00453}00453\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00454}00454\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (threads[i].started\ \&\&\ (pthread\_join(threads[i].handle,\ NULL)\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00455}00455\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Thread\ '\%s'\ nicht\ sauber\ beendet\(\backslash\)n"{}},\ threads[i].name);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00456}00456\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00457}00457\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00458}00458\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00459}00459\ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00460}00460\ \ \ \ \ \doxymbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}();}
 \DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00461}00461\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00462}00462\ \ \ \ \ \textcolor{keywordtype}{bool}\ stdin\_open;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00463}00463\ \ \ \ \ uint32\_t\ logged\_overruns;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00464}00464\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00465}00465\ \}\ \mbox{\hyperlink{structmain__loop__t}{main\_loop\_t}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00466}00466\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00467}00467\ \textcolor{comment}{/*\ Wartet\ einen\ Durchlauf\ (10\ ms);\ im\ Testmodus\ werden\ dabei\ Konsolenbefehle\ gelesen.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00468}\mbox{\hyperlink{main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7}{00468}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7}{wait\_one\_round}}(\mbox{\hyperlink{structmain__loop__t}{main\_loop\_t}}\ *loop)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00469}00469\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00470}00470\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00471}00471\ \ \ \ \ \textcolor{keywordflow}{if}\ (loop-\/>stdin\_open)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00472}00472\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }pollfd\ pfd\ =\ \{\ STDIN\_FILENO,\ POLLIN,\ 0\ \};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00473}00473\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00474}00474\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (poll(\&pfd,\ 1U,\ \mbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}})\ >\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00475}00475\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ line[64];}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00476}00476\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fgets(line,\ (int32\_t)\textcolor{keyword}{sizeof}(line),\ stdin)\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00477}00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ handle\_console\_line(line);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00478}00478\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00479}00479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loop-\/>stdin\_open\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00480}00480\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00481}00481\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00482}00482\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00483}00483\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\mbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00484}00484\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00485}00485\ \textcolor{preprocessor}{\#else}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00486}00486\ \ \ \ \ (void)loop;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00487}00487\ \ \ \ \ \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\mbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00488}00488\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00489}00489\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00490}00490\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00491}00491\ \textcolor{comment}{/*\ Ein\ Durchlauf\ der\ Hauptschleife:\ Signale,\ Fehler\ der\ Motorsteuerung\ und}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00492}00492\ \textcolor{comment}{\ *\ Zustandswechsel\ auswerten.\ Liefert\ false,\ sobald\ das\ Programm\ enden\ soll;}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00493}00493\ \textcolor{comment}{\ *\ *failed\ wird\ bei\ einem\ Fehler\ gesetzt.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00494}\mbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{00494}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{main\_loop\_round}}(\mbox{\hyperlink{structmain__loop__t}{main\_loop\_t}}\ *loop,\ \textcolor{keywordtype}{bool}\ *failed)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00495}00495\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00496}00496\ \ \ \ \ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00497}00497\ \ \ \ \ uint32\_t\ off\_failures;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00498}00498\ \ \ \ \ \textcolor{keywordtype}{bool}\ keep\_running\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00499}00499\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00500}00500\ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7}{wait\_one\_round}}(loop);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00501}00501\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00502}00502\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\_signal\_received}}\ !=\ 0)\ \&\&\ (loop-\/>\mbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}}\ ==\ 0U))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00503}00503\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00504}00504\ \ \ \ \ \ \ \ \ loop-\/>\mbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00505}00505\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00506}00506\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00507}00507\ \ \ \ \ off\_failures\ =\ \mbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00508}00508\ \ \ \ \ \textcolor{keywordflow}{if}\ (off\_failures\ !=\ loop-\/>\mbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{logged\_off\_failures}})\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00509}00509\ \ \ \ \ \ \ \ \ loop-\/>\mbox{\hyperlink{structmain__loop__t_a120feb7f28bf351dbaa776504da89b61}{logged\_off\_failures}}\ =\ off\_failures;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00510}00510\ \ \ \ \ \ \ \ \ *failed\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00511}00511\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Motor\ AUS\ konnte\ nicht\ gesetzt\ werden\ (\%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}x)\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00512}00512\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ off\_failures);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00513}00513\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00514}00514\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00515}00515\ \ \ \ \ \mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&state);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00516}00516\ \ \ \ \ \textcolor{keywordflow}{if}\ (state.\mbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{transitions}}\ !=\ loop-\/>\mbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{logged\_transitions}})\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00517}00517\ \ \ \ \ \ \ \ \ loop-\/>\mbox{\hyperlink{structmain__loop__t_a773a2f2327c18a50db5b4f49268d9259}{logged\_transitions}}\ =\ state.\mbox{\hyperlink{structsafety__state__t_a96e22c523461a6c61fc0f2fc9b1a68e9}{transitions}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00518}00518\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\_state}}(\&state);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00519}00519\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00520}00520\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00521}00521\ \ \ \ \ \textcolor{comment}{/*\ Zyklusueberschreitungen\ der\ Safety-\/Logik\ melden\ (SAF-\/06)\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00522}00522\ \ \ \ \ \textcolor{keywordflow}{if}\ (state.\mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}}\ !=\ loop-\/>logged\_overruns)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00523}00523\ \ \ \ \ \ \ \ \ loop-\/>logged\_overruns\ =\ state.\mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00524}00524\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Safety-\/Logik:\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Zyklusueberschreitung(en),\ groesste\ Verspaetung\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00525}00525\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ us\(\backslash\)n"{}},\ state.\mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}},\ state.\mbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00526}00526\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\_state}}(\&state);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00527}00527\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00528}00528\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00529}00529\ \ \ \ \ \textcolor{keywordflow}{if}\ (state.\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}\ ==\ \mbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{STATE\_SHUTDOWN}})\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00530}00530\ \ \ \ \ \ \ \ \ keep\_running\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00531}00531\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((loop-\/>\mbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}}\ !=\ 0U)\ \&\&}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00532}00532\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}(),\ loop-\/>\mbox{\hyperlink{structmain__loop__t_a36d9fc90edf3a8b042c0954865a8eb39}{signal\_since\_us}})\ >}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00533}00533\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\mbox{\hyperlink{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}{SIGNAL\_GRACE\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}})))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00534}00534\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Reagiert\ die\ Safety-\/Logik\ nicht\ auf\ die\ Stop-\/Anforderung,\ trotzdem\ beenden.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00535}00535\ \ \ \ \ \ \ \ \ *failed\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00536}00536\ \ \ \ \ \ \ \ \ keep\_running\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00537}00537\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00538}00538\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ weiterlaufen\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00539}00539\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00540}00540\ \ \ \ \ \textcolor{keywordflow}{return}\ keep\_running;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00541}00541\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00542}00542\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00543}00543\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00544}00544\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ testmode\_begin(\mbox{\hyperlink{structmain__loop__t}{main\_loop\_t}}\ *loop)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00545}00545\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00546}00546\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}TESTMODUS:\ Fehlereinspeisung\ aktiv,\ nicht\ fuer\ den\ normalen\ Betrieb\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00547}00547\ \ \ \ \ print\_console\_help();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00548}00548\ \ \ \ \ open\_testlog();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00549}00549\ \ \ \ \ \textcolor{comment}{/*\ Ungepuffert,\ damit\ poll()\ auf\ stdin\ keine\ bereits\ gelesenen\ Zeilen\ uebersieht.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00550}00550\ \ \ \ \ \textcolor{keywordflow}{if}\ (setvbuf(stdin,\ NULL,\ \_IONBF,\ 0)\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00551}00551\ \ \ \ \ \ \ \ \ loop-\/>stdin\_open\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00552}00552\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00553}00553\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Testkonsole\ nicht\ verfuegbar\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00554}00554\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00555}00555\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00556}00556\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00557}00557\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ testmode\_end(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00558}00558\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00559}00559\ \ \ \ \ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ final\_state;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00560}00560\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00561}00561\ \ \ \ \ \mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&final\_state);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00562}00562\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Safety-\/Logik:\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Zyklen,\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Ueberschreitung(en),\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00563}00563\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}groesste\ Verspaetung\ \%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ us\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00564}00564\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ final\_state.\mbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}},\ final\_state.\mbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}},\ final\_state.\mbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00565}00565\ \ \ \ \ close\_testlog();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00566}00566\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00567}00567\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00568}00568\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00569}00569\ \textcolor{comment}{/*\ -\/-\/-\/\ Beenden\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00570}00570\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00571}00571\ \textcolor{comment}{/*\ SAF-\/09:\ zuerst\ Motor\ AUS,\ dann\ auf\ das\ ACK\ der\ Kommunikation\ warten,\ erst}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00572}00572\ \textcolor{comment}{\ *\ danach\ Threads\ beenden\ und\ Ressourcen\ freigeben.\ Liefert\ false\ bei\ Fehler.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00573}\mbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{00573}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{shutdown\_system}}(\mbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ threads[],\ \textcolor{keywordtype}{size\_t}\ count)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00574}00574\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00575}00575\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00576}00576\ \ \ \ \ uint64\_t\ deadline\_us;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00577}00577\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00578}00578\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00579}00579\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00580}00580\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Motor\ AUS\ konnte\ nicht\ gesetzt\ werden\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00581}00581\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00582}00582\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00583}00583\ \ \ \ \ deadline\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\mbox{\hyperlink{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}{SHUTDOWN\_ACK\_WAIT\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00584}00584\ \ \ \ \ \textcolor{keywordflow}{while}\ (!\mbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\_server\_shutdown\_acked}}()\ \&\&\ (\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ <\ deadline\_us))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00585}00585\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)\mbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\_POLL\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00586}00586\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00587}00587\ \ \ \ \ \mbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{shared\_set\_running}}(\textcolor{keyword}{false});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00588}00588\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ count;\ i++)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00589}00589\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (threads[i].started\ \&\&\ (pthread\_join(threads[i].handle,\ NULL)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00590}00590\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Fehler:\ Thread\ '\%s'\ nicht\ sauber\ beendet\(\backslash\)n"{}},\ threads[i].name);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00591}00591\ \ \ \ \ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00592}00592\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00593}00593\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00594}00594\ \ \ \ \ \mbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00595}00595\ \ \ \ \ \mbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00596}00596\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00597}00597\ \ \ \ \ testmode\_end();}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00598}00598\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00599}00599\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ ||\ (\mbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}()\ !=\ 0)\ ||\ (\mbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}()\ !=\ 0U))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00600}00600\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Der\ Watchdog\ bleibt\ absichtlich\ offen:\ Ohne\ "{}Magic\ Close"{}\ setzt\ er}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00601}00601\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ den\ Pi\ nach\ dem\ Programmende\ zurueck\ und\ der\ Motor\ wird\ stromlos.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00602}00602\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Motor\ AUS\ bzw.\ Hardware-\/Freigabe\ fehlgeschlagen\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00603}00603\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00604}00604\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a}{watchdog\_close}}()\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00605}00605\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Watchdog\ nicht\ ordnungsgemaess\ geschlossen;\ "{}}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00606}00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}der\ Pi\ wird\ zurueckgesetzt\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00607}00607\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00608}00608\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00609}00609\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Pi\ 2\ beendet,\ Motor\ AUS\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00610}00610\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00611}00611\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00612}00612\ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00613}00613\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00614}00614\ \textcolor{comment}{/*\ Dir\ 4.6\ Ausnahmen\ 2-\/4:\ Signatur\ von\ main.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00615}\mbox{\hyperlink{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}{00615}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}\ **argv)}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00616}00616\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00617}00617\ \ \ \ \ \mbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ threads[]\ =\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00618}00618\ \ \ \ \ \ \ \ \ \{\ 0,\ \mbox{\hyperlink{safety__logic_8c_adc6557ace421f8189e17368be0fee169}{safety\_thread}},\ NULL,\ \mbox{\hyperlink{pi2__config_8h_a363496f1bcb0f18147675936cb73ec14}{PRIO\_SAFETY}},\ \textcolor{stringliteral}{"{}safety"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00619}00619\ \ \ \ \ \ \ \ \ \{\ 0,\ \mbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{motor\_thread}},\ NULL,\ \mbox{\hyperlink{pi2__config_8h_aee261ff12feab67987f6cfda4bd5ab14}{PRIO\_MOTOR}},\ \textcolor{stringliteral}{"{}motor"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00620}00620\ \ \ \ \ \ \ \ \ \{\ 0,\ \mbox{\hyperlink{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\_thread}},\ (\textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\_sensor\_index}}[0],\ \mbox{\hyperlink{pi2__config_8h_a921dc204b646b929f99f7f7438ff9a90}{PRIO\_SENSOR}},\ \textcolor{stringliteral}{"{}sensor1"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00621}00621\ \ \ \ \ \ \ \ \ \{\ 0,\ \mbox{\hyperlink{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\_thread}},\ (\textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\_sensor\_index}}[1],\ \mbox{\hyperlink{pi2__config_8h_a921dc204b646b929f99f7f7438ff9a90}{PRIO\_SENSOR}},\ \textcolor{stringliteral}{"{}sensor2"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00622}00622\ \ \ \ \ \ \ \ \ \{\ 0,\ \mbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\_server\_thread}},\ NULL,\ \mbox{\hyperlink{pi2__config_8h_a8eea355e0ff4d194f21eef54e739a071}{PRIO\_COMM}},\ \textcolor{stringliteral}{"{}comm"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00623}00623\ \ \ \ \ \};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00624}00624\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ thread\_count\ =\ \textcolor{keyword}{sizeof}(threads)\ /\ \textcolor{keyword}{sizeof}(threads[0]);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00625}00625\ \ \ \ \ \mbox{\hyperlink{structoptions__t}{options\_t}}\ options;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00626}00626\ \ \ \ \ \mbox{\hyperlink{structmain__loop__t}{main\_loop\_t}}\ loop;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00627}00627\ \ \ \ \ \textcolor{keywordtype}{bool}\ failed\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00628}00628\ \ \ \ \ \textcolor{keywordtype}{bool}\ running;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00629}00629\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00630}00630\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{parse\_options}}(argc,\ argv,\ \&options))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00631}00631\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Aufruf:\ \%s\ [-\/-\/tcp\ PORT]\ [-\/-\/key\ PFAD]\ [-\/-\/no-\/watchdog]\(\backslash\)n"{}},\ argv[0]);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00632}00632\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ EXIT\_FAILURE;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00633}00633\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00634}00634\ \ \ \ \ \textcolor{comment}{/*\ 1.\ Voraussetzungen\ und\ Initialisierung;\ der\ Motor\ bleibt\ AUS\ (SAF-\/02).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00635}00635\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{check\_preconditions}}(\&options)\ ||\ !\mbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{init\_system}}(\&options))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00636}00636\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ EXIT\_FAILURE;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00637}00637\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00638}00638\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Pi\ 2\ gestartet:\ HAL=\%s,\ Transport=\%s\(\backslash\)n"{}},\ \mbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}(),}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00639}00639\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options.\mbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ ?\ \textcolor{stringliteral}{"{}TCP"{}}\ :\ \textcolor{stringliteral}{"{}RFCOMM"{}});}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00640}00640\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00641}00641\ \ \ \ \ (void)memset(\&loop,\ 0,\ \textcolor{keyword}{sizeof}(loop));}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00642}00642\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00643}00643\ \ \ \ \ testmode\_begin(\&loop);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00644}00644\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00645}00645\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00646}00646\ \ \ \ \ \textcolor{comment}{/*\ 2.\ Threads\ starten.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00647}00647\ \ \ \ \ running\ =\ \mbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{start\_all\_threads}}(threads,\ thread\_count);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00648}00648\ \ \ \ \ failed\ =\ !running;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00649}00649\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00650}00650\ \ \ \ \ \textcolor{comment}{/*\ 3.\ Hauptschleife:\ Zustandswechsel\ protokollieren,\ Testkonsole\ bedienen.\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00651}00651\ \ \ \ \ \textcolor{keywordflow}{while}\ (running)\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00652}00652\ \ \ \ \ \ \ \ \ running\ =\ \mbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{main\_loop\_round}}(\&loop,\ \&failed);}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00653}00653\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00654}00654\ }
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00655}00655\ \ \ \ \ \textcolor{comment}{/*\ 4.\ Kontrolliert\ beenden\ (SAF-\/09).\ */}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00656}00656\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{shutdown\_system}}(threads,\ thread\_count))\ \{}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00657}00657\ \ \ \ \ \ \ \ \ failed\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00658}00658\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00659}00659\ \ \ \ \ \textcolor{keywordflow}{return}\ failed\ ?\ EXIT\_FAILURE\ :\ EXIT\_SUCCESS;}
-\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00660}00660\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00462}00462\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_afc90f4756e71f564787d26e85dba2e6e}{testmode\_end}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00463}00463\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00464}00464\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}()\ !=\ 0)\ ||\ (\doxymbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}()\ !=\ 0)\ ||\ (\doxymbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}()\ !=\ 0U))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00465}00465\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Der\ Watchdog\ bleibt\ absichtlich\ offen:\ Ohne\ "{}Magic\ Close"{}\ setzt\ er}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00466}00466\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ den\ Pi\ nach\ dem\ Programmende\ zurueck\ und\ der\ Motor\ wird\ stromlos.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00467}00467\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Motor\ AUS\ bzw.\ Hardware-\/Freigabe\ fehlgeschlagen\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00468}00468\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00469}00469\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a}{watchdog\_close}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00470}00470\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}FEHLER:\ Watchdog\ nicht\ ordnungsgemaess\ geschlossen;\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00471}00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}der\ Pi\ wird\ zurueckgesetzt\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00472}00472\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00473}00473\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00474}00474\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Pi\ 2\ beendet,\ Motor\ AUS\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00475}00475\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00476}00476\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00477}00477\ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00478}00478\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00479}00479\ \textcolor{comment}{/*\ Dir\ 4.6\ Ausnahmen\ 2-\/4:\ Signatur\ von\ main.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00480}\doxymbox{\hyperlink{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}{00480}}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}\ **argv)}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00481}00481\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00482}00482\ \ \ \ \ \doxymbox{\hyperlink{structthread__desc__t}{thread\_desc\_t}}\ threads[]\ =\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00483}00483\ \ \ \ \ \ \ \ \ \{\ 0,\ \doxymbox{\hyperlink{safety__logic_8c_adc6557ace421f8189e17368be0fee169}{safety\_thread}},\ NULL,\ \doxymbox{\hyperlink{pi2__config_8h_a363496f1bcb0f18147675936cb73ec14}{PRIO\_SAFETY}},\ \textcolor{stringliteral}{"{}safety"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00484}00484\ \ \ \ \ \ \ \ \ \{\ 0,\ \doxymbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{motor\_thread}},\ NULL,\ \doxymbox{\hyperlink{pi2__config_8h_aee261ff12feab67987f6cfda4bd5ab14}{PRIO\_MOTOR}},\ \textcolor{stringliteral}{"{}motor"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00485}00485\ \ \ \ \ \ \ \ \ \{\ 0,\ \doxymbox{\hyperlink{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\_thread}},\ (\textcolor{keywordtype}{void}\ *)\&\doxymbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\_sensor\_index}}[0],\ \doxymbox{\hyperlink{pi2__config_8h_a921dc204b646b929f99f7f7438ff9a90}{PRIO\_SENSOR}},\ \textcolor{stringliteral}{"{}sensor1"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00486}00486\ \ \ \ \ \ \ \ \ \{\ 0,\ \doxymbox{\hyperlink{sensors_8c_a3b85c62e160bc8fd2a5517edd1dda3e7}{sensor\_thread}},\ (\textcolor{keywordtype}{void}\ *)\&\doxymbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\_sensor\_index}}[1],\ \doxymbox{\hyperlink{pi2__config_8h_a921dc204b646b929f99f7f7438ff9a90}{PRIO\_SENSOR}},\ \textcolor{stringliteral}{"{}sensor2"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00487}00487\ \ \ \ \ \ \ \ \ \{\ 0,\ \doxymbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\_server\_thread}},\ NULL,\ \doxymbox{\hyperlink{pi2__config_8h_a8eea355e0ff4d194f21eef54e739a071}{PRIO\_COMM}},\ \textcolor{stringliteral}{"{}comm"{}},\ \textcolor{keyword}{false},\ \textcolor{keyword}{false}\ \},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00488}00488\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00489}00489\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ thread\_count\ =\ \textcolor{keyword}{sizeof}(threads)\ /\ \textcolor{keyword}{sizeof}(threads[0]);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00490}00490\ \ \ \ \ \doxymbox{\hyperlink{structoptions__t}{options\_t}}\ options;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00491}00491\ \ \ \ \ \doxymbox{\hyperlink{structmain__loop__t}{main\_loop\_t}}\ loop;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00492}00492\ \ \ \ \ \textcolor{keywordtype}{bool}\ failed\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00493}00493\ \ \ \ \ \textcolor{keywordtype}{bool}\ running;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00494}00494\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00495}00495\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{parse\_options}}(argc,\ argv,\ \&options))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00496}00496\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Aufruf:\ \%s\ [-\/-\/tcp\ PORT\ |\ -\/-\/peer\ ADRESSE]\ [-\/-\/key\ PFAD]\ [-\/-\/no-\/watchdog]\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00497}00497\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ argv[0]);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00498}00498\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ EXIT\_FAILURE;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00499}00499\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00500}00500\ \ \ \ \ \textcolor{keywordflow}{if}\ (!options.\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ \&\&\ (options.\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}}[0]\ ==\ \textcolor{charliteral}{'\(\backslash\)0'}))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00501}00501\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ ohne\ -\/-\/peer\ wird\ jede\ gekoppelte\ Gegenstelle\ angenommen;\ "{}}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00502}00502\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}eine\ stille\ Verbindung\ wird\ nach\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ s\ getrennt\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00503}00503\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint32\_t)(\doxymbox{\hyperlink{pi2__config_8h_a2bb8fe1070352dff821d2e392df255a5}{COMM\_IDLE\_TIMEOUT\_MS}}\ /\ 1000U));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00504}00504\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00505}00505\ \ \ \ \ \textcolor{comment}{/*\ 1.\ Voraussetzungen\ und\ Initialisierung;\ der\ Motor\ bleibt\ AUS\ (SAF-\/02).\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00506}00506\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{check\_preconditions}}(\&options)\ ||\ !\doxymbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{init\_system}}(\&options))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00507}00507\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ EXIT\_FAILURE;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00508}00508\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00509}00509\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Pi\ 2\ gestartet:\ HAL=\%s,\ Transport=\%s\(\backslash\)n"{}},\ \doxymbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}(),}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00510}00510\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ options.\doxymbox{\hyperlink{structoptions__t_aa751e01e4b1e2344f08e232d75654b83}{comm}}.\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}}\ ?\ \textcolor{stringliteral}{"{}TCP"{}}\ :\ \textcolor{stringliteral}{"{}RFCOMM"{}});}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00511}00511\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00512}00512\ \ \ \ \ (void)memset(\&loop,\ 0,\ \textcolor{keyword}{sizeof}(loop));}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00513}00513\ \textcolor{preprocessor}{\#ifdef\ SSM\_TESTMODE}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00514}00514\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a973155ce1b31c57fa31112322dee98bb}{testmode\_begin}}();}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00515}00515\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00516}00516\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00517}00517\ \ \ \ \ \textcolor{comment}{/*\ 2.\ Threads\ starten.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00518}00518\ \ \ \ \ running\ =\ \doxymbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{start\_all\_threads}}(threads,\ thread\_count);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00519}00519\ \ \ \ \ failed\ =\ !running;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00520}00520\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00521}00521\ \ \ \ \ \textcolor{comment}{/*\ 3.\ Hauptschleife:\ Zustandswechsel\ protokollieren,\ Testkonsole\ bedienen.\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00522}00522\ \ \ \ \ \textcolor{keywordflow}{while}\ (running)\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00523}00523\ \ \ \ \ \ \ \ \ running\ =\ \doxymbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{main\_loop\_round}}(\&loop,\ \&failed);}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00524}00524\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00525}00525\ }
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00526}00526\ \ \ \ \ \textcolor{comment}{/*\ 4.\ Kontrolliert\ beenden\ (SAF-\/09).\ */}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00527}00527\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{shutdown\_system}}(threads,\ thread\_count))\ \{}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00528}00528\ \ \ \ \ \ \ \ \ failed\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00529}00529\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00530}00530\ \ \ \ \ \textcolor{keywordflow}{return}\ failed\ ?\ EXIT\_FAILURE\ :\ EXIT\_SUCCESS;}
+\DoxyCodeLine{\Hypertarget{main__pi2_8c_source_l00531}00531\ \}}
 
 \end{DoxyCode}

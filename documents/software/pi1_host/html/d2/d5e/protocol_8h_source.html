@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/common/protocol.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d2/d5e/protocol_8h_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d5e/protocol_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -105,119 +126,118 @@ $(function(){initNavTree('d2/d5e/protocol_8h_source.html','../../',''); });
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *   23     Nutzdaten      n B</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *   23+n   Tag           16 B</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#ifndef PROTOCOL_H</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#define PROTOCOL_H</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">/* Nachrichtentypen */</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a197b7208e11f1e986952e05c7ad8a440">   25</a></span><span class="preprocessor">#define MSG_HEARTBEAT 0x01U </span><span class="comment">/* Pi 1 -&gt; Pi 2, n = 1: Sollstufe */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ae4340a17e992bc78408d3c840faa569a">   26</a></span><span class="preprocessor">#define MSG_STOP      0x02U </span><span class="comment">/* Pi 1 -&gt; Pi 2, n = 0 */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a96b6a190d7648808eaeb3106a6519d42">   27</a></span><span class="preprocessor">#define MSG_STATUS    0x03U </span><span class="comment">/* Pi 2 -&gt; Pi 1, n = 7 */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a8ebbf8c4f35d7067d80e1f1de9a15bfa">   28</a></span><span class="preprocessor">#define MSG_ACK       0x04U </span><span class="comment">/* Pi 2 -&gt; Pi 1, n = 0 */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">/* Geschwindigkeitsstufen */</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#af43a01f904c31ae04d62e8e79714b74f">   31</a></span><span class="preprocessor">#define LEVEL_OFF    0x00U </span><span class="comment">/* nur in STATUS: Motor AUS */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a54466dd17fd53b573ab50b64ee5d84af">   32</a></span><span class="preprocessor">#define LEVEL_LOW    0x01U</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#aa6ac30e07e337fc09c92384499c69ae5">   33</a></span><span class="preprocessor">#define LEVEL_MEDIUM 0x02U</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ae3f3cbd9fc2a6cb553c402bb9b2ea9dc">   34</a></span><span class="preprocessor">#define LEVEL_HIGH   0x03U</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* Systemzustaende von Pi 2 */</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ac9490021f62253125a5e7fb3a53cdd71">   37</a></span><span class="preprocessor">#define STATE_INIT         0x00U</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a6adafa7fa95de3587d588a81d202456c">   38</a></span><span class="preprocessor">#define STATE_BETRIEB      0x01U</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#aa30cae242da6c781eeec242874b5977e">   39</a></span><span class="preprocessor">#define STATE_OBJEKT_STOPP 0x02U</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ad10675526299ca7d36838f096f5b50c8">   40</a></span><span class="preprocessor">#define STATE_FEHLER       0x03U</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a9efb651717996165bc173bf0c02d1ee5">   41</a></span><span class="preprocessor">#define STATE_SHUTDOWN     0x04U</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">/* Fehlercodes */</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#aff0d3fb76f11f6e8ea4002d826bbd23c">   44</a></span><span class="preprocessor">#define ERR_NONE          0x00U</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a3f1cda638c0ca00e2540000e9e25f836">   45</a></span><span class="preprocessor">#define ERR_SENSOR        0x01U </span><span class="comment">/* P1-P3 */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a756f0ab6db0b54ac8696428cd3f13524">   46</a></span><span class="preprocessor">#define ERR_KOMMUNIKATION 0x02U </span><span class="comment">/* Timeout oder ungueltiger Befehl */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a0d7a1797695c94d2d280e3f93bf559e7">   47</a></span><span class="preprocessor">#define ERR_DATENALTER    0x03U </span><span class="comment">/* P4 */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a3a2025396b784e58b3af34a1ebf3a100">   49</a></span><span class="preprocessor">#define DIST_INVALID_MM 0xFFFFU </span><span class="comment">/* kein gueltiger Messwert */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a5763697a8d50af9b8d576caee0226930">   51</a></span><span class="preprocessor">#define PROTO_TYPE_LEN_BYTES 3U  </span><span class="comment">/* Typ + Laenge */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a7160e037065a37f1de4fa43df6e9e0c7">   52</a></span><span class="preprocessor">#define PROTO_AAD_LEN        11U</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a52134e1490e5040c7ece5cd8b3a5ab7f">   53</a></span><span class="preprocessor">#define PROTO_NONCE_LEN      12U</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a7ec53d385aa6463fdeb2f226afd0af18">   54</a></span><span class="preprocessor">#define PROTO_TAG_LEN        16U</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a65ec94479e9ab2e83a291c70f7c0e99d">   55</a></span><span class="preprocessor">#define PROTO_OVERHEAD       (PROTO_AAD_LEN + PROTO_NONCE_LEN + PROTO_TAG_LEN)</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">   56</a></span><span class="preprocessor">#define PROTO_MAX_PAYLOAD    7U</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#abb22408075455803556d0ec61c265638">   57</a></span><span class="preprocessor">#define PROTO_MAX_FRAME      (PROTO_OVERHEAD + PROTO_MAX_PAYLOAD)</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#af3f51c585de445932c8e34797c630b61">   59</a></span><span class="preprocessor">#define PROTO_HEARTBEAT_LEN 1U</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">   60</a></span><span class="preprocessor">#define PROTO_STATUS_LEN    7U</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="foldopen" id="foldopen00062" data-start="{" data-end="};">
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html">   62</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#a661867607637600b4341f401eb9f6421">   63</a></span>    uint8_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#a661867607637600b4341f401eb9f6421">type</a>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#abce2b3f374ade1f095e9c5a0be04cc7f">   64</a></span>    uint16_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#abce2b3f374ade1f095e9c5a0be04cc7f">len</a>;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#a7ba2ae6a1420e4979058f3ecb088e6c9">   65</a></span>    uint32_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#a7ba2ae6a1420e4979058f3ecb088e6c9">session_id</a>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#aefea34f6e8b7ba183688aa7ba8f1070d">   66</a></span>    uint32_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#aefea34f6e8b7ba183688aa7ba8f1070d">seq</a>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#ab912662ff029742bebff079f8f50a40a">   67</a></span>    uint8_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#ab912662ff029742bebff079f8f50a40a">payload</a>[<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">PROTO_MAX_PAYLOAD</a>];</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>} <a class="code hl_struct" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef PROTOCOL_H</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define PROTOCOL_H</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/* Nachrichtentypen */</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a197b7208e11f1e986952e05c7ad8a440">   24</a></span><span class="preprocessor">#define MSG_HEARTBEAT 0x01U </span><span class="comment">/* Pi 1 -&gt; Pi 2, n = 1: Sollstufe */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ae4340a17e992bc78408d3c840faa569a">   25</a></span><span class="preprocessor">#define MSG_STOP      0x02U </span><span class="comment">/* Pi 1 -&gt; Pi 2, n = 0 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a96b6a190d7648808eaeb3106a6519d42">   26</a></span><span class="preprocessor">#define MSG_STATUS    0x03U </span><span class="comment">/* Pi 2 -&gt; Pi 1, n = 7 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a8ebbf8c4f35d7067d80e1f1de9a15bfa">   27</a></span><span class="preprocessor">#define MSG_ACK       0x04U </span><span class="comment">/* Pi 2 -&gt; Pi 1, n = 0 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/* Geschwindigkeitsstufen */</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#af43a01f904c31ae04d62e8e79714b74f">   30</a></span><span class="preprocessor">#define LEVEL_OFF    0x00U </span><span class="comment">/* nur in STATUS: Motor AUS */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a54466dd17fd53b573ab50b64ee5d84af">   31</a></span><span class="preprocessor">#define LEVEL_LOW    0x01U</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#aa6ac30e07e337fc09c92384499c69ae5">   32</a></span><span class="preprocessor">#define LEVEL_MEDIUM 0x02U</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ae3f3cbd9fc2a6cb553c402bb9b2ea9dc">   33</a></span><span class="preprocessor">#define LEVEL_HIGH   0x03U</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">/* Systemzustaende von Pi 2 */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ac9490021f62253125a5e7fb3a53cdd71">   36</a></span><span class="preprocessor">#define STATE_INIT         0x00U</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a6adafa7fa95de3587d588a81d202456c">   37</a></span><span class="preprocessor">#define STATE_BETRIEB      0x01U</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#aa30cae242da6c781eeec242874b5977e">   38</a></span><span class="preprocessor">#define STATE_OBJEKT_STOPP 0x02U</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ad10675526299ca7d36838f096f5b50c8">   39</a></span><span class="preprocessor">#define STATE_FEHLER       0x03U</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a9efb651717996165bc173bf0c02d1ee5">   40</a></span><span class="preprocessor">#define STATE_SHUTDOWN     0x04U</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">/* Fehlercodes */</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#aff0d3fb76f11f6e8ea4002d826bbd23c">   43</a></span><span class="preprocessor">#define ERR_NONE          0x00U</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a3f1cda638c0ca00e2540000e9e25f836">   44</a></span><span class="preprocessor">#define ERR_SENSOR        0x01U </span><span class="comment">/* P1-P3 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a756f0ab6db0b54ac8696428cd3f13524">   45</a></span><span class="preprocessor">#define ERR_KOMMUNIKATION 0x02U </span><span class="comment">/* Timeout oder ungueltiger Befehl */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a0d7a1797695c94d2d280e3f93bf559e7">   46</a></span><span class="preprocessor">#define ERR_DATENALTER    0x03U </span><span class="comment">/* P4 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a3a2025396b784e58b3af34a1ebf3a100">   48</a></span><span class="preprocessor">#define DIST_INVALID_MM 0xFFFFU </span><span class="comment">/* kein gueltiger Messwert */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a5763697a8d50af9b8d576caee0226930">   50</a></span><span class="preprocessor">#define PROTO_TYPE_LEN_BYTES 3U  </span><span class="comment">/* Typ + Laenge */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a7160e037065a37f1de4fa43df6e9e0c7">   51</a></span><span class="preprocessor">#define PROTO_AAD_LEN        11U</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a52134e1490e5040c7ece5cd8b3a5ab7f">   52</a></span><span class="preprocessor">#define PROTO_NONCE_LEN      12U</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a7ec53d385aa6463fdeb2f226afd0af18">   53</a></span><span class="preprocessor">#define PROTO_TAG_LEN        16U</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a65ec94479e9ab2e83a291c70f7c0e99d">   54</a></span><span class="preprocessor">#define PROTO_OVERHEAD       (PROTO_AAD_LEN + PROTO_NONCE_LEN + PROTO_TAG_LEN)</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">   55</a></span><span class="preprocessor">#define PROTO_MAX_PAYLOAD    7U</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#abb22408075455803556d0ec61c265638">   56</a></span><span class="preprocessor">#define PROTO_MAX_FRAME      (PROTO_OVERHEAD + PROTO_MAX_PAYLOAD)</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#af3f51c585de445932c8e34797c630b61">   58</a></span><span class="preprocessor">#define PROTO_HEARTBEAT_LEN 1U</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">   59</a></span><span class="preprocessor">#define PROTO_STATUS_LEN    7U</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html">   61</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#a661867607637600b4341f401eb9f6421">   62</a></span>    uint8_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#a661867607637600b4341f401eb9f6421">type</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#abce2b3f374ade1f095e9c5a0be04cc7f">   63</a></span>    uint16_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#abce2b3f374ade1f095e9c5a0be04cc7f">len</a>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#a7ba2ae6a1420e4979058f3ecb088e6c9">   64</a></span>    uint32_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#a7ba2ae6a1420e4979058f3ecb088e6c9">session_id</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#aefea34f6e8b7ba183688aa7ba8f1070d">   65</a></span>    uint32_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#aefea34f6e8b7ba183688aa7ba8f1070d">seq</a>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="../../d7/d37/structproto__frame__t.html#ab912662ff029742bebff079f8f50a40a">   66</a></span>    uint8_t <a class="code hl_variable" href="../../d7/d37/structproto__frame__t.html#ab912662ff029742bebff079f8f50a40a">payload</a>[<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">PROTO_MAX_PAYLOAD</a>];</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>} <a class="code hl_struct" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a>;</div>
 </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="foldopen" id="foldopen00070" data-start="{" data-end="};">
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html">   70</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#ae88f515d6edc1f1cdc59df84cb6dbacf">   71</a></span>    uint8_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#ae88f515d6edc1f1cdc59df84cb6dbacf">state</a>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#afb440833ebed0b08c1329319dab2165e">   72</a></span>    uint8_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#afb440833ebed0b08c1329319dab2165e">error</a>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#a0558806d60fbae65b0d74c29a635d498">   73</a></span>    uint8_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#a0558806d60fbae65b0d74c29a635d498">level</a>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#a562c744592a5fd669a5dd7e3fde501d8">   74</a></span>    uint16_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#a562c744592a5fd669a5dd7e3fde501d8">d1_mm</a>;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#a79da5417ff8839c8994bca17980b7697">   75</a></span>    uint16_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#a79da5417ff8839c8994bca17980b7697">d2_mm</a>;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>} <a class="code hl_struct" href="../../d4/daf/structproto__status__t.html">proto_status_t</a>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="};">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html">   69</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#ae88f515d6edc1f1cdc59df84cb6dbacf">   70</a></span>    uint8_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#ae88f515d6edc1f1cdc59df84cb6dbacf">state</a>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#afb440833ebed0b08c1329319dab2165e">   71</a></span>    uint8_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#afb440833ebed0b08c1329319dab2165e">error</a>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#a0558806d60fbae65b0d74c29a635d498">   72</a></span>    uint8_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#a0558806d60fbae65b0d74c29a635d498">level</a>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#a562c744592a5fd669a5dd7e3fde501d8">   73</a></span>    uint16_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#a562c744592a5fd669a5dd7e3fde501d8">d1_mm</a>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="../../d4/daf/structproto__status__t.html#a79da5417ff8839c8994bca17980b7697">   74</a></span>    uint16_t <a class="code hl_variable" href="../../d4/daf/structproto__status__t.html#a79da5417ff8839c8994bca17980b7697">d2_mm</a>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>} <a class="code hl_struct" href="../../d4/daf/structproto__status__t.html">proto_status_t</a>;</div>
 </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">/* Nutzdatenlaenge fuer einen Typ; -1 bei unbekanntem Typ. */</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>int32_t <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88">proto_payload_len</a>(uint8_t type);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"> * Prueft Typ und Laenge aus den ersten 3 Bytes eines Frames. Der Aufrufer</span></div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment"> * muss sicherstellen, dass buf mindestens PROTO_TYPE_LEN_BYTES Bytes enthaelt.</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> * 0 = OK (total_len = Gesamtlaenge des Frames), -1 = unbekannter Typ oder</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment"> * falsche Laenge (Datenstrom nicht mehr synchron -&gt; Verbindung abbauen).</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>int32_t <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#a7ee725022e6ac7b43a812a0961a10fef">proto_peek</a>(<span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> *total_len);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">/* Serialisiert und schuetzt einen Frame. 0 = OK, -1 = Fehler. */</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>int32_t <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#a0e86ddc1b63373a28feda355e0276c7b">proto_encode</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame, uint8_t *buf, <span class="keywordtype">size_t</span> cap, <span class="keywordtype">size_t</span> *out_len);</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">/* Prueft Format und Tag eines vollstaendigen Frames. 0 = OK, -1 = verwerfen. */</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>int32_t <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#a7247ecb608e1ddb50e40d1bc225832bb">proto_decode</a>(<span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> len, <a class="code hl_struct" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#aadb624eb2f05254bb0bd6d4f25dea7dc">proto_level_valid</a>(uint8_t level); <span class="comment">/* LOW, MEDIUM oder HIGH */</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#a15e16ce2322f9e627fd6914e57936492">proto_status_pack</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status, uint8_t payload[<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>]);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="comment">/* 0 = OK, -1 = Wert ausserhalb des definierten Bereichs. */</span></div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>int32_t <a class="code hl_function" href="../../d2/d5e/protocol_8h.html#a77211f2a6049be96c62e5849b74f7ae8">proto_status_unpack</a>(<span class="keyword">const</span> uint8_t payload[<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>], <a class="code hl_struct" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status);</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="preprocessor">#endif </span><span class="comment">/* PROTOCOL_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aprotocol_8h_html_a0e86ddc1b63373a28feda355e0276c7b"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a0e86ddc1b63373a28feda355e0276c7b">proto_encode</a></div><div class="ttdeci">int32_t proto_encode(const proto_frame_t *frame, uint8_t *buf, size_t cap, size_t *out_len)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00077">protocol.c:77</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_a15e16ce2322f9e627fd6914e57936492"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a15e16ce2322f9e627fd6914e57936492">proto_status_pack</a></div><div class="ttdeci">void proto_status_pack(const proto_status_t *status, uint8_t payload[PROTO_STATUS_LEN])</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00134">protocol.c:134</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_a219d11c1c86072a2ed4922b81fe8b7b3"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a></div><div class="ttdeci">#define PROTO_STATUS_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00060">protocol.h:60</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_a2d2b67d7cbe49df3b0e4a5c8c55cae88"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88">proto_payload_len</a></div><div class="ttdeci">int32_t proto_payload_len(uint8_t type)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00039">protocol.c:39</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_a7247ecb608e1ddb50e40d1bc225832bb"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a7247ecb608e1ddb50e40d1bc225832bb">proto_decode</a></div><div class="ttdeci">int32_t proto_decode(const uint8_t *buf, size_t len, proto_frame_t *frame)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00105">protocol.c:105</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_a77211f2a6049be96c62e5849b74f7ae8"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a77211f2a6049be96c62e5849b74f7ae8">proto_status_unpack</a></div><div class="ttdeci">int32_t proto_status_unpack(const uint8_t payload[PROTO_STATUS_LEN], proto_status_t *status)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00145">protocol.c:145</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_a7ee725022e6ac7b43a812a0961a10fef"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a7ee725022e6ac7b43a812a0961a10fef">proto_peek</a></div><div class="ttdeci">int32_t proto_peek(const uint8_t *buf, size_t *total_len)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00061">protocol.c:61</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_aadb624eb2f05254bb0bd6d4f25dea7dc"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#aadb624eb2f05254bb0bd6d4f25dea7dc">proto_level_valid</a></div><div class="ttdeci">bool proto_level_valid(uint8_t level)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00129">protocol.c:129</a></div></div>
-<div class="ttc" id="aprotocol_8h_html_ab910a63a5fc036d8efb36c6a1c8b4088"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">PROTO_MAX_PAYLOAD</a></div><div class="ttdeci">#define PROTO_MAX_PAYLOAD</div><div class="ttdef"><b>Definition</b> <a href="#l00056">protocol.h:56</a></div></div>
-<div class="ttc" id="astructproto__frame__t_html"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00062">protocol.h:62</a></div></div>
-<div class="ttc" id="astructproto__frame__t_html_a661867607637600b4341f401eb9f6421"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#a661867607637600b4341f401eb9f6421">proto_frame_t::type</a></div><div class="ttdeci">uint8_t type</div><div class="ttdef"><b>Definition</b> <a href="#l00063">protocol.h:63</a></div></div>
-<div class="ttc" id="astructproto__frame__t_html_a7ba2ae6a1420e4979058f3ecb088e6c9"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#a7ba2ae6a1420e4979058f3ecb088e6c9">proto_frame_t::session_id</a></div><div class="ttdeci">uint32_t session_id</div><div class="ttdef"><b>Definition</b> <a href="#l00065">protocol.h:65</a></div></div>
-<div class="ttc" id="astructproto__frame__t_html_ab912662ff029742bebff079f8f50a40a"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#ab912662ff029742bebff079f8f50a40a">proto_frame_t::payload</a></div><div class="ttdeci">uint8_t payload[PROTO_MAX_PAYLOAD]</div><div class="ttdef"><b>Definition</b> <a href="#l00067">protocol.h:67</a></div></div>
-<div class="ttc" id="astructproto__frame__t_html_abce2b3f374ade1f095e9c5a0be04cc7f"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#abce2b3f374ade1f095e9c5a0be04cc7f">proto_frame_t::len</a></div><div class="ttdeci">uint16_t len</div><div class="ttdef"><b>Definition</b> <a href="#l00064">protocol.h:64</a></div></div>
-<div class="ttc" id="astructproto__frame__t_html_aefea34f6e8b7ba183688aa7ba8f1070d"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#aefea34f6e8b7ba183688aa7ba8f1070d">proto_frame_t::seq</a></div><div class="ttdeci">uint32_t seq</div><div class="ttdef"><b>Definition</b> <a href="#l00066">protocol.h:66</a></div></div>
-<div class="ttc" id="astructproto__status__t_html"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html">proto_status_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00070">protocol.h:70</a></div></div>
-<div class="ttc" id="astructproto__status__t_html_a0558806d60fbae65b0d74c29a635d498"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#a0558806d60fbae65b0d74c29a635d498">proto_status_t::level</a></div><div class="ttdeci">uint8_t level</div><div class="ttdef"><b>Definition</b> <a href="#l00073">protocol.h:73</a></div></div>
-<div class="ttc" id="astructproto__status__t_html_a562c744592a5fd669a5dd7e3fde501d8"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#a562c744592a5fd669a5dd7e3fde501d8">proto_status_t::d1_mm</a></div><div class="ttdeci">uint16_t d1_mm</div><div class="ttdef"><b>Definition</b> <a href="#l00074">protocol.h:74</a></div></div>
-<div class="ttc" id="astructproto__status__t_html_a79da5417ff8839c8994bca17980b7697"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#a79da5417ff8839c8994bca17980b7697">proto_status_t::d2_mm</a></div><div class="ttdeci">uint16_t d2_mm</div><div class="ttdef"><b>Definition</b> <a href="#l00075">protocol.h:75</a></div></div>
-<div class="ttc" id="astructproto__status__t_html_ae88f515d6edc1f1cdc59df84cb6dbacf"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#ae88f515d6edc1f1cdc59df84cb6dbacf">proto_status_t::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> <a href="#l00071">protocol.h:71</a></div></div>
-<div class="ttc" id="astructproto__status__t_html_afb440833ebed0b08c1329319dab2165e"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#afb440833ebed0b08c1329319dab2165e">proto_status_t::error</a></div><div class="ttdeci">uint8_t error</div><div class="ttdef"><b>Definition</b> <a href="#l00072">protocol.h:72</a></div></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">/* Nutzdatenlaenge fuer einen Typ; -1 bei unbekanntem Typ. */</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>int32_t <a class="code hl_function" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88">proto_payload_len</a>(uint8_t type);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment"> * Prueft Typ und Laenge aus den ersten 3 Bytes eines Frames. Der Aufrufer</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"> * muss sicherstellen, dass buf mindestens PROTO_TYPE_LEN_BYTES Bytes enthaelt.</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment"> * 0 = OK (total_len = Gesamtlaenge des Frames), -1 = unbekannter Typ oder</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> * falsche Laenge (Datenstrom nicht mehr synchron -&gt; Verbindung abbauen).</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>int32_t <a class="code hl_function" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef">proto_peek</a>(<span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> *total_len);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">/* Serialisiert und schuetzt einen Frame. 0 = OK, -1 = Fehler. */</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>int32_t <a class="code hl_function" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b">proto_encode</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame, uint8_t *buf, <span class="keywordtype">size_t</span> cap, <span class="keywordtype">size_t</span> *out_len);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">/* Prueft Format und Tag eines vollstaendigen Frames. 0 = OK, -1 = verwerfen. */</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>int32_t <a class="code hl_function" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb">proto_decode</a>(<span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> len, <a class="code hl_struct" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../dc/de3/protocol_8c.html#aadb624eb2f05254bb0bd6d4f25dea7dc">proto_level_valid</a>(uint8_t level); <span class="comment">/* LOW, MEDIUM oder HIGH */</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/de3/protocol_8c.html#a15e16ce2322f9e627fd6914e57936492">proto_status_pack</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status, uint8_t payload[<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>]);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment">/* 0 = OK, -1 = Wert ausserhalb des definierten Bereichs. */</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>int32_t <a class="code hl_function" href="../../dc/de3/protocol_8c.html#a77211f2a6049be96c62e5849b74f7ae8">proto_status_unpack</a>(<span class="keyword">const</span> uint8_t payload[<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>], <a class="code hl_struct" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="preprocessor">#endif </span><span class="comment">/* PROTOCOL_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aprotocol_8c_html_a0e86ddc1b63373a28feda355e0276c7b"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b">proto_encode</a></div><div class="ttdeci">int32_t proto_encode(const proto_frame_t *frame, uint8_t *buf, size_t cap, size_t *out_len)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00076">protocol.c:76</a></div></div>
+<div class="ttc" id="aprotocol_8c_html_a15e16ce2322f9e627fd6914e57936492"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#a15e16ce2322f9e627fd6914e57936492">proto_status_pack</a></div><div class="ttdeci">void proto_status_pack(const proto_status_t *status, uint8_t payload[PROTO_STATUS_LEN])</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00133">protocol.c:133</a></div></div>
+<div class="ttc" id="aprotocol_8c_html_a2d2b67d7cbe49df3b0e4a5c8c55cae88"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88">proto_payload_len</a></div><div class="ttdeci">int32_t proto_payload_len(uint8_t type)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00038">protocol.c:38</a></div></div>
+<div class="ttc" id="aprotocol_8c_html_a7247ecb608e1ddb50e40d1bc225832bb"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb">proto_decode</a></div><div class="ttdeci">int32_t proto_decode(const uint8_t *buf, size_t len, proto_frame_t *frame)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00104">protocol.c:104</a></div></div>
+<div class="ttc" id="aprotocol_8c_html_a77211f2a6049be96c62e5849b74f7ae8"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#a77211f2a6049be96c62e5849b74f7ae8">proto_status_unpack</a></div><div class="ttdeci">int32_t proto_status_unpack(const uint8_t payload[PROTO_STATUS_LEN], proto_status_t *status)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00144">protocol.c:144</a></div></div>
+<div class="ttc" id="aprotocol_8c_html_a7ee725022e6ac7b43a812a0961a10fef"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef">proto_peek</a></div><div class="ttdeci">int32_t proto_peek(const uint8_t *buf, size_t *total_len)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00060">protocol.c:60</a></div></div>
+<div class="ttc" id="aprotocol_8c_html_aadb624eb2f05254bb0bd6d4f25dea7dc"><div class="ttname"><a href="../../dc/de3/protocol_8c.html#aadb624eb2f05254bb0bd6d4f25dea7dc">proto_level_valid</a></div><div class="ttdeci">bool proto_level_valid(uint8_t level)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de3/protocol_8c_source.html#l00128">protocol.c:128</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_a219d11c1c86072a2ed4922b81fe8b7b3"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a></div><div class="ttdeci">#define PROTO_STATUS_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00059">protocol.h:59</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_ab910a63a5fc036d8efb36c6a1c8b4088"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">PROTO_MAX_PAYLOAD</a></div><div class="ttdeci">#define PROTO_MAX_PAYLOAD</div><div class="ttdef"><b>Definition</b> <a href="#l00055">protocol.h:55</a></div></div>
+<div class="ttc" id="astructproto__frame__t_html"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00061">protocol.h:61</a></div></div>
+<div class="ttc" id="astructproto__frame__t_html_a661867607637600b4341f401eb9f6421"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#a661867607637600b4341f401eb9f6421">proto_frame_t::type</a></div><div class="ttdeci">uint8_t type</div><div class="ttdef"><b>Definition</b> <a href="#l00062">protocol.h:62</a></div></div>
+<div class="ttc" id="astructproto__frame__t_html_a7ba2ae6a1420e4979058f3ecb088e6c9"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#a7ba2ae6a1420e4979058f3ecb088e6c9">proto_frame_t::session_id</a></div><div class="ttdeci">uint32_t session_id</div><div class="ttdef"><b>Definition</b> <a href="#l00064">protocol.h:64</a></div></div>
+<div class="ttc" id="astructproto__frame__t_html_ab912662ff029742bebff079f8f50a40a"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#ab912662ff029742bebff079f8f50a40a">proto_frame_t::payload</a></div><div class="ttdeci">uint8_t payload[PROTO_MAX_PAYLOAD]</div><div class="ttdef"><b>Definition</b> <a href="#l00066">protocol.h:66</a></div></div>
+<div class="ttc" id="astructproto__frame__t_html_abce2b3f374ade1f095e9c5a0be04cc7f"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#abce2b3f374ade1f095e9c5a0be04cc7f">proto_frame_t::len</a></div><div class="ttdeci">uint16_t len</div><div class="ttdef"><b>Definition</b> <a href="#l00063">protocol.h:63</a></div></div>
+<div class="ttc" id="astructproto__frame__t_html_aefea34f6e8b7ba183688aa7ba8f1070d"><div class="ttname"><a href="../../d7/d37/structproto__frame__t.html#aefea34f6e8b7ba183688aa7ba8f1070d">proto_frame_t::seq</a></div><div class="ttdeci">uint32_t seq</div><div class="ttdef"><b>Definition</b> <a href="#l00065">protocol.h:65</a></div></div>
+<div class="ttc" id="astructproto__status__t_html"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html">proto_status_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00069">protocol.h:69</a></div></div>
+<div class="ttc" id="astructproto__status__t_html_a0558806d60fbae65b0d74c29a635d498"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#a0558806d60fbae65b0d74c29a635d498">proto_status_t::level</a></div><div class="ttdeci">uint8_t level</div><div class="ttdef"><b>Definition</b> <a href="#l00072">protocol.h:72</a></div></div>
+<div class="ttc" id="astructproto__status__t_html_a562c744592a5fd669a5dd7e3fde501d8"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#a562c744592a5fd669a5dd7e3fde501d8">proto_status_t::d1_mm</a></div><div class="ttdeci">uint16_t d1_mm</div><div class="ttdef"><b>Definition</b> <a href="#l00073">protocol.h:73</a></div></div>
+<div class="ttc" id="astructproto__status__t_html_a79da5417ff8839c8994bca17980b7697"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#a79da5417ff8839c8994bca17980b7697">proto_status_t::d2_mm</a></div><div class="ttdeci">uint16_t d2_mm</div><div class="ttdef"><b>Definition</b> <a href="#l00074">protocol.h:74</a></div></div>
+<div class="ttc" id="astructproto__status__t_html_ae88f515d6edc1f1cdc59df84cb6dbacf"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#ae88f515d6edc1f1cdc59df84cb6dbacf">proto_status_t::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> <a href="#l00070">protocol.h:70</a></div></div>
+<div class="ttc" id="astructproto__status__t_html_afb440833ebed0b08c1329319dab2165e"><div class="ttname"><a href="../../d4/daf/structproto__status__t.html#afb440833ebed0b08c1329319dab2165e">proto_status_t::error</a></div><div class="ttdeci">uint8_t error</div><div class="ttdef"><b>Definition</b> <a href="#l00071">protocol.h:71</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -225,7 +245,7 @@ $(function(){initNavTree('d2/d5e/protocol_8h_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../d2/d5e/protocol_8h.html">protocol.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

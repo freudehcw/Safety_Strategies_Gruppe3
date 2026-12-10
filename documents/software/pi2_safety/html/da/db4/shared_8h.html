@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/shared.h-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('da/db4/shared_8h.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('da/db4/shared_8h.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,13 +121,13 @@ Include-Abhängigkeitsdiagramm für shared.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d0/d75/shared_8h__incl.png" border="0" usemap="#asrc_2pi2__safety_2shared_8h" loading="lazy" alt=""/></div>
 <map name="asrc_2pi2__safety_2shared_8h" id="asrc_2pi2__safety_2shared_8h">
-<area shape="rect" title=" " alt="" coords="60,5,232,33"/>
-<area shape="rect" title=" " alt="" coords="5,81,87,109"/>
-<area shape="poly" title=" " alt="" coords="131,33,77,74,74,70,126,34"/>
-<area shape="rect" title=" " alt="" coords="111,81,181,109"/>
-<area shape="poly" title=" " alt="" coords="148,32,148,66,144,64,144,36"/>
-<area shape="rect" href="../../d2/d08/pi2__config_8h.html" title=" " alt="" coords="205,81,306,109"/>
-<area shape="poly" title=" " alt="" coords="166,31,226,72,221,72,165,36"/>
+<area shape="rect" title=" " alt="" coords="57,5,214,32"/>
+<area shape="rect" title=" " alt="" coords="5,80,80,107"/>
+<area shape="poly" title=" " alt="" coords="122,32,72,73,69,68,117,33"/>
+<area shape="rect" title=" " alt="" coords="104,80,168,107"/>
+<area shape="poly" title=" " alt="" coords="138,31,138,66,133,63,134,35"/>
+<area shape="rect" href="../../d2/d08/pi2__config_8h.html" title=" " alt="" coords="192,80,283,107"/>
+<area shape="poly" title=" " alt="" coords="154,30,210,70,204,71,153,35"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -114,22 +135,27 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div
 <div class="dyncontent">
 <div class="center"><img src="../../d3/d48/shared_8h__dep__incl.png" border="0" usemap="#asrc_2pi2__safety_2shared_8hdep" loading="lazy" alt=""/></div>
 <map name="asrc_2pi2__safety_2shared_8hdep" id="asrc_2pi2__safety_2shared_8hdep">
-<area shape="rect" title=" " alt="" coords="357,5,530,33"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html" title=" " alt="" coords="5,90,194,117"/>
-<area shape="poly" title=" " alt="" coords="373,40,155,91,154,86,374,34"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="221,174,370,218"/>
-<area shape="poly" title=" " alt="" coords="340,31,296,51,276,65,259,82,251,104,255,128,266,151,280,174,275,172,261,154,250,129,246,104,255,80,272,61,294,46,344,29"/>
-<area shape="rect" href="../../d6/de4/motor_8c.html" title=" " alt="" coords="268,90,435,117"/>
-<area shape="poly" title=" " alt="" coords="420,42,367,91,364,87,415,45"/>
-<area shape="rect" href="../../d1/dcf/safety__logic_8h.html" title=" " alt="" coords="458,81,616,126"/>
-<area shape="poly" title=" " alt="" coords="470,41,515,81,509,80,469,46"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html" title=" " alt="" coords="640,90,818,117"/>
-<area shape="poly" title=" " alt="" coords="504,35,686,88,680,89,504,40"/>
-<area shape="rect" href="../../d1/d8c/shared_8c.html" title=" " alt="" coords="842,90,1013,117"/>
-<area shape="poly" title=" " alt="" coords="545,32,831,78,872,89,867,89,830,84,545,37"/>
-<area shape="poly" title=" " alt="" coords="467,131,354,176,352,171,462,132"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html" title=" " alt="" coords="458,174,616,218"/>
-<area shape="poly" title=" " alt="" coords="539,139,539,175,535,172,535,143"/>
+<area shape="rect" title=" " alt="" coords="422,5,580,32"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html" title=" " alt="" coords="5,88,178,115"/>
+<area shape="poly" title=" " alt="" coords="421,38,157,90,156,85,422,33"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html" title=" " alt="" coords="209,171,344,213"/>
+<area shape="poly" title=" " alt="" coords="404,31,308,51,267,65,243,82,235,102,238,125,249,149,262,171,257,169,244,151,233,127,230,102,239,78,265,60,306,46,409,28"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html" title=" " alt="" coords="253,88,404,115"/>
+<area shape="poly" title=" " alt="" coords="463,38,357,90,354,85,458,40"/>
+<area shape="rect" href="../../d1/dcf/safety__logic_8h.html" title=" " alt="" coords="429,80,572,123"/>
+<area shape="poly" title=" " alt="" coords="503,46,503,81,499,78,499,50"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html" title=" " alt="" coords="596,88,760,115"/>
+<area shape="poly" title=" " alt="" coords="543,36,653,88,648,88,542,41"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html" title=" " alt="" coords="785,88,942,115"/>
+<area shape="poly" title=" " alt="" coords="573,33,809,87,804,88,573,39"/>
+<area shape="rect" href="../../da/dea/testmode_8h.html" title=" " alt="" coords="967,88,1139,115"/>
+<area shape="poly" title=" " alt="" coords="595,28,763,49,955,77,997,87,991,87,954,83,762,54,595,33"/>
+<area shape="poly" title=" " alt="" coords="437,128,330,173,329,167,432,129"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html" title=" " alt="" coords="429,171,572,213"/>
+<area shape="poly" title=" " alt="" coords="503,136,503,172,499,169,499,140"/>
+<area shape="rect" href="../../dc/d6e/testmode_8c.html" title=" " alt="" coords="781,179,954,205"/>
+<area shape="poly" title=" " alt="" coords="588,121,817,178,812,178,587,126"/>
+<area shape="poly" title=" " alt="" coords="1015,121,895,181,893,176,1010,122"/>
 </map>
 </div>
 </div>
@@ -137,31 +163,31 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:</div
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Datenstrukturen</h2></td></tr>
-<tr class="memitem:sensor_5Fdata_5Ft" id="r_sensor_5Fdata_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a></td></tr>
-<tr class="memitem:comm_5Fdata_5Ft" id="r_comm_5Fdata_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a></td></tr>
-<tr class="memitem:safety_5Fstate_5Ft" id="r_safety_5Fstate_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a></td></tr>
-<tr class="memitem:motor_5Fstatus_5Ft" id="r_motor_5Fstatus_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/d43/structmotor__status__t.html">motor_status_t</a></td></tr>
+<tr class="memitem:sensor_5Fdata_5Ft" id="r_sensor_5Fdata_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a></td></tr>
+<tr class="memitem:comm_5Fdata_5Ft" id="r_comm_5Fdata_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a></td></tr>
+<tr class="memitem:safety_5Fstate_5Ft" id="r_safety_5Fstate_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a></td></tr>
+<tr class="memitem:motor_5Fstatus_5Ft" id="r_motor_5Fstatus_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../de/d43/structmotor__status__t.html">motor_status_t</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Makrodefinitionen</h2></td></tr>
-<tr class="memitem:a68ef6fcdabe85d7571816b91933a72f5" id="r_a68ef6fcdabe85d7571816b91933a72f5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68ef6fcdabe85d7571816b91933a72f5">MOTOR_LEVEL_UNKNOWN</a>&#160;&#160;&#160;0xFFU /* Motor AUS konnte nicht gesetzt werden */</td></tr>
+<tr class="memitem:a68ef6fcdabe85d7571816b91933a72f5" id="r_a68ef6fcdabe85d7571816b91933a72f5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a68ef6fcdabe85d7571816b91933a72f5">MOTOR_LEVEL_UNKNOWN</a>&#160;&#160;&#160;0xFFU</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:a40ffccc890dc63ab9c234bb3a2e98772" id="r_a40ffccc890dc63ab9c234bb3a2e98772"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40ffccc890dc63ab9c234bb3a2e98772">shared_init</a> (void)</td></tr>
-<tr class="memitem:ac3bfdd7cf5c440acd79cb5f4ce7c1191" id="r_ac3bfdd7cf5c440acd79cb5f4ce7c1191"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3bfdd7cf5c440acd79cb5f4ce7c1191">shared_sensor_write</a> (uint32_t idx, const <a class="el" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
-<tr class="memitem:a7403ba9f55839fa7dac10d49b6eb3a90" id="r_a7403ba9f55839fa7dac10d49b6eb3a90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7403ba9f55839fa7dac10d49b6eb3a90">shared_sensor_read</a> (uint32_t idx, <a class="el" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
-<tr class="memitem:a2247b67962aef4d9b519f5a43c1a1a6a" id="r_a2247b67962aef4d9b519f5a43c1a1a6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2247b67962aef4d9b519f5a43c1a1a6a">shared_comm_write</a> (const <a class="el" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *data)</td></tr>
-<tr class="memitem:a2abb6e7b0dab0d80cc031356416228df" id="r_a2abb6e7b0dab0d80cc031356416228df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2abb6e7b0dab0d80cc031356416228df">shared_comm_read</a> (<a class="el" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *data)</td></tr>
-<tr class="memitem:a7df21bef4385e77060711271c69a8dc0" id="r_a7df21bef4385e77060711271c69a8dc0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7df21bef4385e77060711271c69a8dc0">shared_state_write</a> (const <a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</td></tr>
-<tr class="memitem:afca9c79b735589207892c30d8e711c33" id="r_afca9c79b735589207892c30d8e711c33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afca9c79b735589207892c30d8e711c33">shared_state_read</a> (<a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</td></tr>
-<tr class="memitem:ac5686f0234ef0182fe3a6df3e74db656" id="r_ac5686f0234ef0182fe3a6df3e74db656"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5686f0234ef0182fe3a6df3e74db656">shared_state_wait</a> (uint32_t last_generation, uint64_t deadline_us, <a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</td></tr>
-<tr class="memitem:a5f699b46a972a8d33e2b97adcf055484" id="r_a5f699b46a972a8d33e2b97adcf055484"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f699b46a972a8d33e2b97adcf055484">shared_motor_write</a> (const <a class="el" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status)</td></tr>
-<tr class="memitem:a95cc72819e3c924523a8ac407e02b0af" id="r_a95cc72819e3c924523a8ac407e02b0af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95cc72819e3c924523a8ac407e02b0af">shared_motor_read</a> (<a class="el" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status)</td></tr>
-<tr class="memitem:a5c6cdd82e1be9f6853e5c46107bdf5ff" id="r_a5c6cdd82e1be9f6853e5c46107bdf5ff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c6cdd82e1be9f6853e5c46107bdf5ff">shared_request_stop</a> (void)</td></tr>
-<tr class="memitem:a0e26f646e9f7bb2659cbe3a1677b10df" id="r_a0e26f646e9f7bb2659cbe3a1677b10df"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e26f646e9f7bb2659cbe3a1677b10df">shared_stop_requested</a> (void)</td></tr>
-<tr class="memitem:a8d0000febb04a57d0bb146e6fe7202cd" id="r_a8d0000febb04a57d0bb146e6fe7202cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d0000febb04a57d0bb146e6fe7202cd">shared_set_running</a> (bool running)</td></tr>
-<tr class="memitem:a811ea7ef37e60bef3d02f6bd83268134" id="r_a811ea7ef37e60bef3d02f6bd83268134"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a811ea7ef37e60bef3d02f6bd83268134">shared_running</a> (void)</td></tr>
+<tr class="memitem:a40ffccc890dc63ab9c234bb3a2e98772" id="r_a40ffccc890dc63ab9c234bb3a2e98772"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a40ffccc890dc63ab9c234bb3a2e98772">shared_init</a> (void)</td></tr>
+<tr class="memitem:ac3bfdd7cf5c440acd79cb5f4ce7c1191" id="r_ac3bfdd7cf5c440acd79cb5f4ce7c1191"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac3bfdd7cf5c440acd79cb5f4ce7c1191">shared_sensor_write</a> (uint32_t idx, const <a class="el" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
+<tr class="memitem:a7403ba9f55839fa7dac10d49b6eb3a90" id="r_a7403ba9f55839fa7dac10d49b6eb3a90"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7403ba9f55839fa7dac10d49b6eb3a90">shared_sensor_read</a> (uint32_t idx, <a class="el" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
+<tr class="memitem:a2247b67962aef4d9b519f5a43c1a1a6a" id="r_a2247b67962aef4d9b519f5a43c1a1a6a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2247b67962aef4d9b519f5a43c1a1a6a">shared_comm_write</a> (const <a class="el" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *data)</td></tr>
+<tr class="memitem:a2abb6e7b0dab0d80cc031356416228df" id="r_a2abb6e7b0dab0d80cc031356416228df"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2abb6e7b0dab0d80cc031356416228df">shared_comm_read</a> (<a class="el" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *data)</td></tr>
+<tr class="memitem:a7df21bef4385e77060711271c69a8dc0" id="r_a7df21bef4385e77060711271c69a8dc0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7df21bef4385e77060711271c69a8dc0">shared_state_write</a> (const <a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</td></tr>
+<tr class="memitem:afca9c79b735589207892c30d8e711c33" id="r_afca9c79b735589207892c30d8e711c33"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afca9c79b735589207892c30d8e711c33">shared_state_read</a> (<a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</td></tr>
+<tr class="memitem:ac5686f0234ef0182fe3a6df3e74db656" id="r_ac5686f0234ef0182fe3a6df3e74db656"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac5686f0234ef0182fe3a6df3e74db656">shared_state_wait</a> (uint32_t last_generation, uint64_t deadline_us, <a class="el" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</td></tr>
+<tr class="memitem:a5f699b46a972a8d33e2b97adcf055484" id="r_a5f699b46a972a8d33e2b97adcf055484"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5f699b46a972a8d33e2b97adcf055484">shared_motor_write</a> (const <a class="el" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status)</td></tr>
+<tr class="memitem:a95cc72819e3c924523a8ac407e02b0af" id="r_a95cc72819e3c924523a8ac407e02b0af"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a95cc72819e3c924523a8ac407e02b0af">shared_motor_read</a> (<a class="el" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status)</td></tr>
+<tr class="memitem:a5c6cdd82e1be9f6853e5c46107bdf5ff" id="r_a5c6cdd82e1be9f6853e5c46107bdf5ff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5c6cdd82e1be9f6853e5c46107bdf5ff">shared_request_stop</a> (void)</td></tr>
+<tr class="memitem:a0e26f646e9f7bb2659cbe3a1677b10df" id="r_a0e26f646e9f7bb2659cbe3a1677b10df"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0e26f646e9f7bb2659cbe3a1677b10df">shared_stop_requested</a> (void)</td></tr>
+<tr class="memitem:a8d0000febb04a57d0bb146e6fe7202cd" id="r_a8d0000febb04a57d0bb146e6fe7202cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d0000febb04a57d0bb146e6fe7202cd">shared_set_running</a> (bool running)</td></tr>
+<tr class="memitem:a811ea7ef37e60bef3d02f6bd83268134" id="r_a811ea7ef37e60bef3d02f6bd83268134"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a811ea7ef37e60bef3d02f6bd83268134">shared_running</a> (void)</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Makro-Dokumentation</h2>
 <a id="a68ef6fcdabe85d7571816b91933a72f5" name="a68ef6fcdabe85d7571816b91933a72f5"></a>
@@ -171,14 +197,14 @@ Funktionen</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MOTOR_LEVEL_UNKNOWN&#160;&#160;&#160;0xFFU /* Motor AUS konnte nicht gesetzt werden */</td>
+          <td class="memname">#define MOTOR_LEVEL_UNKNOWN&#160;&#160;&#160;0xFFU</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00055">55</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00054">54</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00025">motor_off()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00150">safety_motor_up_to_date()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00182">shared_motor_read()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00024">motor_off()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00149">safety_motor_up_to_date()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00181">shared_motor_read()</a>.</p>
 
 </div>
 </div>
@@ -198,26 +224,40 @@ Funktionen</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00119">119</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00118">118</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00020">g_comm</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00019">g_comm_mutex</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00019">g_comm</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00018">g_comm_mutex</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00118">shared_comm_read()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00101">log_state()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00118">shared_comm_read()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_cgraph" id="ada/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,141,56"/>
+<area shape="poly" title=" " alt="" coords="49,28,45,21,48,11,57,5,73,3,90,5,100,14,94,14,88,10,73,8,59,10,52,14,50,20,54,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_icgraph" id="ada/db4/shared_8h_a2abb6e7b0dab0d80cc031356416228df_icgraph">
-<area shape="rect" title=" " alt="" coords="418,32,568,60"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#aa2c4914be31028621834a4aecf9de874" title=" " alt="" coords="289,7,370,34"/>
-<area shape="poly" title=" " alt="" coords="400,32,371,29,371,24,406,32"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="119,57,230,85"/>
-<area shape="poly" title=" " alt="" coords="400,53,231,69,230,64,405,53"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="108,5,241,33"/>
-<area shape="poly" title=" " alt="" coords="271,20,241,22,241,17,276,20"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,36,61,43,59,38,95,33"/>
-<area shape="poly" title=" " alt="" coords="101,60,60,53,60,48,106,57"/>
+<area shape="rect" title=" " alt="" coords="393,67,528,93"/>
+<area shape="poly" title=" " alt="" coords="485,51,477,48,460,45,445,47,436,52,434,57,438,67,434,65,429,58,432,48,443,42,460,40,479,43,490,52"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#aa2c4914be31028621834a4aecf9de874" title=" " alt="" coords="270,36,345,63"/>
+<area shape="poly" title=" " alt="" coords="375,63,345,59,345,54,380,63"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="113,104,213,131"/>
+<area shape="poly" title=" " alt="" coords="380,90,214,114,213,108,374,91"/>
+<area shape="poly" title=" " alt="" coords="330,20,323,17,307,15,293,17,285,21,283,27,287,37,282,35,278,27,281,18,291,12,308,9,325,12,336,21"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="103,29,222,56"/>
+<area shape="poly" title=" " alt="" coords="252,47,223,48,223,43,257,46"/>
+<area shape="poly" title=" " alt="" coords="183,14,177,10,163,8,149,10,142,14,141,20,144,29,139,28,135,21,138,11,147,5,163,3,179,5,189,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="97,63,57,76,55,71,100,59"/>
+<area shape="poly" title=" " alt="" coords="51,52,45,48,30,45,17,47,10,52,8,58,12,66,7,67,3,58,6,49,15,42,30,40,47,43,56,51"/>
+<area shape="poly" title=" " alt="" coords="96,101,55,90,56,84,101,98"/>
+<area shape="poly" title=" " alt="" coords="183,88,177,85,163,83,149,85,142,89,141,95,144,105,139,102,135,95,138,86,147,80,163,77,179,80,189,89"/>
 </map>
 </div>
 
@@ -238,25 +278,39 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00111">111</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00110">110</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00020">g_comm</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00019">g_comm_mutex</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00019">g_comm</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00018">g_comm_mutex</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00110">shared_comm_write()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00162">handle_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00170">handle_frame()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00110">shared_comm_write()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_cgraph" id="ada/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,144,56"/>
+<area shape="poly" title=" " alt="" coords="50,28,46,21,49,11,59,5,75,3,92,5,102,14,96,14,89,10,74,8,61,10,53,14,51,20,55,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_icgraph" id="ada/db4/shared_8h_a2247b67962aef4d9b519f5a43c1a1a6a_icgraph">
-<area shape="rect" title=" " alt="" coords="600,5,753,33"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a30f1f5aea40a123e6c862afd04ce0c51" title=" " alt="" coords="440,5,552,33"/>
-<area shape="poly" title=" " alt="" coords="581,19,552,22,552,17,586,19"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#aadc1a33c1368a98ca8af66c00d609d2e" title=" " alt="" coords="287,5,392,33"/>
-<area shape="poly" title=" " alt="" coords="422,19,393,22,393,17,428,19"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="108,5,239,33"/>
-<area shape="poly" title=" " alt="" coords="269,19,239,22,239,17,274,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="560,29,698,56"/>
+<area shape="poly" title=" " alt="" coords="656,13,647,10,629,8,612,10,603,15,601,20,605,30,600,28,595,21,599,11,610,5,629,3,649,5,661,15"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a30f1f5aea40a123e6c862afd04ce0c51" title=" " alt="" coords="413,29,512,56"/>
+<area shape="poly" title=" " alt="" coords="542,43,512,45,512,40,547,43"/>
+<area shape="poly" title=" " alt="" coords="485,13,478,10,462,8,447,10,440,14,438,20,441,30,437,28,432,21,435,11,446,5,462,3,480,5,491,15"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#aadc1a33c1368a98ca8af66c00d609d2e" title=" " alt="" coords="269,29,365,56"/>
+<area shape="poly" title=" " alt="" coords="394,43,365,45,365,40,400,43"/>
+<area shape="poly" title=" " alt="" coords="340,13,333,10,317,8,302,10,294,14,292,20,296,30,291,28,287,21,290,11,300,5,317,3,335,5,345,15"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="103,29,221,56"/>
+<area shape="poly" title=" " alt="" coords="251,43,222,45,222,40,256,43"/>
+<area shape="poly" title=" " alt="" coords="183,14,176,10,162,8,149,10,142,14,140,20,144,30,139,28,135,21,138,11,147,5,162,3,178,5,188,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,43,56,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="51,15,44,10,30,8,17,10,10,14,8,20,12,28,7,30,3,21,6,11,15,5,30,3,47,5,56,14"/>
 </map>
 </div>
 
@@ -277,19 +331,21 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00049">49</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00048">48</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00020">g_comm</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00019">g_comm_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00027">g_motor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00026">g_motor_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00030">g_running</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00017">g_sensor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00016">g_sensor_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00024">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state_cond</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00029">g_stop_requested</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00032">init_mutex()</a> und <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00012">SENSOR_COUNT</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00019">g_comm</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00018">g_comm_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00026">g_motor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00025">g_motor_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00029">g_running</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00016">g_sensor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00015">g_sensor_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_cond</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00021">g_state_mutex</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00028">g_stop_requested</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00031">init_mutex()</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00011">SENSOR_COUNT</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00048">shared_init()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00395">init_system()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00306">init_system()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00048">shared_init()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_cgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_cgraph" id="ada/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,99,33"/>
-<area shape="rect" href="../../d1/d8c/shared_8c.html#aef56fbf3055f3f83bc98c8354025c468" title=" " alt="" coords="147,5,238,33"/>
-<area shape="poly" title=" " alt="" coords="99,17,134,19,128,19,99,22"/>
+<area shape="rect" title=" " alt="" coords="5,29,90,56"/>
+<area shape="poly" title=" " alt="" coords="24,29,20,21,23,11,32,5,48,3,64,5,73,14,68,14,62,10,47,8,34,10,27,14,26,20,29,29"/>
+<area shape="rect" href="../../d1/d8c/shared_8c.html#aef56fbf3055f3f83bc98c8354025c468" title=" " alt="" coords="138,29,219,56"/>
+<area shape="poly" title=" " alt="" coords="90,40,125,42,119,43,90,45"/>
+<area shape="poly" title=" " alt="" coords="155,28,151,21,154,11,163,5,178,3,195,5,204,15,199,14,192,10,178,8,165,10,158,14,157,20,160,30"/>
 </map>
 </div>
 <div class="dynheader">
@@ -297,11 +353,14 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_icgraph" id="ada/db4/shared_8h_a40ffccc890dc63ab9c234bb3a2e98772_icgraph">
-<area shape="rect" title=" " alt="" coords="253,5,346,33"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="108,5,205,33"/>
-<area shape="poly" title=" " alt="" coords="235,19,206,22,205,17,240,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,94,18"/>
+<area shape="rect" title=" " alt="" coords="239,29,323,56"/>
+<area shape="poly" title=" " alt="" coords="302,13,296,10,281,8,268,10,260,14,259,20,262,30,257,28,253,21,256,11,266,5,281,3,298,5,308,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b" title=" " alt="" coords="103,29,191,56"/>
+<area shape="poly" title=" " alt="" coords="221,43,192,45,192,40,226,43"/>
+<area shape="poly" title=" " alt="" coords="165,14,159,10,147,8,135,10,129,14,128,20,131,30,126,28,122,20,125,11,133,5,147,3,161,5,170,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="48,15,42,10,30,8,18,10,12,14,11,20,14,28,9,29,5,20,8,11,16,5,30,3,45,5,53,14"/>
 </map>
 </div>
 
@@ -322,26 +381,40 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00182">182</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00181">181</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../da/db4/shared_8h_source.html#l00057">motor_status_t::applied_level</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00027">g_motor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00026">g_motor_mutex</a> und <a class="el" href="../../da/db4/shared_8h_source.html#l00055">MOTOR_LEVEL_UNKNOWN</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../da/db4/shared_8h_source.html#l00056">motor_status_t::applied_level</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00026">g_motor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00025">g_motor_mutex</a>, <a class="el" href="../../da/db4/shared_8h_source.html#l00054">MOTOR_LEVEL_UNKNOWN</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00181">shared_motor_read()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00291">handle_shutdown()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00358">handle_shutdown()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00181">shared_motor_read()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_cgraph" id="ada/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,138,56"/>
+<area shape="poly" title=" " alt="" coords="48,28,44,21,47,11,56,5,72,3,88,5,98,14,92,14,86,10,71,8,58,10,51,14,49,20,53,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_icgraph" id="ada/db4/shared_8h_a95cc72819e3c924523a8ac407e02b0af_icgraph">
-<area shape="rect" title=" " alt="" coords="470,32,618,60"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491" title=" " alt="" coords="287,7,422,34"/>
-<area shape="poly" title=" " alt="" coords="452,34,423,32,423,27,457,34"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="118,57,229,85"/>
-<area shape="poly" title=" " alt="" coords="454,54,229,70,229,65,456,49"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="108,5,239,33"/>
-<area shape="poly" title=" " alt="" coords="269,20,240,22,239,17,274,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,36,61,43,59,38,95,33"/>
-<area shape="poly" title=" " alt="" coords="100,60,60,53,60,48,105,57"/>
+<area shape="rect" title=" " alt="" coords="440,67,572,93"/>
+<area shape="poly" title=" " alt="" coords="534,51,525,48,506,45,488,47,478,52,476,57,480,67,475,65,470,58,474,48,486,42,506,40,527,43,539,52"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491" title=" " alt="" coords="269,36,392,63"/>
+<area shape="poly" title=" " alt="" coords="421,66,392,63,392,57,427,66"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="112,104,212,131"/>
+<area shape="poly" title=" " alt="" coords="425,91,213,115,212,109,423,86"/>
+<area shape="poly" title=" " alt="" coords="358,20,349,17,330,15,313,17,304,21,302,27,306,36,301,35,296,27,300,18,312,12,330,9,351,12,363,21"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="103,29,221,56"/>
+<area shape="poly" title=" " alt="" coords="251,47,222,48,221,42,256,46"/>
+<area shape="poly" title=" " alt="" coords="183,14,176,10,162,8,149,10,142,14,140,20,144,29,139,28,135,21,138,11,147,5,162,3,178,5,188,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="96,63,57,76,54,71,100,59"/>
+<area shape="poly" title=" " alt="" coords="51,52,44,48,30,45,17,47,10,52,8,58,12,66,7,67,3,58,6,49,15,42,30,40,47,43,56,51"/>
+<area shape="poly" title=" " alt="" coords="96,101,55,90,56,84,100,98"/>
+<area shape="poly" title=" " alt="" coords="183,88,176,85,162,83,149,85,142,89,140,95,144,105,139,102,135,95,138,86,147,80,162,77,178,80,188,89"/>
 </map>
 </div>
 
@@ -362,23 +435,36 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00174">174</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00173">173</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00027">g_motor</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00026">g_motor_mutex</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00026">g_motor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00025">g_motor_mutex</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00173">shared_motor_write()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00037">report_status()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00037">report_status()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00173">shared_motor_write()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_cgraph" id="ada/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,141,56"/>
+<area shape="poly" title=" " alt="" coords="49,28,45,21,48,11,57,5,73,3,90,5,100,14,94,14,88,10,73,8,59,10,52,14,50,20,54,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_icgraph" id="ada/db4/shared_8h_a5f699b46a972a8d33e2b97adcf055484_icgraph">
-<area shape="rect" title=" " alt="" coords="420,5,572,33"/>
-<area shape="rect" href="../../d6/de4/motor_8c.html#afb9e3aee3d78fe341843a1219f87dd0e" title=" " alt="" coords="265,5,372,33"/>
-<area shape="poly" title=" " alt="" coords="402,19,373,22,373,17,408,19"/>
-<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="108,5,217,33"/>
-<area shape="poly" title=" " alt="" coords="247,19,217,22,217,17,252,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,94,18"/>
+<area shape="rect" title=" " alt="" coords="393,29,529,56"/>
+<area shape="poly" title=" " alt="" coords="487,13,479,10,461,8,444,10,435,15,433,20,437,30,433,28,428,21,431,11,443,5,461,3,481,5,493,15"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#a6c69c8333e9794ecf0e320a152189982" title=" " alt="" coords="248,29,345,56"/>
+<area shape="poly" title=" " alt="" coords="375,43,346,45,346,40,381,43"/>
+<area shape="poly" title=" " alt="" coords="320,14,312,10,297,8,282,10,274,14,272,20,276,30,271,28,267,21,270,11,280,5,297,3,314,5,325,15"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="103,29,200,56"/>
+<area shape="poly" title=" " alt="" coords="230,43,200,45,200,40,235,43"/>
+<area shape="poly" title=" " alt="" coords="170,14,164,10,151,8,139,10,133,14,131,20,134,30,130,28,126,20,129,11,137,5,151,3,166,5,175,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,12,14,10,20,13,28,8,29,5,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -399,27 +485,51 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00195">195</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00194">194</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00029">g_stop_requested</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00028">g_stop_requested</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00194">shared_request_stop()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00494">main_loop_round()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00420">start_all_threads()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00045">handle_console_line()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00389">main_loop_round()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00194">shared_request_stop()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00333">start_all_threads()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_cgraph" id="ada/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,148,56"/>
+<area shape="poly" title=" " alt="" coords="51,28,47,21,50,11,60,5,77,3,94,5,104,14,99,14,92,10,76,8,62,10,54,14,53,20,57,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_icgraph" id="ada/db4/shared_8h_a5c6cdd82e1be9f6853e5c46107bdf5ff_icgraph">
-<area shape="rect" title=" " alt="" coords="289,57,445,85"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="108,5,241,33"/>
-<area shape="poly" title=" " alt="" coords="296,53,228,36,228,31,301,52"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="119,57,230,85"/>
-<area shape="poly" title=" " alt="" coords="271,72,231,74,230,69,276,71"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#acdd08df8a5bef171a23bfe9bb88b695c" title=" " alt="" coords="109,109,240,137"/>
-<area shape="poly" title=" " alt="" coords="301,89,229,111,228,106,296,90"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,57,60,85"/>
-<area shape="poly" title=" " alt="" coords="119,41,61,64,59,59,122,37"/>
-<area shape="poly" title=" " alt="" coords="101,73,61,74,59,69,105,69"/>
-<area shape="poly" title=" " alt="" coords="118,105,60,84,60,78,123,102"/>
+<area shape="rect" title=" " alt="" coords="776,112,919,139"/>
+<area shape="poly" title=" " alt="" coords="878,96,868,93,847,91,828,93,817,97,815,103,820,113,815,110,810,103,814,94,827,87,848,85,870,88,883,97"/>
+<area shape="rect" href="../../dc/d6e/testmode_8c.html#ae099198799d3d87786daaec62c59f303" title=" " alt="" coords="590,29,728,56"/>
+<area shape="poly" title=" " alt="" coords="799,105,691,59,692,54,804,105"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="103,80,222,107"/>
+<area shape="poly" title=" " alt="" coords="760,124,223,99,223,93,761,119"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="439,155,539,181"/>
+<area shape="poly" title=" " alt="" coords="758,136,540,165,539,159,764,135"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#acdd08df8a5bef171a23bfe9bb88b695c" title=" " alt="" coords="270,205,388,232"/>
+<area shape="poly" title=" " alt="" coords="793,143,729,164,636,183,543,198,389,216,388,211,543,193,635,178,728,159,788,144"/>
+<area shape="poly" title=" " alt="" coords="687,14,678,10,659,8,642,10,632,15,630,20,635,30,630,28,625,21,628,11,640,5,659,3,680,5,692,14"/>
+<area shape="rect" href="../../dc/d6e/testmode_8c.html#a944e073e759b7c94195ed9ff0912cf7e" title=" " alt="" coords="436,29,542,56"/>
+<area shape="poly" title=" " alt="" coords="572,43,543,45,542,40,577,42"/>
+<area shape="poly" title=" " alt="" coords="514,14,506,10,489,8,472,10,464,15,462,20,466,30,461,28,456,21,460,11,471,5,489,3,508,5,520,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a54176c60ac278f41c31da7cdef787b1d" title=" " alt="" coords="273,29,385,56"/>
+<area shape="poly" title=" " alt="" coords="417,43,386,45,385,40,422,42"/>
+<area shape="poly" title=" " alt="" coords="355,14,347,10,329,8,313,10,304,15,302,20,306,29,301,28,296,21,300,11,311,5,329,3,348,5,360,14"/>
+<area shape="poly" title=" " alt="" coords="266,62,210,82,208,77,270,60"/>
+<area shape="poly" title=" " alt="" coords="183,65,177,61,163,59,149,61,142,65,141,71,144,80,139,79,135,71,138,62,147,56,163,53,179,56,189,65"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,131,55,157"/>
+<area shape="poly" title=" " alt="" coords="110,115,57,137,54,132,113,111"/>
+<area shape="poly" title=" " alt="" coords="51,116,45,112,30,109,17,111,10,116,8,122,12,130,7,131,3,122,6,113,15,106,30,104,47,107,56,115"/>
+<area shape="poly" title=" " alt="" coords="423,167,55,148,55,143,424,162"/>
+<area shape="poly" title=" " alt="" coords="514,139,506,136,489,133,472,135,464,140,462,145,466,155,461,153,456,146,460,136,471,130,489,128,508,131,520,140"/>
+<area shape="poly" title=" " alt="" coords="255,203,102,165,56,153,55,148,104,160,258,199"/>
+<area shape="poly" title=" " alt="" coords="355,190,347,186,329,184,313,186,304,191,302,196,306,206,301,204,296,197,300,187,311,181,329,179,348,181,360,191"/>
 </map>
 </div>
 
@@ -440,30 +550,45 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00210">210</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00209">209</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00030">g_running</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00029">g_running</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00209">shared_running()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00345">bt_server_thread()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00073">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a> und <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00075">sensor_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00407">bt_server_thread()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00074">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00077">sensor_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00209">shared_running()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_cgraph" id="ada/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,115,56"/>
+<area shape="poly" title=" " alt="" coords="40,29,37,20,39,11,47,5,60,3,74,5,82,14,76,14,71,10,60,8,49,10,44,14,42,20,45,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_icgraph" id="ada/db4/shared_8h_a811ea7ef37e60bef3d02f6bd83268134_icgraph">
-<area shape="rect" title=" " alt="" coords="287,84,408,112"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="108,5,239,33"/>
-<area shape="poly" title=" " alt="" coords="302,77,238,48,211,36,210,31,240,43,307,76"/>
-<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="119,57,228,85"/>
-<area shape="poly" title=" " alt="" coords="269,87,229,82,228,77,274,86"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="118,109,229,137"/>
-<area shape="poly" title=" " alt="" coords="269,110,230,118,229,112,274,108"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="117,161,230,189"/>
-<area shape="poly" title=" " alt="" coords="306,118,240,151,211,163,209,158,238,146,301,119"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,84,60,112"/>
-<area shape="poly" title=" " alt="" coords="117,42,109,48,54,85,50,81,106,44,121,38"/>
-<area shape="poly" title=" " alt="" coords="102,86,61,95,59,90,105,82"/>
-<area shape="poly" title=" " alt="" coords="100,112,60,105,60,100,105,109"/>
-<area shape="poly" title=" " alt="" coords="117,155,106,151,52,115,53,110,109,146,122,155"/>
+<area shape="rect" title=" " alt="" coords="269,141,379,168"/>
+<area shape="poly" title=" " alt="" coords="350,126,342,122,324,120,307,122,298,127,296,132,301,142,296,140,291,133,294,123,306,117,324,115,344,117,355,126"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="103,29,221,56"/>
+<area shape="poly" title=" " alt="" coords="296,130,261,101,220,70,200,59,199,54,223,66,265,97,301,130"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="113,104,211,131"/>
+<area shape="poly" title=" " alt="" coords="251,139,212,131,211,126,257,138"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="112,179,212,205"/>
+<area shape="poly" title=" " alt="" coords="251,172,213,183,212,178,256,170"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="110,253,214,280"/>
+<area shape="poly" title=" " alt="" coords="293,177,184,255,182,251,288,177"/>
+<area shape="poly" title=" " alt="" coords="183,15,176,10,162,8,149,10,142,14,140,20,144,29,138,29,135,21,138,11,147,5,162,3,178,5,188,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,141,55,168"/>
+<area shape="poly" title=" " alt="" coords="107,66,105,70,67,107,42,143,37,140,63,104,101,66,111,62"/>
+<area shape="poly" title=" " alt="" coords="51,127,44,122,30,120,17,122,10,126,8,132,12,140,7,141,3,133,6,123,15,117,30,115,47,117,56,125"/>
+<area shape="poly" title=" " alt="" coords="97,137,57,150,54,146,100,133"/>
+<area shape="poly" title=" " alt="" coords="183,89,176,85,162,83,149,85,142,89,140,95,144,104,138,103,135,95,138,86,147,80,162,77,178,80,188,88"/>
+<area shape="poly" title=" " alt="" coords="96,175,56,164,55,159,100,172"/>
+<area shape="poly" title=" " alt="" coords="183,163,176,160,162,157,149,159,142,164,140,170,144,179,139,178,135,170,138,161,147,154,162,152,178,155,188,163"/>
+<area shape="poly" title=" " alt="" coords="131,244,101,219,46,171,48,166,105,215,136,243"/>
+<area shape="poly" title=" " alt="" coords="183,238,176,234,162,232,149,234,142,238,140,244,144,254,139,252,135,245,138,235,147,229,162,227,178,229,188,239"/>
 </map>
 </div>
 
@@ -488,39 +613,58 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00100">100</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00099">99</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00017">g_sensor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00016">g_sensor_mutex</a> und <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00012">SENSOR_COUNT</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00016">g_sensor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00015">g_sensor_mutex</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00011">SENSOR_COUNT</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00099">shared_sensor_read()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00137">send_status()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00101">log_state()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00145">send_status()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00099">shared_sensor_read()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_cgraph" id="ada/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,144,56"/>
+<area shape="poly" title=" " alt="" coords="50,28,46,21,49,11,59,5,75,3,92,5,102,14,96,14,89,10,74,8,61,10,53,14,51,20,55,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_icgraph" id="ada/db4/shared_8h_a7403ba9f55839fa7dac10d49b6eb3a90_icgraph">
-<area shape="rect" title=" " alt="" coords="643,56,794,84"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#aa2c4914be31028621834a4aecf9de874" title=" " alt="" coords="504,5,586,33"/>
-<area shape="poly" title=" " alt="" coords="651,51,586,34,586,28,657,51"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="119,57,230,85"/>
-<area shape="poly" title=" " alt="" coords="626,73,231,74,230,68,628,68"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#aafe8a8c1dd8ca705ea6678a34d22a317" title=" " alt="" coords="495,132,595,160"/>
-<area shape="poly" title=" " alt="" coords="673,90,580,134,578,129,668,91"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="108,5,241,33"/>
-<area shape="poly" title=" " alt="" coords="487,21,242,22,241,17,491,17"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,57,60,85"/>
-<area shape="poly" title=" " alt="" coords="119,41,62,64,59,59,122,37"/>
-<area shape="poly" title=" " alt="" coords="101,73,61,74,59,69,105,69"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a7f767b851ce13e85f291c61d97f9b618" title=" " alt="" coords="297,107,439,134"/>
-<area shape="poly" title=" " alt="" coords="477,137,440,133,440,128,482,136"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491" title=" " alt="" coords="300,159,436,186"/>
-<area shape="poly" title=" " alt="" coords="477,156,437,165,436,160,482,155"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8977bbbeffc7520b3524cc8653e2bff5" title=" " alt="" coords="289,211,447,238"/>
-<area shape="poly" title=" " alt="" coords="509,167,448,200,416,213,415,207,446,195,504,168"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="109,133,240,161"/>
-<area shape="poly" title=" " alt="" coords="279,133,241,141,239,136,284,132"/>
-<area shape="poly" title=" " alt="" coords="131,127,60,88,60,83,136,124"/>
-<area shape="poly" title=" " alt="" coords="283,162,240,158,240,153,288,161"/>
-<area shape="poly" title=" " alt="" coords="306,205,288,200,205,164,206,159,290,195,311,205"/>
+<area shape="rect" title=" " alt="" coords="603,80,741,107"/>
+<area shape="poly" title=" " alt="" coords="698,65,690,61,672,59,655,61,646,65,644,71,649,80,644,79,639,71,642,62,654,56,672,53,692,56,704,65"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#aa2c4914be31028621834a4aecf9de874" title=" " alt="" coords="472,29,546,56"/>
+<area shape="poly" title=" " alt="" coords="610,75,546,57,546,51,615,75"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="113,104,213,131"/>
+<area shape="poly" title=" " alt="" coords="586,100,214,118,213,112,588,95"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#aafe8a8c1dd8ca705ea6678a34d22a317" title=" " alt="" coords="463,192,555,219"/>
+<area shape="poly" title=" " alt="" coords="641,115,531,194,529,189,636,117"/>
+<area shape="poly" title=" " alt="" coords="535,14,527,10,509,8,492,10,483,15,481,20,485,30,480,28,476,21,479,11,490,5,509,3,529,5,540,14"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="103,29,222,56"/>
+<area shape="poly" title=" " alt="" coords="454,45,223,45,222,40,458,41"/>
+<area shape="poly" title=" " alt="" coords="183,15,177,10,163,8,149,10,142,14,141,20,144,29,139,29,135,21,138,11,147,5,163,3,179,5,189,13"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,104,55,131"/>
+<area shape="poly" title=" " alt="" coords="111,65,104,70,51,106,47,102,102,66,114,61"/>
+<area shape="poly" title=" " alt="" coords="51,90,45,85,30,83,17,85,10,89,8,95,12,103,7,104,3,95,6,86,15,80,30,77,47,80,56,88"/>
+<area shape="poly" title=" " alt="" coords="95,119,57,120,54,115,99,115"/>
+<area shape="poly" title=" " alt="" coords="183,89,177,85,163,83,149,85,142,89,141,95,144,104,139,103,135,95,138,86,147,80,163,77,179,80,189,88"/>
+<area shape="poly" title=" " alt="" coords="535,176,527,173,509,171,492,173,483,177,481,183,485,193,480,191,476,183,479,174,490,168,509,165,529,168,540,177"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a7f767b851ce13e85f291c61d97f9b618" title=" " alt="" coords="277,155,408,181"/>
+<area shape="poly" title=" " alt="" coords="445,192,405,185,405,179,450,191"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491" title=" " alt="" coords="281,229,404,256"/>
+<area shape="poly" title=" " alt="" coords="445,220,405,231,404,226,450,218"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8977bbbeffc7520b3524cc8653e2bff5" title=" " alt="" coords="270,304,415,331"/>
+<area shape="poly" title=" " alt="" coords="477,227,365,306,363,301,472,228"/>
+<area shape="poly" title=" " alt="" coords="369,139,361,136,342,133,325,135,316,140,314,145,319,155,314,154,309,146,312,136,324,130,343,128,363,131,375,139"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="104,204,222,231"/>
+<area shape="poly" title=" " alt="" coords="274,187,215,206,213,201,279,185"/>
+<area shape="poly" title=" " alt="" coords="129,196,49,134,50,128,134,193"/>
+<area shape="poly" title=" " alt="" coords="183,189,177,185,163,183,149,185,142,189,141,195,144,204,139,203,135,195,138,186,147,180,163,177,179,180,189,189"/>
+<area shape="poly" title=" " alt="" coords="263,232,223,228,222,223,268,231"/>
+<area shape="poly" title=" " alt="" coords="369,214,361,210,342,208,325,210,316,215,314,220,319,230,314,228,309,221,312,211,324,205,343,203,363,205,375,214"/>
+<area shape="poly" title=" " alt="" coords="301,297,188,234,189,229,306,295"/>
+<area shape="poly" title=" " alt="" coords="369,288,361,285,342,283,325,285,316,289,314,295,318,305,314,302,309,295,312,286,324,280,343,277,363,280,375,289"/>
 </map>
 </div>
 
@@ -545,21 +689,33 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00091">91</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00090">90</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00017">g_sensor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00016">g_sensor_mutex</a> und <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00012">SENSOR_COUNT</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00016">g_sensor</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00015">g_sensor_mutex</a>, <a class="el" href="../../d2/d08/pi2__config_8h_source.html#l00011">SENSOR_COUNT</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00090">shared_sensor_write()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00075">sensor_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d7/d9f/sensors_8c_source.html#l00077">sensor_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00090">shared_sensor_write()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_cgraph.png" border="0" usemap="#ada/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_cgraph" id="ada/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,147,56"/>
+<area shape="poly" title=" " alt="" coords="51,28,47,21,50,11,60,5,76,3,93,5,104,14,98,14,91,10,76,8,62,10,54,14,52,20,56,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_icgraph.png" border="0" usemap="#ada/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_icgraph" id="ada/db4/shared_8h_ac3bfdd7cf5c440acd79cb5f4ce7c1191_icgraph">
-<area shape="rect" title=" " alt="" coords="269,5,424,33"/>
-<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="108,5,221,33"/>
-<area shape="poly" title=" " alt="" coords="251,19,222,22,221,17,256,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="254,29,395,56"/>
+<area shape="poly" title=" " alt="" coords="352,14,343,10,325,8,307,10,298,15,295,20,300,30,295,28,290,21,294,11,306,5,325,3,345,5,357,15"/>
+<area shape="rect" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7" title=" " alt="" coords="103,29,206,56"/>
+<area shape="poly" title=" " alt="" coords="236,43,207,45,206,40,241,43"/>
+<area shape="poly" title=" " alt="" coords="174,14,168,10,154,8,142,10,135,14,134,20,137,30,132,28,128,20,131,11,140,5,154,3,170,5,179,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,9,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,55,14"/>
 </map>
 </div>
 
@@ -580,21 +736,33 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00205">205</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00204">204</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00030">g_running</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00029">g_running</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00204">shared_set_running()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00573">shutdown_system()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d1/d8c/shared_8c_source.html#l00204">shared_set_running()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00438">shutdown_system()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_cgraph" id="ada/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,140,56"/>
+<area shape="poly" title=" " alt="" coords="49,28,45,21,48,11,57,5,73,3,89,5,99,14,94,14,87,10,72,8,59,10,52,14,50,20,54,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_icgraph" id="ada/db4/shared_8h_a8d0000febb04a57d0bb146e6fe7202cd_icgraph">
-<area shape="rect" title=" " alt="" coords="295,5,443,33"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="108,5,247,33"/>
-<area shape="poly" title=" " alt="" coords="277,19,247,22,247,17,282,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="279,29,413,56"/>
+<area shape="poly" title=" " alt="" coords="375,14,366,10,346,8,328,10,318,15,315,20,320,30,315,28,310,21,314,11,326,5,346,3,368,5,380,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="104,29,231,56"/>
+<area shape="poly" title=" " alt="" coords="261,43,232,45,232,40,266,43"/>
+<area shape="poly" title=" " alt="" coords="189,14,182,10,167,8,154,10,146,14,145,20,148,30,143,28,139,21,142,11,152,5,167,3,184,5,194,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,29,56,56"/>
+<area shape="poly" title=" " alt="" coords="85,43,56,45,56,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="53,15,46,10,31,8,17,10,10,14,8,20,12,28,7,30,3,21,6,11,15,5,31,3,48,5,58,14"/>
 </map>
 </div>
 
@@ -615,35 +783,59 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00139">139</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00138">138</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00024">g_state</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_mutex</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00021">g_state_mutex</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00138">shared_state_read()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00291">handle_shutdown()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00494">main_loop_round()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00137">send_status()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00358">handle_shutdown()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00389">main_loop_round()</a>, <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00145">send_status()</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00138">shared_state_read()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00148">testmode_end()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_afca9c79b735589207892c30d8e711c33_cgraph.png" border="0" usemap="#ada/db4/shared_8h_afca9c79b735589207892c30d8e711c33_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_afca9c79b735589207892c30d8e711c33_cgraph" id="ada/db4/shared_8h_afca9c79b735589207892c30d8e711c33_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,134,56"/>
+<area shape="poly" title=" " alt="" coords="46,28,43,21,46,11,55,5,70,3,85,5,95,14,90,14,83,10,69,8,57,10,50,14,48,20,52,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_afca9c79b735589207892c30d8e711c33_icgraph.png" border="0" usemap="#ada/db4/shared_8h_afca9c79b735589207892c30d8e711c33_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_afca9c79b735589207892c30d8e711c33_icgraph" id="ada/db4/shared_8h_afca9c79b735589207892c30d8e711c33_icgraph">
-<area shape="rect" title=" " alt="" coords="643,43,784,70"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491" title=" " alt="" coords="300,43,436,70"/>
-<area shape="poly" title=" " alt="" coords="624,57,436,59,436,54,630,56"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="108,5,241,33"/>
-<area shape="poly" title=" " alt="" coords="624,42,594,40,402,27,242,22,241,17,403,22,595,35,630,42"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#aafe8a8c1dd8ca705ea6678a34d22a317" title=" " alt="" coords="495,93,595,121"/>
-<area shape="poly" title=" " alt="" coords="653,75,594,95,593,90,648,76"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="109,69,240,97"/>
-<area shape="poly" title=" " alt="" coords="283,69,241,77,240,72,288,67"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,44,60,72"/>
-<area shape="poly" title=" " alt="" coords="91,70,61,65,59,60,96,67"/>
-<area shape="poly" title=" " alt="" coords="105,40,62,53,59,48,109,35"/>
-<area shape="poly" title=" " alt="" coords="478,89,419,74,420,68,483,89"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a7f767b851ce13e85f291c61d97f9b618" title=" " alt="" coords="297,95,439,122"/>
-<area shape="poly" title=" " alt="" coords="477,108,440,111,439,105,482,107"/>
-<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8977bbbeffc7520b3524cc8653e2bff5" title=" " alt="" coords="289,147,447,174"/>
-<area shape="poly" title=" " alt="" coords="485,126,417,149,416,143,479,126"/>
-<area shape="poly" title=" " alt="" coords="279,98,240,94,240,89,284,97"/>
-<area shape="poly" title=" " alt="" coords="306,141,288,136,205,100,206,95,290,131,311,141"/>
+<area shape="rect" title=" " alt="" coords="623,104,751,131"/>
+<area shape="poly" title=" " alt="" coords="713,88,705,85,687,83,670,85,661,89,659,95,663,105,658,103,654,95,657,86,668,80,687,77,707,80,719,89"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491" title=" " alt="" coords="290,67,412,93"/>
+<area shape="poly" title=" " alt="" coords="605,109,413,89,413,84,610,108"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#af69edee5445cf19cc1f420190b6b909d" title=" " alt="" coords="108,29,227,56"/>
+<area shape="poly" title=" " alt="" coords="628,99,574,83,499,54,466,42,423,33,383,29,352,28,279,33,229,38,227,33,279,28,351,23,383,23,424,28,468,37,501,49,576,77,633,98"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#aafe8a8c1dd8ca705ea6678a34d22a317" title=" " alt="" coords="477,141,569,168"/>
+<area shape="poly" title=" " alt="" coords="613,134,570,147,569,142,608,135"/>
+<area shape="rect" href="../../dc/d6e/testmode_8c.html#afc90f4756e71f564787d26e85dba2e6e" title=" " alt="" coords="471,241,575,268"/>
+<area shape="poly" title=" " alt="" coords="661,140,542,243,539,239,656,141"/>
+<area shape="poly" title=" " alt="" coords="379,51,370,48,351,45,334,47,324,52,322,57,327,67,321,66,316,58,320,48,332,42,351,40,372,43,384,51"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7" title=" " alt="" coords="108,141,227,168"/>
+<area shape="poly" title=" " alt="" coords="293,100,280,108,199,143,197,138,278,103,297,98"/>
+<area shape="poly" title=" " alt="" coords="189,126,182,122,167,120,154,122,146,126,145,132,148,141,143,140,139,133,142,123,152,117,167,115,184,117,194,126"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="6,141,56,168"/>
+<area shape="poly" title=" " alt="" coords="91,156,57,157,55,152,95,153"/>
+<area shape="poly" title=" " alt="" coords="53,127,46,122,31,120,17,122,10,126,8,132,12,140,7,141,3,133,6,123,15,117,31,115,48,117,58,125"/>
+<area shape="poly" title=" " alt="" coords="138,69,51,143,47,139,138,64"/>
+<area shape="poly" title=" " alt="" coords="189,15,182,10,167,8,154,10,146,14,145,20,148,29,143,29,139,21,142,11,152,5,167,3,184,5,194,14"/>
+<area shape="poly" title=" " alt="" coords="480,134,422,108,394,97,394,91,424,103,486,134"/>
+<area shape="poly" title=" " alt="" coords="549,126,541,122,523,120,506,122,497,127,495,132,500,142,495,140,490,133,493,123,505,117,523,115,543,117,555,126"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a7f767b851ce13e85f291c61d97f9b618" title=" " alt="" coords="286,141,416,168"/>
+<area shape="poly" title=" " alt="" coords="459,155,417,157,416,152,464,154"/>
+<area shape="rect" href="../../d3/da7/bt__server_8c.html#a8977bbbeffc7520b3524cc8653e2bff5" title=" " alt="" coords="279,216,423,243"/>
+<area shape="poly" title=" " alt="" coords="479,174,385,218,383,213,474,175"/>
+<area shape="poly" title=" " alt="" coords="268,155,227,157,226,152,273,154"/>
+<area shape="poly" title=" " alt="" coords="379,126,370,122,351,120,334,122,324,127,322,132,327,142,321,140,316,133,320,123,332,117,351,115,372,117,384,126"/>
+<area shape="poly" title=" " alt="" coords="300,210,202,171,203,166,305,209"/>
+<area shape="poly" title=" " alt="" coords="379,200,370,197,351,195,334,197,324,201,322,207,326,217,322,214,316,207,320,198,332,192,351,189,372,192,384,201"/>
+<area shape="poly" title=" " alt="" coords="549,225,541,222,523,220,506,222,497,227,495,232,499,242,495,240,490,233,493,223,505,217,523,215,543,217,555,227"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d" title=" " alt="" coords="104,241,231,268"/>
+<area shape="poly" title=" " alt="" coords="454,256,232,257,232,252,458,253"/>
+<area shape="poly" title=" " alt="" coords="133,233,50,171,52,166,138,230"/>
+<area shape="poly" title=" " alt="" coords="189,226,182,222,167,220,154,222,146,226,145,232,148,242,143,240,139,233,142,223,152,217,167,215,184,217,194,227"/>
 </map>
 </div>
 
@@ -673,21 +865,33 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00150">150</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00149">149</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00024">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state_cond</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_mutex</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_cond</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00021">g_state_mutex</a>, <a class="el" href="../../da/db4/shared_8h_source.html#l00046">safety_state_t::generation</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00149">shared_state_wait()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00073">motor_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00074">motor_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00149">shared_state_wait()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_cgraph.png" border="0" usemap="#ada/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_cgraph" id="ada/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,133,56"/>
+<area shape="poly" title=" " alt="" coords="46,28,43,21,45,11,54,5,69,3,85,5,94,14,89,14,83,10,69,8,56,10,50,14,48,20,51,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_icgraph.png" border="0" usemap="#ada/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_icgraph" id="ada/db4/shared_8h_ac5686f0234ef0182fe3a6df3e74db656_icgraph">
-<area shape="rect" title=" " alt="" coords="265,5,405,33"/>
-<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="108,5,217,33"/>
-<area shape="poly" title=" " alt="" coords="247,19,217,22,217,17,252,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,94,18"/>
+<area shape="rect" title=" " alt="" coords="248,29,375,56"/>
+<area shape="poly" title=" " alt="" coords="337,14,329,10,312,8,295,10,286,15,284,20,289,30,284,28,279,21,282,11,294,5,312,3,331,5,343,15"/>
+<area shape="rect" href="../../d6/de4/motor_8c.html#ad48a5c4576d350a4db400b890d2fc0e4" title=" " alt="" coords="103,29,200,56"/>
+<area shape="poly" title=" " alt="" coords="230,43,201,45,201,40,235,43"/>
+<area shape="poly" title=" " alt="" coords="170,14,164,10,151,8,139,10,133,14,131,20,134,30,130,28,126,20,129,11,137,5,151,3,166,5,175,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,12,14,10,20,13,28,8,29,5,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -708,21 +912,33 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00130">130</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00129">129</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00024">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state_cond</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_mutex</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00023">g_state</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00022">g_state_cond</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00021">g_state_mutex</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00129">shared_state_write()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00129">shared_state_write()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_cgraph" id="ada/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,137,56"/>
+<area shape="poly" title=" " alt="" coords="47,28,44,21,47,11,56,5,71,3,87,5,97,14,92,14,85,10,71,8,58,10,51,14,49,20,53,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_icgraph" id="ada/db4/shared_8h_a7df21bef4385e77060711271c69a8dc0_icgraph">
-<area shape="rect" title=" " alt="" coords="267,5,412,33"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="251,29,382,56"/>
+<area shape="poly" title=" " alt="" coords="343,14,335,10,317,8,300,10,291,15,289,20,293,30,288,28,283,21,287,11,298,5,317,3,336,5,348,15"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -743,21 +959,33 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00200">200</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d1/d8c/shared_8c_source.html#l00199">199</a> der Datei <a class="el" href="../../d1/d8c/shared_8c_source.html">shared.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00029">g_stop_requested</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d1/d8c/shared_8c_source.html#l00028">g_stop_requested</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00199">shared_stop_requested()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a> und <a class="el" href="../../d1/d8c/shared_8c_source.html#l00199">shared_stop_requested()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_cgraph.png" border="0" usemap="#ada/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_cgraph" id="ada/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,162,56"/>
+<area shape="poly" title=" " alt="" coords="56,28,52,21,55,11,66,5,84,3,102,5,114,14,108,14,101,10,83,8,67,10,59,15,57,20,61,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_icgraph.png" border="0" usemap="#ada/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_icgraph" id="ada/db4/shared_8h_a0e26f646e9f7bb2659cbe3a1677b10df_icgraph">
-<area shape="rect" title=" " alt="" coords="267,5,439,33"/>
-<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="251,29,407,56"/>
+<area shape="poly" title=" " alt="" coords="358,14,349,10,329,8,311,10,301,15,299,20,304,30,299,28,294,21,297,11,309,5,329,3,350,5,363,15"/>
+<area shape="rect" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -777,7 +1005,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../da/db4/shared_8h.html">shared.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

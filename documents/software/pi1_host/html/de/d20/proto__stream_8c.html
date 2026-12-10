@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/common/proto_stream.c-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('de/d20/proto__stream_8c.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('de/d20/proto__stream_8c.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,21 +120,21 @@ Include-Abhängigkeitsdiagramm für proto_stream.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d3f/proto__stream_8c__incl.png" border="0" usemap="#asrc_2common_2proto__stream_8c" loading="lazy" alt=""/></div>
 <map name="asrc_2common_2proto__stream_8c" id="asrc_2common_2proto__stream_8c">
-<area shape="rect" title=" " alt="" coords="102,5,305,33"/>
-<area shape="rect" href="../../d5/db1/proto__stream_8h.html" title=" " alt="" coords="83,81,204,109"/>
-<area shape="poly" title=" " alt="" coords="194,31,166,70,162,67,191,36"/>
-<area shape="rect" title=" " alt="" coords="228,81,298,109"/>
-<area shape="poly" title=" " alt="" coords="215,31,246,69,240,69,214,36"/>
-<area shape="rect" title=" " alt="" coords="5,232,79,260"/>
-<area shape="poly" title=" " alt="" coords="128,111,91,158,56,220,52,217,86,155,131,107"/>
-<area shape="rect" title=" " alt="" coords="208,232,278,260"/>
-<area shape="poly" title=" " alt="" coords="158,107,200,155,234,219,229,218,196,158,156,112"/>
-<area shape="rect" href="../../d2/d5e/protocol_8h.html" title=" " alt="" coords="100,157,186,184"/>
-<area shape="poly" title=" " alt="" coords="145,107,146,142,141,140,142,112"/>
-<area shape="poly" title=" " alt="" coords="128,184,74,225,71,221,123,186"/>
-<area shape="poly" title=" " alt="" coords="162,182,216,223,211,223,160,187"/>
-<area shape="rect" title=" " alt="" coords="103,232,184,260"/>
-<area shape="poly" title=" " alt="" coords="145,183,146,218,141,215,142,187"/>
+<area shape="rect" title=" " alt="" coords="98,5,282,32"/>
+<area shape="rect" href="../../d5/db1/proto__stream_8h.html" title=" " alt="" coords="81,80,190,107"/>
+<area shape="poly" title=" " alt="" coords="182,30,156,69,152,66,179,35"/>
+<area shape="rect" title=" " alt="" coords="214,80,278,107"/>
+<area shape="poly" title=" " alt="" coords="200,30,230,68,225,68,199,35"/>
+<area shape="rect" title=" " alt="" coords="5,229,74,256"/>
+<area shape="poly" title=" " alt="" coords="122,109,87,156,54,217,49,214,83,153,125,105"/>
+<area shape="rect" title=" " alt="" coords="197,229,261,256"/>
+<area shape="poly" title=" " alt="" coords="149,105,188,153,221,216,215,215,184,156,147,110"/>
+<area shape="rect" href="../../d2/d5e/protocol_8h.html" title=" " alt="" coords="96,155,175,181"/>
+<area shape="poly" title=" " alt="" coords="137,105,138,140,133,138,134,110"/>
+<area shape="poly" title=" " alt="" coords="121,181,70,222,67,218,116,183"/>
+<area shape="poly" title=" " alt="" coords="153,179,204,219,198,220,151,184"/>
+<area shape="rect" title=" " alt="" coords="98,229,173,256"/>
+<area shape="poly" title=" " alt="" coords="137,180,138,215,133,213,134,184"/>
 </map>
 </div>
 </div>
@@ -121,10 +142,10 @@ Include-Abhängigkeitsdiagramm für proto_stream.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:a7e5069fe6e1f15877bf7fd5408c550f1" id="r_a7e5069fe6e1f15877bf7fd5408c550f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e5069fe6e1f15877bf7fd5408c550f1">proto_stream_reset</a> (<a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st)</td></tr>
-<tr class="memitem:abee73cc8ceb845c557d17d6f8e987be7" id="r_abee73cc8ceb845c557d17d6f8e987be7"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abee73cc8ceb845c557d17d6f8e987be7">proto_stream_free</a> (const <a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st)</td></tr>
-<tr class="memitem:aa1f4f769689144d7313193b41dad562d" id="r_aa1f4f769689144d7313193b41dad562d"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1f4f769689144d7313193b41dad562d">proto_stream_push</a> (<a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st, const uint8_t *data, size_t len)</td></tr>
-<tr class="memitem:a30edcbbbe9d956f8f781dff29ee7f294" id="r_a30edcbbbe9d956f8f781dff29ee7f294"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30edcbbbe9d956f8f781dff29ee7f294">proto_stream_next</a> (<a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st, uint8_t *frame, size_t cap, size_t *frame_len)</td></tr>
+<tr class="memitem:a7e5069fe6e1f15877bf7fd5408c550f1" id="r_a7e5069fe6e1f15877bf7fd5408c550f1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e5069fe6e1f15877bf7fd5408c550f1">proto_stream_reset</a> (<a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st)</td></tr>
+<tr class="memitem:abee73cc8ceb845c557d17d6f8e987be7" id="r_abee73cc8ceb845c557d17d6f8e987be7"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#abee73cc8ceb845c557d17d6f8e987be7">proto_stream_free</a> (const <a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st)</td></tr>
+<tr class="memitem:aa1f4f769689144d7313193b41dad562d" id="r_aa1f4f769689144d7313193b41dad562d"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa1f4f769689144d7313193b41dad562d">proto_stream_push</a> (<a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st, const uint8_t *data, size_t len)</td></tr>
+<tr class="memitem:a30edcbbbe9d956f8f781dff29ee7f294" id="r_a30edcbbbe9d956f8f781dff29ee7f294"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a30edcbbbe9d956f8f781dff29ee7f294">proto_stream_next</a> (<a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a> *st, uint8_t *frame, size_t cap, size_t *frame_len)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
 <a id="abee73cc8ceb845c557d17d6f8e987be7" name="abee73cc8ceb845c557d17d6f8e987be7"></a>
@@ -142,28 +163,43 @@ Funktionen</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00019">19</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00018">18</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::buf</a> und <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00034">proto_stream_t::len</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00032">proto_stream_t::buf</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::len</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00018">proto_stream_free()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00029">proto_stream_push()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00254">receive()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00018">proto_stream_free()</a>, <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00028">proto_stream_push()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00262">receive()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_cgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_cgraph" id="ade/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,132,56"/>
+<area shape="poly" title=" " alt="" coords="46,29,42,21,45,11,54,5,69,3,84,5,93,14,88,14,82,10,68,8,56,10,49,14,48,20,51,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_icgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_icgraph" id="ade/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_icgraph">
-<area shape="rect" title=" " alt="" coords="750,31,891,58"/>
-<area shape="rect" href="../../de/d20/proto__stream_8c.html#aa1f4f769689144d7313193b41dad562d" title=" " alt="" coords="556,5,702,33"/>
-<area shape="poly" title=" " alt="" coords="732,33,702,31,702,26,737,33"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,31,508,58"/>
-<area shape="poly" title=" " alt="" coords="732,45,508,47,508,42,737,44"/>
-<area shape="poly" title=" " alt="" coords="543,33,509,42,508,36,538,34"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,31,390,58"/>
-<area shape="poly" title=" " alt="" coords="420,45,391,47,391,42,425,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,31,219,58"/>
-<area shape="poly" title=" " alt="" coords="249,45,219,47,219,42,254,44"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,31,60,58"/>
-<area shape="poly" title=" " alt="" coords="90,45,60,47,60,42,95,44"/>
+<area shape="rect" title=" " alt="" coords="704,55,830,81"/>
+<area shape="poly" title=" " alt="" coords="796,39,787,36,767,33,749,35,739,40,737,45,741,55,737,53,731,46,735,36,747,30,767,28,788,31,801,40"/>
+<area shape="rect" href="../../de/d20/proto__stream_8c.html#aa1f4f769689144d7313193b41dad562d" title=" " alt="" coords="524,29,656,56"/>
+<area shape="poly" title=" " alt="" coords="686,57,656,55,657,49,691,57"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,55,476,81"/>
+<area shape="poly" title=" " alt="" coords="686,68,476,71,476,65,691,68"/>
+<area shape="poly" title=" " alt="" coords="613,13,606,10,590,8,575,10,567,14,565,20,569,30,564,28,560,21,563,11,573,5,590,3,608,5,618,15"/>
+<area shape="poly" title=" " alt="" coords="511,57,477,65,476,60,506,57"/>
+<area shape="poly" title=" " alt="" coords="466,39,459,36,444,33,430,35,423,40,421,46,425,56,420,53,416,46,419,37,428,30,444,28,461,31,471,40"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,55,364,81"/>
+<area shape="poly" title=" " alt="" coords="395,68,365,71,365,65,400,68"/>
+<area shape="poly" title=" " alt="" coords="329,39,322,36,308,33,294,35,287,40,285,46,288,55,284,53,279,46,282,37,292,30,308,28,324,31,334,40"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,55,203,81"/>
+<area shape="poly" title=" " alt="" coords="233,68,203,71,203,65,238,68"/>
+<area shape="poly" title=" " alt="" coords="172,39,166,36,153,33,141,35,134,40,133,46,136,55,131,53,127,46,130,37,139,30,153,28,168,31,177,40"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,55,55,81"/>
+<area shape="poly" title=" " alt="" coords="85,69,55,71,55,65,90,67"/>
+<area shape="poly" title=" " alt="" coords="49,40,43,36,30,33,18,35,11,40,10,46,13,54,8,55,4,46,7,37,16,30,30,28,45,31,54,39"/>
 </map>
 </div>
 
@@ -198,23 +234,27 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00043">43</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00042">42</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::buf</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00034">proto_stream_t::len</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00057">PROTO_MAX_FRAME</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00061">proto_peek()</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00030">PROTO_STREAM_DESYNC</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00028">PROTO_STREAM_FRAME</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00029">PROTO_STREAM_NEED_MORE</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00051">PROTO_TYPE_LEN_BYTES</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00032">proto_stream_t::buf</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::len</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00056">PROTO_MAX_FRAME</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">proto_peek()</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00029">PROTO_STREAM_DESYNC</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00027">PROTO_STREAM_FRAME</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00028">PROTO_STREAM_NEED_MORE</a>, <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00042">proto_stream_next()</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00050">PROTO_TYPE_LEN_BYTES</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00254">receive()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00042">proto_stream_next()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00262">receive()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_cgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_cgraph" loading="lazy" alt=""/></div>
 <map name="ade/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_cgraph" id="ade/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_cgraph">
-<area shape="rect" title=" " alt="" coords="5,32,150,60"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="198,32,292,60"/>
-<area shape="poly" title=" " alt="" coords="150,43,185,45,179,46,150,48"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="374,5,447,33"/>
-<area shape="poly" title=" " alt="" coords="292,36,356,28,362,27,293,41"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="340,57,481,85"/>
-<area shape="poly" title=" " alt="" coords="293,50,327,58,322,58,292,56"/>
+<area shape="rect" title=" " alt="" coords="5,67,135,93"/>
+<area shape="poly" title=" " alt="" coords="43,66,38,58,42,48,52,42,70,40,89,43,100,51,95,52,87,48,70,45,54,47,46,52,44,57,48,66"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="183,67,268,93"/>
+<area shape="poly" title=" " alt="" coords="135,77,170,79,164,81,136,83"/>
+<area shape="poly" title=" " alt="" coords="198,65,194,58,197,48,208,42,225,40,244,43,255,52,250,51,242,48,225,45,210,47,201,52,199,57,203,67"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="346,29,413,56"/>
+<area shape="poly" title=" " alt="" coords="268,67,328,55,333,54,269,72"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="316,104,442,131"/>
+<area shape="poly" title=" " alt="" coords="269,88,310,100,304,100,268,93"/>
+<area shape="poly" title=" " alt="" coords="352,28,348,21,351,11,362,5,379,3,398,5,409,14,404,14,396,10,379,8,363,10,355,14,353,20,357,30"/>
+<area shape="poly" title=" " alt="" coords="352,102,348,95,351,86,362,80,379,77,398,80,409,89,404,88,396,85,379,83,363,85,355,89,353,95,357,105"/>
 </map>
 </div>
 <div class="dynheader">
@@ -222,15 +262,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_icgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_icgraph" id="ade/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_icgraph">
-<area shape="rect" title=" " alt="" coords="556,5,700,33"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,5,508,33"/>
-<area shape="poly" title=" " alt="" coords="538,19,508,22,508,17,543,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,5,390,33"/>
-<area shape="poly" title=" " alt="" coords="420,19,391,22,391,17,425,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="524,29,653,56"/>
+<area shape="poly" title=" " alt="" coords="611,13,604,10,588,8,574,10,566,14,564,20,568,30,563,28,559,21,562,11,572,5,588,3,606,5,616,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,29,476,56"/>
+<area shape="poly" title=" " alt="" coords="505,43,476,45,476,40,511,43"/>
+<area shape="poly" title=" " alt="" coords="466,13,459,10,444,8,430,10,423,14,421,20,425,30,420,28,416,21,419,11,428,5,444,3,461,5,471,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,29,364,56"/>
+<area shape="poly" title=" " alt="" coords="395,43,365,45,365,40,400,43"/>
+<area shape="poly" title=" " alt="" coords="329,13,322,10,308,8,294,10,287,14,285,20,288,30,284,28,279,21,282,11,292,5,308,3,324,5,334,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -260,19 +305,21 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00029">29</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00028">28</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::buf</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00034">proto_stream_t::len</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00019">proto_stream_free()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00032">proto_stream_t::buf</a>, <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::len</a>, <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00018">proto_stream_free()</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00028">proto_stream_push()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00254">receive()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00028">proto_stream_push()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00262">receive()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_cgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_cgraph" loading="lazy" alt=""/></div>
 <map name="ade/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_cgraph" id="ade/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,152,33"/>
-<area shape="rect" href="../../de/d20/proto__stream_8c.html#abee73cc8ceb845c557d17d6f8e987be7" title=" " alt="" coords="200,5,341,33"/>
-<area shape="poly" title=" " alt="" coords="152,17,187,19,181,19,152,22"/>
+<area shape="rect" title=" " alt="" coords="5,29,138,56"/>
+<area shape="poly" title=" " alt="" coords="41,29,36,21,39,11,52,5,72,3,93,5,106,14,100,14,91,10,71,8,53,10,43,15,41,20,46,29"/>
+<area shape="rect" href="../../de/d20/proto__stream_8c.html#abee73cc8ceb845c557d17d6f8e987be7" title=" " alt="" coords="186,29,312,56"/>
+<area shape="poly" title=" " alt="" coords="138,40,173,42,168,43,138,45"/>
+<area shape="poly" title=" " alt="" coords="218,28,213,21,217,11,229,5,249,3,270,5,283,14,278,14,268,10,249,8,230,10,221,15,218,20,223,30"/>
 </map>
 </div>
 <div class="dynheader">
@@ -280,15 +327,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_icgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_icgraph" id="ade/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_icgraph">
-<area shape="rect" title=" " alt="" coords="556,5,702,33"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,5,508,33"/>
-<area shape="poly" title=" " alt="" coords="538,19,508,22,508,17,543,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,5,390,33"/>
-<area shape="poly" title=" " alt="" coords="420,19,391,22,391,17,425,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="524,29,656,56"/>
+<area shape="poly" title=" " alt="" coords="613,13,606,10,590,8,575,10,567,14,565,20,569,30,564,28,560,21,563,11,573,5,590,3,608,5,618,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,29,476,56"/>
+<area shape="poly" title=" " alt="" coords="506,43,476,45,476,40,511,43"/>
+<area shape="poly" title=" " alt="" coords="466,13,459,10,444,8,430,10,423,14,421,20,425,30,420,28,416,21,419,11,428,5,444,3,461,5,471,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,29,364,56"/>
+<area shape="poly" title=" " alt="" coords="395,43,365,45,365,40,400,43"/>
+<area shape="poly" title=" " alt="" coords="329,13,322,10,308,8,294,10,287,14,285,20,288,30,284,28,279,21,282,11,292,5,308,3,324,5,334,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -309,45 +361,66 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00012">12</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00011">11</a> der Datei <a class="el" href="../../de/d20/proto__stream_8c_source.html">proto_stream.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00034">proto_stream_t::len</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d5/db1/proto__stream_8h_source.html#l00033">proto_stream_t::len</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00011">proto_stream_reset()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00340">on_connected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00011">proto_stream_reset()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_cgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_cgraph" id="ade/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,139,56"/>
+<area shape="poly" title=" " alt="" coords="48,28,44,21,47,11,57,5,72,3,88,5,98,14,93,14,86,10,72,8,59,10,51,14,50,20,53,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_icgraph.png" border="0" usemap="#ade/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_icgraph" id="ade/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_icgraph">
-<area shape="rect" title=" " alt="" coords="922,93,1071,120"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,145,219,172"/>
-<area shape="poly" title=" " alt="" coords="954,85,904,63,838,37,764,16,725,10,687,8,522,8,447,12,390,26,336,49,268,84,219,115,181,147,178,143,216,111,266,79,334,45,389,21,446,7,522,3,687,3,726,5,765,11,840,32,906,58,960,86"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a3b0e3294dcc263c991d347bc8df6df73" title=" " alt="" coords="783,93,874,120"/>
-<area shape="poly" title=" " alt="" coords="904,107,875,109,875,104,909,106"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a11f5213d0e7a17ce3aeefc0df92bf439" title=" " alt="" coords="467,248,579,275"/>
-<area shape="poly" title=" " alt="" coords="939,126,569,249,568,244,934,126"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,145,60,172"/>
-<area shape="poly" title=" " alt="" coords="90,160,61,161,59,156,94,157"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="651,42,720,70"/>
-<area shape="poly" title=" " alt="" coords="771,87,721,71,721,66,776,87"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="276,93,400,120"/>
-<area shape="poly" title=" " alt="" coords="765,108,401,109,400,104,769,105"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="637,144,735,171"/>
-<area shape="poly" title=" " alt="" coords="776,126,728,145,726,140,771,127"/>
-<area shape="poly" title=" " alt="" coords="633,64,458,91,401,99,399,94,457,85,638,62"/>
-<area shape="poly" title=" " alt="" coords="272,127,213,147,211,142,277,124"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="477,196,569,223"/>
-<area shape="poly" title=" " alt="" coords="628,176,569,198,568,192,623,177"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="457,144,589,171"/>
-<area shape="poly" title=" " alt="" coords="618,158,589,160,589,155,623,157"/>
-<area shape="poly" title=" " alt="" coords="459,195,409,187,308,173,220,165,219,160,309,168,410,181,464,194"/>
-<area shape="poly" title=" " alt="" coords="453,139,391,124,391,118,458,139"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a5685b219634bfcfb2097fb432e1f3c53" title=" " alt="" coords="274,196,402,223"/>
-<area shape="poly" title=" " alt="" coords="454,243,390,226,390,221,459,243"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a8af5b9a60ac76e079d726b2bcd0dc33a" title=" " alt="" coords="267,248,409,275"/>
-<area shape="poly" title=" " alt="" coords="449,261,410,264,410,259,454,261"/>
-<area shape="poly" title=" " alt="" coords="271,191,214,176,214,170,276,190"/>
-<area shape="poly" title=" " alt="" coords="277,241,266,237,218,206,180,176,182,171,221,201,268,232,282,241"/>
+<area shape="rect" title=" " alt="" coords="864,117,998,144"/>
+<area shape="poly" title=" " alt="" coords="956,102,948,98,931,96,915,98,906,103,904,108,909,118,904,116,899,109,902,99,913,93,931,91,950,93,961,102"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,192,203,219"/>
+<area shape="poly" title=" " alt="" coords="897,108,851,79,788,45,716,19,679,11,641,8,487,8,416,13,362,28,312,55,253,95,224,119,200,146,165,193,161,190,196,142,221,115,249,91,309,50,360,23,415,7,487,3,641,3,679,6,718,14,791,41,854,74,902,108"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a3b0e3294dcc263c991d347bc8df6df73" title=" " alt="" coords="732,117,816,144"/>
+<area shape="poly" title=" " alt="" coords="846,131,817,133,816,128,851,130"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a11f5213d0e7a17ce3aeefc0df92bf439" title=" " alt="" coords="437,341,539,368"/>
+<area shape="poly" title=" " alt="" coords="892,152,517,343,515,338,887,151"/>
+<area shape="poly" title=" " alt="" coords="172,177,166,173,153,171,141,173,134,177,133,183,136,192,131,191,127,183,130,174,139,168,153,165,168,168,177,176"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,192,55,219"/>
+<area shape="poly" title=" " alt="" coords="85,207,56,208,54,203,89,204"/>
+<area shape="poly" title=" " alt="" coords="49,178,43,173,30,171,18,173,11,177,10,183,13,191,8,192,4,183,7,174,16,168,30,165,45,168,54,176"/>
+<area shape="poly" title=" " alt="" coords="795,102,789,98,774,96,761,98,753,102,752,108,755,118,750,116,746,109,749,99,759,93,774,91,791,93,801,102"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="608,67,671,93"/>
+<area shape="poly" title=" " alt="" coords="720,111,672,95,672,89,725,111"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="260,129,373,156"/>
+<area shape="poly" title=" " alt="" coords="715,134,374,144,373,139,719,130"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="595,192,684,219"/>
+<area shape="poly" title=" " alt="" coords="738,151,666,194,664,189,733,153"/>
+<area shape="poly" title=" " alt="" coords="661,51,654,48,639,45,626,47,619,52,617,58,620,67,615,65,611,58,614,49,624,42,639,40,656,43,666,52"/>
+<area shape="poly" title=" " alt="" coords="589,86,516,99,430,115,364,131,362,126,429,109,515,94,594,85"/>
+<area shape="poly" title=" " alt="" coords="263,164,191,194,188,189,267,160"/>
+<area shape="poly" title=" " alt="" coords="342,114,334,110,316,108,299,110,290,115,288,120,293,129,288,128,283,121,286,111,298,105,316,103,336,105,348,114"/>
+<area shape="poly" title=" " alt="" coords="661,176,654,173,639,171,626,173,619,177,617,183,620,193,615,190,611,183,614,174,624,168,639,165,656,168,666,177"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="446,267,530,293"/>
+<area shape="poly" title=" " alt="" coords="600,225,518,269,516,264,594,227"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="429,192,547,219"/>
+<area shape="poly" title=" " alt="" coords="577,206,548,208,547,203,582,205"/>
+<area shape="poly" title=" " alt="" coords="447,259,416,246,381,233,334,223,287,215,204,209,203,204,288,210,335,217,382,228,418,241,452,259"/>
+<area shape="poly" title=" " alt="" coords="512,251,505,248,488,245,473,247,464,252,462,257,466,267,462,265,457,258,460,248,471,242,488,240,506,243,517,252"/>
+<area shape="poly" title=" " alt="" coords="432,187,355,159,355,154,438,186"/>
+<area shape="poly" title=" " alt="" coords="512,176,505,173,488,171,473,173,464,177,462,183,466,192,461,191,457,183,460,174,471,168,488,165,506,168,517,177"/>
+<area shape="poly" title=" " alt="" coords="512,325,505,322,488,320,473,322,464,326,462,332,466,342,462,340,457,333,460,323,471,317,488,315,506,317,517,327"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a5685b219634bfcfb2097fb432e1f3c53" title=" " alt="" coords="258,267,374,293"/>
+<area shape="poly" title=" " alt="" coords="442,334,380,308,353,297,354,291,382,303,447,334"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a8af5b9a60ac76e079d726b2bcd0dc33a" title=" " alt="" coords="251,341,381,368"/>
+<area shape="poly" title=" " alt="" coords="418,355,382,357,382,352,424,355"/>
+<area shape="poly" title=" " alt="" coords="269,261,184,222,184,216,274,259"/>
+<area shape="poly" title=" " alt="" coords="342,251,334,248,316,245,299,247,290,252,288,257,293,267,288,265,283,258,286,248,298,242,316,240,336,243,348,252"/>
+<area shape="poly" title=" " alt="" coords="281,331,249,307,201,261,166,222,167,217,205,257,253,303,286,332"/>
+<area shape="poly" title=" " alt="" coords="342,326,334,322,316,320,299,322,290,327,288,332,293,342,288,340,283,333,286,323,298,317,316,315,336,317,348,327"/>
 </map>
 </div>
 
@@ -367,7 +440,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../de/d20/proto__stream_8c.html">proto_stream.c</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

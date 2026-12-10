@@ -1,49 +1,54 @@
-\doxysection{src/common/names.c-\/\+Dateireferenz}
+\doxysection{src/\+common/\+names.c-\/\+Dateireferenz}
 \hypertarget{names_8c}{}\label{names_8c}\index{src/common/names.c@{src/common/names.c}}
-{\ttfamily \#include "{}names.\+h"{}}\newline
-{\ttfamily \#include "{}protocol.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für names.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}names.\+h"{}}\newline
+{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für names.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=285pt]{d8/da2/names_8c__incl}
+\includegraphics[width=272pt]{d8/da2/names_8c__incl}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\+\_\+state}} (uint8\+\_\+t state)
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\+\_\+state}} (uint8\+\_\+t state)
 \item 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\+\_\+error}} (uint8\+\_\+t error)
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\+\_\+error}} (uint8\+\_\+t error)
 \item 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\+\_\+level}} (uint8\+\_\+t level)
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\+\_\+level}} (uint8\+\_\+t level)
 \end{DoxyCompactItemize}
 
 
-\label{doc-func-members}
+\label{names_8c_doc-func-members}
 \Hypertarget{names_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{names_8c_a30dbb626db94972d67b2f6c3d210e531}\index{names.c@{names.c}!name\_error@{name\_error}}
 \index{name\_error@{name\_error}!names.c@{names.c}}
 \doxysubsubsection{\texorpdfstring{name\_error()}{name\_error()}}
 {\footnotesize\ttfamily \label{names_8c_a30dbb626db94972d67b2f6c3d210e531} 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} name\+\_\+error (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{error}{}\end{DoxyParamCaption})}
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} name\+\_\+error (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{error}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{names_8c_source_l00038}{38}} der Datei \mbox{\hyperlink{names_8c_source}{names.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{names_8c_source_l00037}{37}} der Datei \doxymbox{\hyperlink{names_8c_source}{names.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00047}{ERR\+\_\+\+DATENALTER}}, \mbox{\hyperlink{protocol_8h_source_l00046}{ERR\+\_\+\+KOMMUNIKATION}}, \mbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+NONE}} und \mbox{\hyperlink{protocol_8h_source_l00045}{ERR\+\_\+\+SENSOR}}.
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00046}{ERR\+\_\+\+DATENALTER}}, \doxymbox{\hyperlink{protocol_8h_source_l00045}{ERR\+\_\+\+KOMMUNIKATION}}, \doxymbox{\hyperlink{protocol_8h_source_l00043}{ERR\+\_\+\+NONE}}, \doxymbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+SENSOR}} und \doxymbox{\hyperlink{names_8c_source_l00037}{name\+\_\+error()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00154}{accept\+\_\+status()}}, \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}} und \mbox{\hyperlink{logging_8c_source_l00128}{log\+\_\+format\+\_\+row()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00159}{accept\+\_\+status()}}, \doxymbox{\hyperlink{ui__lcd_8c_source_l00087}{display\+\_\+format()}}, \doxymbox{\hyperlink{logging_8c_source_l00127}{log\+\_\+format\+\_\+row()}} und \doxymbox{\hyperlink{names_8c_source_l00037}{name\+\_\+error()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=145pt]{d9/d67/names_8c_a30dbb626db94972d67b2f6c3d210e531_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -54,22 +59,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{name\_level@{name\_level}!names.c@{names.c}}
 \doxysubsubsection{\texorpdfstring{name\_level()}{name\_level()}}
 {\footnotesize\ttfamily \label{names_8c_a0e612827b2616037ebdbb9c38ca51212} 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} name\+\_\+level (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} name\+\_\+level (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{level}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{names_8c_source_l00062}{62}} der Datei \mbox{\hyperlink{names_8c_source}{names.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{names_8c_source_l00061}{61}} der Datei \doxymbox{\hyperlink{names_8c_source}{names.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}}, \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}} und \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}.
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+HIGH}}, \doxymbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+LOW}}, \doxymbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+MEDIUM}}, \doxymbox{\hyperlink{protocol_8h_source_l00030}{LEVEL\+\_\+\+OFF}} und \doxymbox{\hyperlink{names_8c_source_l00061}{name\+\_\+level()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}, \mbox{\hyperlink{input_8c_source_l00129}{input\+\_\+thread()}} und \mbox{\hyperlink{logging_8c_source_l00128}{log\+\_\+format\+\_\+row()}}.
+Wird benutzt von \doxymbox{\hyperlink{ui__lcd_8c_source_l00087}{display\+\_\+format()}}, \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}}, \doxymbox{\hyperlink{logging_8c_source_l00127}{log\+\_\+format\+\_\+row()}} und \doxymbox{\hyperlink{names_8c_source_l00061}{name\+\_\+level()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=146pt]{d9/d67/names_8c_a0e612827b2616037ebdbb9c38ca51212_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -80,22 +91,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{name\_state@{name\_state}!names.c@{names.c}}
 \doxysubsubsection{\texorpdfstring{name\_state()}{name\_state()}}
 {\footnotesize\ttfamily \label{names_8c_a7b302e871a31b9a84ef65d490a6159aa} 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} name\+\_\+state (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{state}{}\end{DoxyParamCaption})}
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} name\+\_\+state (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{state}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{names_8c_source_l00011}{11}} der Datei \mbox{\hyperlink{names_8c_source}{names.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{names_8c_source_l00010}{10}} der Datei \doxymbox{\hyperlink{names_8c_source}{names.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00038}{STATE\+\_\+\+BETRIEB}}, \mbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+FEHLER}}, \mbox{\hyperlink{protocol_8h_source_l00037}{STATE\+\_\+\+INIT}}, \mbox{\hyperlink{protocol_8h_source_l00039}{STATE\+\_\+\+OBJEKT\+\_\+\+STOPP}} und \mbox{\hyperlink{protocol_8h_source_l00041}{STATE\+\_\+\+SHUTDOWN}}.
+Benutzt \doxymbox{\hyperlink{names_8c_source_l00010}{name\+\_\+state()}}, \doxymbox{\hyperlink{protocol_8h_source_l00037}{STATE\+\_\+\+BETRIEB}}, \doxymbox{\hyperlink{protocol_8h_source_l00039}{STATE\+\_\+\+FEHLER}}, \doxymbox{\hyperlink{protocol_8h_source_l00036}{STATE\+\_\+\+INIT}}, \doxymbox{\hyperlink{protocol_8h_source_l00038}{STATE\+\_\+\+OBJEKT\+\_\+\+STOPP}} und \doxymbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+SHUTDOWN}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00154}{accept\+\_\+status()}}, \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}} und \mbox{\hyperlink{logging_8c_source_l00128}{log\+\_\+format\+\_\+row()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00159}{accept\+\_\+status()}}, \doxymbox{\hyperlink{ui__lcd_8c_source_l00087}{display\+\_\+format()}}, \doxymbox{\hyperlink{logging_8c_source_l00127}{log\+\_\+format\+\_\+row()}} und \doxymbox{\hyperlink{names_8c_source_l00010}{name\+\_\+state()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=147pt]{d9/d67/names_8c_a7b302e871a31b9a84ef65d490a6159aa_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

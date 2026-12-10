@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/safety_logic.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d1/dcf/safety__logic_8h_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dcf/safety__logic_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,91 +119,90 @@ $(function(){initNavTree('d1/dcf/safety__logic_8h_source.html','../../',''); });
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * safety_evaluate() ist eine reine Funktion ohne Hardware-, Zeit- oder</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Thread-Abhaengigkeit und wird in tests/ direkt geprueft.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef SAFETY_LOGIC_H</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#define SAFETY_LOGIC_H</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/db4/shared_8h.html">shared.h</a>&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">/* Zustand, der ueber Zyklen erhalten bleibt. */</span></div>
-<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html">   19</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html#abe9bc176610ba00ba35bd5cb9e6d6037">   20</a></span>    uint32_t <a class="code hl_variable" href="../../d5/d56/structsafety__ctx__t.html#abe9bc176610ba00ba35bd5cb9e6d6037">last_seq</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>]; <span class="comment">/* zuletzt fuer P3 bewerteter Messzyklus */</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html#a58e4c13c0ee62e3aa289f3c9a22237c2">   21</a></span>    uint8_t <a class="code hl_variable" href="../../d5/d56/structsafety__ctx__t.html#a58e4c13c0ee62e3aa289f3c9a22237c2">mismatch_cycles</a>;         <span class="comment">/* aufeinanderfolgende P3-Abweichungen */</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html#afdad822e3f8e7b7b7352f2340834d40d">   22</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../d5/d56/structsafety__ctx__t.html#afdad822e3f8e7b7b7352f2340834d40d">shutdown</a>;                   <span class="comment">/* SHUTDOWN ist Endzustand */</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>} <a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a>;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef SAFETY_LOGIC_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define SAFETY_LOGIC_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/db4/shared_8h.html">shared.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/* Zustand, der ueber Zyklen erhalten bleibt. */</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html">   18</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html#abe9bc176610ba00ba35bd5cb9e6d6037">   19</a></span>    uint32_t <a class="code hl_variable" href="../../d5/d56/structsafety__ctx__t.html#abe9bc176610ba00ba35bd5cb9e6d6037">last_seq</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>]; <span class="comment">/* zuletzt fuer P3 bewerteter Messzyklus */</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html#a58e4c13c0ee62e3aa289f3c9a22237c2">   20</a></span>    uint8_t <a class="code hl_variable" href="../../d5/d56/structsafety__ctx__t.html#a58e4c13c0ee62e3aa289f3c9a22237c2">mismatch_cycles</a>;         <span class="comment">/* aufeinanderfolgende P3-Abweichungen */</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../d5/d56/structsafety__ctx__t.html#afdad822e3f8e7b7b7352f2340834d40d">   21</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../d5/d56/structsafety__ctx__t.html#afdad822e3f8e7b7b7352f2340834d40d">shutdown</a>;                   <span class="comment">/* SHUTDOWN ist Endzustand */</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>} <a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a>;</div>
 </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html">   25</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html#ae09168bf85de5564e72ad11df717131b">   26</a></span>    uint8_t <a class="code hl_variable" href="../../de/de1/structsafety__decision__t.html#ae09168bf85de5564e72ad11df717131b">state</a>;       <span class="comment">/* STATE_* */</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html#a9317b1009220ddae1182921d66bccffc">   27</a></span>    uint8_t <a class="code hl_variable" href="../../de/de1/structsafety__decision__t.html#a9317b1009220ddae1182921d66bccffc">error</a>;       <span class="comment">/* ERR_* */</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html#a0b8e17d15ce2530c759597b7de51cdb5">   28</a></span>    uint8_t <a class="code hl_variable" href="../../de/de1/structsafety__decision__t.html#a0b8e17d15ce2530c759597b7de51cdb5">motor_level</a>; <span class="comment">/* freigegebene Stufe; LEVEL_OFF = Motor AUS */</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>} <a class="code hl_struct" href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html">   24</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html#ae09168bf85de5564e72ad11df717131b">   25</a></span>    uint8_t <a class="code hl_variable" href="../../de/de1/structsafety__decision__t.html#ae09168bf85de5564e72ad11df717131b">state</a>;       <span class="comment">/* STATE_* */</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html#a9317b1009220ddae1182921d66bccffc">   26</a></span>    uint8_t <a class="code hl_variable" href="../../de/de1/structsafety__decision__t.html#a9317b1009220ddae1182921d66bccffc">error</a>;       <span class="comment">/* ERR_* */</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../de/de1/structsafety__decision__t.html#a0b8e17d15ce2530c759597b7de51cdb5">   27</a></span>    uint8_t <a class="code hl_variable" href="../../de/de1/structsafety__decision__t.html#a0b8e17d15ce2530c759597b7de51cdb5">motor_level</a>; <span class="comment">/* freigegebene Stufe; LEVEL_OFF = Motor AUS */</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>} <a class="code hl_struct" href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a>;</div>
 </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx);</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">/* Sicherheitsabstand S zur Stufe in mm; 0 bei ungueltiger Stufe. */</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>uint16_t <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a>(uint8_t level);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* Prueft die Konfiguration: 0 &lt; S_LOW &lt; S_MEDIUM &lt; S_HIGH (SAF-07). */</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> * Ein Zyklus der Safety-Logik. Pruefreihenfolge wie im Designdokument:</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> *   1. Stop/Shutdown                         -&gt; SHUTDOWN</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> *   2. Sensoren gueltig und plausibel (P1-P3) -&gt; sonst FEHLER / SENSOR</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> *   3. Kommunikation aktuell, Stufe gueltig   -&gt; sonst FEHLER / KOMMUNIKATION</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> *   4. Sensordaten aktuell (P4)               -&gt; sonst FEHLER / DATENALTER</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> *   5. Sicherheitsabstand S zur Stufe waehlen</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> *   6. d_min &lt; S -&gt; OBJEKT_STOPP, sonst BETRIEB mit der Sollstufe</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx, <span class="keyword">const</span> <a class="code hl_struct" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> sensors[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>],</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                     <span class="keyword">const</span> <a class="code hl_struct" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *comm, <span class="keywordtype">bool</span> local_stop, uint64_t now_us,</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                     <a class="code hl_struct" href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a> *decision);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment"> * Watchdog-Bedingung: true, wenn die Motorsteuerung die zuletzt geschriebene</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"> * Generation von safety_state (oder die davor) umgesetzt hat und der Motor</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment"> * nicht in einem unbekannten Zustand ist.</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a>(uint32_t last_generation, <span class="keyword">const</span> <a class="code hl_struct" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d1/dcf/safety__logic_8h.html#adc6557ace421f8189e17368be0fee169">safety_thread</a>(<span class="keywordtype">void</span> *arg);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#ifdef SSM_TESTMODE</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">/* Nachlaufmessung (SAF-10): ersetzt fuer duration_ms den Befehl von Pi 1 durch</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment"> * die Stufe level. Alle Sensorpruefungen und der Sicherheitsabstand bleiben</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment"> * aktiv; nach Ablauf folgt Motor AUS ueber den Kommunikations-Timeout. */</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">void</span> safety_test_run(uint8_t level, uint32_t duration_ms);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">#endif </span><span class="comment">/* SAFETY_LOGIC_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="api2__config_8h_html_adb6af7ed8689b3af8abc20736f75d26a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a></div><div class="ttdeci">#define SENSOR_COUNT</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00012">pi2_config.h:12</a></div></div>
-<div class="ttc" id="asafety__logic_8h_html_a073e661a52050b4b7e957b920eb361ea"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a></div><div class="ttdeci">uint16_t safety_distance_mm(uint8_t level)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00032">safety_logic.c:32</a></div></div>
-<div class="ttc" id="asafety__logic_8h_html_a13743afa26a23a9ed79907a3211bab78"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a></div><div class="ttdeci">bool safety_motor_up_to_date(uint32_t last_generation, const motor_status_t *status)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00150">safety_logic.c:150</a></div></div>
-<div class="ttc" id="asafety__logic_8h_html_a5ee4e23b42db05ab7e2705a74940a3a6"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a></div><div class="ttdeci">void safety_ctx_init(safety_ctx_t *ctx)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00019">safety_logic.c:19</a></div></div>
-<div class="ttc" id="asafety__logic_8h_html_aa476607a0c65ed15b7ddee1e84418549"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a></div><div class="ttdeci">void safety_evaluate(safety_ctx_t *ctx, const sensor_data_t sensors[SENSOR_COUNT], const comm_data_t *comm, bool local_stop, uint64_t now_us, safety_decision_t *decision)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00091">safety_logic.c:91</a></div></div>
-<div class="ttc" id="asafety__logic_8h_html_adc6557ace421f8189e17368be0fee169"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#adc6557ace421f8189e17368be0fee169">safety_thread</a></div><div class="ttdeci">void * safety_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_logic.c:177</a></div></div>
-<div class="ttc" id="asafety__logic_8h_html_af29713bcbf973c9b7adb964b6cd5faf7"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a></div><div class="ttdeci">bool safety_config_valid(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00053">safety_logic.c:53</a></div></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">/* Sicherheitsabstand S zur Stufe in mm; 0 bei ungueltiger Stufe. */</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>uint16_t <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a>(uint8_t level);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">/* Prueft die Konfiguration: 0 &lt; S_LOW &lt; S_MEDIUM &lt; S_HIGH (SAF-07). */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment"> * Ein Zyklus der Safety-Logik. Pruefreihenfolge wie im Designdokument:</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> *   1. Stop/Shutdown                         -&gt; SHUTDOWN</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> *   2. Sensoren gueltig und plausibel (P1-P3) -&gt; sonst FEHLER / SENSOR</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> *   3. Kommunikation aktuell, Stufe gueltig   -&gt; sonst FEHLER / KOMMUNIKATION</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> *   4. Sensordaten aktuell (P4)               -&gt; sonst FEHLER / DATENALTER</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> *   5. Sicherheitsabstand S zur Stufe waehlen</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> *   6. d_min &lt; S -&gt; OBJEKT_STOPP, sonst BETRIEB mit der Sollstufe</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a>(<a class="code hl_struct" href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a> *ctx, <span class="keyword">const</span> <a class="code hl_struct" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> sensors[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>],</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                     <span class="keyword">const</span> <a class="code hl_struct" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *comm, <span class="keywordtype">bool</span> local_stop, uint64_t now_us,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                     <a class="code hl_struct" href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a> *decision);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment"> * Watchdog-Bedingung: true, wenn die Motorsteuerung die zuletzt geschriebene</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment"> * Generation von safety_state (oder die davor) umgesetzt hat und der Motor</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"> * nicht in einem unbekannten Zustand ist.</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a>(uint32_t last_generation, <span class="keyword">const</span> <a class="code hl_struct" href="../../de/d43/structmotor__status__t.html">motor_status_t</a> *status);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169">safety_thread</a>(<span class="keywordtype">void</span> *arg);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="preprocessor">#ifdef SSM_TESTMODE</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">/* Nachlaufmessung (SAF-10): ersetzt fuer duration_ms den Befehl von Pi 1 durch</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment"> * die Stufe level. Alle Sensorpruefungen und der Sicherheitsabstand bleiben</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment"> * aktiv; nach Ablauf folgt Motor AUS ueber den Kommunikations-Timeout. */</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keywordtype">void</span> safety_test_run(uint8_t level, uint32_t duration_ms);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">#endif </span><span class="comment">/* SAFETY_LOGIC_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="api2__config_8h_html_adb6af7ed8689b3af8abc20736f75d26a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a></div><div class="ttdeci">#define SENSOR_COUNT</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00011">pi2_config.h:11</a></div></div>
+<div class="ttc" id="asafety__logic_8c_html_a073e661a52050b4b7e957b920eb361ea"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#a073e661a52050b4b7e957b920eb361ea">safety_distance_mm</a></div><div class="ttdeci">uint16_t safety_distance_mm(uint8_t level)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00031">safety_logic.c:31</a></div></div>
+<div class="ttc" id="asafety__logic_8c_html_a13743afa26a23a9ed79907a3211bab78"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#a13743afa26a23a9ed79907a3211bab78">safety_motor_up_to_date</a></div><div class="ttdeci">bool safety_motor_up_to_date(uint32_t last_generation, const motor_status_t *status)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00149">safety_logic.c:149</a></div></div>
+<div class="ttc" id="asafety__logic_8c_html_a5ee4e23b42db05ab7e2705a74940a3a6"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#a5ee4e23b42db05ab7e2705a74940a3a6">safety_ctx_init</a></div><div class="ttdeci">void safety_ctx_init(safety_ctx_t *ctx)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00018">safety_logic.c:18</a></div></div>
+<div class="ttc" id="asafety__logic_8c_html_aa476607a0c65ed15b7ddee1e84418549"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#aa476607a0c65ed15b7ddee1e84418549">safety_evaluate</a></div><div class="ttdeci">void safety_evaluate(safety_ctx_t *ctx, const sensor_data_t sensors[SENSOR_COUNT], const comm_data_t *comm, bool local_stop, uint64_t now_us, safety_decision_t *decision)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00090">safety_logic.c:90</a></div></div>
+<div class="ttc" id="asafety__logic_8c_html_adc6557ace421f8189e17368be0fee169"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#adc6557ace421f8189e17368be0fee169">safety_thread</a></div><div class="ttdeci">void * safety_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_logic.c:176</a></div></div>
+<div class="ttc" id="asafety__logic_8c_html_af29713bcbf973c9b7adb964b6cd5faf7"><div class="ttname"><a href="../../d5/dec/safety__logic_8c.html#af29713bcbf973c9b7adb964b6cd5faf7">safety_config_valid</a></div><div class="ttdeci">bool safety_config_valid(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dec/safety__logic_8c_source.html#l00052">safety_logic.c:52</a></div></div>
 <div class="ttc" id="ashared_8h_html"><div class="ttname"><a href="../../da/db4/shared_8h.html">shared.h</a></div></div>
-<div class="ttc" id="astructcomm__data__t_html"><div class="ttname"><a href="../../db/ddc/structcomm__data__t.html">comm_data_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00033">shared.h:33</a></div></div>
-<div class="ttc" id="astructmotor__status__t_html"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html">motor_status_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00056">shared.h:56</a></div></div>
-<div class="ttc" id="astructsafety__ctx__t_html"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00019">safety_logic.h:19</a></div></div>
-<div class="ttc" id="astructsafety__ctx__t_html_a58e4c13c0ee62e3aa289f3c9a22237c2"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html#a58e4c13c0ee62e3aa289f3c9a22237c2">safety_ctx_t::mismatch_cycles</a></div><div class="ttdeci">uint8_t mismatch_cycles</div><div class="ttdef"><b>Definition</b> <a href="#l00021">safety_logic.h:21</a></div></div>
-<div class="ttc" id="astructsafety__ctx__t_html_abe9bc176610ba00ba35bd5cb9e6d6037"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html#abe9bc176610ba00ba35bd5cb9e6d6037">safety_ctx_t::last_seq</a></div><div class="ttdeci">uint32_t last_seq[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00020">safety_logic.h:20</a></div></div>
-<div class="ttc" id="astructsafety__ctx__t_html_afdad822e3f8e7b7b7352f2340834d40d"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html#afdad822e3f8e7b7b7352f2340834d40d">safety_ctx_t::shutdown</a></div><div class="ttdeci">bool shutdown</div><div class="ttdef"><b>Definition</b> <a href="#l00022">safety_logic.h:22</a></div></div>
-<div class="ttc" id="astructsafety__decision__t_html"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00025">safety_logic.h:25</a></div></div>
-<div class="ttc" id="astructsafety__decision__t_html_a0b8e17d15ce2530c759597b7de51cdb5"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html#a0b8e17d15ce2530c759597b7de51cdb5">safety_decision_t::motor_level</a></div><div class="ttdeci">uint8_t motor_level</div><div class="ttdef"><b>Definition</b> <a href="#l00028">safety_logic.h:28</a></div></div>
-<div class="ttc" id="astructsafety__decision__t_html_a9317b1009220ddae1182921d66bccffc"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html#a9317b1009220ddae1182921d66bccffc">safety_decision_t::error</a></div><div class="ttdeci">uint8_t error</div><div class="ttdef"><b>Definition</b> <a href="#l00027">safety_logic.h:27</a></div></div>
-<div class="ttc" id="astructsafety__decision__t_html_ae09168bf85de5564e72ad11df717131b"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html#ae09168bf85de5564e72ad11df717131b">safety_decision_t::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> <a href="#l00026">safety_logic.h:26</a></div></div>
-<div class="ttc" id="astructsensor__data__t_html"><div class="ttname"><a href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00025">shared.h:25</a></div></div>
+<div class="ttc" id="astructcomm__data__t_html"><div class="ttname"><a href="../../db/ddc/structcomm__data__t.html">comm_data_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00032">shared.h:32</a></div></div>
+<div class="ttc" id="astructmotor__status__t_html"><div class="ttname"><a href="../../de/d43/structmotor__status__t.html">motor_status_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00055">shared.h:55</a></div></div>
+<div class="ttc" id="astructsafety__ctx__t_html"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html">safety_ctx_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00018">safety_logic.h:18</a></div></div>
+<div class="ttc" id="astructsafety__ctx__t_html_a58e4c13c0ee62e3aa289f3c9a22237c2"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html#a58e4c13c0ee62e3aa289f3c9a22237c2">safety_ctx_t::mismatch_cycles</a></div><div class="ttdeci">uint8_t mismatch_cycles</div><div class="ttdef"><b>Definition</b> <a href="#l00020">safety_logic.h:20</a></div></div>
+<div class="ttc" id="astructsafety__ctx__t_html_abe9bc176610ba00ba35bd5cb9e6d6037"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html#abe9bc176610ba00ba35bd5cb9e6d6037">safety_ctx_t::last_seq</a></div><div class="ttdeci">uint32_t last_seq[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00019">safety_logic.h:19</a></div></div>
+<div class="ttc" id="astructsafety__ctx__t_html_afdad822e3f8e7b7b7352f2340834d40d"><div class="ttname"><a href="../../d5/d56/structsafety__ctx__t.html#afdad822e3f8e7b7b7352f2340834d40d">safety_ctx_t::shutdown</a></div><div class="ttdeci">bool shutdown</div><div class="ttdef"><b>Definition</b> <a href="#l00021">safety_logic.h:21</a></div></div>
+<div class="ttc" id="astructsafety__decision__t_html"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html">safety_decision_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00024">safety_logic.h:24</a></div></div>
+<div class="ttc" id="astructsafety__decision__t_html_a0b8e17d15ce2530c759597b7de51cdb5"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html#a0b8e17d15ce2530c759597b7de51cdb5">safety_decision_t::motor_level</a></div><div class="ttdeci">uint8_t motor_level</div><div class="ttdef"><b>Definition</b> <a href="#l00027">safety_logic.h:27</a></div></div>
+<div class="ttc" id="astructsafety__decision__t_html_a9317b1009220ddae1182921d66bccffc"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html#a9317b1009220ddae1182921d66bccffc">safety_decision_t::error</a></div><div class="ttdeci">uint8_t error</div><div class="ttdef"><b>Definition</b> <a href="#l00026">safety_logic.h:26</a></div></div>
+<div class="ttc" id="astructsafety__decision__t_html_ae09168bf85de5564e72ad11df717131b"><div class="ttname"><a href="../../de/de1/structsafety__decision__t.html#ae09168bf85de5564e72ad11df717131b">safety_decision_t::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> <a href="#l00025">safety_logic.h:25</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html"><div class="ttname"><a href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00024">shared.h:24</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -190,7 +210,7 @@ $(function(){initNavTree('d1/dcf/safety__logic_8h_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d1/dcf/safety__logic_8h.html">safety_logic.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -14,6 +14,5 @@ var searchData=
   ['input_5fterminal_5frestore_5ffrom_5fsignal_11',['input_terminal_restore_from_signal',['../d1/d06/input_8c.html#a08e1634f6c828dda06e8791aed7026c8',1,'input_terminal_restore_from_signal(void):&#160;input.c'],['../de/ded/input_8h.html#a08e1634f6c828dda06e8791aed7026c8',1,'input_terminal_restore_from_signal(void):&#160;input.c']]],
   ['input_5fterminal_5fsetup_12',['input_terminal_setup',['../d1/d06/input_8c.html#ad31949ac204ea555940b07f22f612cbd',1,'input_terminal_setup(void):&#160;input.c'],['../de/ded/input_8h.html#ad31949ac204ea555940b07f22f612cbd',1,'input_terminal_setup(void):&#160;input.c']]],
   ['input_5fthread_13',['input_thread',['../d1/d06/input_8c.html#a5be4c4db72f75485b5e80da33c774d12',1,'input_thread(void *arg):&#160;input.c'],['../de/ded/input_8h.html#a5be4c4db72f75485b5e80da33c774d12',1,'input_thread(void *arg):&#160;input.c']]],
-  ['install_5fsignal_5fhandlers_14',['install_signal_handlers',['../d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e',1,'main_pi1.c']]],
-  ['items_15',['items',['../d6/d7f/structlog__ring__t.html#a6b0cba3b36c386fa6d31c98c3b2580a7',1,'log_ring_t']]]
+  ['items_14',['items',['../d6/d7f/structlog__ring__t.html#a6b0cba3b36c386fa6d31c98c3b2580a7',1,'log_ring_t']]]
 ];

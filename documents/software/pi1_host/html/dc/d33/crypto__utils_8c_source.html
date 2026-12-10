@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/common/crypto_utils.c Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('dc/d33/crypto__utils_8c_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/d33/crypto__utils_8c_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -119,7 +140,7 @@ $(function(){initNavTree('dc/d33/crypto__utils_8c_source.html','../../',''); });
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * nicht threadsicher; nur der Kommunikations-Thread verwendet seal/open.</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> *</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5;</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * Erstfassung Claude Fable 5.2), geprueft von: &lt;Name&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * Erstfassung Claude Fable 5.2).</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> */</span></div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/dce/crypto__utils_8h.html">crypto_utils.h</a>&quot;</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
@@ -438,7 +459,7 @@ $(function(){initNavTree('dc/d33/crypto__utils_8c_source.html','../../',''); });
 <div class="ttc" id="acrypto__utils_8h_html_ada9f78658a87d682680321aad5ba18a4"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a></div><div class="ttdeci">#define CRYPTO_TAG_LEN</div><div class="ttdef"><b>Definition</b> <a href="../../d9/dce/crypto__utils_8h_source.html#l00039">crypto_utils.h:39</a></div></div>
 <div class="ttc" id="acrypto__utils_8h_html_af27bb3e2954e0de1e40cb2b5d225de58"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#af27bb3e2954e0de1e40cb2b5d225de58">CRYPTO_KEY_ERR_PERM</a></div><div class="ttdeci">#define CRYPTO_KEY_ERR_PERM</div><div class="ttdef"><b>Definition</b> <a href="../../d9/dce/crypto__utils_8h_source.html#l00046">crypto_utils.h:46</a></div></div>
 <div class="ttc" id="acrypto__utils_8h_html_afaf89ecba38b88fd5711118e43b5a856"><div class="ttname"><a href="../../d9/dce/crypto__utils_8h.html#afaf89ecba38b88fd5711118e43b5a856">CRYPTO_KEY_ERR_OPEN</a></div><div class="ttdeci">#define CRYPTO_KEY_ERR_OPEN</div><div class="ttdef"><b>Definition</b> <a href="../../d9/dce/crypto__utils_8h_source.html#l00044">crypto_utils.h:44</a></div></div>
-<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00017">types.h:17</a></div></div>
+<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00016">types.h:16</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -446,7 +467,7 @@ $(function(){initNavTree('dc/d33/crypto__utils_8c_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../dc/d33/crypto__utils_8c.html">crypto_utils.c</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

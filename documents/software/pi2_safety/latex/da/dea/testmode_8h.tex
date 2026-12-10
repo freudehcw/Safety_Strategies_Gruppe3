@@ -1,0 +1,197 @@
+\doxysection{src/\+pi2\+\_\+safety/\+testmode.h-\/\+Dateireferenz}
+\hypertarget{testmode_8h}{}\label{testmode_8h}\index{src/pi2\_safety/testmode.h@{src/pi2\_safety/testmode.h}}
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}shared.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für testmode.\+h:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{d6/da7/testmode_8h__incl}
+\end{center}
+\end{figure}
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{db/d7f/testmode_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Funktionen}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{testmode_8h_a973155ce1b31c57fa31112322dee98bb}{testmode\+\_\+begin}} (void)
+\item 
+void \doxymbox{\hyperlink{testmode_8h_a944e073e759b7c94195ed9ff0912cf7e}{testmode\+\_\+wait}} (uint32\+\_\+t timeout\+\_\+ms)
+\item 
+void \doxymbox{\hyperlink{testmode_8h_a44f17d051a4d9d182697f3a457b98b83}{testmode\+\_\+log\+\_\+row}} (const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state, const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}s0, const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}s1, const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm)
+\item 
+bool \doxymbox{\hyperlink{testmode_8h_a1f4a55ac0690bf21fc804c731c9f2236}{testmode\+\_\+overruns\+\_\+changed}} (const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+\item 
+void \doxymbox{\hyperlink{testmode_8h_afc90f4756e71f564787d26e85dba2e6e}{testmode\+\_\+end}} (void)
+\end{DoxyCompactItemize}
+
+
+\label{testmode_8h_doc-func-members}
+\Hypertarget{testmode_8h_doc-func-members}
+\doxysubsection{Dokumentation der Funktionen}
+\Hypertarget{testmode_8h_a973155ce1b31c57fa31112322dee98bb}\index{testmode.h@{testmode.h}!testmode\_begin@{testmode\_begin}}
+\index{testmode\_begin@{testmode\_begin}!testmode.h@{testmode.h}}
+\doxysubsubsection{\texorpdfstring{testmode\_begin()}{testmode\_begin()}}
+{\footnotesize\ttfamily \label{testmode_8h_a973155ce1b31c57fa31112322dee98bb} 
+void testmode\+\_\+begin (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{testmode_8c_source_l00078}{78}} der Datei \doxymbox{\hyperlink{testmode_8c_source}{testmode.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{testmode_8c_source_l00029}{g\+\_\+stdin\+\_\+open}}, \doxymbox{\hyperlink{testmode_8c_source_l00028}{g\+\_\+testlog}}, \doxymbox{\hyperlink{testmode_8c_source_l00032}{print\+\_\+console\+\_\+help()}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00063}{TESTLOG\+\_\+\+FILE}} und \doxymbox{\hyperlink{testmode_8c_source_l00078}{testmode\+\_\+begin()}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}} und \doxymbox{\hyperlink{testmode_8c_source_l00078}{testmode\+\_\+begin()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=298pt]{da/dea/testmode_8h_a973155ce1b31c57fa31112322dee98bb_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=238pt]{da/dea/testmode_8h_a973155ce1b31c57fa31112322dee98bb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{testmode_8h_afc90f4756e71f564787d26e85dba2e6e}\index{testmode.h@{testmode.h}!testmode\_end@{testmode\_end}}
+\index{testmode\_end@{testmode\_end}!testmode.h@{testmode.h}}
+\doxysubsubsection{\texorpdfstring{testmode\_end()}{testmode\_end()}}
+{\footnotesize\ttfamily \label{testmode_8h_afc90f4756e71f564787d26e85dba2e6e} 
+void testmode\+\_\+end (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{testmode_8c_source_l00148}{148}} der Datei \doxymbox{\hyperlink{testmode_8c_source}{testmode.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{testmode_8c_source_l00028}{g\+\_\+testlog}}, \doxymbox{\hyperlink{shared_8h_source_l00046}{safety\+\_\+state\+\_\+t::\+generation}}, \doxymbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t::\+max\+\_\+late\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t::\+overruns}}, \doxymbox{\hyperlink{shared_8c_source_l00138}{shared\+\_\+state\+\_\+read()}} und \doxymbox{\hyperlink{testmode_8c_source_l00148}{testmode\+\_\+end()}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}} und \doxymbox{\hyperlink{testmode_8c_source_l00148}{testmode\+\_\+end()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=290pt]{da/dea/testmode_8h_afc90f4756e71f564787d26e85dba2e6e_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{da/dea/testmode_8h_afc90f4756e71f564787d26e85dba2e6e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{testmode_8h_a44f17d051a4d9d182697f3a457b98b83}\index{testmode.h@{testmode.h}!testmode\_log\_row@{testmode\_log\_row}}
+\index{testmode\_log\_row@{testmode\_log\_row}!testmode.h@{testmode.h}}
+\doxysubsubsection{\texorpdfstring{testmode\_log\_row()}{testmode\_log\_row()}}
+{\footnotesize\ttfamily \label{testmode_8h_a44f17d051a4d9d182697f3a457b98b83} 
+void testmode\+\_\+log\+\_\+row (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{, }\item[{const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s0}{, }\item[{const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{s1}{, }\item[{const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{}\end{DoxyParamCaption})}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{testmode_8c_source_l00119}{119}} der Datei \doxymbox{\hyperlink{testmode_8c_source}{testmode.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00048}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \doxymbox{\hyperlink{shared_8h_source_l00025}{sensor\+\_\+data\+\_\+t::\+distance\+\_\+mm}}, \doxymbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t::\+error}}, \doxymbox{\hyperlink{testmode_8c_source_l00028}{g\+\_\+testlog}}, \doxymbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t::\+last\+\_\+valid\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t::\+max\+\_\+late\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t::\+motor\+\_\+level}}, \doxymbox{\hyperlink{names_8c_source_l00037}{name\+\_\+error()}}, \doxymbox{\hyperlink{names_8c_source_l00061}{name\+\_\+level()}}, \doxymbox{\hyperlink{names_8c_source_l00010}{name\+\_\+state()}}, \doxymbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t::\+overruns}}, \doxymbox{\hyperlink{shared_8h_source_l00041}{safety\+\_\+state\+\_\+t::\+state}}, \doxymbox{\hyperlink{shared_8h_source_l00045}{safety\+\_\+state\+\_\+t::\+state\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{testmode_8c_source_l00119}{testmode\+\_\+log\+\_\+row()}} und \doxymbox{\hyperlink{shared_8h_source_l00026}{sensor\+\_\+data\+\_\+t::\+valid}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00101}{log\+\_\+state()}} und \doxymbox{\hyperlink{testmode_8c_source_l00119}{testmode\+\_\+log\+\_\+row()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=279pt]{da/dea/testmode_8h_a44f17d051a4d9d182697f3a457b98b83_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{da/dea/testmode_8h_a44f17d051a4d9d182697f3a457b98b83_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{testmode_8h_a1f4a55ac0690bf21fc804c731c9f2236}\index{testmode.h@{testmode.h}!testmode\_overruns\_changed@{testmode\_overruns\_changed}}
+\index{testmode\_overruns\_changed@{testmode\_overruns\_changed}!testmode.h@{testmode.h}}
+\doxysubsubsection{\texorpdfstring{testmode\_overruns\_changed()}{testmode\_overruns\_changed()}}
+{\footnotesize\ttfamily \label{testmode_8h_a1f4a55ac0690bf21fc804c731c9f2236} 
+bool testmode\+\_\+overruns\+\_\+changed (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{testmode_8c_source_l00134}{134}} der Datei \doxymbox{\hyperlink{testmode_8c_source}{testmode.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{testmode_8c_source_l00030}{g\+\_\+logged\+\_\+overruns}}, \doxymbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t::\+max\+\_\+late\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t::\+overruns}} und \doxymbox{\hyperlink{testmode_8c_source_l00134}{testmode\+\_\+overruns\+\_\+changed()}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}} und \doxymbox{\hyperlink{testmode_8c_source_l00134}{testmode\+\_\+overruns\+\_\+changed()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=221pt]{da/dea/testmode_8h_a1f4a55ac0690bf21fc804c731c9f2236_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{da/dea/testmode_8h_a1f4a55ac0690bf21fc804c731c9f2236_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{testmode_8h_a944e073e759b7c94195ed9ff0912cf7e}\index{testmode.h@{testmode.h}!testmode\_wait@{testmode\_wait}}
+\index{testmode\_wait@{testmode\_wait}!testmode.h@{testmode.h}}
+\doxysubsubsection{\texorpdfstring{testmode\_wait()}{testmode\_wait()}}
+{\footnotesize\ttfamily \label{testmode_8h_a944e073e759b7c94195ed9ff0912cf7e} 
+void testmode\+\_\+wait (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{testmode_8c_source_l00100}{100}} der Datei \doxymbox{\hyperlink{testmode_8c_source}{testmode.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{testmode_8c_source_l00026}{CONSOLE\+\_\+\+LINE\+\_\+\+LEN}}, \doxymbox{\hyperlink{testmode_8c_source_l00029}{g\+\_\+stdin\+\_\+open}}, \doxymbox{\hyperlink{testmode_8c_source_l00045}{handle\+\_\+console\+\_\+line()}}, \doxymbox{\hyperlink{testmode_8c_source_l00100}{testmode\+\_\+wait()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}} und \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{testmode_8c_source_l00100}{testmode\+\_\+wait()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{da/dea/testmode_8h_a944e073e759b7c94195ed9ff0912cf7e_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{da/dea/testmode_8h_a944e073e759b7c94195ed9ff0912cf7e_icgraph}
+\end{center}
+\end{figure}

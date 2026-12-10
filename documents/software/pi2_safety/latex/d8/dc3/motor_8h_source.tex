@@ -1,27 +1,26 @@
 \doxysection{motor.\+h}
 \hypertarget{motor_8h_source}{}\label{motor_8h_source}\index{src/pi2\_safety/motor.h@{src/pi2\_safety/motor.h}}
-\mbox{\hyperlink{motor_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{motor_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{motor_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{motor_8h_source_l00002}00002\ \textcolor{comment}{\ *\ motor.h\ -\/\ Motorsteuerung:\ setzt\ ausschliesslich\ die\ von\ der\ Safety-\/Logik}}
 \DoxyCodeLine{\Hypertarget{motor_8h_source_l00003}00003\ \textcolor{comment}{\ *\ freigegebene\ Stufe\ um.\ Alles\ andere\ fuehrt\ zu\ Motor\ AUS.}}
 \DoxyCodeLine{\Hypertarget{motor_8h_source_l00004}00004\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00006}00006\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00007}00007\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00008}00008\ \textcolor{preprocessor}{\#ifndef\ MOTOR\_H}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00009}00009\ \textcolor{preprocessor}{\#define\ MOTOR\_H}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00012}00012\ }
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00013}00013\ \textcolor{comment}{/*\ Tastverhaeltnis\ in\ Promille\ zur\ Stufe;\ 0\ =\ Motor\ AUS\ /\ ungueltige\ Stufe.\ */}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00014}00014\ uint32\_t\ \mbox{\hyperlink{motor_8h_a53cc440c8c22ea82016c872d3e4ad060}{motor\_duty\_permille}}(uint8\_t\ level);}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00015}00015\ }
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00016}00016\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{motor_8h_ad48a5c4576d350a4db400b890d2fc0e4}{motor\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00017}00017\ }
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00018}00018\ \textcolor{comment}{/*\ Anzahl\ fehlgeschlagener\ Abschaltversuche\ (hal\_motor\_off)\ seit\ Programmstart.\ */}}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00019}00019\ uint32\_t\ \mbox{\hyperlink{motor_8h_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00020}00020\ }
-\DoxyCodeLine{\Hypertarget{motor_8h_source_l00021}00021\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ MOTOR\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00006}00006\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00007}00007\ \textcolor{preprocessor}{\#ifndef\ MOTOR\_H}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00008}00008\ \textcolor{preprocessor}{\#define\ MOTOR\_H}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00012}00012\ \textcolor{comment}{/*\ Tastverhaeltnis\ in\ Promille\ zur\ Stufe;\ 0\ =\ Motor\ AUS\ /\ ungueltige\ Stufe.\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00013}00013\ uint32\_t\ \doxymbox{\hyperlink{motor_8c_a53cc440c8c22ea82016c872d3e4ad060}{motor\_duty\_permille}}(uint8\_t\ level);}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00015}00015\ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{motor_8c_ad48a5c4576d350a4db400b890d2fc0e4}{motor\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00017}00017\ \textcolor{comment}{/*\ Anzahl\ fehlgeschlagener\ Abschaltversuche\ (hal\_motor\_off)\ seit\ Programmstart.\ */}}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00018}00018\ uint32\_t\ \doxymbox{\hyperlink{motor_8c_aa38a5144346732dd86bc6a05e72e1018}{motor\_off\_failures}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{motor_8h_source_l00020}00020\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ MOTOR\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

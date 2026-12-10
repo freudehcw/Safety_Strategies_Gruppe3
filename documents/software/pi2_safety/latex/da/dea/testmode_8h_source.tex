@@ -1,0 +1,44 @@
+\doxysection{testmode.\+h}
+\hypertarget{testmode_8h_source}{}\label{testmode_8h_source}\index{src/pi2\_safety/testmode.h@{src/pi2\_safety/testmode.h}}
+\doxymbox{\hyperlink{testmode_8h}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00002}00002\ \textcolor{comment}{\ *\ testmode.h\ -\/\ Testmodus\ von\ Pi\ 2:\ Fehlereinspeisung\ ueber\ die\ Konsole\ und}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00003}00003\ \textcolor{comment}{\ *\ Test-\/Log\ (Designdokument\ Abschnitt\ 2.10,\ TC-\/01\ bis\ TC-\/04,\ SAF-\/06,\ SAF-\/10).}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00005}00005\ \textcolor{comment}{\ *\ Nur\ im\ Testprogramm\ pi2\_app\_test\ enthalten\ (Build\ mit\ SSM\_TESTMODE).\ Das}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00006}00006\ \textcolor{comment}{\ *\ normale\ pi2\_app\ enthaelt\ diesen\ Code\ nicht.}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00007}00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00008}00008\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00009}00009\ \textcolor{comment}{\ *\ und\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00010}00010\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00011}00011\ \textcolor{preprocessor}{\#ifndef\ TESTMODE\_H}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00012}00012\ \textcolor{preprocessor}{\#define\ TESTMODE\_H}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00019}00019\ \textcolor{comment}{/*\ Gibt\ den\ Hinweis\ und\ die\ Befehle\ aus,\ legt\ das\ Test-\/Log\ an\ und\ schaltet}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00020}00020\ \textcolor{comment}{\ *\ die\ Konsole\ auf\ ungepuffertes\ Lesen.\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00021}00021\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a973155ce1b31c57fa31112322dee98bb}{testmode\_begin}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00023}00023\ \textcolor{comment}{/*\ Wartet\ hoechstens\ timeout\_ms\ auf\ einen\ Konsolenbefehl\ und\ fuehrt\ ihn\ aus.}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00024}00024\ \textcolor{comment}{\ *\ Ist\ die\ Konsole\ geschlossen,\ wird\ nur\ gewartet.\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00025}00025\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a944e073e759b7c94195ed9ff0912cf7e}{testmode\_wait}}(uint32\_t\ timeout\_ms);}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00027}00027\ \textcolor{comment}{/*\ Schreibt\ eine\ Zeile\ ins\ Test-\/Log\ (Zeiten\ mit\ der\ monotonen\ Uhr\ von\ Pi\ 2).\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00028}00028\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a44f17d051a4d9d182697f3a457b98b83}{testmode\_log\_row}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *s0,}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *s1,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm);}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00031}00031\ \textcolor{comment}{/*\ true,\ wenn\ seit\ dem\ letzten\ Aufruf\ neue\ Zyklusueberschreitungen\ der}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00032}00032\ \textcolor{comment}{\ *\ Safety-\/Logik\ aufgetreten\ sind\ (die\ Meldung\ wird\ hier\ ausgegeben).\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00033}00033\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{testmode_8c_a1f4a55ac0690bf21fc804c731c9f2236}{testmode\_overruns\_changed}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state);}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00035}00035\ \textcolor{comment}{/*\ Gibt\ die\ Zykluszeit-\/Statistik\ aus\ und\ schliesst\ das\ Test-\/Log.\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00036}00036\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_afc90f4756e71f564787d26e85dba2e6e}{testmode\_end}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{testmode_8h_source_l00038}00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ TESTMODE\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

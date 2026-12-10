@@ -1,112 +1,111 @@
 \doxysection{hal\+\_\+sim.\+c}
 \hypertarget{hal__sim_8c_source}{}\label{hal__sim_8c_source}\index{src/pi2\_safety/hal\_sim.c@{src/pi2\_safety/hal\_sim.c}}
-\mbox{\hyperlink{hal__sim_8c}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{hal__sim_8c}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00002}00002\ \textcolor{comment}{\ *\ hal\_sim.c\ -\/\ Simulierte\ Hardware\ fuer\ Entwicklung\ und\ Tests\ ohne\ Raspberry\ Pi.}}
 \DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00003}00003\ \textcolor{comment}{\ *\ Der\ Abstand\ je\ Sensor\ wird\ ueber\ hal\_test\_set\_distance\_mm()\ vorgegeben,\ die}}
 \DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00004}00004\ \textcolor{comment}{\ *\ Motoransteuerung\ wird\ nur\ protokolliert.}}
 \DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00005}00005\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00006}00006\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00007}00007\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00008}00008\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hal_8h}{hal.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdatomic.h>}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00014}00014\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00015}00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00016}00016\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00017}00017\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00018}\mbox{\hyperlink{hal__sim_8c_aee5008f8da93c438270b1b160b4d37bd}{00018}}\ \textcolor{preprocessor}{\#define\ SIM\_DEFAULT\_DISTANCE\_MM\ 1000U}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00019}00019\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00020}\mbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{00020}}\ \textcolor{keyword}{static}\ \_Atomic\ uint32\_t\ \mbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00021}\mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{00021}}\ \textcolor{keyword}{static}\ \_Atomic\ uint32\_t\ \mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}};\ \textcolor{comment}{/*\ 0\ =\ AUS\ */}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00022}00022\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00023}\mbox{\hyperlink{hal__sim_8c_ad8dfb118f8f797c109e635bfca0e846b}{00023}}\ int32\_t\ \mbox{\hyperlink{hal__sim_8c_ad8dfb118f8f797c109e635bfca0e846b}{hal\_init}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00024}00024\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00025}00025\ \ \ \ \ uint32\_t\ i;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00026}00026\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}};\ i++)\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00028}00028\ \ \ \ \ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[i],\ \mbox{\hyperlink{hal__sim_8c_aee5008f8da93c438270b1b160b4d37bd}{SIM\_DEFAULT\_DISTANCE\_MM}});}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00029}00029\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00030}00030\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U);}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00032}00032\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00033}00033\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00034}\mbox{\hyperlink{hal__sim_8c_a799244c4873dd2715df7658ced53f953}{00034}}\ int32\_t\ \mbox{\hyperlink{hal__sim_8c_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00035}00035\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00036}00036\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U);}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00038}00038\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00039}00039\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00040}\mbox{\hyperlink{hal__sim_8c_a7518ba9ec206adda4bdaf139ac70ec44}{00040}}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{hal__sim_8c_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00041}00041\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Simulation"{}};}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00043}00043\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00044}00044\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00045}\mbox{\hyperlink{hal__sim_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}{00045}}\ int32\_t\ \mbox{\hyperlink{hal__sim_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00046}00046\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00047}00047\ \ \ \ \ \textcolor{keywordflow}{if}\ (atomic\_exchange(\&\mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U)\ !=\ 0U)\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00048}00048\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[sim]\ Motor\ AUS\ (STBY\ =\ LOW,\ PWM\ =\ 0)\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00049}00049\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00051}00051\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00052}00052\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00053}\mbox{\hyperlink{hal__sim_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{00053}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{hal__sim_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00054}00054\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00055}00055\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00056}00056\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00057}00057\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00058}\mbox{\hyperlink{hal__sim_8c_ad3a3de502630bcff951bb053a91b3f30}{00058}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{hal__sim_8c_ad3a3de502630bcff951bb053a91b3f30}{hal\_motor\_emergency\_off}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00059}00059\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00060}00060\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U);}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00061}00061\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00062}00062\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00063}\mbox{\hyperlink{hal__sim_8c_abe60ab8ad99885875927c8ed24bbf81b}{00063}}\ int32\_t\ \mbox{\hyperlink{hal__sim_8c_abe60ab8ad99885875927c8ed24bbf81b}{hal\_motor\_run}}(uint32\_t\ duty\_permille)}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00064}00064\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00065}00065\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00066}00066\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{if}\ ((duty\_permille\ >\ 0U)\ \&\&\ (duty\_permille\ <=\ 1000U))\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (atomic\_exchange(\&\mbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ duty\_permille)\ !=\ duty\_permille)\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[sim]\ Motor\ AN,\ PWM\ =\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Promille\(\backslash\)n"{}},\ duty\_permille);}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ result\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00072}00072\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00074}00074\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00075}00075\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00076}\mbox{\hyperlink{hal__sim_8c_af6a26c05ac7003214738fed56cf9f2d1}{00076}}\ int32\_t\ \mbox{\hyperlink{hal__sim_8c_af6a26c05ac7003214738fed56cf9f2d1}{hal\_sonar\_trigger}}(uint32\_t\ idx)}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00077}00077\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{return}\ (idx\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ ?\ 0\ :\ -\/1;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00079}00079\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00080}00080\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00081}\mbox{\hyperlink{hal__sim_8c_a13725409c2fb68b949fcfd0b6ba73580}{00081}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{hal__sim_8c_a13725409c2fb68b949fcfd0b6ba73580}{hal\_sonar\_result}}(uint32\_t\ idx,\ uint32\_t\ *echo\_us)}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00082}00082\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00083}00083\ \ \ \ \ \textcolor{keywordtype}{bool}\ have\_echo\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00084}00084\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00085}00085\ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (echo\_us\ !=\ NULL))\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00086}00086\ \ \ \ \ \ \ \ \ uint32\_t\ mm\ =\ atomic\_load(\&\mbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[idx]);}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00087}00087\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00088}00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (mm\ >\ 0U)\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ aufrunden,\ damit\ die\ Rueckrechnung\ wieder\ genau\ mm\ ergibt\ */}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ *echo\_us\ =\ ((mm\ *\ \mbox{\hyperlink{pi2__config_8h_a16c6c64c3330745e8ac63c6fb5ffdfc8}{SONAR\_MM\_DEN}})\ +\ (\mbox{\hyperlink{pi2__config_8h_a5317184911e00f98b417e4a5bfad89f7}{SONAR\_MM\_NUM}}\ -\/\ 1U))\ /\ \mbox{\hyperlink{pi2__config_8h_a5317184911e00f98b417e4a5bfad89f7}{SONAR\_MM\_NUM}};}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ have\_echo\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00092}00092\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00093}00093\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00094}00094\ \ \ \ \ \textcolor{keywordflow}{return}\ have\_echo;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00095}00095\ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00096}00096\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00097}\mbox{\hyperlink{hal__sim_8c_aa69369e8327c1e140f68fd4d15f2aac3}{00097}}\ int32\_t\ \mbox{\hyperlink{hal__sim_8c_aa69369e8327c1e140f68fd4d15f2aac3}{hal\_test\_set\_distance\_mm}}(uint32\_t\ idx,\ uint32\_t\ distance\_mm)}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00098}00098\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00099}00099\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00100}00100\ }
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00101}00101\ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (distance\_mm\ <=\ 100000U))\ \{}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00102}00102\ \ \ \ \ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[idx],\ distance\_mm);}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00103}00103\ \ \ \ \ \ \ \ \ result\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00104}00104\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00105}00105\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
-\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00106}00106\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00006}00006\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00007}00007\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{hal_8h}{hal.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <stdatomic.h>}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00015}00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00017}\doxymbox{\hyperlink{hal__sim_8c_aee5008f8da93c438270b1b160b4d37bd}{00017}}\ \textcolor{preprocessor}{\#define\ SIM\_DEFAULT\_DISTANCE\_MM\ 1000U}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00019}\doxymbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{00019}}\ \textcolor{keyword}{static}\ \_Atomic\ uint32\_t\ \doxymbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00020}\doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{00020}}\ \textcolor{keyword}{static}\ \_Atomic\ uint32\_t\ \doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}};\ \textcolor{comment}{/*\ 0\ =\ AUS\ */}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00022}\doxymbox{\hyperlink{hal__sim_8c_ad8dfb118f8f797c109e635bfca0e846b}{00022}}\ int32\_t\ \doxymbox{\hyperlink{hal_8h_ad8dfb118f8f797c109e635bfca0e846b}{hal\_init}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00023}00023\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00024}00024\ \ \ \ \ uint32\_t\ i;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}};\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00027}00027\ \ \ \ \ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[i],\ \doxymbox{\hyperlink{hal__sim_8c_aee5008f8da93c438270b1b160b4d37bd}{SIM\_DEFAULT\_DISTANCE\_MM}});}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00028}00028\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00029}00029\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U);}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00031}00031\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00033}\doxymbox{\hyperlink{hal__sim_8c_a799244c4873dd2715df7658ced53f953}{00033}}\ int32\_t\ \doxymbox{\hyperlink{hal_8h_a799244c4873dd2715df7658ced53f953}{hal\_shutdown}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00034}00034\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00035}00035\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U);}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00037}00037\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00039}\doxymbox{\hyperlink{hal__sim_8c_a7518ba9ec206adda4bdaf139ac70ec44}{00039}}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{hal_8h_a7518ba9ec206adda4bdaf139ac70ec44}{hal\_name}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00040}00040\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Simulation"{}};}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00042}00042\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00044}\doxymbox{\hyperlink{hal__sim_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}{00044}}\ int32\_t\ \doxymbox{\hyperlink{hal_8h_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\_motor\_off}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00045}00045\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{if}\ (atomic\_exchange(\&\doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U)\ !=\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00047}00047\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[sim]\ Motor\ AUS\ (STBY\ =\ LOW,\ PWM\ =\ 0)\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00048}00048\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00049}00049\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00050}00050\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00052}\doxymbox{\hyperlink{hal__sim_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{00052}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{hal_8h_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\_is\_simulation}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00053}00053\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00055}00055\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00057}\doxymbox{\hyperlink{hal__sim_8c_ad3a3de502630bcff951bb053a91b3f30}{00057}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{hal_8h_ad3a3de502630bcff951bb053a91b3f30}{hal\_motor\_emergency\_off}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00058}00058\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00059}00059\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ 0U);}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00060}00060\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00062}\doxymbox{\hyperlink{hal__sim_8c_abe60ab8ad99885875927c8ed24bbf81b}{00062}}\ int32\_t\ \doxymbox{\hyperlink{hal_8h_abe60ab8ad99885875927c8ed24bbf81b}{hal\_motor\_run}}(uint32\_t\ duty\_permille)}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00063}00063\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00064}00064\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{if}\ ((duty\_permille\ >\ 0U)\ \&\&\ (duty\_permille\ <=\ 1000U))\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (atomic\_exchange(\&\doxymbox{\hyperlink{hal__sim_8c_a204f67cebb8e21eec7da75b925769bbd}{g\_motor\_duty}},\ duty\_permille)\ !=\ duty\_permille)\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[sim]\ Motor\ AN,\ PWM\ =\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Promille\(\backslash\)n"{}},\ duty\_permille);}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00071}00071\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00072}00072\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00073}00073\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00075}\doxymbox{\hyperlink{hal__sim_8c_af6a26c05ac7003214738fed56cf9f2d1}{00075}}\ int32\_t\ \doxymbox{\hyperlink{hal_8h_af6a26c05ac7003214738fed56cf9f2d1}{hal\_sonar\_trigger}}(uint32\_t\ idx)}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00076}00076\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00077}00077\ \ \ \ \ \textcolor{keywordflow}{return}\ (idx\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ ?\ 0\ :\ -\/1;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00078}00078\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00080}\doxymbox{\hyperlink{hal__sim_8c_a13725409c2fb68b949fcfd0b6ba73580}{00080}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{hal_8h_a13725409c2fb68b949fcfd0b6ba73580}{hal\_sonar\_result}}(uint32\_t\ idx,\ uint32\_t\ *echo\_us)}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00081}00081\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00082}00082\ \ \ \ \ \textcolor{keywordtype}{bool}\ have\_echo\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (echo\_us\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ uint32\_t\ mm\ =\ atomic\_load(\&\doxymbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[idx]);}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00087}00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (mm\ >\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ aufrunden,\ damit\ die\ Rueckrechnung\ wieder\ genau\ mm\ ergibt\ */}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ *echo\_us\ =\ ((mm\ *\ \doxymbox{\hyperlink{pi2__config_8h_a16c6c64c3330745e8ac63c6fb5ffdfc8}{SONAR\_MM\_DEN}})\ +\ (\doxymbox{\hyperlink{pi2__config_8h_a5317184911e00f98b417e4a5bfad89f7}{SONAR\_MM\_NUM}}\ -\/\ 1U))\ /\ \doxymbox{\hyperlink{pi2__config_8h_a5317184911e00f98b417e4a5bfad89f7}{SONAR\_MM\_NUM}};}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ have\_echo\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00091}00091\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00092}00092\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{return}\ have\_echo;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00094}00094\ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00096}\doxymbox{\hyperlink{hal__sim_8c_aa69369e8327c1e140f68fd4d15f2aac3}{00096}}\ int32\_t\ \doxymbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\_test\_set\_distance\_mm}}(uint32\_t\ idx,\ uint32\_t\ distance\_mm)}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00097}00097\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00098}00098\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00100}00100\ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (distance\_mm\ <=\ 100000U))\ \{}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00101}00101\ \ \ \ \ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{hal__sim_8c_a36650acb839614b152e089e1a925c43d}{g\_distance\_mm}}[idx],\ distance\_mm);}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00102}00102\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00103}00103\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00104}00104\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{hal__sim_8c_source_l00105}00105\ \}}
 
 \end{DoxyCode}

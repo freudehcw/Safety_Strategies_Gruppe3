@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/common/crypto_utils.c-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('dc/d33/crypto__utils_8c.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/d33/crypto__utils_8c.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -107,37 +128,37 @@ Include-Abhängigkeitsdiagramm für crypto_utils.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../db/d28/crypto__utils_8c__incl.png" border="0" usemap="#asrc_2common_2crypto__utils_8c" loading="lazy" alt=""/></div>
 <map name="asrc_2common_2crypto__utils_8c" id="asrc_2common_2crypto__utils_8c">
-<area shape="rect" title=" " alt="" coords="512,5,705,33"/>
-<area shape="rect" href="../../d9/dce/crypto__utils_8h.html" title=" " alt="" coords="89,81,198,109"/>
-<area shape="poly" title=" " alt="" coords="515,36,214,83,213,78,517,31"/>
-<area shape="rect" title=" " alt="" coords="222,81,289,109"/>
-<area shape="poly" title=" " alt="" coords="533,35,305,83,303,78,537,32"/>
-<area shape="rect" title=" " alt="" coords="314,81,376,109"/>
-<area shape="poly" title=" " alt="" coords="558,35,392,83,390,78,563,33"/>
-<area shape="rect" title=" " alt="" coords="400,81,470,109"/>
-<area shape="poly" title=" " alt="" coords="580,33,481,77,479,72,575,35"/>
-<area shape="rect" title=" " alt="" coords="494,81,603,109"/>
-<area shape="poly" title=" " alt="" coords="600,32,571,71,567,67,596,35"/>
-<area shape="rect" title=" " alt="" coords="628,81,712,109"/>
-<area shape="poly" title=" " alt="" coords="620,31,652,70,647,69,619,36"/>
-<area shape="rect" title=" " alt="" coords="736,81,831,109"/>
-<area shape="poly" title=" " alt="" coords="640,31,741,75,736,75,640,36"/>
-<area shape="rect" title=" " alt="" coords="855,81,928,109"/>
-<area shape="poly" title=" " alt="" coords="660,31,842,80,837,80,659,36"/>
-<area shape="rect" title=" " alt="" coords="952,81,1081,109"/>
-<area shape="poly" title=" " alt="" coords="682,31,940,79,935,80,682,36"/>
-<area shape="rect" title=" " alt="" coords="1105,81,1216,109"/>
-<area shape="poly" title=" " alt="" coords="705,28,880,49,1092,80,1087,81,880,54,705,34"/>
-<area shape="rect" title=" " alt="" coords="5,232,79,260"/>
-<area shape="poly" title=" " alt="" coords="134,107,99,158,59,221,55,218,94,155,131,111"/>
-<area shape="rect" title=" " alt="" coords="208,232,278,260"/>
-<area shape="poly" title=" " alt="" coords="155,107,192,155,231,219,226,218,188,158,153,112"/>
-<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="109,157,178,184"/>
-<area shape="poly" title=" " alt="" coords="145,107,146,142,141,140,142,112"/>
-<area shape="poly" title=" " alt="" coords="128,184,74,225,71,221,123,186"/>
-<area shape="poly" title=" " alt="" coords="162,182,216,223,211,223,160,187"/>
-<area shape="rect" title=" " alt="" coords="103,232,184,260"/>
-<area shape="poly" title=" " alt="" coords="145,183,146,218,141,215,142,187"/>
+<area shape="rect" title=" " alt="" coords="484,5,659,32"/>
+<area shape="rect" href="../../d9/dce/crypto__utils_8h.html" title=" " alt="" coords="86,80,185,107"/>
+<area shape="poly" title=" " alt="" coords="486,35,201,82,200,77,488,30"/>
+<area shape="rect" title=" " alt="" coords="209,80,270,107"/>
+<area shape="poly" title=" " alt="" coords="503,34,286,82,284,77,508,31"/>
+<area shape="rect" title=" " alt="" coords="295,80,352,107"/>
+<area shape="poly" title=" " alt="" coords="526,34,368,82,366,77,531,31"/>
+<area shape="rect" title=" " alt="" coords="377,80,441,107"/>
+<area shape="poly" title=" " alt="" coords="546,32,452,76,450,71,541,34"/>
+<area shape="rect" title=" " alt="" coords="465,80,566,107"/>
+<area shape="poly" title=" " alt="" coords="564,31,536,70,533,66,560,34"/>
+<area shape="rect" title=" " alt="" coords="589,80,668,107"/>
+<area shape="poly" title=" " alt="" coords="582,30,612,68,607,67,581,35"/>
+<area shape="rect" title=" " alt="" coords="692,80,782,107"/>
+<area shape="poly" title=" " alt="" coords="601,30,696,73,691,73,600,35"/>
+<area shape="rect" title=" " alt="" coords="806,80,873,107"/>
+<area shape="poly" title=" " alt="" coords="618,30,794,79,788,79,618,35"/>
+<area shape="rect" title=" " alt="" coords="897,80,1014,107"/>
+<area shape="poly" title=" " alt="" coords="639,30,884,78,879,79,639,35"/>
+<area shape="rect" title=" " alt="" coords="1038,80,1140,107"/>
+<area shape="poly" title=" " alt="" coords="660,27,824,48,1025,79,1020,80,824,53,660,33"/>
+<area shape="rect" title=" " alt="" coords="5,229,74,256"/>
+<area shape="poly" title=" " alt="" coords="127,105,94,156,56,217,52,214,89,153,124,109"/>
+<area shape="rect" title=" " alt="" coords="197,229,261,256"/>
+<area shape="poly" title=" " alt="" coords="146,105,182,153,218,216,213,215,177,156,144,110"/>
+<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="103,155,168,181"/>
+<area shape="poly" title=" " alt="" coords="137,105,138,140,133,138,134,110"/>
+<area shape="poly" title=" " alt="" coords="121,181,70,222,67,218,116,183"/>
+<area shape="poly" title=" " alt="" coords="153,179,204,219,198,220,151,184"/>
+<area shape="rect" title=" " alt="" coords="98,229,173,256"/>
+<area shape="poly" title=" " alt="" coords="137,180,138,215,133,213,134,184"/>
 </map>
 </div>
 </div>
@@ -145,21 +166,21 @@ Include-Abhängigkeitsdiagramm für crypto_utils.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:a46c54d49498edd12d9f7774f51ba4d23" id="r_a46c54d49498edd12d9f7774f51ba4d23"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46c54d49498edd12d9f7774f51ba4d23">crypto_random</a> (uint8_t *buf, size_t len)</td></tr>
-<tr class="memitem:a02f4e14dffb59aca1c18030c5fe1f2c2" id="r_a02f4e14dffb59aca1c18030c5fe1f2c2"><td class="memItemLeft" align="right" valign="top">static int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02f4e14dffb59aca1c18030c5fe1f2c2">read_exact</a> (int32_t fd, uint8_t *buf, size_t len)</td></tr>
-<tr class="memitem:a86f17e2f36f3ddd9329c32a11983ae69" id="r_a86f17e2f36f3ddd9329c32a11983ae69"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86f17e2f36f3ddd9329c32a11983ae69">crypto_load_key_file</a> (const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *path, uint8_t key[<a class="el" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>])</td></tr>
-<tr class="memitem:a8626f68bb9d7a4a8564184e7a7e965ca" id="r_a8626f68bb9d7a4a8564184e7a7e965ca"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8626f68bb9d7a4a8564184e7a7e965ca">crypto_key_error_text</a> (int32_t code)</td></tr>
-<tr class="memitem:a8966612d7bbf6cd7f3251266ea152007" id="r_a8966612d7bbf6cd7f3251266ea152007"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8966612d7bbf6cd7f3251266ea152007">crypto_wipe</a> (uint8_t *buf, size_t len)</td></tr>
-<tr class="memitem:a983ab89e09ef6cb0a85150f09b9d2d46" id="r_a983ab89e09ef6cb0a85150f09b9d2d46"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a983ab89e09ef6cb0a85150f09b9d2d46">crypto_init</a> (const uint8_t key[<a class="el" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>])</td></tr>
-<tr class="memitem:a616ea66b2953396dd3fef3aa95f0ae9c" id="r_a616ea66b2953396dd3fef3aa95f0ae9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a> (void)</td></tr>
-<tr class="memitem:a511d24f322d2060ca141889d0b240798" id="r_a511d24f322d2060ca141889d0b240798"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a511d24f322d2060ca141889d0b240798">args_valid</a> (const uint8_t *aad, size_t aad_len, const uint8_t *nonce, const uint8_t *in, size_t len, const uint8_t *out, const uint8_t *tag)</td></tr>
-<tr class="memitem:a1d396121973b52f448edd75e32edf9d7" id="r_a1d396121973b52f448edd75e32edf9d7"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d396121973b52f448edd75e32edf9d7">crypto_seal</a> (const uint8_t *aad, size_t aad_len, const uint8_t nonce[<a class="el" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a>], const uint8_t *pt, size_t len, uint8_t *ct, uint8_t tag[<a class="el" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a>])</td></tr>
-<tr class="memitem:ae3ff36654fe5fdc3a929e64b668edef4" id="r_ae3ff36654fe5fdc3a929e64b668edef4"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3ff36654fe5fdc3a929e64b668edef4">crypto_open</a> (const uint8_t *aad, size_t aad_len, const uint8_t nonce[<a class="el" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a>], const uint8_t *ct, size_t len, const uint8_t tag[<a class="el" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a>], uint8_t *pt)</td></tr>
+<tr class="memitem:a46c54d49498edd12d9f7774f51ba4d23" id="r_a46c54d49498edd12d9f7774f51ba4d23"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a46c54d49498edd12d9f7774f51ba4d23">crypto_random</a> (uint8_t *buf, size_t len)</td></tr>
+<tr class="memitem:a02f4e14dffb59aca1c18030c5fe1f2c2" id="r_a02f4e14dffb59aca1c18030c5fe1f2c2"><td class="memItemLeft">static int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a02f4e14dffb59aca1c18030c5fe1f2c2">read_exact</a> (int32_t fd, uint8_t *buf, size_t len)</td></tr>
+<tr class="memitem:a86f17e2f36f3ddd9329c32a11983ae69" id="r_a86f17e2f36f3ddd9329c32a11983ae69"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a86f17e2f36f3ddd9329c32a11983ae69">crypto_load_key_file</a> (const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *path, uint8_t key[<a class="el" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>])</td></tr>
+<tr class="memitem:a8626f68bb9d7a4a8564184e7a7e965ca" id="r_a8626f68bb9d7a4a8564184e7a7e965ca"><td class="memItemLeft">const <a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a8626f68bb9d7a4a8564184e7a7e965ca">crypto_key_error_text</a> (int32_t code)</td></tr>
+<tr class="memitem:a8966612d7bbf6cd7f3251266ea152007" id="r_a8966612d7bbf6cd7f3251266ea152007"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8966612d7bbf6cd7f3251266ea152007">crypto_wipe</a> (uint8_t *buf, size_t len)</td></tr>
+<tr class="memitem:a983ab89e09ef6cb0a85150f09b9d2d46" id="r_a983ab89e09ef6cb0a85150f09b9d2d46"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a983ab89e09ef6cb0a85150f09b9d2d46">crypto_init</a> (const uint8_t key[<a class="el" href="../../d9/dce/crypto__utils_8h.html#a7c9b2ea1fa462115d4c7f8dace4b851e">CRYPTO_KEY_LEN</a>])</td></tr>
+<tr class="memitem:a616ea66b2953396dd3fef3aa95f0ae9c" id="r_a616ea66b2953396dd3fef3aa95f0ae9c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a616ea66b2953396dd3fef3aa95f0ae9c">crypto_cleanup</a> (void)</td></tr>
+<tr class="memitem:a511d24f322d2060ca141889d0b240798" id="r_a511d24f322d2060ca141889d0b240798"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a511d24f322d2060ca141889d0b240798">args_valid</a> (const uint8_t *aad, size_t aad_len, const uint8_t *nonce, const uint8_t *in, size_t len, const uint8_t *out, const uint8_t *tag)</td></tr>
+<tr class="memitem:a1d396121973b52f448edd75e32edf9d7" id="r_a1d396121973b52f448edd75e32edf9d7"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a1d396121973b52f448edd75e32edf9d7">crypto_seal</a> (const uint8_t *aad, size_t aad_len, const uint8_t nonce[<a class="el" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a>], const uint8_t *pt, size_t len, uint8_t *ct, uint8_t tag[<a class="el" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a>])</td></tr>
+<tr class="memitem:ae3ff36654fe5fdc3a929e64b668edef4" id="r_ae3ff36654fe5fdc3a929e64b668edef4"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ae3ff36654fe5fdc3a929e64b668edef4">crypto_open</a> (const uint8_t *aad, size_t aad_len, const uint8_t nonce[<a class="el" href="../../d9/dce/crypto__utils_8h.html#aad55cc7c4ff284be6615bf091ce23465">CRYPTO_NONCE_LEN</a>], const uint8_t *ct, size_t len, const uint8_t tag[<a class="el" href="../../d9/dce/crypto__utils_8h.html#ada9f78658a87d682680321aad5ba18a4">CRYPTO_TAG_LEN</a>], uint8_t *pt)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variablen</h2></td></tr>
-<tr class="memitem:a107d1de4d347f33a5a3bd390cca1cdf8" id="r_a107d1de4d347f33a5a3bd390cca1cdf8"><td class="memItemLeft" align="right" valign="top">static EVP_CIPHER_CTX *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a107d1de4d347f33a5a3bd390cca1cdf8">g_enc_ctx</a> = NULL</td></tr>
-<tr class="memitem:ae6a57c5b16bdc8405992ad021243ac48" id="r_ae6a57c5b16bdc8405992ad021243ac48"><td class="memItemLeft" align="right" valign="top">static EVP_CIPHER_CTX *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6a57c5b16bdc8405992ad021243ac48">g_dec_ctx</a> = NULL</td></tr>
+<tr class="memitem:a107d1de4d347f33a5a3bd390cca1cdf8" id="r_a107d1de4d347f33a5a3bd390cca1cdf8"><td class="memItemLeft">static EVP_CIPHER_CTX *&#160;</td><td class="memItemRight"><a class="el" href="#a107d1de4d347f33a5a3bd390cca1cdf8">g_enc_ctx</a> = NULL</td></tr>
+<tr class="memitem:ae6a57c5b16bdc8405992ad021243ac48" id="r_ae6a57c5b16bdc8405992ad021243ac48"><td class="memItemLeft">static EVP_CIPHER_CTX *&#160;</td><td class="memItemRight"><a class="el" href="#ae6a57c5b16bdc8405992ad021243ac48">g_dec_ctx</a> = NULL</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
 <a id="a511d24f322d2060ca141889d0b240798" name="a511d24f322d2060ca141889d0b240798"></a>
@@ -216,41 +237,63 @@ Variablen</h2></td></tr>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">207</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00040">CRYPTO_MAX_DATA_LEN</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">args_valid()</a> und <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00040">CRYPTO_MAX_DATA_LEN</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">crypto_seal()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">args_valid()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">crypto_seal()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_cgraph" id="adc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,86,56"/>
+<area shape="poly" title=" " alt="" coords="30,28,29,12,36,5,46,3,56,5,62,14,57,14,53,10,45,8,38,10,34,14,35,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_icgraph" id="adc/d33/crypto__utils_8c_a511d24f322d2060ca141889d0b240798_icgraph">
-<area shape="rect" title=" " alt="" coords="1084,32,1172,60"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4" title=" " alt="" coords="934,5,1036,33"/>
-<area shape="poly" title=" " alt="" coords="1066,35,1036,31,1036,26,1071,35"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a1d396121973b52f448edd75e32edf9d7" title=" " alt="" coords="937,57,1033,85"/>
-<area shape="poly" title=" " alt="" coords="1071,56,1034,65,1033,60,1066,57"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="777,5,886,33"/>
-<area shape="poly" title=" " alt="" coords="916,19,887,22,887,17,921,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="618,5,729,33"/>
-<area shape="poly" title=" " alt="" coords="759,19,730,22,729,17,764,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="469,5,539,33"/>
-<area shape="poly" title=" " alt="" coords="600,19,539,22,539,17,605,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,56,390,84"/>
-<area shape="poly" title=" " alt="" coords="457,33,380,58,379,53,452,34"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,83,219,110"/>
-<area shape="poly" title=" " alt="" coords="249,83,220,90,219,85,255,82"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,83,60,110"/>
-<area shape="poly" title=" " alt="" coords="90,98,61,99,60,94,95,95"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="777,57,886,85"/>
-<area shape="poly" title=" " alt="" coords="919,71,887,74,887,69,924,71"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="624,57,722,85"/>
-<area shape="poly" title=" " alt="" coords="759,71,723,74,723,69,764,71"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,108,375,136"/>
-<area shape="poly" title=" " alt="" coords="612,88,570,99,466,113,376,122,375,116,465,108,569,94,606,89"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,57,570,85"/>
-<area shape="poly" title=" " alt="" coords="606,71,570,74,570,69,611,71"/>
-<area shape="poly" title=" " alt="" coords="264,113,219,108,220,102,270,112"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,73,390,68,425,70"/>
+<area shape="rect" title=" " alt="" coords="1013,67,1093,93"/>
+<area shape="poly" title=" " alt="" coords="1074,51,1067,48,1053,45,1039,47,1032,52,1030,58,1034,68,1029,65,1025,58,1028,49,1037,42,1053,40,1069,43,1079,52"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4" title=" " alt="" coords="872,29,965,56"/>
+<area shape="poly" title=" " alt="" coords="995,65,965,58,965,53,1001,65"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a1d396121973b52f448edd75e32edf9d7" title=" " alt="" coords="874,104,963,131"/>
+<area shape="poly" title=" " alt="" coords="1000,95,964,108,963,102,995,96"/>
+<area shape="poly" title=" " alt="" coords="940,13,933,10,918,8,905,10,898,14,896,20,900,30,895,28,891,21,894,11,903,5,919,3,935,5,945,15"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="725,29,824,56"/>
+<area shape="poly" title=" " alt="" coords="854,43,825,45,825,40,859,42"/>
+<area shape="poly" title=" " alt="" coords="797,14,790,10,775,8,760,10,752,14,750,20,754,30,749,28,745,21,748,11,758,5,775,3,792,5,803,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="578,29,677,56"/>
+<area shape="poly" title=" " alt="" coords="706,43,678,45,677,40,712,42"/>
+<area shape="poly" title=" " alt="" coords="651,14,643,10,627,8,612,10,604,14,602,20,606,30,601,28,597,21,600,11,611,5,627,3,645,5,656,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="439,29,503,56"/>
+<area shape="poly" title=" " alt="" coords="560,43,504,45,503,40,565,42"/>
+<area shape="poly" title=" " alt="" coords="496,14,488,10,471,8,455,10,446,15,444,20,449,30,444,28,439,21,442,11,453,5,471,3,490,5,501,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,80,364,107"/>
+<area shape="poly" title=" " alt="" coords="427,56,354,82,352,77,422,58"/>
+<area shape="poly" title=" " alt="" coords="332,64,325,61,308,59,292,61,283,65,281,71,286,80,281,79,276,71,279,62,290,56,308,53,326,56,338,65"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,117,203,144"/>
+<area shape="poly" title=" " alt="" coords="233,111,204,121,203,116,238,110"/>
+<area shape="poly" title=" " alt="" coords="172,102,166,98,153,96,141,98,134,102,133,108,136,118,131,116,127,108,130,99,139,93,153,91,168,93,177,102"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,117,55,144"/>
+<area shape="poly" title=" " alt="" coords="85,132,56,133,54,128,89,129"/>
+<area shape="poly" title=" " alt="" coords="49,103,43,98,30,96,18,98,11,102,10,108,13,116,8,117,4,108,7,99,16,93,30,91,45,93,54,101"/>
+<area shape="poly" title=" " alt="" coords="940,88,933,85,918,83,905,85,898,89,896,95,899,105,895,102,891,95,894,86,903,80,919,77,935,80,945,89"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="725,104,824,131"/>
+<area shape="poly" title=" " alt="" coords="856,117,825,120,825,115,862,117"/>
+<area shape="poly" title=" " alt="" coords="798,88,790,85,775,83,760,85,752,89,750,95,754,105,749,102,745,95,748,86,758,80,775,77,792,80,803,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="583,104,672,131"/>
+<area shape="poly" title=" " alt="" coords="707,117,672,120,672,115,712,117"/>
+<area shape="poly" title=" " alt="" coords="651,88,643,85,627,83,612,85,604,89,602,95,606,105,602,102,597,95,600,86,611,80,627,77,645,80,656,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,155,350,181"/>
+<area shape="poly" title=" " alt="" coords="570,134,530,145,434,160,351,168,350,162,433,154,529,140,565,135"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,118,530,120,530,115,570,117"/>
+<area shape="poly" title=" " alt="" coords="248,154,203,145,204,140,253,154"/>
+<area shape="poly" title=" " alt="" coords="332,139,325,136,308,133,292,135,283,140,281,145,285,155,281,153,276,146,279,136,290,130,308,128,326,131,338,140"/>
+<area shape="poly" title=" " alt="" coords="394,107,365,104,365,99,400,106"/>
+<area shape="poly" title=" " alt="" coords="496,88,488,85,471,83,455,85,446,89,444,95,449,105,444,102,439,95,442,86,453,80,471,77,490,80,501,89"/>
 </map>
 </div>
 
@@ -273,22 +316,35 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00191">191</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00045">g_dec_ctx</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00044">g_enc_ctx</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00191">crypto_cleanup()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00045">g_dec_ctx</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00044">g_enc_ctx</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00163">crypto_init()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00210">main()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00191">crypto_cleanup()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00163">crypto_init()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00188">main()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_cgraph" id="adc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,115,56"/>
+<area shape="poly" title=" " alt="" coords="40,29,37,20,39,11,47,5,60,3,74,5,82,14,76,14,71,10,60,8,49,10,44,14,42,20,45,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_icgraph" id="adc/d33/crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c_icgraph">
-<area shape="rect" title=" " alt="" coords="384,31,505,58"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46" title=" " alt="" coords="246,5,336,33"/>
-<area shape="poly" title=" " alt="" coords="367,32,337,29,337,24,372,32"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,31,60,58"/>
-<area shape="poly" title=" " alt="" coords="369,47,60,47,60,42,369,42"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="108,5,198,33"/>
-<area shape="poly" title=" " alt="" coords="228,19,198,22,198,17,233,19"/>
-<area shape="poly" title=" " alt="" coords="90,33,61,41,60,36,95,31"/>
+<area shape="rect" title=" " alt="" coords="361,55,471,81"/>
+<area shape="poly" title=" " alt="" coords="439,39,432,36,416,33,401,35,394,40,392,46,396,56,391,53,387,46,390,36,400,30,416,28,434,31,444,40"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a983ab89e09ef6cb0a85150f09b9d2d46" title=" " alt="" coords="232,29,313,56"/>
+<area shape="poly" title=" " alt="" coords="343,56,313,52,314,47,348,56"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,55,55,81"/>
+<area shape="poly" title=" " alt="" coords="346,71,55,71,55,65,346,65"/>
+<area shape="poly" title=" " alt="" coords="293,14,287,10,273,8,260,10,253,14,251,20,255,30,250,28,246,21,249,11,258,5,273,3,289,5,298,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="103,29,184,56"/>
+<area shape="poly" title=" " alt="" coords="214,43,184,45,184,40,219,42"/>
+<area shape="poly" title=" " alt="" coords="160,13,155,10,143,8,132,10,126,14,125,20,128,30,123,28,119,20,122,11,130,5,143,3,157,5,166,14"/>
+<area shape="poly" title=" " alt="" coords="85,56,55,65,54,60,90,54"/>
+<area shape="poly" title=" " alt="" coords="47,39,42,35,30,33,19,35,13,40,11,46,15,54,9,55,6,46,8,37,17,30,30,28,44,31,52,39"/>
 </map>
 </div>
 
@@ -311,17 +367,19 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00163">163</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00191">crypto_cleanup()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00037">CRYPTO_KEY_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00038">CRYPTO_NONCE_LEN</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00045">g_dec_ctx</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00044">g_enc_ctx</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00191">crypto_cleanup()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00163">crypto_init()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00037">CRYPTO_KEY_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00038">CRYPTO_NONCE_LEN</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00045">g_dec_ctx</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00044">g_enc_ctx</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00105">init_crypto()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00163">crypto_init()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00083">init_crypto()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_cgraph" id="adc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,96,33"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c" title=" " alt="" coords="144,5,264,33"/>
-<area shape="poly" title=" " alt="" coords="96,17,131,19,125,19,96,22"/>
+<area shape="rect" title=" " alt="" coords="5,29,87,56"/>
+<area shape="poly" title=" " alt="" coords="21,29,17,21,20,11,30,5,46,3,64,5,74,14,69,14,62,10,46,8,31,10,24,14,22,20,26,29"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a616ea66b2953396dd3fef3aa95f0ae9c" title=" " alt="" coords="135,29,244,56"/>
+<area shape="poly" title=" " alt="" coords="87,40,122,42,116,43,87,45"/>
+<area shape="poly" title=" " alt="" coords="164,28,160,21,163,11,173,5,189,3,207,5,217,15,212,14,205,10,189,8,175,10,167,14,165,20,169,30"/>
 </map>
 </div>
 <div class="dynheader">
@@ -329,11 +387,14 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_icgraph" id="adc/d33/crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46_icgraph">
-<area shape="rect" title=" " alt="" coords="246,5,336,33"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="108,5,198,33"/>
-<area shape="poly" title=" " alt="" coords="228,19,198,22,198,17,233,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="232,29,313,56"/>
+<area shape="poly" title=" " alt="" coords="293,13,287,10,273,8,260,10,253,14,251,20,254,30,250,28,246,21,249,11,258,5,273,3,289,5,298,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="103,29,184,56"/>
+<area shape="poly" title=" " alt="" coords="214,43,184,45,184,40,219,43"/>
+<area shape="poly" title=" " alt="" coords="161,13,155,10,143,8,132,10,126,14,125,20,128,30,123,28,119,20,122,11,130,5,143,3,157,5,166,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,11,20,15,28,9,29,6,20,8,11,17,5,30,3,44,5,52,13"/>
 </map>
 </div>
 
@@ -356,19 +417,31 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00124">124</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00044">CRYPTO_KEY_ERR_OPEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00046">CRYPTO_KEY_ERR_PERM</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00048">CRYPTO_KEY_ERR_READ</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00047">CRYPTO_KEY_ERR_SIZE</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00045">CRYPTO_KEY_ERR_TYPE</a> und <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00043">CRYPTO_KEY_OK</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00044">CRYPTO_KEY_ERR_OPEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00046">CRYPTO_KEY_ERR_PERM</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00048">CRYPTO_KEY_ERR_READ</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00047">CRYPTO_KEY_ERR_SIZE</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00045">CRYPTO_KEY_ERR_TYPE</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00124">crypto_key_error_text()</a> und <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00043">CRYPTO_KEY_OK</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00105">init_crypto()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00124">crypto_key_error_text()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00083">init_crypto()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_cgraph" id="adc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,153,56"/>
+<area shape="poly" title=" " alt="" coords="53,28,49,21,52,11,62,5,79,3,97,5,108,14,102,14,95,10,79,8,64,10,56,14,54,20,58,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_icgraph" id="adc/d33/crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca_icgraph">
-<area shape="rect" title=" " alt="" coords="246,5,409,33"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="108,5,198,33"/>
-<area shape="poly" title=" " alt="" coords="228,19,199,22,198,17,233,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="232,29,379,56"/>
+<area shape="poly" title=" " alt="" coords="332,14,324,10,306,8,289,10,280,15,278,20,282,30,277,28,273,21,276,11,287,5,306,3,325,5,337,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="103,29,184,56"/>
+<area shape="poly" title=" " alt="" coords="214,43,185,45,185,40,219,43"/>
+<area shape="poly" title=" " alt="" coords="161,13,155,10,143,8,132,10,126,14,125,20,128,30,123,28,119,20,122,11,130,5,143,3,157,5,166,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,11,20,15,28,9,29,6,20,8,11,17,5,30,3,44,5,52,13"/>
 </map>
 </div>
 
@@ -395,19 +468,22 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">88</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00049">CRYPTO_KEY_ERR_ARG</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00044">CRYPTO_KEY_ERR_OPEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00046">CRYPTO_KEY_ERR_PERM</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00048">CRYPTO_KEY_ERR_READ</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00047">CRYPTO_KEY_ERR_SIZE</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00045">CRYPTO_KEY_ERR_TYPE</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00037">CRYPTO_KEY_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00043">CRYPTO_KEY_OK</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_wipe()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00070">read_exact()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00049">CRYPTO_KEY_ERR_ARG</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00044">CRYPTO_KEY_ERR_OPEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00046">CRYPTO_KEY_ERR_PERM</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00048">CRYPTO_KEY_ERR_READ</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00047">CRYPTO_KEY_ERR_SIZE</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00045">CRYPTO_KEY_ERR_TYPE</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00037">CRYPTO_KEY_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00043">CRYPTO_KEY_OK</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_load_key_file()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_wipe()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00070">read_exact()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00105">init_crypto()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_load_key_file()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00083">init_crypto()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_cgraph" id="adc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_cgraph">
-<area shape="rect" title=" " alt="" coords="5,32,161,60"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="209,5,309,33"/>
-<area shape="poly" title=" " alt="" coords="161,31,196,28,191,30,162,37"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a02f4e14dffb59aca1c18030c5fe1f2c2" title=" " alt="" coords="212,57,306,85"/>
-<area shape="poly" title=" " alt="" coords="161,54,199,62,194,62,161,60"/>
+<area shape="rect" title=" " alt="" coords="5,67,146,93"/>
+<area shape="poly" title=" " alt="" coords="47,66,42,58,46,48,57,42,76,40,95,43,107,51,102,52,94,48,75,45,59,47,50,52,47,57,52,66"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="194,29,285,56"/>
+<area shape="poly" title=" " alt="" coords="136,64,181,56,176,58,138,69"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a02f4e14dffb59aca1c18030c5fe1f2c2" title=" " alt="" coords="197,104,282,131"/>
+<area shape="poly" title=" " alt="" coords="137,91,184,104,179,105,137,97"/>
+<area shape="poly" title=" " alt="" coords="211,28,206,21,209,11,221,5,239,3,259,5,271,14,266,14,257,10,239,8,222,10,213,15,211,20,216,30"/>
+<area shape="poly" title=" " alt="" coords="211,102,206,95,209,86,221,80,239,77,259,80,271,89,266,88,257,85,239,83,222,85,213,89,211,95,216,105"/>
 </map>
 </div>
 <div class="dynheader">
@@ -415,11 +491,14 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_icgraph" id="adc/d33/crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69_icgraph">
-<area shape="rect" title=" " alt="" coords="246,5,401,33"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="108,5,198,33"/>
-<area shape="poly" title=" " alt="" coords="228,19,199,22,199,17,233,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="232,29,372,56"/>
+<area shape="poly" title=" " alt="" coords="328,14,320,10,302,8,286,10,277,15,275,20,279,30,275,28,270,21,273,11,284,5,302,3,321,5,333,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="103,29,184,56"/>
+<area shape="poly" title=" " alt="" coords="214,43,184,45,184,40,219,43"/>
+<area shape="poly" title=" " alt="" coords="161,13,155,10,143,8,132,10,126,14,125,20,128,30,123,28,119,20,122,11,130,5,143,3,157,5,166,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,11,20,15,28,9,29,6,20,8,11,17,5,30,3,44,5,52,13"/>
 </map>
 </div>
 
@@ -471,19 +550,22 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">259</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">args_valid()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00040">CRYPTO_MAX_DATA_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00038">CRYPTO_NONCE_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00039">CRYPTO_TAG_LEN</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_wipe()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00045">g_dec_ctx</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">args_valid()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00040">CRYPTO_MAX_DATA_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00038">CRYPTO_NONCE_LEN</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00039">CRYPTO_TAG_LEN</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_wipe()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00045">g_dec_ctx</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_cgraph" id="adc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_cgraph">
-<area shape="rect" title=" " alt="" coords="5,32,107,60"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="161,5,249,33"/>
-<area shape="poly" title=" " alt="" coords="107,34,148,29,143,31,108,39"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="155,57,255,85"/>
-<area shape="poly" title=" " alt="" coords="107,52,142,60,137,60,107,57"/>
+<area shape="rect" title=" " alt="" coords="5,67,98,93"/>
+<area shape="poly" title=" " alt="" coords="27,67,23,58,26,48,36,42,52,40,69,43,79,51,74,52,67,48,51,45,37,47,30,52,28,58,32,66"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="151,29,232,56"/>
+<area shape="poly" title=" " alt="" coords="97,65,138,56,134,59,99,70"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="146,104,237,131"/>
+<area shape="poly" title=" " alt="" coords="98,90,133,101,128,102,98,95"/>
+<area shape="poly" title=" " alt="" coords="167,28,163,21,165,11,175,5,191,3,209,5,219,14,213,14,206,10,191,8,177,10,170,14,168,20,172,30"/>
+<area shape="poly" title=" " alt="" coords="167,102,163,95,165,86,175,80,191,77,209,80,219,89,213,88,206,85,191,83,177,85,170,89,168,95,172,105"/>
 </map>
 </div>
 <div class="dynheader">
@@ -491,19 +573,26 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_icgraph" id="adc/d33/crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4_icgraph">
-<area shape="rect" title=" " alt="" coords="872,5,974,33"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="715,5,824,33"/>
-<area shape="poly" title=" " alt="" coords="854,19,825,22,825,17,859,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="556,5,667,33"/>
-<area shape="poly" title=" " alt="" coords="697,19,667,22,667,17,702,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,5,508,33"/>
-<area shape="poly" title=" " alt="" coords="537,19,508,22,508,17,543,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,5,390,33"/>
-<area shape="poly" title=" " alt="" coords="420,19,391,22,391,17,425,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="818,29,911,56"/>
+<area shape="poly" title=" " alt="" coords="887,13,880,10,864,8,850,10,842,14,840,20,844,30,839,28,835,21,838,11,848,5,865,3,882,5,892,15"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="671,29,770,56"/>
+<area shape="poly" title=" " alt="" coords="800,43,771,45,771,40,805,43"/>
+<area shape="poly" title=" " alt="" coords="744,13,736,10,721,8,706,10,698,14,696,20,700,30,696,28,691,21,694,11,704,5,721,3,738,5,749,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="524,29,623,56"/>
+<area shape="poly" title=" " alt="" coords="652,43,624,45,624,40,658,43"/>
+<area shape="poly" title=" " alt="" coords="594,13,587,10,573,8,560,10,553,14,552,20,555,30,550,28,546,21,549,11,558,5,573,3,589,5,599,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,29,476,56"/>
+<area shape="poly" title=" " alt="" coords="505,43,476,45,476,40,511,43"/>
+<area shape="poly" title=" " alt="" coords="464,13,458,10,444,8,431,10,424,14,422,20,426,30,421,28,417,21,420,11,429,5,444,3,460,5,469,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,29,364,56"/>
+<area shape="poly" title=" " alt="" coords="395,43,365,45,365,40,400,43"/>
+<area shape="poly" title=" " alt="" coords="329,13,322,10,308,8,294,10,287,14,285,20,288,30,284,28,279,21,282,11,292,5,308,3,324,5,334,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -530,30 +619,50 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00049">49</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../de/d67/session_8c_source.html#l00027">session_start_server()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00049">crypto_random()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00049">crypto_random()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../de/d67/session_8c_source.html#l00026">session_start_server()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_cgraph" id="adc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,113,56"/>
+<area shape="poly" title=" " alt="" coords="39,29,36,20,38,11,46,5,59,3,72,5,80,14,75,14,70,10,59,8,49,10,43,14,42,20,45,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_icgraph" id="adc/d33/crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23_icgraph">
-<area shape="rect" title=" " alt="" coords="967,59,1087,86"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="787,32,896,60"/>
-<area shape="poly" title=" " alt="" coords="949,62,897,56,897,51,954,62"/>
-<area shape="rect" href="../../de/d67/session_8c.html#ab8490cc909bb2f26522322725e0c509b" title=" " alt="" coords="764,84,919,112"/>
-<area shape="poly" title=" " alt="" coords="954,83,920,90,919,85,949,83"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="618,32,716,60"/>
-<area shape="poly" title=" " alt="" coords="769,46,717,48,716,43,774,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,5,375,33"/>
-<area shape="poly" title=" " alt="" coords="599,42,375,25,375,20,604,40"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,57,570,85"/>
-<area shape="poly" title=" " alt="" coords="605,56,571,64,570,58,599,56"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="264,30,220,39,219,34,270,28"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,47,61,48,59,43,94,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,57,390,85"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,74,390,69,425,71"/>
-<area shape="poly" title=" " alt="" coords="249,60,219,57,219,52,255,59"/>
+<area shape="rect" title=" " alt="" coords="905,104,1013,131"/>
+<area shape="poly" title=" " alt="" coords="987,88,978,85,959,83,941,85,932,89,929,95,934,105,929,102,924,95,928,86,940,80,959,77,980,80,992,89"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="736,67,836,93"/>
+<area shape="poly" title=" " alt="" coords="887,102,836,93,837,88,893,103"/>
+<area shape="rect" href="../../de/d67/session_8c.html#ab8490cc909bb2f26522322725e0c509b" title=" " alt="" coords="715,141,857,168"/>
+<area shape="poly" title=" " alt="" coords="893,132,851,143,851,138,887,132"/>
+<area shape="poly" title=" " alt="" coords="813,51,804,48,786,45,769,47,760,52,758,57,763,67,758,65,753,58,756,48,768,42,786,40,806,43,818,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="578,67,667,93"/>
+<area shape="poly" title=" " alt="" coords="718,80,668,83,667,77,723,80"/>
+<area shape="poly" title=" " alt="" coords="646,51,639,48,622,45,607,47,599,52,597,57,601,67,596,65,591,58,595,48,605,42,622,40,641,43,652,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,29,350,56"/>
+<area shape="poly" title=" " alt="" coords="560,72,529,71,350,50,350,45,530,65,565,72"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,94,528,106,527,101,560,95"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,30,281,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="248,57,204,70,203,65,253,55"/>
+<area shape="poly" title=" " alt="" coords="172,51,166,48,153,45,141,47,134,52,133,58,136,67,131,66,127,58,130,49,139,42,153,40,168,43,177,51"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,83,54,77,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="495,88,488,85,471,83,456,85,447,89,445,95,449,105,445,102,440,95,443,86,454,80,471,77,489,80,500,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,104,364,131"/>
+<area shape="poly" title=" " alt="" coords="394,118,365,120,364,115,400,117"/>
+<area shape="poly" title=" " alt="" coords="233,100,203,95,203,89,238,100"/>
+<area shape="poly" title=" " alt="" coords="332,88,325,85,308,83,292,85,283,89,281,95,286,105,281,103,276,95,279,86,290,80,308,77,326,80,338,89"/>
+<area shape="poly" title=" " alt="" coords="813,125,804,122,786,120,769,122,760,127,758,132,762,142,758,140,753,133,756,123,768,117,786,115,806,117,818,127"/>
 </map>
 </div>
 
@@ -605,17 +714,19 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">224</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">args_valid()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00038">CRYPTO_NONCE_LEN</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00039">CRYPTO_TAG_LEN</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00044">g_enc_ctx</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00207">args_valid()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00038">CRYPTO_NONCE_LEN</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">crypto_seal()</a>, <a class="el" href="../../d9/dce/crypto__utils_8h_source.html#l00039">CRYPTO_TAG_LEN</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00044">g_enc_ctx</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">crypto_seal()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_cgraph" id="adc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,102,33"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="150,5,238,33"/>
-<area shape="poly" title=" " alt="" coords="102,17,137,19,131,19,102,22"/>
+<area shape="rect" title=" " alt="" coords="5,29,94,56"/>
+<area shape="poly" title=" " alt="" coords="26,29,22,21,25,11,34,5,50,3,66,5,76,14,70,14,64,10,49,8,36,10,29,14,27,20,31,29"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="142,29,222,56"/>
+<area shape="poly" title=" " alt="" coords="94,40,128,42,123,43,94,45"/>
+<area shape="poly" title=" " alt="" coords="158,28,154,21,157,11,167,5,182,3,198,5,208,15,203,14,196,10,182,8,169,10,161,14,160,20,163,30"/>
 </map>
 </div>
 <div class="dynheader">
@@ -623,22 +734,30 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_icgraph" id="adc/d33/crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7_icgraph">
-<area shape="rect" title=" " alt="" coords="921,32,1018,60"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="764,32,873,60"/>
-<area shape="poly" title=" " alt="" coords="903,46,874,48,873,43,908,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="618,32,716,60"/>
-<area shape="poly" title=" " alt="" coords="746,46,717,48,716,43,751,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,5,375,33"/>
-<area shape="poly" title=" " alt="" coords="599,41,375,25,375,20,604,40"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,57,570,85"/>
-<area shape="poly" title=" " alt="" coords="605,56,571,64,570,58,599,56"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="264,30,220,39,219,34,270,29"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,47,61,48,60,43,95,45"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,57,390,85"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,74,391,69,425,71"/>
-<area shape="poly" title=" " alt="" coords="249,59,219,57,219,52,255,59"/>
+<area shape="rect" title=" " alt="" coords="862,67,951,93"/>
+<area shape="poly" title=" " alt="" coords="929,51,922,48,906,45,892,47,884,52,883,58,886,68,882,65,877,58,880,48,890,42,907,40,924,43,934,52"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="715,67,814,93"/>
+<area shape="poly" title=" " alt="" coords="844,80,815,83,815,77,849,80"/>
+<area shape="poly" title=" " alt="" coords="787,51,780,48,765,45,750,47,743,52,741,58,744,68,740,65,735,58,738,48,748,42,765,40,782,43,792,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="578,67,667,93"/>
+<area shape="poly" title=" " alt="" coords="697,80,668,83,667,77,702,80"/>
+<area shape="poly" title=" " alt="" coords="645,51,638,48,622,45,608,47,600,52,598,58,602,67,597,65,593,58,596,48,606,42,622,40,640,43,650,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,29,350,56"/>
+<area shape="poly" title=" " alt="" coords="560,72,529,71,350,50,350,45,530,65,565,72"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,94,528,106,528,101,560,95"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,30,281,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="248,57,204,70,203,65,253,56"/>
+<area shape="poly" title=" " alt="" coords="172,51,166,48,153,45,141,47,134,52,133,58,136,67,131,65,127,58,130,49,139,42,153,40,168,43,177,52"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,83,54,77,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="495,88,488,85,471,83,456,85,447,89,445,95,449,105,445,102,440,95,443,86,454,80,471,77,489,80,500,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,104,364,131"/>
+<area shape="poly" title=" " alt="" coords="394,117,365,120,364,115,400,117"/>
+<area shape="poly" title=" " alt="" coords="233,100,203,95,204,89,238,100"/>
+<area shape="poly" title=" " alt="" coords="332,88,325,85,308,83,292,85,283,89,281,95,285,105,281,102,276,95,279,86,290,80,308,77,326,80,338,89"/>
 </map>
 </div>
 
@@ -665,33 +784,54 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">154</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_load_key_file()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00105">init_crypto()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_wipe()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_load_key_file()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00154">crypto_wipe()</a> und <a class="el" href="../../d7/d17/main__pi1_8c_source.html#l00083">init_crypto()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_cgraph" id="adc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,97,56"/>
+<area shape="poly" title=" " alt="" coords="34,29,31,20,33,11,40,5,51,3,63,5,70,14,64,14,60,10,51,8,42,10,38,14,37,20,39,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_icgraph" id="adc/d33/crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007_icgraph">
-<area shape="rect" title=" " alt="" coords="1076,56,1176,84"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69" title=" " alt="" coords="872,5,1028,33"/>
-<area shape="poly" title=" " alt="" coords="1059,51,1000,36,1001,31,1064,52"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="724,55,815,82"/>
-<area shape="poly" title=" " alt="" coords="1058,70,815,71,815,66,1063,69"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4" title=" " alt="" coords="899,107,1001,134"/>
-<area shape="poly" title=" " alt="" coords="1064,88,1001,109,1000,103,1059,89"/>
-<area shape="poly" title=" " alt="" coords="885,37,816,59,815,54,880,38"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,81,60,109"/>
-<area shape="poly" title=" " alt="" coords="706,69,474,72,327,72,176,81,61,94,60,89,176,75,327,67,474,67,712,69"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="715,107,824,134"/>
-<area shape="poly" title=" " alt="" coords="881,121,825,123,825,118,886,120"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="556,107,667,134"/>
-<area shape="poly" title=" " alt="" coords="697,121,667,123,667,118,702,120"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,107,508,134"/>
-<area shape="poly" title=" " alt="" coords="537,121,508,123,508,118,543,120"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,107,390,134"/>
-<area shape="poly" title=" " alt="" coords="420,121,391,123,391,118,425,120"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,107,219,134"/>
-<area shape="poly" title=" " alt="" coords="249,121,219,123,219,118,254,120"/>
-<area shape="poly" title=" " alt="" coords="90,108,60,103,60,98,95,106"/>
+<area shape="rect" title=" " alt="" coords="1007,80,1098,107"/>
+<area shape="poly" title=" " alt="" coords="1079,64,1070,61,1052,59,1035,61,1026,65,1024,71,1029,81,1024,78,1019,71,1022,62,1034,56,1052,53,1072,56,1084,65"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69" title=" " alt="" coords="818,29,959,56"/>
+<area shape="poly" title=" " alt="" coords="990,75,934,59,934,54,995,75"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="680,80,761,107"/>
+<area shape="poly" title=" " alt="" coords="988,94,762,96,762,91,994,93"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4" title=" " alt="" coords="842,155,935,181"/>
+<area shape="poly" title=" " alt="" coords="1010,113,920,157,919,152,1005,114"/>
+<area shape="poly" title=" " alt="" coords="915,14,907,10,888,8,872,10,863,15,860,20,865,30,860,28,855,21,859,11,870,5,889,3,908,5,920,15"/>
+<area shape="poly" title=" " alt="" coords="830,61,762,84,761,79,824,62"/>
+<area shape="poly" title=" " alt="" coords="744,64,737,61,721,59,706,61,698,65,696,71,700,81,695,78,690,71,694,62,704,56,721,53,739,56,749,65"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,117,55,144"/>
+<area shape="poly" title=" " alt="" coords="662,94,445,96,306,96,234,100,164,108,56,128,54,123,163,103,234,94,306,91,445,91,667,93"/>
+<area shape="poly" title=" " alt="" coords="49,103,43,98,30,96,18,98,11,102,10,108,13,116,8,117,4,108,7,99,16,93,30,91,45,93,54,101"/>
+<area shape="poly" title=" " alt="" coords="915,139,907,136,888,133,872,135,863,140,860,145,865,156,860,153,855,146,859,136,870,130,889,128,908,131,920,140"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="671,155,770,181"/>
+<area shape="poly" title=" " alt="" coords="824,168,771,171,771,165,830,168"/>
+<area shape="poly" title=" " alt="" coords="744,139,737,136,721,133,706,135,698,140,696,146,700,156,695,153,690,146,694,136,704,130,721,128,739,131,749,140"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="524,155,623,181"/>
+<area shape="poly" title=" " alt="" coords="652,168,624,171,624,165,658,168"/>
+<area shape="poly" title=" " alt="" coords="594,139,587,136,573,133,560,135,553,140,552,146,555,156,550,153,546,146,549,137,558,130,573,128,589,131,599,140"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,155,476,181"/>
+<area shape="poly" title=" " alt="" coords="505,168,476,171,476,165,511,168"/>
+<area shape="poly" title=" " alt="" coords="464,139,458,136,444,133,431,135,424,140,422,146,426,156,421,153,417,146,420,137,429,130,444,128,460,131,469,140"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,155,364,181"/>
+<area shape="poly" title=" " alt="" coords="395,168,365,171,365,165,400,168"/>
+<area shape="poly" title=" " alt="" coords="329,139,322,136,308,133,294,135,287,140,285,146,288,155,284,153,279,146,282,137,292,130,308,128,324,131,334,140"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,155,203,181"/>
+<area shape="poly" title=" " alt="" coords="233,168,203,171,203,165,238,168"/>
+<area shape="poly" title=" " alt="" coords="90,151,55,141,55,135,94,148"/>
+<area shape="poly" title=" " alt="" coords="172,139,166,136,153,133,141,135,134,140,133,146,136,155,131,153,127,146,130,137,139,130,153,128,168,131,177,140"/>
 </map>
 </div>
 
@@ -731,19 +871,34 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 
 <p class="definition">Definiert in Zeile <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00070">70</a> der Datei <a class="el" href="../../dc/d33/crypto__utils_8c_source.html">crypto_utils.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_load_key_file()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00070">read_exact()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00088">crypto_load_key_file()</a> und <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00070">read_exact()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_cgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_cgraph" id="adc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,91,56"/>
+<area shape="poly" title=" " alt="" coords="32,28,31,12,38,5,48,3,59,5,66,14,60,14,56,10,48,8,40,10,36,14,37,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_icgraph.png" border="0" usemap="#adc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_icgraph" id="adc/d33/crypto__utils_8c_a02f4e14dffb59aca1c18030c5fe1f2c2_icgraph">
-<area shape="rect" title=" " alt="" coords="449,5,543,33"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69" title=" " alt="" coords="246,5,401,33"/>
-<area shape="poly" title=" " alt="" coords="431,19,402,22,402,17,436,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="108,5,198,33"/>
-<area shape="poly" title=" " alt="" coords="228,19,199,22,199,17,233,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="420,29,506,56"/>
+<area shape="poly" title=" " alt="" coords="489,13,481,10,463,8,446,10,438,15,436,20,440,30,435,28,430,21,434,11,445,5,463,3,482,5,494,15"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a86f17e2f36f3ddd9329c32a11983ae69" title=" " alt="" coords="232,29,372,56"/>
+<area shape="poly" title=" " alt="" coords="402,43,373,45,373,40,407,43"/>
+<area shape="poly" title=" " alt="" coords="328,14,320,10,302,8,286,10,277,15,275,20,279,30,275,28,270,21,273,11,284,5,302,3,321,5,333,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc" title=" " alt="" coords="103,29,184,56"/>
+<area shape="poly" title=" " alt="" coords="214,43,184,45,184,40,219,43"/>
+<area shape="poly" title=" " alt="" coords="161,13,155,10,143,8,132,10,126,14,125,20,128,30,123,28,119,20,122,11,130,5,143,3,157,5,166,14"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="84,44,55,45,55,40,89,42"/>
+<area shape="poly" title=" " alt="" coords="47,14,42,10,30,8,19,10,13,14,11,20,15,28,9,29,6,20,8,11,17,5,30,3,44,5,52,13"/>
 </map>
 </div>
 
@@ -816,7 +971,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../dc/d33/crypto__utils_8c.html">crypto_utils.c</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

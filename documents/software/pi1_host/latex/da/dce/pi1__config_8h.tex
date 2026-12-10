@@ -1,16 +1,14 @@
-\doxysection{src/pi1\+\_\+host/pi1\+\_\+config.h-\/\+Dateireferenz}
+\doxysection{src/\+pi1\+\_\+host/\+pi1\+\_\+config.h-\/\+Dateireferenz}
 \hypertarget{pi1__config_8h}{}\label{pi1__config_8h}\index{src/pi1\_host/pi1\_config.h@{src/pi1\_host/pi1\_config.h}}
-{\ttfamily \#include "{}config.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für pi1\+\_\+config.\+h\+:
-\nopagebreak
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für pi1\+\_\+config.\+h:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=217pt]{d0/db8/pi1__config_8h__incl}
+\includegraphics[width=205pt]{d0/db8/pi1__config_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
-\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -20,372 +18,372 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a3081c062a42a4eaaa88c3ffa70377608}{PI1\+\_\+\+RECONNECT\+\_\+\+PERIOD\+\_\+\+MS}}~1000U /\texorpdfstring{$\ast$}{*} Abschnitt 2.\+8\+: jede Sekunde neu verbinden \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a3081c062a42a4eaaa88c3ffa70377608}{PI1\+\_\+\+RECONNECT\+\_\+\+PERIOD\+\_\+\+MS}}~1000U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a70db530f7f48b7428072d82708b7c678}{PI1\+\_\+\+CONNECT\+\_\+\+TIMEOUT\+\_\+\+MS}}~5000U /\texorpdfstring{$\ast$}{*} laufenden Verbindungsaufbau abbrechen \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a70db530f7f48b7428072d82708b7c678}{PI1\+\_\+\+CONNECT\+\_\+\+TIMEOUT\+\_\+\+MS}}~10000U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_ac633c12ef99b89c066bf279d3865873a}{PI1\+\_\+\+FIRST\+\_\+\+STATUS\+\_\+\+TIMEOUT\+\_\+\+MS}}~1000U /\texorpdfstring{$\ast$}{*} Plan F\+: erste STATUS-\/Nachricht bleibt aus \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_ac633c12ef99b89c066bf279d3865873a}{PI1\+\_\+\+FIRST\+\_\+\+STATUS\+\_\+\+TIMEOUT\+\_\+\+MS}}~1000U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a77029da35f41654774df398d1aa9a711}{PI1\+\_\+\+LINK\+\_\+\+TIMEOUT\+\_\+\+MS}}~\mbox{\hyperlink{config_8h_a7ea1565e0d196493b9d6fd68dc99313e}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}} /\texorpdfstring{$\ast$}{*} 300 ms -\/$>$ "{}Verbindung getrennt"{} \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a77029da35f41654774df398d1aa9a711}{PI1\+\_\+\+LINK\+\_\+\+TIMEOUT\+\_\+\+MS}}~\doxymbox{\hyperlink{config_8h_a7ea1565e0d196493b9d6fd68dc99313e}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}}
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_ac66bb035b791d143e84d0e5f5e2cca20}{PI1\+\_\+\+ACK\+\_\+\+TIMEOUT\+\_\+\+MS}}~2000U /\texorpdfstring{$\ast$}{*} Festlegung 3\+: hoechstens 2 s auf ACK warten \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_ac66bb035b791d143e84d0e5f5e2cca20}{PI1\+\_\+\+ACK\+\_\+\+TIMEOUT\+\_\+\+MS}}~2000U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_acbf21b04e0da27e37d73176dfc92ebd9}{PI1\+\_\+\+SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}~20    /\texorpdfstring{$\ast$}{*} ein Frame passt immer in den Sendepuffer \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_acbf21b04e0da27e37d73176dfc92ebd9}{PI1\+\_\+\+SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}~20
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a672fba60ca2d79b27df893002c898696}{PI1\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}~\mbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}} /\texorpdfstring{$\ast$}{*} 50 ms \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a672fba60ca2d79b27df893002c898696}{PI1\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}~\doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a07f57a30aecf8bbe97e0f11ae6cb9896}{PI1\+\_\+\+DISPLAY\+\_\+\+PERIOD\+\_\+\+MS}}~100U  /\texorpdfstring{$\ast$}{*} ein Anzeigezyklus \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a07f57a30aecf8bbe97e0f11ae6cb9896}{PI1\+\_\+\+DISPLAY\+\_\+\+PERIOD\+\_\+\+MS}}~100U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}~20U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}~20U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}~4U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}~4U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a8bdc6841a4ef7830d72b0c77995eae14}{PI1\+\_\+\+LOG\+\_\+\+PERIOD\+\_\+\+MS}}~100U  /\texorpdfstring{$\ast$}{*} Puffer leeren \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a8bdc6841a4ef7830d72b0c77995eae14}{PI1\+\_\+\+LOG\+\_\+\+PERIOD\+\_\+\+MS}}~100U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_ad6283d221cdf2f89b6c221a58f34d079}{PI1\+\_\+\+LOG\+\_\+\+FLUSH\+\_\+\+PERIOD\+\_\+\+MS}}~1000U /\texorpdfstring{$\ast$}{*} einmal pro Sekunde auf die Karte \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_ad6283d221cdf2f89b6c221a58f34d079}{PI1\+\_\+\+LOG\+\_\+\+FLUSH\+\_\+\+PERIOD\+\_\+\+MS}}~1000U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{PI1\+\_\+\+LOG\+\_\+\+RING\+\_\+\+LEN}}~128U  /\texorpdfstring{$\ast$}{*} Eintraege je erzeugendem Thread \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}{PI1\+\_\+\+LOG\+\_\+\+RING\+\_\+\+LEN}}~128U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a096f839d6afd74cdfc81c71e121b53c4}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+RESERVE}}~32U   /\texorpdfstring{$\ast$}{*} Plaetze nur fuer Ereignisse (Vorrang) \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a096f839d6afd74cdfc81c71e121b53c4}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+RESERVE}}~32U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN}}~48U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN}}~48U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN}}~256U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}{PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN}}~256U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_ada5278aede2009657a92a6b7e9e37f3d}{PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS}}~50
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_ada5278aede2009657a92a6b7e9e37f3d}{PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS}}~50
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a6beaa246377870d049785227e02da21e}{PI1\+\_\+\+MAIN\+\_\+\+PERIOD\+\_\+\+MS}}~20U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a6beaa246377870d049785227e02da21e}{PI1\+\_\+\+MAIN\+\_\+\+PERIOD\+\_\+\+MS}}~20U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a005c8459fc0a85499a4ae39a72b0aca6}{PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+HOST}}~"{}127.\+0.\+0.\+1"{}
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a005c8459fc0a85499a4ae39a72b0aca6}{PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+HOST}}~"{}127.\+0.\+0.\+1"{}
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_ace2294036f717f15d07e948c13344e9b}{PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+PORT}}~5555U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_ace2294036f717f15d07e948c13344e9b}{PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+PORT}}~5555U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_a68a5665523b6d5691a4d69de44c9f214}{PI1\+\_\+\+DEFAULT\+\_\+\+I2\+C\+\_\+\+BUS}}~"{}/dev/i2c-\/1"{}
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_a68a5665523b6d5691a4d69de44c9f214}{PI1\+\_\+\+DEFAULT\+\_\+\+I2\+C\+\_\+\+BUS}}~"{}/dev/i2c-\/1"{}
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_add07da39cd5c783295c0a3caa81aaa17}{PI1\+\_\+\+DEFAULT\+\_\+\+LCD\+\_\+\+ADDR}}~0x27U
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_add07da39cd5c783295c0a3caa81aaa17}{PI1\+\_\+\+DEFAULT\+\_\+\+LCD\+\_\+\+ADDR}}~0x27U
 \item 
-\#define \mbox{\hyperlink{pi1__config_8h_acde205fd162cb22a53b1dc1c568039a8}{PI1\+\_\+\+DEFAULT\+\_\+\+LOG\+\_\+\+DIR}}~"{}./logs"{}
+\+\#define \doxymbox{\hyperlink{pi1__config_8h_acde205fd162cb22a53b1dc1c568039a8}{PI1\+\_\+\+DEFAULT\+\_\+\+LOG\+\_\+\+DIR}}~"{}./logs"{}
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{pi1__config_8h_doc-define-members}
 \Hypertarget{pi1__config_8h_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{pi1__config_8h_ac66bb035b791d143e84d0e5f5e2cca20}\index{pi1\_config.h@{pi1\_config.h}!PI1\_ACK\_TIMEOUT\_MS@{PI1\_ACK\_TIMEOUT\_MS}}
 \index{PI1\_ACK\_TIMEOUT\_MS@{PI1\_ACK\_TIMEOUT\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_ACK\_TIMEOUT\_MS}{PI1\_ACK\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_ac66bb035b791d143e84d0e5f5e2cca20} 
-\#define PI1\+\_\+\+ACK\+\_\+\+TIMEOUT\+\_\+\+MS~2000U /\texorpdfstring{$\ast$}{*} Festlegung 3\+: hoechstens 2 s auf ACK warten \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+ACK\+\_\+\+TIMEOUT\+\_\+\+MS~2000U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00019}{19}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00019}{19}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00413}{step\+\_\+connected()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00422}{step\+\_\+connected()}}.
 
 \Hypertarget{pi1__config_8h_a70db530f7f48b7428072d82708b7c678}\index{pi1\_config.h@{pi1\_config.h}!PI1\_CONNECT\_TIMEOUT\_MS@{PI1\_CONNECT\_TIMEOUT\_MS}}
 \index{PI1\_CONNECT\_TIMEOUT\_MS@{PI1\_CONNECT\_TIMEOUT\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_CONNECT\_TIMEOUT\_MS}{PI1\_CONNECT\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a70db530f7f48b7428072d82708b7c678} 
-\#define PI1\+\_\+\+CONNECT\+\_\+\+TIMEOUT\+\_\+\+MS~5000U /\texorpdfstring{$\ast$}{*} laufenden Verbindungsaufbau abbrechen \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+CONNECT\+\_\+\+TIMEOUT\+\_\+\+MS~10000U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00016}{16}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00015}{15}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00397}{step\+\_\+connecting()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00406}{step\+\_\+connecting()}}.
 
 \Hypertarget{pi1__config_8h_a68a5665523b6d5691a4d69de44c9f214}\index{pi1\_config.h@{pi1\_config.h}!PI1\_DEFAULT\_I2C\_BUS@{PI1\_DEFAULT\_I2C\_BUS}}
 \index{PI1\_DEFAULT\_I2C\_BUS@{PI1\_DEFAULT\_I2C\_BUS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_DEFAULT\_I2C\_BUS}{PI1\_DEFAULT\_I2C\_BUS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a68a5665523b6d5691a4d69de44c9f214} 
-\#define PI1\+\_\+\+DEFAULT\+\_\+\+I2\+C\+\_\+\+BUS~"{}/dev/i2c-\/1"{}}
+\+\#define PI1\+\_\+\+DEFAULT\+\_\+\+I2\+C\+\_\+\+BUS~"{}/dev/i2c-\/1"{}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00043}{43}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00043}{43}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{options_8c_source_l00073}{options\+\_\+defaults()}} und \mbox{\hyperlink{options_8c_source_l00154}{options\+\_\+print\+\_\+usage()}}.
+Wird benutzt von \doxymbox{\hyperlink{options_8c_source_l00072}{options\+\_\+defaults()}} und \doxymbox{\hyperlink{options_8c_source_l00153}{options\+\_\+print\+\_\+usage()}}.
 
 \Hypertarget{pi1__config_8h_add07da39cd5c783295c0a3caa81aaa17}\index{pi1\_config.h@{pi1\_config.h}!PI1\_DEFAULT\_LCD\_ADDR@{PI1\_DEFAULT\_LCD\_ADDR}}
 \index{PI1\_DEFAULT\_LCD\_ADDR@{PI1\_DEFAULT\_LCD\_ADDR}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_DEFAULT\_LCD\_ADDR}{PI1\_DEFAULT\_LCD\_ADDR}}
 {\footnotesize\ttfamily \label{pi1__config_8h_add07da39cd5c783295c0a3caa81aaa17} 
-\#define PI1\+\_\+\+DEFAULT\+\_\+\+LCD\+\_\+\+ADDR~0x27U}
+\+\#define PI1\+\_\+\+DEFAULT\+\_\+\+LCD\+\_\+\+ADDR~0x27U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00044}{44}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00044}{44}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{options_8c_source_l00073}{options\+\_\+defaults()}} und \mbox{\hyperlink{options_8c_source_l00154}{options\+\_\+print\+\_\+usage()}}.
+Wird benutzt von \doxymbox{\hyperlink{options_8c_source_l00072}{options\+\_\+defaults()}} und \doxymbox{\hyperlink{options_8c_source_l00153}{options\+\_\+print\+\_\+usage()}}.
 
 \Hypertarget{pi1__config_8h_acde205fd162cb22a53b1dc1c568039a8}\index{pi1\_config.h@{pi1\_config.h}!PI1\_DEFAULT\_LOG\_DIR@{PI1\_DEFAULT\_LOG\_DIR}}
 \index{PI1\_DEFAULT\_LOG\_DIR@{PI1\_DEFAULT\_LOG\_DIR}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_DEFAULT\_LOG\_DIR}{PI1\_DEFAULT\_LOG\_DIR}}
 {\footnotesize\ttfamily \label{pi1__config_8h_acde205fd162cb22a53b1dc1c568039a8} 
-\#define PI1\+\_\+\+DEFAULT\+\_\+\+LOG\+\_\+\+DIR~"{}./logs"{}}
+\+\#define PI1\+\_\+\+DEFAULT\+\_\+\+LOG\+\_\+\+DIR~"{}./logs"{}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00045}{45}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00045}{45}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{options_8c_source_l00073}{options\+\_\+defaults()}} und \mbox{\hyperlink{options_8c_source_l00154}{options\+\_\+print\+\_\+usage()}}.
+Wird benutzt von \doxymbox{\hyperlink{options_8c_source_l00072}{options\+\_\+defaults()}} und \doxymbox{\hyperlink{options_8c_source_l00153}{options\+\_\+print\+\_\+usage()}}.
 
 \Hypertarget{pi1__config_8h_a005c8459fc0a85499a4ae39a72b0aca6}\index{pi1\_config.h@{pi1\_config.h}!PI1\_DEFAULT\_TCP\_HOST@{PI1\_DEFAULT\_TCP\_HOST}}
 \index{PI1\_DEFAULT\_TCP\_HOST@{PI1\_DEFAULT\_TCP\_HOST}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_DEFAULT\_TCP\_HOST}{PI1\_DEFAULT\_TCP\_HOST}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a005c8459fc0a85499a4ae39a72b0aca6} 
-\#define PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+HOST~"{}127.\+0.\+0.\+1"{}}
+\+\#define PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+HOST~"{}127.\+0.\+0.\+1"{}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00041}{41}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00041}{41}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{options_8c_source_l00073}{options\+\_\+defaults()}}.
+Wird benutzt von \doxymbox{\hyperlink{options_8c_source_l00072}{options\+\_\+defaults()}}.
 
 \Hypertarget{pi1__config_8h_ace2294036f717f15d07e948c13344e9b}\index{pi1\_config.h@{pi1\_config.h}!PI1\_DEFAULT\_TCP\_PORT@{PI1\_DEFAULT\_TCP\_PORT}}
 \index{PI1\_DEFAULT\_TCP\_PORT@{PI1\_DEFAULT\_TCP\_PORT}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_DEFAULT\_TCP\_PORT}{PI1\_DEFAULT\_TCP\_PORT}}
 {\footnotesize\ttfamily \label{pi1__config_8h_ace2294036f717f15d07e948c13344e9b} 
-\#define PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+PORT~5555U}
+\+\#define PI1\+\_\+\+DEFAULT\+\_\+\+TCP\+\_\+\+PORT~5555U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00042}{42}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00042}{42}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{options_8c_source_l00073}{options\+\_\+defaults()}}.
+Wird benutzt von \doxymbox{\hyperlink{options_8c_source_l00072}{options\+\_\+defaults()}}.
 
 \Hypertarget{pi1__config_8h_a07f57a30aecf8bbe97e0f11ae6cb9896}\index{pi1\_config.h@{pi1\_config.h}!PI1\_DISPLAY\_PERIOD\_MS@{PI1\_DISPLAY\_PERIOD\_MS}}
 \index{PI1\_DISPLAY\_PERIOD\_MS@{PI1\_DISPLAY\_PERIOD\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_DISPLAY\_PERIOD\_MS}{PI1\_DISPLAY\_PERIOD\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a07f57a30aecf8bbe97e0f11ae6cb9896} 
-\#define PI1\+\_\+\+DISPLAY\+\_\+\+PERIOD\+\_\+\+MS~100U  /\texorpdfstring{$\ast$}{*} ein Anzeigezyklus \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+DISPLAY\+\_\+\+PERIOD\+\_\+\+MS~100U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00024}{24}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00024}{24}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{ui__lcd_8c_source_l00168}{display\+\_\+thread()}}.
 
 \Hypertarget{pi1__config_8h_ac633c12ef99b89c066bf279d3865873a}\index{pi1\_config.h@{pi1\_config.h}!PI1\_FIRST\_STATUS\_TIMEOUT\_MS@{PI1\_FIRST\_STATUS\_TIMEOUT\_MS}}
 \index{PI1\_FIRST\_STATUS\_TIMEOUT\_MS@{PI1\_FIRST\_STATUS\_TIMEOUT\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_FIRST\_STATUS\_TIMEOUT\_MS}{PI1\_FIRST\_STATUS\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_ac633c12ef99b89c066bf279d3865873a} 
-\#define PI1\+\_\+\+FIRST\+\_\+\+STATUS\+\_\+\+TIMEOUT\+\_\+\+MS~1000U /\texorpdfstring{$\ast$}{*} Plan F\+: erste STATUS-\/Nachricht bleibt aus \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+FIRST\+\_\+\+STATUS\+\_\+\+TIMEOUT\+\_\+\+MS~1000U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00017}{17}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00017}{17}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00413}{step\+\_\+connected()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00422}{step\+\_\+connected()}}.
 
 \Hypertarget{pi1__config_8h_ada5278aede2009657a92a6b7e9e37f3d}\index{pi1\_config.h@{pi1\_config.h}!PI1\_INPUT\_POLL\_MS@{PI1\_INPUT\_POLL\_MS}}
 \index{PI1\_INPUT\_POLL\_MS@{PI1\_INPUT\_POLL\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_INPUT\_POLL\_MS}{PI1\_INPUT\_POLL\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_ada5278aede2009657a92a6b7e9e37f3d} 
-\#define PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS~50}
+\+\#define PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS~50}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00037}{37}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00037}{37}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{input_8c_source_l00129}{input\+\_\+thread()}} und \mbox{\hyperlink{input_8c_source_l00108}{read\+\_\+key()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}} und \doxymbox{\hyperlink{input_8c_source_l00107}{read\+\_\+key()}}.
 
 \Hypertarget{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LCD\_COLS@{PI1\_LCD\_COLS}}
 \index{PI1\_LCD\_COLS@{PI1\_LCD\_COLS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LCD\_COLS}{PI1\_LCD\_COLS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855} 
-\#define PI1\+\_\+\+LCD\+\_\+\+COLS~20U}
+\+\#define PI1\+\_\+\+LCD\+\_\+\+COLS~20U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00025}{25}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00025}{25}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}}, \mbox{\hyperlink{lcd__console_8c_source_l00036}{lcd\+\_\+console\+\_\+write\+\_\+line()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}} und \mbox{\hyperlink{ui__lcd_8c_source_l00052}{set\+\_\+line()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{lcd\+\_\+console\+\_\+write\+\_\+line()}}, \doxymbox{\hyperlink{lcd__i2c_8c_source_l00195}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}} und \doxymbox{\hyperlink{ui__lcd_8c_source_l00051}{set\+\_\+line()}}.
 
 \Hypertarget{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LCD\_ROWS@{PI1\_LCD\_ROWS}}
 \index{PI1\_LCD\_ROWS@{PI1\_LCD\_ROWS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LCD\_ROWS}{PI1\_LCD\_ROWS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a} 
-\#define PI1\+\_\+\+LCD\+\_\+\+ROWS~4U}
+\+\#define PI1\+\_\+\+LCD\+\_\+\+ROWS~4U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00026}{26}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00026}{26}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00088}{display\+\_\+format()}}, \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}, \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}}, \mbox{\hyperlink{lcd__console_8c_source_l00036}{lcd\+\_\+console\+\_\+write\+\_\+line()}}, \mbox{\hyperlink{lcd__i2c_8c_source_l00196}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}} und \mbox{\hyperlink{ui__lcd_8c_source_l00142}{output\+\_\+lines()}}.
+Wird benutzt von \doxymbox{\hyperlink{ui__lcd_8c_source_l00087}{display\+\_\+format()}}, \doxymbox{\hyperlink{ui__lcd_8c_source_l00168}{display\+\_\+thread()}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{lcd\+\_\+console\+\_\+write\+\_\+line()}}, \doxymbox{\hyperlink{lcd__i2c_8c_source_l00195}{lcd\+\_\+i2c\+\_\+write\+\_\+line()}} und \doxymbox{\hyperlink{ui__lcd_8c_source_l00141}{output\+\_\+lines()}}.
 
 \Hypertarget{pi1__config_8h_a77029da35f41654774df398d1aa9a711}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LINK\_TIMEOUT\_MS@{PI1\_LINK\_TIMEOUT\_MS}}
 \index{PI1\_LINK\_TIMEOUT\_MS@{PI1\_LINK\_TIMEOUT\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LINK\_TIMEOUT\_MS}{PI1\_LINK\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a77029da35f41654774df398d1aa9a711} 
-\#define PI1\+\_\+\+LINK\+\_\+\+TIMEOUT\+\_\+\+MS~\mbox{\hyperlink{config_8h_a7ea1565e0d196493b9d6fd68dc99313e}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}} /\texorpdfstring{$\ast$}{*} 300 ms -\/$>$ "{}Verbindung getrennt"{} \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+LINK\+\_\+\+TIMEOUT\+\_\+\+MS~\doxymbox{\hyperlink{config_8h_a7ea1565e0d196493b9d6fd68dc99313e}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00018}{18}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00018}{18}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00027}{display\+\_\+link\+\_\+ok()}} und \mbox{\hyperlink{bt__client_8c_source_l00413}{step\+\_\+connected()}}.
+Wird benutzt von \doxymbox{\hyperlink{ui__lcd_8c_source_l00026}{display\+\_\+link\+\_\+ok()}} und \doxymbox{\hyperlink{bt__client_8c_source_l00422}{step\+\_\+connected()}}.
 
 \Hypertarget{pi1__config_8h_a096f839d6afd74cdfc81c71e121b53c4}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LOG\_EVENT\_RESERVE@{PI1\_LOG\_EVENT\_RESERVE}}
 \index{PI1\_LOG\_EVENT\_RESERVE@{PI1\_LOG\_EVENT\_RESERVE}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LOG\_EVENT\_RESERVE}{PI1\_LOG\_EVENT\_RESERVE}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a096f839d6afd74cdfc81c71e121b53c4} 
-\#define PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+RESERVE~32U   /\texorpdfstring{$\ast$}{*} Plaetze nur fuer Ereignisse (Vorrang) \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+RESERVE~32U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00032}{32}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00032}{32}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{logging_8c_source_l00050}{log\+\_\+ring\+\_\+push()}}.
+Wird benutzt von \doxymbox{\hyperlink{logging_8c_source_l00049}{log\+\_\+ring\+\_\+push()}}.
 
 \Hypertarget{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LOG\_EVENT\_TEXT\_LEN@{PI1\_LOG\_EVENT\_TEXT\_LEN}}
 \index{PI1\_LOG\_EVENT\_TEXT\_LEN@{PI1\_LOG\_EVENT\_TEXT\_LEN}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LOG\_EVENT\_TEXT\_LEN}{PI1\_LOG\_EVENT\_TEXT\_LEN}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a48c17ddb5dedbc530cfa322e6eb39002} 
-\#define PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN~48U}
+\+\#define PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN~48U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00033}{33}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00033}{33}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00154}{accept\+\_\+status()}}, \mbox{\hyperlink{bt__client_8c_source_l00356}{connect\+\_\+failed()}}, \mbox{\hyperlink{bt__client_8c_source_l00145}{discard()}}, \mbox{\hyperlink{bt__client_8c_source_l00080}{disconnect()}}, \mbox{\hyperlink{bt__client_8c_source_l00184}{handle\+\_\+first\+\_\+frame()}}, \mbox{\hyperlink{input_8c_source_l00129}{input\+\_\+thread()}} und \mbox{\hyperlink{logging_8c_source_l00128}{log\+\_\+format\+\_\+row()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00159}{accept\+\_\+status()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00365}{connect\+\_\+failed()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00150}{discard()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00081}{disconnect()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00189}{handle\+\_\+first\+\_\+frame()}}, \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}} und \doxymbox{\hyperlink{logging_8c_source_l00127}{log\+\_\+format\+\_\+row()}}.
 
 \Hypertarget{pi1__config_8h_ad6283d221cdf2f89b6c221a58f34d079}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LOG\_FLUSH\_PERIOD\_MS@{PI1\_LOG\_FLUSH\_PERIOD\_MS}}
 \index{PI1\_LOG\_FLUSH\_PERIOD\_MS@{PI1\_LOG\_FLUSH\_PERIOD\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LOG\_FLUSH\_PERIOD\_MS}{PI1\_LOG\_FLUSH\_PERIOD\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_ad6283d221cdf2f89b6c221a58f34d079} 
-\#define PI1\+\_\+\+LOG\+\_\+\+FLUSH\+\_\+\+PERIOD\+\_\+\+MS~1000U /\texorpdfstring{$\ast$}{*} einmal pro Sekunde auf die Karte \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+LOG\+\_\+\+FLUSH\+\_\+\+PERIOD\+\_\+\+MS~1000U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00030}{30}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00030}{30}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{logging_8c_source_l00398}{log\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{logging_8c_source_l00422}{log\+\_\+thread()}}.
 
 \Hypertarget{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LOG\_PATH\_LEN@{PI1\_LOG\_PATH\_LEN}}
 \index{PI1\_LOG\_PATH\_LEN@{PI1\_LOG\_PATH\_LEN}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LOG\_PATH\_LEN}{PI1\_LOG\_PATH\_LEN}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a9264fbc19e7cba55e7e990b9c81f4e2a} 
-\#define PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN~256U}
+\+\#define PI1\+\_\+\+LOG\+\_\+\+PATH\+\_\+\+LEN~256U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00034}{34}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00034}{34}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 \Hypertarget{pi1__config_8h_a8bdc6841a4ef7830d72b0c77995eae14}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LOG\_PERIOD\_MS@{PI1\_LOG\_PERIOD\_MS}}
 \index{PI1\_LOG\_PERIOD\_MS@{PI1\_LOG\_PERIOD\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LOG\_PERIOD\_MS}{PI1\_LOG\_PERIOD\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a8bdc6841a4ef7830d72b0c77995eae14} 
-\#define PI1\+\_\+\+LOG\+\_\+\+PERIOD\+\_\+\+MS~100U  /\texorpdfstring{$\ast$}{*} Puffer leeren \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+LOG\+\_\+\+PERIOD\+\_\+\+MS~100U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00029}{29}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00029}{29}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{logging_8c_source_l00398}{log\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{logging_8c_source_l00422}{log\+\_\+thread()}}.
 
 \Hypertarget{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1}\index{pi1\_config.h@{pi1\_config.h}!PI1\_LOG\_RING\_LEN@{PI1\_LOG\_RING\_LEN}}
 \index{PI1\_LOG\_RING\_LEN@{PI1\_LOG\_RING\_LEN}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_LOG\_RING\_LEN}{PI1\_LOG\_RING\_LEN}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a45380633f260bcaf0c29c41263479bc1} 
-\#define PI1\+\_\+\+LOG\+\_\+\+RING\+\_\+\+LEN~128U  /\texorpdfstring{$\ast$}{*} Eintraege je erzeugendem Thread \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+LOG\+\_\+\+RING\+\_\+\+LEN~128U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00031}{31}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00031}{31}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{logging_8c_source_l00075}{log\+\_\+ring\+\_\+pop()}} und \mbox{\hyperlink{logging_8c_source_l00050}{log\+\_\+ring\+\_\+push()}}.
+Wird benutzt von \doxymbox{\hyperlink{logging_8c_source_l00074}{log\+\_\+ring\+\_\+pop()}} und \doxymbox{\hyperlink{logging_8c_source_l00049}{log\+\_\+ring\+\_\+push()}}.
 
 \Hypertarget{pi1__config_8h_a6beaa246377870d049785227e02da21e}\index{pi1\_config.h@{pi1\_config.h}!PI1\_MAIN\_PERIOD\_MS@{PI1\_MAIN\_PERIOD\_MS}}
 \index{PI1\_MAIN\_PERIOD\_MS@{PI1\_MAIN\_PERIOD\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_MAIN\_PERIOD\_MS}{PI1\_MAIN\_PERIOD\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a6beaa246377870d049785227e02da21e} 
-\#define PI1\+\_\+\+MAIN\+\_\+\+PERIOD\+\_\+\+MS~20U}
+\+\#define PI1\+\_\+\+MAIN\+\_\+\+PERIOD\+\_\+\+MS~20U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00038}{38}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00038}{38}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00147}{main\+\_\+loop()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi1_8c_source_l00125}{main\+\_\+loop()}}.
 
 \Hypertarget{pi1__config_8h_a672fba60ca2d79b27df893002c898696}\index{pi1\_config.h@{pi1\_config.h}!PI1\_POLL\_TIMEOUT\_MS@{PI1\_POLL\_TIMEOUT\_MS}}
 \index{PI1\_POLL\_TIMEOUT\_MS@{PI1\_POLL\_TIMEOUT\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_POLL\_TIMEOUT\_MS}{PI1\_POLL\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a672fba60ca2d79b27df893002c898696} 
-\#define PI1\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS~\mbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}} /\texorpdfstring{$\ast$}{*} 50 ms \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS~\doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00021}{21}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00021}{21}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00292}{heartbeat\+\_\+timeout\+\_\+ms()}}, \mbox{\hyperlink{bt__client_8c_source_l00397}{step\+\_\+connecting()}} und \mbox{\hyperlink{bt__client_8c_source_l00373}{step\+\_\+disconnected()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00300}{heartbeat\+\_\+timeout\+\_\+ms()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00406}{step\+\_\+connecting()}} und \doxymbox{\hyperlink{bt__client_8c_source_l00382}{step\+\_\+disconnected()}}.
 
 \Hypertarget{pi1__config_8h_a3081c062a42a4eaaa88c3ffa70377608}\index{pi1\_config.h@{pi1\_config.h}!PI1\_RECONNECT\_PERIOD\_MS@{PI1\_RECONNECT\_PERIOD\_MS}}
 \index{PI1\_RECONNECT\_PERIOD\_MS@{PI1\_RECONNECT\_PERIOD\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_RECONNECT\_PERIOD\_MS}{PI1\_RECONNECT\_PERIOD\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_a3081c062a42a4eaaa88c3ffa70377608} 
-\#define PI1\+\_\+\+RECONNECT\+\_\+\+PERIOD\+\_\+\+MS~1000U /\texorpdfstring{$\ast$}{*} Abschnitt 2.\+8\+: jede Sekunde neu verbinden \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+RECONNECT\+\_\+\+PERIOD\+\_\+\+MS~1000U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00015}{15}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00014}{14}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00373}{step\+\_\+disconnected()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00081}{disconnect()}} und \doxymbox{\hyperlink{bt__client_8c_source_l00382}{step\+\_\+disconnected()}}.
 
 \Hypertarget{pi1__config_8h_acbf21b04e0da27e37d73176dfc92ebd9}\index{pi1\_config.h@{pi1\_config.h}!PI1\_SEND\_TIMEOUT\_MS@{PI1\_SEND\_TIMEOUT\_MS}}
 \index{PI1\_SEND\_TIMEOUT\_MS@{PI1\_SEND\_TIMEOUT\_MS}!pi1\_config.h@{pi1\_config.h}}
 \doxysubsubsection{\texorpdfstring{PI1\_SEND\_TIMEOUT\_MS}{PI1\_SEND\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{pi1__config_8h_acbf21b04e0da27e37d73176dfc92ebd9} 
-\#define PI1\+\_\+\+SEND\+\_\+\+TIMEOUT\+\_\+\+MS~20    /\texorpdfstring{$\ast$}{*} ein Frame passt immer in den Sendepuffer \texorpdfstring{$\ast$}{*}/}
+\+\#define PI1\+\_\+\+SEND\+\_\+\+TIMEOUT\+\_\+\+MS~20}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{pi1__config_8h_source_l00020}{20}} der Datei \mbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{pi1__config_8h_source_l00020}{20}} der Datei \doxymbox{\hyperlink{pi1__config_8h_source}{pi1\+\_\+config.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00109}{send\+\_\+frame()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00114}{send\+\_\+frame()}}.
 

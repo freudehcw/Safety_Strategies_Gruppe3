@@ -15,6 +15,8 @@ var dir_d418ab651db1688bff4d1856e25a3dd7 =
     [ "sensors.h", "d1/d9f/sensors_8h.html", "d1/d9f/sensors_8h" ],
     [ "shared.c", "d1/d8c/shared_8c.html", "d1/d8c/shared_8c" ],
     [ "shared.h", "da/db4/shared_8h.html", "da/db4/shared_8h" ],
+    [ "testmode.c", "dc/d6e/testmode_8c.html", "dc/d6e/testmode_8c" ],
+    [ "testmode.h", "da/dea/testmode_8h.html", "da/dea/testmode_8h" ],
     [ "watchdog.c", "d6/d88/watchdog_8c.html", "d6/d88/watchdog_8c" ],
     [ "watchdog.h", "d9/da3/watchdog_8h.html", "d9/da3/watchdog_8h" ]
 ];

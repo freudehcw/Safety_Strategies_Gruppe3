@@ -1,20 +1,20 @@
-\doxysection{src/pi2\+\_\+safety/bt\+\_\+server.c-\/\+Dateireferenz}
+\doxysection{src/\+pi2\+\_\+safety/\+bt\+\_\+server.c-\/\+Dateireferenz}
 \hypertarget{bt__server_8c}{}\label{bt__server_8c}\index{src/pi2\_safety/bt\_server.c@{src/pi2\_safety/bt\_server.c}}
-{\ttfamily \#include "{}bt\+\_\+server.\+h"{}}\newline
-{\ttfamily \#include $<$inttypes.\+h$>$}\newline
-{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
-{\ttfamily \#include $<$stdio.\+h$>$}\newline
-{\ttfamily \#include $<$string.\+h$>$}\newline
-{\ttfamily \#include "{}config.\+h"{}}\newline
-{\ttfamily \#include "{}proto\+\_\+stream.\+h"{}}\newline
-{\ttfamily \#include "{}protocol.\+h"{}}\newline
-{\ttfamily \#include "{}session.\+h"{}}\newline
-{\ttfamily \#include "{}shared.\+h"{}}\newline
-{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
-{\ttfamily \#include "{}transport.\+h"{}}\newline
-{\ttfamily \#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für bt\+\_\+server.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}bt\+\_\+server.\+h"{}}\newline
+{\ttfamily \+\#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}proto\+\_\+stream.\+h"{}}\newline
+{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
+{\ttfamily \+\#include "{}session.\+h"{}}\newline
+{\ttfamily \+\#include "{}shared.\+h"{}}\newline
+{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}transport.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für bt\+\_\+server.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -24,119 +24,123 @@ Include-\/\+Abhängigkeitsdiagramm für bt\+\_\+server.\+c\+:
 \doxysubsubsection*{Datenstrukturen}
 \begin{DoxyCompactItemize}
 \item 
-struct \mbox{\hyperlink{structconnection__t}{connection\+\_\+t}}
+struct \doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}}
 \item 
-struct \mbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}}
+struct \doxymbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{TCP\+\_\+\+BIND\+\_\+\+HOST}}~"{}127.\+0.\+0.\+1"{}
+\+\#define \doxymbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{TCP\+\_\+\+BIND\+\_\+\+HOST}}~"{}127.\+0.\+0.\+1"{}
 \item 
-\#define \mbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}~20 /\texorpdfstring{$\ast$}{*} ein Frame ist klein; laenger darf Senden nicht dauern \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}~20
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-int32\+\_\+t \mbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\+\_\+server\+\_\+init}} (const \mbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
+int32\+\_\+t \doxymbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\+\_\+server\+\_\+init}} (const \doxymbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}cfg)
 \item 
-void \mbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\+\_\+server\+\_\+close}} (void)
+void \doxymbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\+\_\+server\+\_\+close}} (void)
 \item 
-bool \mbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\+\_\+server\+\_\+shutdown\+\_\+acked}} (void)
+bool \doxymbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\+\_\+server\+\_\+shutdown\+\_\+acked}} (void)
 \item 
-static void \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\+\_\+close}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}reason)
+static void \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\+\_\+close}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}reason)
 \item 
-static bool \mbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\+\_\+frame}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, uint8\+\_\+t type, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}payload, uint16\+\_\+t len)
+static bool \doxymbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\+\_\+frame}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, uint8\+\_\+t type, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}payload, uint16\+\_\+t len)
 \item 
-static bool \mbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\+\_\+status}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+static bool \doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\+\_\+status}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
 \item 
-static void \mbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\+\_\+frame}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+static void \doxymbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\+\_\+frame}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
 \item 
-static void \mbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\+\_\+data}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, int32\+\_\+t timeout\+\_\+ms)
+static void \doxymbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\+\_\+data}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, int32\+\_\+t timeout\+\_\+ms)
 \item 
-static void \mbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\+\_\+connection}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, int32\+\_\+t timeout\+\_\+ms)
+static void \doxymbox{\hyperlink{bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a}{check\+\_\+link\+\_\+timeouts}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
 \item 
-static int32\+\_\+t \mbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\+\_\+timeout\+\_\+ms}} (const \mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+static bool \doxymbox{\hyperlink{bt__server_8c_a2e63840a3915e430118c85c16f250e1c}{check\+\_\+peer}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
 \item 
-static void \mbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\+\_\+shutdown}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \mbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}} \texorpdfstring{$\ast$}{*}sd, bool stop\+\_\+received)
+static void \doxymbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\+\_\+connection}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, int32\+\_\+t timeout\+\_\+ms)
 \item 
-static void \mbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\+\_\+periodic\+\_\+status}} (\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+static int32\+\_\+t \doxymbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\+\_\+timeout\+\_\+ms}} (const \doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
 \item 
-void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\+\_\+server\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+static void \doxymbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\+\_\+shutdown}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn, \doxymbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}} \texorpdfstring{$\ast$}{*}sd, bool stop\+\_\+received)
+\item 
+static void \doxymbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\+\_\+periodic\+\_\+status}} (\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}conn)
+\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\+\_\+server\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static \mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\+\_\+listener}}
+static \doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} \doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\+\_\+listener}}
 \item 
-static atomic\+\_\+bool \mbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\+\_\+shutdown\+\_\+acked}}
+static atomic\+\_\+bool \doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\+\_\+shutdown\+\_\+acked}}
+\item 
+static \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\+\_\+peer\+\_\+addr}} \+[\doxymbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN}}]
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{bt__server_8c_doc-define-members}
 \Hypertarget{bt__server_8c_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}\index{bt\_server.c@{bt\_server.c}!SEND\_TIMEOUT\_MS@{SEND\_TIMEOUT\_MS}}
 \index{SEND\_TIMEOUT\_MS@{SEND\_TIMEOUT\_MS}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{SEND\_TIMEOUT\_MS}{SEND\_TIMEOUT\_MS}}
 {\footnotesize\ttfamily \label{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734} 
-\#define SEND\+\_\+\+TIMEOUT\+\_\+\+MS~20 /\texorpdfstring{$\ast$}{*} ein Frame ist klein; laenger darf Senden nicht dauern \texorpdfstring{$\ast$}{*}/}
+\+\#define SEND\+\_\+\+TIMEOUT\+\_\+\+MS~20}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00034}{34}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00035}{35}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00104}{send\+\_\+frame()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00112}{send\+\_\+frame()}}.
 
 \Hypertarget{bt__server_8c_a2ace6c36de893e145819566931fa53f1}\index{bt\_server.c@{bt\_server.c}!TCP\_BIND\_HOST@{TCP\_BIND\_HOST}}
 \index{TCP\_BIND\_HOST@{TCP\_BIND\_HOST}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{TCP\_BIND\_HOST}{TCP\_BIND\_HOST}}
 {\footnotesize\ttfamily \label{bt__server_8c_a2ace6c36de893e145819566931fa53f1} 
-\#define TCP\+\_\+\+BIND\+\_\+\+HOST~"{}127.\+0.\+0.\+1"{}}
+\+\#define TCP\+\_\+\+BIND\+\_\+\+HOST~"{}127.\+0.\+0.\+1"{}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00033}{33}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00034}{34}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}}.
 
 
 
-\label{doc-func-members}
+\label{bt__server_8c_doc-func-members}
 \Hypertarget{bt__server_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}\index{bt\_server.c@{bt\_server.c}!accept\_connection@{accept\_connection}}
 \index{accept\_connection@{accept\_connection}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{accept\_connection()}{accept\_connection()}}
 {\footnotesize\ttfamily \label{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618} 
-void accept\+\_\+connection (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void accept\+\_\+connection (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00247}{247}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00311}{311}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00015}{CFG\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS}}, \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00040}{connection\+\_\+t\+::discarded}}, \mbox{\hyperlink{bt__server_8c_source_l00051}{g\+\_\+listener}}, \mbox{\hyperlink{session_8h_source_l00034}{session\+\_\+t\+::id}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{bt__server_8c_source_l00041}{connection\+\_\+t\+::next\+\_\+status\+\_\+us}}, \mbox{\hyperlink{proto__stream_8c_source_l00012}{proto\+\_\+stream\+\_\+reset()}}, \mbox{\hyperlink{bt__server_8c_source_l00137}{send\+\_\+status()}}, \mbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t\+::session}}, \mbox{\hyperlink{session_8h_source_l00024}{SESSION\+\_\+\+OK}}, \mbox{\hyperlink{session_8c_source_l00027}{session\+\_\+start\+\_\+server()}}, \mbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t\+::stream}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{transport_8c_source_l00291}{transport\+\_\+accept()}} und \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{config_8h_source_l00014}{CFG\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS}}, \doxymbox{\hyperlink{bt__server_8c_source_l00291}{check\+\_\+peer()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00041}{connection\+\_\+t::\+discarded}}, \doxymbox{\hyperlink{bt__server_8c_source_l00054}{g\+\_\+listener}}, \doxymbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t::\+id}}, \doxymbox{\hyperlink{bt__server_8c_source_l00044}{connection\+\_\+t::\+last\+\_\+auth\+\_\+us}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{bt__server_8c_source_l00042}{connection\+\_\+t::\+next\+\_\+status\+\_\+us}}, \doxymbox{\hyperlink{bt__server_8c_source_l00045}{connection\+\_\+t::\+partial\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00011}{proto\+\_\+stream\+\_\+reset()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00145}{send\+\_\+status()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t::\+session}}, \doxymbox{\hyperlink{session_8h_source_l00023}{SESSION\+\_\+\+OK}}, \doxymbox{\hyperlink{session_8c_source_l00026}{session\+\_\+start\+\_\+server()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00040}{connection\+\_\+t::\+stream}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \doxymbox{\hyperlink{transport_8c_source_l00315}{transport\+\_\+accept()}} und \doxymbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+OK}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_a7f767b851ce13e85f291c61d97f9b618_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -151,26 +155,24 @@ void bt\+\_\+server\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{Do
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00082}{82}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00090}{90}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00051}{g\+\_\+listener}} und \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00090}{bt\+\_\+server\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00054}{g\+\_\+listener}} und \doxymbox{\hyperlink{transport_8c_source_l00046}{transport\+\_\+close()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00340}{release\+\_\+after\+\_\+init\+\_\+failure()}} und \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00090}{bt\+\_\+server\+\_\+close()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00251}{release\+\_\+after\+\_\+init\+\_\+failure()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=300pt]{d3/da7/bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4_cgraph}
+\includegraphics[width=284pt]{d3/da7/bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -181,34 +183,32 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{bt\_server\_init@{bt\_server\_init}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{bt\_server\_init()}{bt\_server\_init()}}
 {\footnotesize\ttfamily \label{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914} 
-int32\+\_\+t bt\+\_\+server\+\_\+init (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
+int32\+\_\+t bt\+\_\+server\+\_\+init (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structbt__server__cfg__t}{bt\+\_\+server\+\_\+cfg\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{cfg}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00056}{56}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00060}{60}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00018}{CFG\+\_\+\+RFCOMM\+\_\+\+CHANNEL}}, \mbox{\hyperlink{bt__server_8c_source_l00051}{g\+\_\+listener}}, \mbox{\hyperlink{bt__server_8c_source_l00052}{g\+\_\+shutdown\+\_\+acked}}, \mbox{\hyperlink{transport_8h_source_l00042}{transport\+\_\+cfg\+\_\+t\+::host}}, \mbox{\hyperlink{transport_8h_source_l00041}{transport\+\_\+cfg\+\_\+t\+::kind}}, \mbox{\hyperlink{transport_8h_source_l00045}{transport\+\_\+cfg\+\_\+t\+::rfcomm\+\_\+channel}}, \mbox{\hyperlink{bt__server_8c_source_l00033}{TCP\+\_\+\+BIND\+\_\+\+HOST}}, \mbox{\hyperlink{bt__server_8h_source_l00018}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::tcp\+\_\+port}}, \mbox{\hyperlink{transport_8h_source_l00043}{transport\+\_\+cfg\+\_\+t\+::tcp\+\_\+port}}, \mbox{\hyperlink{transport_8c_source_l00034}{transport\+\_\+init()}}, \mbox{\hyperlink{transport_8h_source_l00029}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}}, \mbox{\hyperlink{transport_8h_source_l00028}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}, \mbox{\hyperlink{transport_8c_source_l00273}{transport\+\_\+listen()}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}} und \mbox{\hyperlink{bt__server_8h_source_l00017}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::use\+\_\+tcp}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}}, \doxymbox{\hyperlink{config_8h_source_l00017}{CFG\+\_\+\+RFCOMM\+\_\+\+CHANNEL}}, \doxymbox{\hyperlink{bt__server_8c_source_l00054}{g\+\_\+listener}}, \doxymbox{\hyperlink{bt__server_8c_source_l00056}{g\+\_\+peer\+\_\+addr}}, \doxymbox{\hyperlink{bt__server_8c_source_l00055}{g\+\_\+shutdown\+\_\+acked}}, \doxymbox{\hyperlink{transport_8h_source_l00044}{transport\+\_\+cfg\+\_\+t::\+host}}, \doxymbox{\hyperlink{transport_8h_source_l00043}{transport\+\_\+cfg\+\_\+t::\+kind}}, \doxymbox{\hyperlink{bt__server_8h_source_l00024}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+peer\+\_\+addr}}, \doxymbox{\hyperlink{transport_8h_source_l00047}{transport\+\_\+cfg\+\_\+t::\+rfcomm\+\_\+channel}}, \doxymbox{\hyperlink{bt__server_8c_source_l00034}{TCP\+\_\+\+BIND\+\_\+\+HOST}}, \doxymbox{\hyperlink{bt__server_8h_source_l00021}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+tcp\+\_\+port}}, \doxymbox{\hyperlink{transport_8h_source_l00045}{transport\+\_\+cfg\+\_\+t::\+tcp\+\_\+port}}, \doxymbox{\hyperlink{transport_8c_source_l00033}{transport\+\_\+init()}}, \doxymbox{\hyperlink{transport_8h_source_l00031}{TRANSPORT\+\_\+\+KIND\+\_\+\+RFCOMM}}, \doxymbox{\hyperlink{transport_8h_source_l00030}{TRANSPORT\+\_\+\+KIND\+\_\+\+TCP}}, \doxymbox{\hyperlink{transport_8c_source_l00297}{transport\+\_\+listen()}}, \doxymbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+OK}} und \doxymbox{\hyperlink{bt__server_8h_source_l00020}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+use\+\_\+tcp}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=349pt]{d3/da7/bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914_icgraph}
+\includegraphics[width=330pt]{d3/da7/bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{bt__server_8c_ac64a87114da5e680f9f1268622b86525}\index{bt\_server.c@{bt\_server.c}!bt\_server\_shutdown\_acked@{bt\_server\_shutdown\_acked}}
@@ -219,18 +219,24 @@ bool bt\+\_\+server\+\_\+shutdown\+\_\+acked (\begin{DoxyParamCaption}\item[{voi
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00087}{87}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00095}{95}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00052}{g\+\_\+shutdown\+\_\+acked}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00095}{bt\+\_\+server\+\_\+shutdown\+\_\+acked()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00055}{g\+\_\+shutdown\+\_\+acked}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00095}{bt\+\_\+server\+\_\+shutdown\+\_\+acked()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{d3/da7/bt__server_8c_ac64a87114da5e680f9f1268622b86525_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -245,60 +251,120 @@ void \texorpdfstring{$\ast$}{*} bt\+\_\+server\+\_\+thread (\begin{DoxyParamCapt
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00345}{345}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00407}{407}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{config_8h_source_l00017}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{proto__stream_8c_source_l00012}{proto\+\_\+stream\+\_\+reset()}}, \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}}, \mbox{\hyperlink{bt__server_8c_source_l00270}{receive\+\_\+timeout\+\_\+ms()}}, \mbox{\hyperlink{bt__server_8c_source_l00332}{send\+\_\+periodic\+\_\+status()}}, \mbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t\+::session}}, \mbox{\hyperlink{session_8c_source_l00017}{session\+\_\+reset()}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}}, \mbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t\+::stop}}, \mbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t\+::stream}}, \mbox{\hyperlink{transport_8c_source_l00034}{transport\+\_\+init()}} und \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}, \doxymbox{\hyperlink{config_8h_source_l00016}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00011}{proto\+\_\+stream\+\_\+reset()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00223}{receive\+\_\+data()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00337}{receive\+\_\+timeout\+\_\+ms()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00049}{shutdown\+\_\+t::\+seen}}, \doxymbox{\hyperlink{bt__server_8c_source_l00394}{send\+\_\+periodic\+\_\+status()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t::\+session}}, \doxymbox{\hyperlink{session_8c_source_l00016}{session\+\_\+reset()}}, \doxymbox{\hyperlink{shared_8c_source_l00209}{shared\+\_\+running()}}, \doxymbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t::\+stop}}, \doxymbox{\hyperlink{bt__server_8c_source_l00040}{connection\+\_\+t::\+stream}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \doxymbox{\hyperlink{transport_8c_source_l00033}{transport\+\_\+init()}} und \doxymbox{\hyperlink{transport_8c_source_l00041}{transport\+\_\+is\+\_\+open()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=255pt]{d3/da7/bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7_icgraph}
+\includegraphics[width=242pt]{d3/da7/bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a}\index{bt\_server.c@{bt\_server.c}!check\_link\_timeouts@{check\_link\_timeouts}}
+\index{check\_link\_timeouts@{check\_link\_timeouts}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{check\_link\_timeouts()}{check\_link\_timeouts()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a} 
+void check\+\_\+link\+\_\+timeouts (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00270}{270}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00084}{COMM\+\_\+\+IDLE\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00079}{COMM\+\_\+\+PARTIAL\+\_\+\+FRAME\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00044}{connection\+\_\+t::\+last\+\_\+auth\+\_\+us}}, \doxymbox{\hyperlink{bt__server_8c_source_l00045}{connection\+\_\+t::\+partial\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{bt__server_8c_source_l00043}{connection\+\_\+t::\+peer\+\_\+verified}}, \doxymbox{\hyperlink{time__utils_8c_source_l00036}{time\+\_\+age\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}} und \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{bt__server_8c_a2e63840a3915e430118c85c16f250e1c}\index{bt\_server.c@{bt\_server.c}!check\_peer@{check\_peer}}
+\index{check\_peer@{check\_peer}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{check\_peer()}{check\_peer()}}
+{\footnotesize\ttfamily \label{bt__server_8c_a2e63840a3915e430118c85c16f250e1c} 
+bool check\+\_\+peer (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00291}{291}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00291}{check\+\_\+peer()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00056}{g\+\_\+peer\+\_\+addr}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{bt__server_8c_source_l00043}{connection\+\_\+t::\+peer\+\_\+verified}}, \doxymbox{\hyperlink{transport_8c_source_l00046}{transport\+\_\+close()}} und \doxymbox{\hyperlink{transport_8c_source_l00428}{transport\+\_\+peer\+\_\+is()}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00291}{check\+\_\+peer()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a2e63840a3915e430118c85c16f250e1c_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{d3/da7/bt__server_8c_a2e63840a3915e430118c85c16f250e1c_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}\index{bt\_server.c@{bt\_server.c}!conn\_close@{conn\_close}}
 \index{conn\_close@{conn\_close}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{conn\_close()}{conn\_close()}}
 {\footnotesize\ttfamily \label{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6} 
-void conn\+\_\+close (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{reason}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void conn\+\_\+close (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{reason}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00092}{92}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00100}{100}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00040}{connection\+\_\+t\+::discarded}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t\+::session}}, \mbox{\hyperlink{session_8c_source_l00017}{session\+\_\+reset()}}, \mbox{\hyperlink{transport_8c_source_l00047}{transport\+\_\+close()}} und \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00041}{connection\+\_\+t::\+discarded}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t::\+session}}, \doxymbox{\hyperlink{session_8c_source_l00016}{session\+\_\+reset()}}, \doxymbox{\hyperlink{transport_8c_source_l00046}{transport\+\_\+close()}} und \doxymbox{\hyperlink{transport_8c_source_l00041}{transport\+\_\+is\+\_\+open()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}, \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}} und \mbox{\hyperlink{bt__server_8c_source_l00104}{send\+\_\+frame()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00223}{receive\+\_\+data()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00112}{send\+\_\+frame()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=289pt]{d3/da7/bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6_cgraph}
+\includegraphics[width=275pt]{d3/da7/bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -309,30 +375,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{handle\_frame@{handle\_frame}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{handle\_frame()}{handle\_frame()}}
 {\footnotesize\ttfamily \label{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51} 
-void handle\+\_\+frame (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void handle\+\_\+frame (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00162}{162}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00170}{170}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00040}{connection\+\_\+t\+::discarded}}, \mbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t\+::have\+\_\+msg}}, \mbox{\hyperlink{shared_8h_source_l00037}{comm\+\_\+data\+\_\+t\+::last\+\_\+valid\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t\+::level}}, \mbox{\hyperlink{protocol_8h_source_l00025}{MSG\+\_\+\+HEARTBEAT}}, \mbox{\hyperlink{protocol_8h_source_l00026}{MSG\+\_\+\+STOP}}, \mbox{\hyperlink{protocol_8h_source_l00067}{proto\+\_\+frame\+\_\+t\+::payload}}, \mbox{\hyperlink{protocol_8c_source_l00105}{proto\+\_\+decode()}}, \mbox{\hyperlink{protocol_8c_source_l00129}{proto\+\_\+level\+\_\+valid()}}, \mbox{\hyperlink{protocol_8h_source_l00066}{proto\+\_\+frame\+\_\+t\+::seq}}, \mbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t\+::session}}, \mbox{\hyperlink{session_8c_source_l00064}{session\+\_\+check\+\_\+rx()}}, \mbox{\hyperlink{protocol_8h_source_l00065}{proto\+\_\+frame\+\_\+t\+::session\+\_\+id}}, \mbox{\hyperlink{session_8h_source_l00024}{SESSION\+\_\+\+OK}}, \mbox{\hyperlink{shared_8c_source_l00111}{shared\+\_\+comm\+\_\+write()}}, \mbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t\+::stop}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}} und \mbox{\hyperlink{protocol_8h_source_l00063}{proto\+\_\+frame\+\_\+t\+::type}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00041}{connection\+\_\+t::\+discarded}}, \doxymbox{\hyperlink{bt__server_8c_source_l00170}{handle\+\_\+frame()}}, \doxymbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t::\+have\+\_\+msg}}, \doxymbox{\hyperlink{bt__server_8c_source_l00044}{connection\+\_\+t::\+last\+\_\+auth\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t::\+last\+\_\+valid\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00033}{comm\+\_\+data\+\_\+t::\+level}}, \doxymbox{\hyperlink{protocol_8h_source_l00024}{MSG\+\_\+\+HEARTBEAT}}, \doxymbox{\hyperlink{protocol_8h_source_l00025}{MSG\+\_\+\+STOP}}, \doxymbox{\hyperlink{protocol_8h_source_l00066}{proto\+\_\+frame\+\_\+t::\+payload}}, \doxymbox{\hyperlink{protocol_8c_source_l00104}{proto\+\_\+decode()}}, \doxymbox{\hyperlink{protocol_8c_source_l00128}{proto\+\_\+level\+\_\+valid()}}, \doxymbox{\hyperlink{protocol_8h_source_l00065}{proto\+\_\+frame\+\_\+t::\+seq}}, \doxymbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t::\+session}}, \doxymbox{\hyperlink{session_8c_source_l00063}{session\+\_\+check\+\_\+rx()}}, \doxymbox{\hyperlink{protocol_8h_source_l00064}{proto\+\_\+frame\+\_\+t::\+session\+\_\+id}}, \doxymbox{\hyperlink{session_8h_source_l00023}{SESSION\+\_\+\+OK}}, \doxymbox{\hyperlink{shared_8c_source_l00110}{shared\+\_\+comm\+\_\+write()}}, \doxymbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t::\+stop}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}} und \doxymbox{\hyperlink{protocol_8h_source_l00062}{proto\+\_\+frame\+\_\+t::\+type}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00212}{receive\+\_\+data()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00170}{handle\+\_\+frame()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00223}{receive\+\_\+data()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -343,30 +407,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{handle\_shutdown@{handle\_shutdown}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{handle\_shutdown()}{handle\_shutdown()}}
 {\footnotesize\ttfamily \label{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491} 
-void handle\+\_\+shutdown (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\mbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sd}{, }\item[{bool}]{stop\+\_\+received}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void handle\+\_\+shutdown (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\doxymbox{\hyperlink{structshutdown__t}{shutdown\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sd}{, }\item[{bool}]{stop\+\_\+received}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00291}{291}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00358}{358}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{shared_8h_source_l00057}{motor\+\_\+status\+\_\+t\+::applied\+\_\+level}}, \mbox{\hyperlink{bt__server_8c_source_l00046}{shutdown\+\_\+t\+::done}}, \mbox{\hyperlink{bt__server_8c_source_l00052}{g\+\_\+shutdown\+\_\+acked}}, \mbox{\hyperlink{shared_8h_source_l00058}{motor\+\_\+status\+\_\+t\+::generation}}, \mbox{\hyperlink{shared_8h_source_l00047}{safety\+\_\+state\+\_\+t\+::generation}}, \mbox{\hyperlink{bt__server_8c_source_l00047}{shutdown\+\_\+t\+::generation}}, \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{protocol_8h_source_l00028}{MSG\+\_\+\+ACK}}, \mbox{\hyperlink{bt__server_8c_source_l00045}{shutdown\+\_\+t\+::seen}}, \mbox{\hyperlink{bt__server_8c_source_l00104}{send\+\_\+frame()}}, \mbox{\hyperlink{bt__server_8c_source_l00137}{send\+\_\+status()}}, \mbox{\hyperlink{shared_8c_source_l00182}{shared\+\_\+motor\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00139}{shared\+\_\+state\+\_\+read()}}, \mbox{\hyperlink{pi2__config_8h_source_l00072}{SHUTDOWN\+\_\+\+MOTOR\+\_\+\+WAIT\+\_\+\+MS}}, \mbox{\hyperlink{bt__server_8c_source_l00048}{shutdown\+\_\+t\+::since\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00041}{STATE\+\_\+\+SHUTDOWN}}, \mbox{\hyperlink{time__utils_8c_source_l00037}{time\+\_\+age\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00050}{shutdown\+\_\+t::\+done}}, \doxymbox{\hyperlink{bt__server_8c_source_l00055}{g\+\_\+shutdown\+\_\+acked}}, \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{protocol_8h_source_l00027}{MSG\+\_\+\+ACK}}, \doxymbox{\hyperlink{shared_8h_source_l00059}{motor\+\_\+status\+\_\+t::\+off\+\_\+in\+\_\+shutdown}}, \doxymbox{\hyperlink{bt__server_8c_source_l00049}{shutdown\+\_\+t::\+seen}}, \doxymbox{\hyperlink{bt__server_8c_source_l00112}{send\+\_\+frame()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00145}{send\+\_\+status()}}, \doxymbox{\hyperlink{shared_8c_source_l00181}{shared\+\_\+motor\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00138}{shared\+\_\+state\+\_\+read()}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00074}{SHUTDOWN\+\_\+\+MOTOR\+\_\+\+WAIT\+\_\+\+MS}}, \doxymbox{\hyperlink{bt__server_8c_source_l00051}{shutdown\+\_\+t::\+since\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00041}{safety\+\_\+state\+\_\+t::\+state}}, \doxymbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+SHUTDOWN}}, \doxymbox{\hyperlink{time__utils_8c_source_l00036}{time\+\_\+age\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \doxymbox{\hyperlink{transport_8c_source_l00041}{transport\+\_\+is\+\_\+open()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -377,64 +439,60 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{receive\_data@{receive\_data}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{receive\_data()}{receive\_data()}}
 {\footnotesize\ttfamily \label{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e} 
-void receive\+\_\+data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void receive\+\_\+data (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{\doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{int32\+\_\+t}]{timeout\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00212}{212}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00223}{223}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00162}{handle\+\_\+frame()}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{protocol_8h_source_l00057}{PROTO\+\_\+\+MAX\+\_\+\+FRAME}}, \mbox{\hyperlink{proto__stream_8h_source_l00025}{PROTO\+\_\+\+STREAM\+\_\+\+BUF\+\_\+\+LEN}}, \mbox{\hyperlink{proto__stream_8h_source_l00030}{PROTO\+\_\+\+STREAM\+\_\+\+DESYNC}}, \mbox{\hyperlink{proto__stream_8h_source_l00028}{PROTO\+\_\+\+STREAM\+\_\+\+FRAME}}, \mbox{\hyperlink{proto__stream_8c_source_l00019}{proto\+\_\+stream\+\_\+free()}}, \mbox{\hyperlink{proto__stream_8c_source_l00043}{proto\+\_\+stream\+\_\+next()}}, \mbox{\hyperlink{proto__stream_8c_source_l00029}{proto\+\_\+stream\+\_\+push()}}, \mbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t\+::stream}}, \mbox{\hyperlink{transport_8h_source_l00038}{TRANSPORT\+\_\+\+CLOSED}}, \mbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+ERR}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}} und \mbox{\hyperlink{transport_8c_source_l00358}{transport\+\_\+recv()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00170}{handle\+\_\+frame()}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t::\+len}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{bt__server_8c_source_l00045}{connection\+\_\+t::\+partial\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{protocol_8h_source_l00056}{PROTO\+\_\+\+MAX\+\_\+\+FRAME}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00024}{PROTO\+\_\+\+STREAM\+\_\+\+BUF\+\_\+\+LEN}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00029}{PROTO\+\_\+\+STREAM\+\_\+\+DESYNC}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00027}{PROTO\+\_\+\+STREAM\+\_\+\+FRAME}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00018}{proto\+\_\+stream\+\_\+free()}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00042}{proto\+\_\+stream\+\_\+next()}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00028}{proto\+\_\+stream\+\_\+push()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00223}{receive\+\_\+data()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00040}{connection\+\_\+t::\+stream}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{transport_8h_source_l00040}{TRANSPORT\+\_\+\+CLOSED}}, \doxymbox{\hyperlink{transport_8h_source_l00039}{TRANSPORT\+\_\+\+ERR}}, \doxymbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+OK}} und \doxymbox{\hyperlink{transport_8c_source_l00382}{transport\+\_\+recv()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00223}{receive\+\_\+data()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/da7/bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e_icgraph}
+\includegraphics[width=349pt]{d3/da7/bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}\index{bt\_server.c@{bt\_server.c}!receive\_timeout\_ms@{receive\_timeout\_ms}}
 \index{receive\_timeout\_ms@{receive\_timeout\_ms}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{receive\_timeout\_ms()}{receive\_timeout\_ms()}}
 {\footnotesize\ttfamily \label{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a} 
-int32\+\_\+t receive\+\_\+timeout\+\_\+ms (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+int32\+\_\+t receive\+\_\+timeout\+\_\+ms (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00270}{270}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00337}{337}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00017}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{bt__server_8c_source_l00041}{connection\+\_\+t\+::next\+\_\+status\+\_\+us}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}} und \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+Benutzt \doxymbox{\hyperlink{config_8h_source_l00016}{CFG\+\_\+\+COMM\+\_\+\+POLL\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{bt__server_8c_source_l00042}{connection\+\_\+t::\+next\+\_\+status\+\_\+us}}, \doxymbox{\hyperlink{bt__server_8c_source_l00337}{receive\+\_\+timeout\+\_\+ms()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}} und \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00337}{receive\+\_\+timeout\+\_\+ms()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=312pt]{d3/da7/bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a_cgraph}
+\includegraphics[width=294pt]{d3/da7/bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -445,30 +503,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{send\_frame@{send\_frame}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{send\_frame()}{send\_frame()}}
 {\footnotesize\ttfamily \label{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce} 
-bool send\+\_\+frame (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{uint8\+\_\+t}]{type}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{uint16\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool send\+\_\+frame (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{, }\item[{uint8\+\_\+t}]{type}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{uint16\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00104}{104}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00112}{112}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00092}{conn\+\_\+close()}}, \mbox{\hyperlink{session_8h_source_l00034}{session\+\_\+t\+::id}}, \mbox{\hyperlink{protocol_8h_source_l00064}{proto\+\_\+frame\+\_\+t\+::len}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{protocol_8h_source_l00067}{proto\+\_\+frame\+\_\+t\+::payload}}, \mbox{\hyperlink{protocol_8c_source_l00077}{proto\+\_\+encode()}}, \mbox{\hyperlink{protocol_8h_source_l00057}{PROTO\+\_\+\+MAX\+\_\+\+FRAME}}, \mbox{\hyperlink{protocol_8h_source_l00056}{PROTO\+\_\+\+MAX\+\_\+\+PAYLOAD}}, \mbox{\hyperlink{bt__server_8c_source_l00034}{SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{protocol_8h_source_l00066}{proto\+\_\+frame\+\_\+t\+::seq}}, \mbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t\+::session}}, \mbox{\hyperlink{session_8h_source_l00028}{SESSION\+\_\+\+ERR\+\_\+\+EXHAUSTED}}, \mbox{\hyperlink{protocol_8h_source_l00065}{proto\+\_\+frame\+\_\+t\+::session\+\_\+id}}, \mbox{\hyperlink{session_8c_source_l00083}{session\+\_\+next\+\_\+tx\+\_\+seq()}}, \mbox{\hyperlink{session_8h_source_l00024}{SESSION\+\_\+\+OK}}, \mbox{\hyperlink{transport_8h_source_l00035}{TRANSPORT\+\_\+\+OK}}, \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}} und \mbox{\hyperlink{protocol_8h_source_l00063}{proto\+\_\+frame\+\_\+t\+::type}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00100}{conn\+\_\+close()}}, \doxymbox{\hyperlink{session_8h_source_l00033}{session\+\_\+t::\+id}}, \doxymbox{\hyperlink{protocol_8h_source_l00063}{proto\+\_\+frame\+\_\+t::\+len}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{protocol_8h_source_l00066}{proto\+\_\+frame\+\_\+t::\+payload}}, \doxymbox{\hyperlink{protocol_8c_source_l00076}{proto\+\_\+encode()}}, \doxymbox{\hyperlink{protocol_8h_source_l00056}{PROTO\+\_\+\+MAX\+\_\+\+FRAME}}, \doxymbox{\hyperlink{protocol_8h_source_l00055}{PROTO\+\_\+\+MAX\+\_\+\+PAYLOAD}}, \doxymbox{\hyperlink{bt__server_8c_source_l00112}{send\+\_\+frame()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00035}{SEND\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{protocol_8h_source_l00065}{proto\+\_\+frame\+\_\+t::\+seq}}, \doxymbox{\hyperlink{bt__server_8c_source_l00039}{connection\+\_\+t::\+session}}, \doxymbox{\hyperlink{session_8h_source_l00027}{SESSION\+\_\+\+ERR\+\_\+\+EXHAUSTED}}, \doxymbox{\hyperlink{protocol_8h_source_l00064}{proto\+\_\+frame\+\_\+t::\+session\+\_\+id}}, \doxymbox{\hyperlink{session_8c_source_l00082}{session\+\_\+next\+\_\+tx\+\_\+seq()}}, \doxymbox{\hyperlink{session_8h_source_l00023}{SESSION\+\_\+\+OK}}, \doxymbox{\hyperlink{transport_8h_source_l00037}{TRANSPORT\+\_\+\+OK}}, \doxymbox{\hyperlink{transport_8c_source_l00347}{transport\+\_\+send()}} und \doxymbox{\hyperlink{protocol_8h_source_l00062}{proto\+\_\+frame\+\_\+t::\+type}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}} und \mbox{\hyperlink{bt__server_8c_source_l00137}{send\+\_\+status()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00112}{send\+\_\+frame()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00145}{send\+\_\+status()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -479,30 +535,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{send\_periodic\_status@{send\_periodic\_status}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{send\_periodic\_status()}{send\_periodic\_status()}}
 {\footnotesize\ttfamily \label{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5} 
-void send\+\_\+periodic\+\_\+status (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void send\+\_\+periodic\+\_\+status (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00332}{332}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00394}{394}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00015}{CFG\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS}}, \mbox{\hyperlink{bt__server_8c_source_l00037}{connection\+\_\+t\+::link}}, \mbox{\hyperlink{bt__server_8c_source_l00041}{connection\+\_\+t\+::next\+\_\+status\+\_\+us}}, \mbox{\hyperlink{bt__server_8c_source_l00137}{send\+\_\+status()}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{transport_8c_source_l00042}{transport\+\_\+is\+\_\+open()}}.
+Benutzt \doxymbox{\hyperlink{config_8h_source_l00014}{CFG\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS}}, \doxymbox{\hyperlink{bt__server_8c_source_l00038}{connection\+\_\+t::\+link}}, \doxymbox{\hyperlink{bt__server_8c_source_l00042}{connection\+\_\+t::\+next\+\_\+status\+\_\+us}}, \doxymbox{\hyperlink{bt__server_8c_source_l00394}{send\+\_\+periodic\+\_\+status()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00145}{send\+\_\+status()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \doxymbox{\hyperlink{transport_8c_source_l00041}{transport\+\_\+is\+\_\+open()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00394}{send\+\_\+periodic\+\_\+status()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -513,30 +567,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{send\_status@{send\_status}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{send\_status()}{send\_status()}}
 {\footnotesize\ttfamily \label{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317} 
-bool send\+\_\+status (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool send\+\_\+status (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structconnection__t}{connection\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{conn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00137}{137}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00145}{145}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00074}{proto\+\_\+status\+\_\+t\+::d1\+\_\+mm}}, \mbox{\hyperlink{protocol_8h_source_l00075}{proto\+\_\+status\+\_\+t\+::d2\+\_\+mm}}, \mbox{\hyperlink{protocol_8h_source_l00049}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \mbox{\hyperlink{shared_8h_source_l00026}{sensor\+\_\+data\+\_\+t\+::distance\+\_\+mm}}, \mbox{\hyperlink{protocol_8h_source_l00072}{proto\+\_\+status\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t\+::error}}, \mbox{\hyperlink{protocol_8h_source_l00073}{proto\+\_\+status\+\_\+t\+::level}}, \mbox{\hyperlink{shared_8h_source_l00044}{safety\+\_\+state\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{protocol_8h_source_l00027}{MSG\+\_\+\+STATUS}}, \mbox{\hyperlink{protocol_8h_source_l00060}{PROTO\+\_\+\+STATUS\+\_\+\+LEN}}, \mbox{\hyperlink{protocol_8c_source_l00134}{proto\+\_\+status\+\_\+pack()}}, \mbox{\hyperlink{bt__server_8c_source_l00104}{send\+\_\+frame()}}, \mbox{\hyperlink{shared_8c_source_l00100}{shared\+\_\+sensor\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00139}{shared\+\_\+state\+\_\+read()}}, \mbox{\hyperlink{protocol_8h_source_l00071}{proto\+\_\+status\+\_\+t\+::state}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}} und \mbox{\hyperlink{shared_8h_source_l00027}{sensor\+\_\+data\+\_\+t\+::valid}}.
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00073}{proto\+\_\+status\+\_\+t::\+d1\+\_\+mm}}, \doxymbox{\hyperlink{protocol_8h_source_l00074}{proto\+\_\+status\+\_\+t::\+d2\+\_\+mm}}, \doxymbox{\hyperlink{protocol_8h_source_l00048}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \doxymbox{\hyperlink{shared_8h_source_l00025}{sensor\+\_\+data\+\_\+t::\+distance\+\_\+mm}}, \doxymbox{\hyperlink{protocol_8h_source_l00071}{proto\+\_\+status\+\_\+t::\+error}}, \doxymbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t::\+error}}, \doxymbox{\hyperlink{protocol_8h_source_l00072}{proto\+\_\+status\+\_\+t::\+level}}, \doxymbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t::\+motor\+\_\+level}}, \doxymbox{\hyperlink{protocol_8h_source_l00026}{MSG\+\_\+\+STATUS}}, \doxymbox{\hyperlink{protocol_8h_source_l00059}{PROTO\+\_\+\+STATUS\+\_\+\+LEN}}, \doxymbox{\hyperlink{protocol_8c_source_l00133}{proto\+\_\+status\+\_\+pack()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00112}{send\+\_\+frame()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00145}{send\+\_\+status()}}, \doxymbox{\hyperlink{shared_8c_source_l00099}{shared\+\_\+sensor\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00138}{shared\+\_\+state\+\_\+read()}}, \doxymbox{\hyperlink{protocol_8h_source_l00070}{proto\+\_\+status\+\_\+t::\+state}}, \doxymbox{\hyperlink{shared_8h_source_l00041}{safety\+\_\+state\+\_\+t::\+state}} und \doxymbox{\hyperlink{shared_8h_source_l00026}{sensor\+\_\+data\+\_\+t::\+valid}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}} und \mbox{\hyperlink{bt__server_8c_source_l00332}{send\+\_\+periodic\+\_\+status()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00394}{send\+\_\+periodic\+\_\+status()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00145}{send\+\_\+status()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/da7/bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -545,22 +597,36 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \end{figure}
 
 
-\label{doc-var-members}
+\label{bt__server_8c_doc-var-members}
 \Hypertarget{bt__server_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{bt__server_8c_a79bccec029943fdcd340b7a829807954}\index{bt\_server.c@{bt\_server.c}!g\_listener@{g\_listener}}
 \index{g\_listener@{g\_listener}!bt\_server.c@{bt\_server.c}}
 \doxysubsubsection{\texorpdfstring{g\_listener}{g\_listener}}
 {\footnotesize\ttfamily \label{bt__server_8c_a79bccec029943fdcd340b7a829807954} 
-\mbox{\hyperlink{structtransport__t}{transport\+\_\+t}} g\+\_\+listener\hspace{0.3cm}{\ttfamily [static]}}
+\doxymbox{\hyperlink{structtransport__t}{transport\+\_\+t}} g\+\_\+listener\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00051}{51}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00054}{54}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{bt__server_8c_source_l00082}{bt\+\_\+server\+\_\+close()}} und \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00090}{bt\+\_\+server\+\_\+close()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}}.
+
+\Hypertarget{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}\index{bt\_server.c@{bt\_server.c}!g\_peer\_addr@{g\_peer\_addr}}
+\index{g\_peer\_addr@{g\_peer\_addr}!bt\_server.c@{bt\_server.c}}
+\doxysubsubsection{\texorpdfstring{g\_peer\_addr}{g\_peer\_addr}}
+{\footnotesize\ttfamily \label{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d} 
+\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} g\+\_\+peer\+\_\+addr\+[\doxymbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\+\_\+\+BTADDR\+\_\+\+LEN}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00056}{56}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00291}{check\+\_\+peer()}}.
 
 \Hypertarget{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}\index{bt\_server.c@{bt\_server.c}!g\_shutdown\_acked@{g\_shutdown\_acked}}
 \index{g\_shutdown\_acked@{g\_shutdown\_acked}!bt\_server.c@{bt\_server.c}}
@@ -570,9 +636,9 @@ atomic\+\_\+bool g\+\_\+shutdown\+\_\+acked\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{bt__server_8c_source_l00052}{52}} der Datei \mbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{bt__server_8c_source_l00055}{55}} der Datei \doxymbox{\hyperlink{bt__server_8c_source}{bt\+\_\+server.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}, \mbox{\hyperlink{bt__server_8c_source_l00087}{bt\+\_\+server\+\_\+shutdown\+\_\+acked()}} und \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00095}{bt\+\_\+server\+\_\+shutdown\+\_\+acked()}} und \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}.
 

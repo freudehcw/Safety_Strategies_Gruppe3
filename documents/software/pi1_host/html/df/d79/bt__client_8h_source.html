@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/pi1_host/bt_client.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('df/d79/bt__client_8h_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('df/d79/bt__client_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,7 +119,7 @@ $(function(){initNavTree('df/d79/bt__client_8h_source.html','../../',''); });
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Ablauf (Phasen):</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *   GETRENNT   -&gt; jede Sekunde ein Verbindungsversuch (RFCOMM oder TCP)</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *   VERBINDEN  -&gt; nicht blockierender Verbindungsaufbau (hoechstens 5 s)</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *   VERBINDEN  -&gt; nicht blockierender Verbindungsaufbau (hoechstens 10 s)</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> *   WARTEN     -&gt; auf die erste STATUS-Nachricht warten und daraus die</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *                 Session-ID uebernehmen (hoechstens 1 s, sonst neu verbinden)</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *   ONLINE     -&gt; alle 100 ms HEARTBEAT mit der Sollstufe (nur wenn eine Stufe</span></div>
@@ -109,28 +130,27 @@ $(function(){initNavTree('df/d79/bt__client_8h_source.html','../../',''); });
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * Der Thread ist der einzige Schreiber von link_status und der einzige</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * Nutzer von crypto_seal/crypto_open (siehe crypto_utils.h).</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#ifndef PI1_BT_CLIENT_H</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#define PI1_BT_CLIENT_H</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d02/transport_8h.html">transport.h</a>&quot;</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d6/d0a/structcomm__cfg__t.html">   26</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">   27</a></span>    <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> <a class="code hl_variable" href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">transport</a>; <span class="comment">/* Ziel: RFCOMM-Adresse oder TCP-Host/Port */</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>} <a class="code hl_struct" href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifndef PI1_BT_CLIENT_H</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define PI1_BT_CLIENT_H</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d02/transport_8h.html">transport.h</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d6/d0a/structcomm__cfg__t.html">   25</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">   26</a></span>    <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> <a class="code hl_variable" href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">transport</a>; <span class="comment">/* Ziel: RFCOMM-Adresse oder TCP-Host/Port */</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>} <a class="code hl_struct" href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a>;</div>
 </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">/* arg zeigt auf ein comm_cfg_t, das bis zum Thread-Ende gueltig bleibt. */</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../df/d79/bt__client_8h.html#a37e0ba3f2ec411cd88f01a3625e2ce5b">comm_thread</a>(<span class="keywordtype">void</span> *arg);</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#endif </span><span class="comment">/* PI1_BT_CLIENT_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="abt__client_8h_html_a37e0ba3f2ec411cd88f01a3625e2ce5b"><div class="ttname"><a href="../../df/d79/bt__client_8h.html#a37e0ba3f2ec411cd88f01a3625e2ce5b">comm_thread</a></div><div class="ttdeci">void * comm_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/de6/bt__client_8c_source.html#l00477">bt_client.c:477</a></div></div>
-<div class="ttc" id="astructcomm__cfg__t_html"><div class="ttname"><a href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00026">bt_client.h:26</a></div></div>
-<div class="ttc" id="astructcomm__cfg__t_html_abe9d3095c1e3203dedf0b9f7f4e0dce8"><div class="ttname"><a href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">comm_cfg_t::transport</a></div><div class="ttdeci">transport_cfg_t transport</div><div class="ttdef"><b>Definition</b> <a href="#l00027">bt_client.h:27</a></div></div>
-<div class="ttc" id="astructtransport__cfg__t_html"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../d2/d02/transport_8h_source.html#l00040">transport.h:40</a></div></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/* arg zeigt auf ein comm_cfg_t, das bis zum Thread-Ende gueltig bleibt. */</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b">comm_thread</a>(<span class="keywordtype">void</span> *arg);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#endif </span><span class="comment">/* PI1_BT_CLIENT_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="abt__client_8c_html_a37e0ba3f2ec411cd88f01a3625e2ce5b"><div class="ttname"><a href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b">comm_thread</a></div><div class="ttdeci">void * comm_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/de6/bt__client_8c_source.html#l00497">bt_client.c:497</a></div></div>
+<div class="ttc" id="astructcomm__cfg__t_html"><div class="ttname"><a href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00025">bt_client.h:25</a></div></div>
+<div class="ttc" id="astructcomm__cfg__t_html_abe9d3095c1e3203dedf0b9f7f4e0dce8"><div class="ttname"><a href="../../d6/d0a/structcomm__cfg__t.html#abe9d3095c1e3203dedf0b9f7f4e0dce8">comm_cfg_t::transport</a></div><div class="ttdeci">transport_cfg_t transport</div><div class="ttdef"><b>Definition</b> <a href="#l00026">bt_client.h:26</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../d2/d02/transport_8h_source.html#l00042">transport.h:42</a></div></div>
 <div class="ttc" id="atransport_8h_html"><div class="ttname"><a href="../../d2/d02/transport_8h.html">transport.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -139,7 +159,7 @@ $(function(){initNavTree('df/d79/bt__client_8h_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_05bdffe12e6347c445ce2281a2123cd9.html">pi1_host</a></li><li class="navelem"><a href="../../df/d79/bt__client_8h.html">bt_client.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

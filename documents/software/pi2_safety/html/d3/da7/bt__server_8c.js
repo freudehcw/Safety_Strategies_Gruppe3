@@ -9,6 +9,8 @@ var bt__server_8c =
     [ "bt_server_init", "d3/da7/bt__server_8c.html#ac4b606f1c1d98d0ca4d171da86695914", null ],
     [ "bt_server_shutdown_acked", "d3/da7/bt__server_8c.html#ac64a87114da5e680f9f1268622b86525", null ],
     [ "bt_server_thread", "d3/da7/bt__server_8c.html#a4a48d2dd5abde0f7bd9425106411cad7", null ],
+    [ "check_link_timeouts", "d3/da7/bt__server_8c.html#a57dba46012dbdb4df5a6b8a637c9c57a", null ],
+    [ "check_peer", "d3/da7/bt__server_8c.html#a2e63840a3915e430118c85c16f250e1c", null ],
     [ "conn_close", "d3/da7/bt__server_8c.html#ab0c56614a9e4b504cc4b21dec88418b6", null ],
     [ "handle_frame", "d3/da7/bt__server_8c.html#a30f1f5aea40a123e6c862afd04ce0c51", null ],
     [ "handle_shutdown", "d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491", null ],
@@ -18,5 +20,6 @@ var bt__server_8c =
     [ "send_periodic_status", "d3/da7/bt__server_8c.html#a8977bbbeffc7520b3524cc8653e2bff5", null ],
     [ "send_status", "d3/da7/bt__server_8c.html#aafe8a8c1dd8ca705ea6678a34d22a317", null ],
     [ "g_listener", "d3/da7/bt__server_8c.html#a79bccec029943fdcd340b7a829807954", null ],
+    [ "g_peer_addr", "d3/da7/bt__server_8c.html#a3b370cbee8233a29a29ad985fb6f0c3d", null ],
     [ "g_shutdown_acked", "d3/da7/bt__server_8c.html#a85b11e821c4467fd80932a2dc45dca90", null ]
 ];

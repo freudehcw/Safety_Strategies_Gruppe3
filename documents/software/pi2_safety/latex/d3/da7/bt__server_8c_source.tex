@@ -1,6 +1,6 @@
 \doxysection{bt\+\_\+server.\+c}
 \hypertarget{bt__server_8c_source}{}\label{bt__server_8c_source}\index{src/pi2\_safety/bt\_server.c@{src/pi2\_safety/bt\_server.c}}
-\mbox{\hyperlink{bt__server_8c}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{bt__server_8c}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00002}00002\ \textcolor{comment}{\ *\ bt\_server.c\ -\/\ Kommunikations-\/Thread\ von\ Pi\ 2:\ Verbindung\ annehmen,}}
@@ -16,363 +16,432 @@
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00012}00012\ \textcolor{comment}{\ *\ proto\_encode/proto\_decode.\ Nur\ dieser\ Thread\ verwendet\ die\ Kryptografie.}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00013}00013\ \textcolor{comment}{\ *}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00014}00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00015}00015\ \textcolor{comment}{\ *\ und\ Claude\ Opus\ 5.5),\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00015}00015\ \textcolor{comment}{\ *\ und\ Claude\ Opus\ 5.5).}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00016}00016\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bt__server_8h}{bt\_server.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{bt__server_8h}{bt\_server.h}}"{}}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00018}00018\ }
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stdatomic.h>}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <string.h>}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00023}00023\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00024}00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{config_8h}{config.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00025}00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{proto__stream_8h}{proto\_stream.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00026}00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00027}00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{session_8h}{session.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00028}00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00029}00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00030}00030\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{transport_8h}{transport.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00031}00031\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00032}00032\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00033}\mbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{00033}}\ \textcolor{preprocessor}{\#define\ TCP\_BIND\_HOST\ \ "{}127.0.0.1"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00034}\mbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{00034}}\ \textcolor{preprocessor}{\#define\ SEND\_TIMEOUT\_MS\ 20\ }\textcolor{comment}{/*\ ein\ Frame\ ist\ klein;\ laenger\ darf\ Senden\ nicht\ dauern\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00035}00035\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00036}\mbox{\hyperlink{structconnection__t}{00036}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00037}\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{00037}}\ \ \ \ \ \mbox{\hyperlink{structtransport__t}{transport\_t}}\ \mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}};\ \ \ \ \ \ \ \textcolor{comment}{/*\ Verbindung\ zu\ Pi\ 1\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00038}\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{00038}}\ \ \ \ \ \mbox{\hyperlink{structsession__t}{session\_t}}\ \mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}};\ \ \ \ \ \ \textcolor{comment}{/*\ Session-\/ID\ und\ Sequenznummern\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00039}\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{00039}}\ \ \ \ \ \mbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ \mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}};\ \ \textcolor{comment}{/*\ noch\ nicht\ verarbeitete\ empfangene\ Bytes\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00040}\mbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{00040}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}};\ \ \ \ \ \textcolor{comment}{/*\ verworfene\ Nachrichten\ dieser\ Verbindung\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00041}\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{00041}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00042}00042\ \}\ \mbox{\hyperlink{structconnection__t}{connection\_t}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00043}00043\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00044}\mbox{\hyperlink{structshutdown__t}{00044}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00045}\mbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{00045}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Zustand\ SHUTDOWN\ wurde\ bemerkt\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00046}\mbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{00046}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ACK\ gesendet\ oder\ aufgegeben\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00047}\mbox{\hyperlink{structshutdown__t_ab8fb68a51b408b666a77b70e8d76566e}{00047}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structshutdown__t_ab8fb68a51b408b666a77b70e8d76566e}{generation}};\ \ \ \ \textcolor{comment}{/*\ erste\ Generation\ von\ safety\_state\ im\ Zustand\ SHUTDOWN\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00048}\mbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{00048}}\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{since\_us}};\ \ \ \ \ \ \textcolor{comment}{/*\ Zeitpunkt,\ an\ dem\ SHUTDOWN\ bemerkt\ wurde\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00049}00049\ \}\ \mbox{\hyperlink{structshutdown__t}{shutdown\_t}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00050}00050\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00051}\mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{00051}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{structtransport__t}{transport\_t}}\ \mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00052}\mbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{00052}}\ \textcolor{keyword}{static}\ atomic\_bool\ \mbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00024}00024\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00025}00025\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00026}00026\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{proto__stream_8h}{proto\_stream.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00027}00027\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00028}00028\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{session_8h}{session.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00029}00029\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00030}00030\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00031}00031\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{transport_8h}{transport.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00032}00032\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00034}\doxymbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{00034}}\ \textcolor{preprocessor}{\#define\ TCP\_BIND\_HOST\ \ "{}127.0.0.1"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00035}\doxymbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{00035}}\ \textcolor{preprocessor}{\#define\ SEND\_TIMEOUT\_MS\ 20\ }\textcolor{comment}{/*\ ein\ Frame\ ist\ klein;\ laenger\ darf\ Senden\ nicht\ dauern\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00037}\doxymbox{\hyperlink{structconnection__t}{00037}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00038}\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{00038}}\ \ \ \ \ \doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ \doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}};\ \ \ \ \ \ \ \textcolor{comment}{/*\ Verbindung\ zu\ Pi\ 1\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00039}\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{00039}}\ \ \ \ \ \doxymbox{\hyperlink{structsession__t}{session\_t}}\ \doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}};\ \ \ \ \ \ \textcolor{comment}{/*\ Session-\/ID\ und\ Sequenznummern\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00040}\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{00040}}\ \ \ \ \ \doxymbox{\hyperlink{structproto__stream__t}{proto\_stream\_t}}\ \doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}};\ \ \textcolor{comment}{/*\ noch\ nicht\ verarbeitete\ empfangene\ Bytes\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00041}\doxymbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{00041}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}};\ \ \ \ \ \textcolor{comment}{/*\ verworfene\ Nachrichten\ dieser\ Verbindung\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00042}\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{00042}}\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00043}\doxymbox{\hyperlink{structconnection__t_a624bb481d25b63e8cc38af850e3b4cac}{00043}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structconnection__t_a624bb481d25b63e8cc38af850e3b4cac}{peer\_verified}};\ \ \ \ \ \textcolor{comment}{/*\ Gegenstelle\ per\ Adresse\ als\ Pi\ 1\ bestaetigt\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00044}\doxymbox{\hyperlink{structconnection__t_a0fcd9fba6edc13b807d8f2a2f28f37cf}{00044}}\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structconnection__t_a0fcd9fba6edc13b807d8f2a2f28f37cf}{last\_auth\_us}};\ \ \textcolor{comment}{/*\ Verbindungsaufbau\ oder\ letzte\ echte\ Nachricht\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00045}\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{00045}}\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}};\ \textcolor{comment}{/*\ seit\ wann\ ein\ unvollstaendiger\ Frame\ wartet;\ 0\ =\ keiner\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00046}00046\ \}\ \doxymbox{\hyperlink{structconnection__t}{connection\_t}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00048}\doxymbox{\hyperlink{structshutdown__t}{00048}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00049}\doxymbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{00049}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Zustand\ SHUTDOWN\ wurde\ bemerkt\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00050}\doxymbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{00050}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ ACK\ gesendet\ oder\ aufgegeben\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00051}\doxymbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{00051}}\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{since\_us}};\ \ \ \ \ \ \textcolor{comment}{/*\ Zeitpunkt,\ an\ dem\ SHUTDOWN\ bemerkt\ wurde\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00052}00052\ \}\ \doxymbox{\hyperlink{structshutdown__t}{shutdown\_t}};}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00053}00053\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00054}00054\ \textcolor{comment}{/*\ -\/-\/-\/\ Verbindungsaufbau\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00055}00055\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00056}\mbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{00056}}\ int32\_t\ \mbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\_server\_init}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}}\ *cfg)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00057}00057\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00058}00058\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00054}\doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{00054}}\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{structtransport__t}{transport\_t}}\ \doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00055}\doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{00055}}\ \textcolor{keyword}{static}\ atomic\_bool\ \doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00056}\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{00056}}\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}}[\doxymbox{\hyperlink{transport_8h_ab302271a414a0cab830163d5748062f3}{TRANSPORT\_BTADDR\_LEN}}];\ \textcolor{comment}{/*\ leer\ =\ keine\ Adresspruefung\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00058}00058\ \textcolor{comment}{/*\ -\/-\/-\/\ Verbindungsaufbau\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00059}00059\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00060}00060\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}},\ \textcolor{keyword}{false});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00061}00061\ \ \ \ \ \mbox{\hyperlink{transport_8c_a600b968216d1344d1c5311ee2767b5df}{transport\_init}}(\&\mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00062}00062\ \ \ \ \ \textcolor{keywordflow}{if}\ (cfg\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ tcfg;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00064}00064\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00065}00065\ \ \ \ \ \ \ \ \ (void)memset(\&tcfg,\ 0,\ \textcolor{keyword}{sizeof}(tcfg));}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00066}00066\ \ \ \ \ \ \ \ \ tcfg.\mbox{\hyperlink{structtransport__cfg__t_a5e5560db9ef8bf12e027f5787ce0ef78}{rfcomm\_channel}}\ =\ (uint8\_t)\mbox{\hyperlink{config_8h_a6dbd083561abf039c850ba881ad335fb}{CFG\_RFCOMM\_CHANNEL}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (cfg-\/>\mbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Entwicklung:\ nur\ lokal\ erreichbar\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ tcfg.\mbox{\hyperlink{structtransport__cfg__t_a0cf2145458680fafa5aa6deb33917531}{kind}}\ =\ \mbox{\hyperlink{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8}{TRANSPORT\_KIND\_TCP}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ tcfg.\mbox{\hyperlink{structtransport__cfg__t_a410c3f956e3213d774dc570e4c63f577}{tcp\_port}}\ =\ cfg-\/>\mbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ (void)strncpy(tcfg.\mbox{\hyperlink{structtransport__cfg__t_a4017a1e1c66a093e7fbb2070c4563681}{host}},\ \mbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{TCP\_BIND\_HOST}},\ \textcolor{keyword}{sizeof}(tcfg.\mbox{\hyperlink{structtransport__cfg__t_a4017a1e1c66a093e7fbb2070c4563681}{host}})\ -\/\ 1U);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00072}00072\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ tcfg.\mbox{\hyperlink{structtransport__cfg__t_a0cf2145458680fafa5aa6deb33917531}{kind}}\ =\ \mbox{\hyperlink{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f}{TRANSPORT\_KIND\_RFCOMM}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{transport_8c_aa03405a486d8a54a74cc69b1a8bf3c6d}{transport\_listen}}(\&\mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}},\ \&tcfg)\ ==\ \mbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00078}00078\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00079}00079\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00080}00080\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00081}00081\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00082}\mbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{00082}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00083}00083\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00084}00084\ \ \ \ \ \mbox{\hyperlink{transport_8c_a27636db38721c56e48305098d177e61e}{transport\_close}}(\&\mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00085}00085\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00086}00086\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00087}\mbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{00087}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\_server\_shutdown\_acked}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00088}00088\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\mbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00090}00090\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00091}00091\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00092}\mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{00092}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *reason)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00093}00093\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00094}00094\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}}))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00095}00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{transport_8c_a27636db38721c56e48305098d177e61e}{transport\_close}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00096}00096\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{session_8c_ae8c50eb2750e2e8eaf63363287d438b6}{session\_reset}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00097}00097\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Verbindung\ getrennt\ (\%s),\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Nachricht(en)\ verworfen\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reason,\ conn-\/>\mbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00099}00099\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00100}00100\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00101}00101\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00102}00102\ \textcolor{comment}{/*\ -\/-\/-\/\ Senden\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00103}00103\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00104}\mbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{00104}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\_frame}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ uint8\_t\ type,\ \textcolor{keyword}{const}\ uint8\_t\ *payload,\ uint16\_t\ len)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00105}00105\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00106}00106\ \ \ \ \ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ frame;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00107}00107\ \ \ \ \ uint8\_t\ buf[\mbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{PROTO\_MAX\_FRAME}}];}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00108}00108\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ total\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00109}00109\ \ \ \ \ int32\_t\ seq\_rc;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00110}00110\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00060}\doxymbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{00060}}\ int32\_t\ \doxymbox{\hyperlink{bt__server_8c_ac4b606f1c1d98d0ca4d171da86695914}{bt\_server\_init}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structbt__server__cfg__t}{bt\_server\_cfg\_t}}\ *cfg)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00061}00061\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00062}00062\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00064}00064\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00065}00065\ \ \ \ \ \doxymbox{\hyperlink{transport_8c_a600b968216d1344d1c5311ee2767b5df}{transport\_init}}(\&\doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00066}00066\ \ \ \ \ (void)memset(\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}},\ 0,\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}}));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (cfg\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ tcfg;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ (void)memset(\&tcfg,\ 0,\ \textcolor{keyword}{sizeof}(tcfg));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ tcfg.\doxymbox{\hyperlink{structtransport__cfg__t_a5e5560db9ef8bf12e027f5787ce0ef78}{rfcomm\_channel}}\ =\ (uint8\_t)\doxymbox{\hyperlink{config_8h_a6dbd083561abf039c850ba881ad335fb}{CFG\_RFCOMM\_CHANNEL}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (cfg-\/>\doxymbox{\hyperlink{structbt__server__cfg__t_a8c879688d0775c877fbb740195ff9f62}{use\_tcp}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Entwicklung:\ nur\ lokal\ erreichbar\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ tcfg.\doxymbox{\hyperlink{structtransport__cfg__t_a0cf2145458680fafa5aa6deb33917531}{kind}}\ =\ \doxymbox{\hyperlink{transport_8h_ab7b493e047031c90af14faf4d4e5e2d8}{TRANSPORT\_KIND\_TCP}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ tcfg.\doxymbox{\hyperlink{structtransport__cfg__t_a410c3f956e3213d774dc570e4c63f577}{tcp\_port}}\ =\ cfg-\/>\doxymbox{\hyperlink{structbt__server__cfg__t_a8978a3514a677f88ed178925e9bdb630}{tcp\_port}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ (void)strncpy(tcfg.\doxymbox{\hyperlink{structtransport__cfg__t_a4017a1e1c66a093e7fbb2070c4563681}{host}},\ \doxymbox{\hyperlink{bt__server_8c_a2ace6c36de893e145819566931fa53f1}{TCP\_BIND\_HOST}},\ \textcolor{keyword}{sizeof}(tcfg.\doxymbox{\hyperlink{structtransport__cfg__t_a4017a1e1c66a093e7fbb2070c4563681}{host}})\ -\/\ 1U);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ tcfg.\doxymbox{\hyperlink{structtransport__cfg__t_a0cf2145458680fafa5aa6deb33917531}{kind}}\ =\ \doxymbox{\hyperlink{transport_8h_ab6a8b64a896f69c8a59a6e70702b4c8f}{TRANSPORT\_KIND\_RFCOMM}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Adresspruefung\ nur\ bei\ RFCOMM;\ bei\ TCP\ gibt\ es\ keine\ Bluetooth-\/Adresse\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ (void)memcpy(\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}},\ cfg-\/>\doxymbox{\hyperlink{structbt__server__cfg__t_a1b14b88ebd2d40a5d8d9025bf44fc4c2}{peer\_addr}},\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}}));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}}[\textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}})\ -\/\ 1U]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00082}00082\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00083}00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{transport_8c_aa03405a486d8a54a74cc69b1a8bf3c6d}{transport\_listen}}(\&\doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}},\ \&tcfg)\ ==\ \doxymbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00086}00086\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00087}00087\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00088}00088\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00090}\doxymbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{00090}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_aeb97b00d08ab57ffc3bea22c9eb615f4}{bt\_server\_close}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00091}00091\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00092}00092\ \ \ \ \ \doxymbox{\hyperlink{transport_8c_a27636db38721c56e48305098d177e61e}{transport\_close}}(\&\doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00093}00093\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00095}\doxymbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{00095}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{bt__server_8c_ac64a87114da5e680f9f1268622b86525}{bt\_server\_shutdown\_acked}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00096}00096\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00097}00097\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00098}00098\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00100}\doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{00100}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *reason)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00101}00101\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00103}00103\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{transport_8c_a27636db38721c56e48305098d177e61e}{transport\_close}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00104}00104\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{session_8c_ae8c50eb2750e2e8eaf63363287d438b6}{session\_reset}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00105}00105\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Verbindung\ getrennt\ (\%s),\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Nachricht(en)\ verworfen\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reason,\ conn-\/>\doxymbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00107}00107\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00108}00108\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00110}00110\ \textcolor{comment}{/*\ -\/-\/-\/\ Senden\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00111}00111\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00112}00112\ \ \ \ \ (void)memset(\&frame,\ 0,\ \textcolor{keyword}{sizeof}(frame));}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00113}00113\ \ \ \ \ frame.\mbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}}\ =\ type;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00114}00114\ \ \ \ \ frame.\mbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{len}}\ =\ len;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00115}00115\ \ \ \ \ frame.\mbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}}\ =\ conn-\/>\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}}.\mbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{id}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00116}00116\ \ \ \ \ \textcolor{keywordflow}{if}\ ((payload\ !=\ NULL)\ \&\&\ (len\ >\ 0U)\ \&\&\ (len\ <=\ \mbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{PROTO\_MAX\_PAYLOAD}}))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00117}00117\ \ \ \ \ \ \ \ \ (void)memcpy(frame.\mbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}},\ payload,\ len);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00118}00118\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00112}\doxymbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{00112}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\_frame}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ uint8\_t\ type,\ \textcolor{keyword}{const}\ uint8\_t\ *payload,\ uint16\_t\ len)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00113}00113\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00114}00114\ \ \ \ \ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ frame;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00115}00115\ \ \ \ \ uint8\_t\ buf[\doxymbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{PROTO\_MAX\_FRAME}}];}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00116}00116\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ total\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00117}00117\ \ \ \ \ int32\_t\ seq\_rc;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00118}00118\ \ \ \ \ \textcolor{keywordtype}{bool}\ ok\ =\ \textcolor{keyword}{false};}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00119}00119\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00120}00120\ \ \ \ \ \textcolor{comment}{/*\ Designdokument\ 5.2:\ Die\ Sequenznummer\ laeuft\ nie\ ueber.\ Ist\ UINT32\_MAX}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00121}00121\ \textcolor{comment}{\ \ \ \ \ *\ vergeben,\ liefert\ session\_next\_tx\_seq\ einen\ Fehler\ und\ die\ Verbindung}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00122}00122\ \textcolor{comment}{\ \ \ \ \ *\ wird\ abgebaut;\ nach\ dem\ Neuaufbau\ beginnt\ sie\ mit\ neuer\ Session-\/ID\ bei\ 1.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00123}00123\ \ \ \ \ seq\_rc\ =\ \mbox{\hyperlink{session_8c_a29618332d126bfbd91341a6b74ca04a7}{session\_next\_tx\_seq}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}},\ \&frame.\mbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00124}00124\ \ \ \ \ \textcolor{keywordflow}{if}\ ((seq\_rc\ ==\ \mbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{SESSION\_OK}})\ \&\&\ ((payload\ !=\ NULL)\ ||\ (len\ ==\ 0U))\ \&\&}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00125}00125\ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b}{proto\_encode}}(\&frame,\ buf,\ \textcolor{keyword}{sizeof}(buf),\ \&total)\ ==\ 0)\ \&\&}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00126}00126\ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{transport_8c_ae8fbef754b9f4e04f7e5cad13a140ad7}{transport\_send}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ buf,\ total,\ \mbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{SEND\_TIMEOUT\_MS}})\ ==\ \mbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}}))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00127}00127\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00128}00128\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00129}00129\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ok)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00130}00130\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Ein\ teilweise\ gesendeter\ Frame\ waere\ nicht\ mehr\ synchron:\ abbauen.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00131}00131\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ (seq\_rc\ ==\ \mbox{\hyperlink{session_8h_a60c7e350f1c974ee5fc3e5ce3b0b5d9b}{SESSION\_ERR\_EXHAUSTED}})\ ?\ \textcolor{stringliteral}{"{}Sequenznummer\ ausgeschoepft"{}}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00132}00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}Sendefehler"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00133}00133\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00135}00135\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00136}00136\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00137}\mbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{00137}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00138}00138\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00139}00139\ \ \ \ \ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00140}00140\ \ \ \ \ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s0;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00141}00141\ \ \ \ \ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s1;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00142}00142\ \ \ \ \ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ status;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00143}00143\ \ \ \ \ uint8\_t\ payload[\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00120}00120\ \ \ \ \ (void)memset(\&frame,\ 0,\ \textcolor{keyword}{sizeof}(frame));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00121}00121\ \ \ \ \ frame.\doxymbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}}\ =\ type;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00122}00122\ \ \ \ \ frame.\doxymbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{len}}\ =\ len;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00123}00123\ \ \ \ \ frame.\doxymbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}}\ =\ conn-\/>\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}}.\doxymbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{id}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00124}00124\ \ \ \ \ \textcolor{keywordflow}{if}\ ((payload\ !=\ NULL)\ \&\&\ (len\ >\ 0U)\ \&\&\ (len\ <=\ \doxymbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{PROTO\_MAX\_PAYLOAD}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00125}00125\ \ \ \ \ \ \ \ \ (void)memcpy(frame.\doxymbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}},\ payload,\ len);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00126}00126\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00128}00128\ \ \ \ \ \textcolor{comment}{/*\ Designdokument\ 5.2:\ Die\ Sequenznummer\ laeuft\ nie\ ueber.\ Ist\ UINT32\_MAX}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00129}00129\ \textcolor{comment}{\ \ \ \ \ *\ vergeben,\ liefert\ session\_next\_tx\_seq\ einen\ Fehler\ und\ die\ Verbindung}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00130}00130\ \textcolor{comment}{\ \ \ \ \ *\ wird\ abgebaut;\ nach\ dem\ Neuaufbau\ beginnt\ sie\ mit\ neuer\ Session-\/ID\ bei\ 1.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00131}00131\ \ \ \ \ seq\_rc\ =\ \doxymbox{\hyperlink{session_8c_a29618332d126bfbd91341a6b74ca04a7}{session\_next\_tx\_seq}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}},\ \&frame.\doxymbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{if}\ ((seq\_rc\ ==\ \doxymbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{SESSION\_OK}})\ \&\&\ ((payload\ !=\ NULL)\ ||\ (len\ ==\ 0U))\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00133}00133\ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b}{proto\_encode}}(\&frame,\ buf,\ \textcolor{keyword}{sizeof}(buf),\ \&total)\ ==\ 0)\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00134}00134\ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{transport_8c_ae8fbef754b9f4e04f7e5cad13a140ad7}{transport\_send}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ buf,\ total,\ \doxymbox{\hyperlink{bt__server_8c_a377c10ddb1999e7e32f9e11499e13734}{SEND\_TIMEOUT\_MS}})\ ==\ \doxymbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00135}00135\ \ \ \ \ \ \ \ \ ok\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00136}00136\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00137}00137\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ok)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Ein\ teilweise\ gesendeter\ Frame\ waere\ nicht\ mehr\ synchron:\ abbauen.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00139}00139\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ (seq\_rc\ ==\ \doxymbox{\hyperlink{session_8h_a60c7e350f1c974ee5fc3e5ce3b0b5d9b}{SESSION\_ERR\_EXHAUSTED}})\ ?\ \textcolor{stringliteral}{"{}Sequenznummer\ ausgeschoepft"{}}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}Sendefehler"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00141}00141\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00142}00142\ \ \ \ \ \textcolor{keywordflow}{return}\ ok;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00143}00143\ \}}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00144}00144\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00145}00145\ \ \ \ \ \mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&state);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00146}00146\ \ \ \ \ \mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(0U,\ \&s0);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00147}00147\ \ \ \ \ \mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(1U,\ \&s1);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00148}00148\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00149}00149\ \ \ \ \ status.\mbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}}\ =\ state.\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00150}00150\ \ \ \ \ status.\mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}}\ =\ state.\mbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00151}00151\ \ \ \ \ status.\mbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}}\ =\ state.\mbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00152}00152\ \ \ \ \ status.\mbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}}\ =\ s0.\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s0.\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00153}00153\ \ \ \ \ status.\mbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}}\ =\ s1.\mbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s1.\mbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00154}00154\ \ \ \ \ \mbox{\hyperlink{protocol_8c_a15e16ce2322f9e627fd6914e57936492}{proto\_status\_pack}}(\&status,\ payload);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00155}00155\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00156}00156\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\_frame}}(conn,\ \mbox{\hyperlink{protocol_8h_a96b6a190d7648808eaeb3106a6519d42}{MSG\_STATUS}},\ payload,\ (uint16\_t)\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00157}00157\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00158}00158\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00159}00159\ \textcolor{comment}{/*\ -\/-\/-\/\ Empfangen\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00160}00160\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00161}00161\ \textcolor{comment}{/*\ Prueft\ einen\ vollstaendigen\ Frame\ und\ uebernimmt\ gueltige\ Befehle.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00162}\mbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{00162}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\_frame}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm,\ \textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00163}00163\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00164}00164\ \ \ \ \ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ frame;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00165}00165\ \ \ \ \ \textcolor{keywordtype}{bool}\ accepted\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00166}00166\ \ \ \ \ \textcolor{keywordtype}{bool}\ invalid\_command\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00167}00167\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00168}00168\ \ \ \ \ \textcolor{comment}{/*\ Reihenfolge\ (SEC-\/02):\ zuerst\ das\ GCM-\/Tag\ (proto\_decode),\ dann\ Session-\/ID}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00169}00169\ \textcolor{comment}{\ \ \ \ \ *\ und\ Sequenznummer\ (session\_check\_rx),\ zuletzt\ der\ Wertebereich.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00170}00170\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb}{proto\_decode}}(buf,\ len,\ \&frame)\ ==\ 0)\ \&\&}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00171}00171\ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{session_8c_af3519f6980c7b237e85beadc62428a8f}{session\_check\_rx}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}},\ frame.\mbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}},\ frame.\mbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}})\ ==\ \mbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{SESSION\_OK}}))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00172}00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (frame.\mbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00173}00173\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a197b7208e11f1e986952e05c7ad8a440}{MSG\_HEARTBEAT}}:}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00174}00174\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\_level\_valid}}(frame.\mbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[0]))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00175}00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\mbox{\hyperlink{structcomm__data__t_a95c3b454fdb2ea0fd4eefa890e8913ca}{level}}\ =\ frame.\mbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[0];}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ accepted\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00178}00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ invalid\_command\ =\ \textcolor{keyword}{true};\ \textcolor{comment}{/*\ unbekannte\ Stufe\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00180}00180\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00181}00181\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_ae4340a17e992bc78408d3c840faa569a}{MSG\_STOP}}:}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\mbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{stop}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ accepted\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ STATUS/ACK\ sind\ in\ dieser\ Richtung\ nicht\ vorgesehen\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00187}00187\ \ \ \ \ \ \ \ \ \ \ \ \ invalid\_command\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00190}00190\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00191}00191\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00192}00192\ \ \ \ \ \textcolor{keywordflow}{if}\ (accepted)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00193}00193\ \ \ \ \ \ \ \ \ comm-\/>\mbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{have\_msg}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00194}00194\ \ \ \ \ \ \ \ \ comm-\/>\mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00195}00195\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(comm);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00196}00196\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00197}00197\ \ \ \ \ \ \ \ \ conn-\/>\mbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}}++;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00198}00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (invalid\_command)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.6\ "{}ungueltiger\ Befehl"{}:\ Die\ Nachricht\ ist\ echt\ (Tag,}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00200}00200\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Session-\/ID\ und\ Sequenznummer\ stimmen),\ ihr\ Inhalt\ aber\ ungueltig.}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00201}00201\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Die\ letzte\ gueltige\ Nachricht\ wird\ sofort\ entwertet,\ damit\ die}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00202}00202\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Safety-\/Logik\ im\ naechsten\ Zyklus\ FEHLER\ /\ KOMMUNIKATION\ setzt.}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00203}00203\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Ein\ gesetztes\ Stop-\/Flag\ bleibt\ erhalten.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\mbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{have\_msg}}\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\mbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(comm);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00207}00207\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00208}00208\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00209}00209\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00210}00210\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00211}00211\ \textcolor{comment}{/*\ Wartet\ hoechstens\ timeout\_ms\ auf\ Daten\ und\ verarbeitet\ alle\ vollstaendigen\ Frames.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00212}\mbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{00212}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\_data}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm,\ int32\_t\ timeout\_ms)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00213}00213\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00214}00214\ \ \ \ \ uint8\_t\ chunk[\mbox{\hyperlink{proto__stream_8h_af7bee0f511469275ccd6a763fccb0af1}{PROTO\_STREAM\_BUF\_LEN}}];}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00215}00215\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ got\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00216}00216\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ room\ =\ \mbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{proto\_stream\_free}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00217}00217\ \ \ \ \ int32\_t\ rc\ =\ \mbox{\hyperlink{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e}{TRANSPORT\_ERR}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00218}00218\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00219}00219\ \ \ \ \ \textcolor{keywordflow}{if}\ (room\ >\ 0U)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00220}00220\ \ \ \ \ \ \ \ \ rc\ =\ \mbox{\hyperlink{transport_8c_a5d7303e873b6681c5abad5ff1a0a29ab}{transport\_recv}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ chunk,\ (room\ <\ \textcolor{keyword}{sizeof}(chunk))\ ?\ room\ :\ \textcolor{keyword}{sizeof}(chunk),}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00221}00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&got,\ timeout\_ms);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00222}00222\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00223}00223\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00224}00224\ \ \ \ \ \textcolor{keywordflow}{if}\ (room\ ==\ 0U)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00225}00225\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Puffer\ voll\ ohne\ vollstaendigen\ Frame:\ kann\ nur\ bei\ kaputtem\ Datenstrom\ passieren\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00226}00226\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Datenstrom\ nicht\ synchron"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00227}00227\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (rc\ ==\ \mbox{\hyperlink{transport_8h_afb8398951132d18dd585e89e3e88b350}{TRANSPORT\_CLOSED}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00228}00228\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Gegenstelle\ hat\ geschlossen"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00229}00229\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((rc\ !=\ \mbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}})\ ||\ (\mbox{\hyperlink{proto__stream_8c_aa1f4f769689144d7313193b41dad562d}{proto\_stream\_push}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}},\ chunk,\ got)\ !=\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00230}00230\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Empfangsfehler"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00231}00231\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00232}00232\ \ \ \ \ \ \ \ \ uint8\_t\ frame[\mbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{PROTO\_MAX\_FRAME}}];}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00233}00233\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ frame\_len\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00234}00234\ \ \ \ \ \ \ \ \ int32\_t\ next\ =\ \mbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}},\ frame,\ \textcolor{keyword}{sizeof}(frame),\ \&frame\_len);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00235}00235\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00236}00236\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (next\ ==\ \mbox{\hyperlink{proto__stream_8h_a0c2764a912a790c91aad496cfdf997e1}{PROTO\_STREAM\_FRAME}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00237}00237\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\_frame}}(conn,\ comm,\ frame,\ frame\_len);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00238}00238\ \ \ \ \ \ \ \ \ \ \ \ \ next\ =\ \mbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}},\ frame,\ \textcolor{keyword}{sizeof}(frame),\ \&frame\_len);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00239}00239\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00240}00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (next\ ==\ \mbox{\hyperlink{proto__stream_8h_a8ef93c56e5118256b581a5dd1853890b}{PROTO\_STREAM\_DESYNC}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.8:\ unbekannter\ Typ\ oder\ falsche\ Laenge\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Datenstrom\ nicht\ synchron"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00243}00243\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00244}00244\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00245}00245\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00145}\doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{00145}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00146}00146\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00147}00147\ \ \ \ \ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00148}00148\ \ \ \ \ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s0;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00149}00149\ \ \ \ \ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ s1;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00150}00150\ \ \ \ \ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ status;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00151}00151\ \ \ \ \ uint8\_t\ payload[\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00152}00152\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00153}00153\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&state);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00154}00154\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(0U,\ \&s0);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00155}00155\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(1U,\ \&s1);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00156}00156\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00157}00157\ \ \ \ \ status.\doxymbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}}\ =\ state.\doxymbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00158}00158\ \ \ \ \ status.\doxymbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}}\ =\ state.\doxymbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00159}00159\ \ \ \ \ status.\doxymbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}}\ =\ state.\doxymbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00160}00160\ \ \ \ \ status.\doxymbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}}\ =\ s0.\doxymbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s0.\doxymbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00161}00161\ \ \ \ \ status.\doxymbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}}\ =\ s1.\doxymbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s1.\doxymbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00162}00162\ \ \ \ \ \doxymbox{\hyperlink{protocol_8c_a15e16ce2322f9e627fd6914e57936492}{proto\_status\_pack}}(\&status,\ payload);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00163}00163\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00164}00164\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\_frame}}(conn,\ \doxymbox{\hyperlink{protocol_8h_a96b6a190d7648808eaeb3106a6519d42}{MSG\_STATUS}},\ payload,\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00165}00165\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00166}00166\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00167}00167\ \textcolor{comment}{/*\ -\/-\/-\/\ Empfangen\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00168}00168\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00169}00169\ \textcolor{comment}{/*\ Prueft\ einen\ vollstaendigen\ Frame\ und\ uebernimmt\ gueltige\ Befehle.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00170}\doxymbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{00170}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\_frame}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm,\ \textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00171}00171\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00172}00172\ \ \ \ \ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ frame;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00173}00173\ \ \ \ \ \textcolor{keywordtype}{bool}\ accepted\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00174}00174\ \ \ \ \ \textcolor{keywordtype}{bool}\ invalid\_command\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00176}00176\ \ \ \ \ \textcolor{comment}{/*\ Reihenfolge\ (SEC-\/02):\ zuerst\ das\ GCM-\/Tag\ (proto\_decode),\ dann\ Session-\/ID}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00177}00177\ \textcolor{comment}{\ \ \ \ \ *\ und\ Sequenznummer\ (session\_check\_rx),\ zuletzt\ der\ Wertebereich.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00178}00178\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb}{proto\_decode}}(buf,\ len,\ \&frame)\ ==\ 0)\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00179}00179\ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{session_8c_af3519f6980c7b237e85beadc62428a8f}{session\_check\_rx}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}},\ frame.\doxymbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}},\ frame.\doxymbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}})\ ==\ \doxymbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{SESSION\_OK}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00180}00180\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Echte\ Nachricht\ von\ Pi\ 1\ (Schluessel\ und\ Session\ stimmen),\ auch\ wenn}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00181}00181\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ der\ Inhalt\ ungueltig\ sein\ sollte:\ Die\ Verbindung\ ist\ nicht\ still.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00182}00182\ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_a0fcd9fba6edc13b807d8f2a2f28f37cf}{last\_auth\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00183}00183\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (frame.\doxymbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a197b7208e11f1e986952e05c7ad8a440}{MSG\_HEARTBEAT}}:}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\_level\_valid}}(frame.\doxymbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[0]))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a95c3b454fdb2ea0fd4eefa890e8913ca}{level}}\ =\ frame.\doxymbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[0];}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00187}00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ accepted\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ invalid\_command\ =\ \textcolor{keyword}{true};\ \textcolor{comment}{/*\ unbekannte\ Stufe\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00192}00192\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_ae4340a17e992bc78408d3c840faa569a}{MSG\_STOP}}:}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{stop}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ accepted\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00196}00196\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ STATUS/ACK\ sind\ in\ dieser\ Richtung\ nicht\ vorgesehen\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ invalid\_command\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00200}00200\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00201}00201\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00202}00202\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00203}00203\ \ \ \ \ \textcolor{keywordflow}{if}\ (accepted)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00204}00204\ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{have\_msg}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00205}00205\ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00206}00206\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(comm);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00207}00207\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00208}00208\ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}}++;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00209}00209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (invalid\_command)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.6\ "{}ungueltiger\ Befehl"{}:\ Die\ Nachricht\ ist\ echt\ (Tag,}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00211}00211\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Session-\/ID\ und\ Sequenznummer\ stimmen),\ ihr\ Inhalt\ aber\ ungueltig.}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00212}00212\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Die\ letzte\ gueltige\ Nachricht\ wird\ sofort\ entwertet,\ damit\ die}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00213}00213\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Safety-\/Logik\ im\ naechsten\ Zyklus\ FEHLER\ /\ KOMMUNIKATION\ setzt.}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00214}00214\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ Ein\ gesetztes\ Stop-\/Flag\ bleibt\ erhalten.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a7ec775e6d6f8fb159e416ff1a1bb26c5}{have\_msg}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(comm);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00218}00218\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00219}00219\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00220}00220\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00222}00222\ \textcolor{comment}{/*\ Wartet\ hoechstens\ timeout\_ms\ auf\ Daten\ und\ verarbeitet\ alle\ vollstaendigen\ Frames.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00223}\doxymbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{00223}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\_data}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm,\ int32\_t\ timeout\_ms)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00224}00224\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00225}00225\ \ \ \ \ uint8\_t\ chunk[\doxymbox{\hyperlink{proto__stream_8h_af7bee0f511469275ccd6a763fccb0af1}{PROTO\_STREAM\_BUF\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00226}00226\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ got\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00227}00227\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ room\ =\ \doxymbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{proto\_stream\_free}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00228}00228\ \ \ \ \ int32\_t\ rc\ =\ \doxymbox{\hyperlink{transport_8h_af7fe4f10caa0eb31ea0ee77dcaf49a1e}{TRANSPORT\_ERR}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00229}00229\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00230}00230\ \ \ \ \ \textcolor{keywordflow}{if}\ (room\ >\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00231}00231\ \ \ \ \ \ \ \ \ rc\ =\ \doxymbox{\hyperlink{transport_8c_a5d7303e873b6681c5abad5ff1a0a29ab}{transport\_recv}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ chunk,\ (room\ <\ \textcolor{keyword}{sizeof}(chunk))\ ?\ room\ :\ \textcolor{keyword}{sizeof}(chunk),}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&got,\ timeout\_ms);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00233}00233\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00234}00234\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00235}00235\ \ \ \ \ \textcolor{keywordflow}{if}\ (room\ ==\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00236}00236\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Puffer\ voll\ ohne\ vollstaendigen\ Frame:\ kann\ nur\ bei\ kaputtem\ Datenstrom\ passieren\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00237}00237\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Datenstrom\ nicht\ synchron"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00238}00238\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (rc\ ==\ \doxymbox{\hyperlink{transport_8h_afb8398951132d18dd585e89e3e88b350}{TRANSPORT\_CLOSED}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00239}00239\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Gegenstelle\ hat\ geschlossen"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00240}00240\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((rc\ !=\ \doxymbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}})\ ||\ (\doxymbox{\hyperlink{proto__stream_8c_aa1f4f769689144d7313193b41dad562d}{proto\_stream\_push}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}},\ chunk,\ got)\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00241}00241\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Empfangsfehler"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00242}00242\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00243}00243\ \ \ \ \ \ \ \ \ uint8\_t\ frame[\doxymbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{PROTO\_MAX\_FRAME}}];}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00244}00244\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ frame\_len\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00245}00245\ \ \ \ \ \ \ \ \ int32\_t\ next\ =\ \doxymbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}},\ frame,\ \textcolor{keyword}{sizeof}(frame),\ \&frame\_len);}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00246}00246\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00247}\mbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{00247}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\_connection}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ int32\_t\ timeout\_ms)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00248}00248\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00249}00249\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{transport_8c_ae8128ea567895ddbeefa3b0f71db772f}{transport\_accept}}(\&\mbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}},\ \&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ timeout\_ms)\ ==\ \mbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00250}00250\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00251}00251\ \ \ \ \ \ \ \ \ conn-\/>\mbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}}\ =\ 0U;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00252}00252\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{session_8c_ab8490cc909bb2f26522322725e0c509b}{session\_start\_server}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}})\ !=\ \mbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{SESSION\_OK}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}keine\ Session-\/ID"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00254}00254\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Verbindung\ aufgebaut,\ Session-\/ID\ \%08"{}}\ PRIx32\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}},}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00256}00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}}.\mbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{id}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00257}00257\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Pi\ 2\ sendet\ zuerst\ einen\ STATUS\ mit\ der\ neuen\ Session-\/ID\ (T2).\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00258}00258\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(conn))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00260}00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\mbox{\hyperlink{config_8h_a0db9b6da830bafd8bd42e41b5652b5a8}{CFG\_STATUS\_PERIOD\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00261}00261\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00262}00262\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00263}00263\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00264}00264\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00265}00265\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00266}00266\ \textcolor{comment}{/*\ -\/-\/-\/\ Ablauf\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00267}00267\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00268}00268\ \textcolor{comment}{/*\ Wartezeit\ fuer\ den\ naechsten\ Empfang:\ hoechstens\ 50\ ms,\ aber\ nicht\ ueber}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00269}00269\ \textcolor{comment}{\ *\ den\ naechsten\ STATUS-\/Zeitpunkt\ hinaus.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00270}\mbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{00270}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\_timeout\_ms}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00247}00247\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (next\ ==\ \doxymbox{\hyperlink{proto__stream_8h_a0c2764a912a790c91aad496cfdf997e1}{PROTO\_STREAM\_FRAME}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00248}00248\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a30f1f5aea40a123e6c862afd04ce0c51}{handle\_frame}}(conn,\ comm,\ frame,\ frame\_len);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00249}00249\ \ \ \ \ \ \ \ \ \ \ \ \ next\ =\ \doxymbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\_stream\_next}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}},\ frame,\ \textcolor{keyword}{sizeof}(frame),\ \&frame\_len);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00250}00250\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00251}00251\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (next\ ==\ \doxymbox{\hyperlink{proto__stream_8h_a8ef93c56e5118256b581a5dd1853890b}{PROTO\_STREAM\_DESYNC}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Abschnitt\ 2.8:\ unbekannter\ Typ\ oder\ falsche\ Laenge\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Datenstrom\ nicht\ synchron"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00254}00254\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (conn-\/>\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}}.\doxymbox{\hyperlink{structproto__stream__t_ae7352c38fe3c90a69b3310afd8ec584c}{len}}\ ==\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00256}00256\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (conn-\/>\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}}\ ==\ 0U)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00257}00257\ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();\ \textcolor{comment}{/*\ ein\ Frame\ ist\ angefangen\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00258}00258\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Frame\ weiterhin\ unvollstaendig;\ Frist\ laeuft\ seit\ partial\_since\_us\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00260}00260\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00261}00261\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00262}00262\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00263}00263\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00264}00264\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00265}00265\ \textcolor{comment}{\ *\ Baut\ die\ Verbindung\ ab,\ wenn\ ein\ angefangener\ Frame\ zu\ lange\ unvollstaendig}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00266}00266\ \textcolor{comment}{\ *\ bleibt\ (STRIDE\ D.3)\ oder,\ ohne\ bestaetigte\ Gegenstelle,\ zu\ lange\ keine\ echte}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00267}00267\ \textcolor{comment}{\ *\ Nachricht\ kommt\ (STRIDE\ D.2).\ Der\ Motor\ ist\ davon\ nicht\ betroffen:\ Ohne}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00268}00268\ \textcolor{comment}{\ *\ gueltige\ Nachricht\ ist\ er\ nach\ spaetestens\ 350\ ms\ ohnehin\ AUS\ (SAF-\/05).}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00269}00269\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00270}\doxymbox{\hyperlink{bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a}{00270}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a}{check\_link\_timeouts}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00271}00271\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00272}00272\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ max\_us\ =\ (uint64\_t)\mbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00273}00273\ \ \ \ \ uint64\_t\ now\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00274}00274\ \ \ \ \ int32\_t\ timeout\_ms\ =\ \mbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00275}00275\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00276}00276\ \ \ \ \ \textcolor{keywordflow}{if}\ (conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ <=\ now\_us)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00277}00277\ \ \ \ \ \ \ \ \ timeout\_ms\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00278}00278\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ -\/\ now\_us)\ <\ max\_us)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00279}00279\ \ \ \ \ \ \ \ \ timeout\_ms\ =\ (int32\_t)((conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ -\/\ now\_us)\ /\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}})\ +\ 1;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00280}00280\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00281}00281\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Standard-\/Timeout\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00282}00282\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00283}00283\ \ \ \ \ \textcolor{keywordflow}{return}\ timeout\_ms;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00284}00284\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00285}00285\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00286}00286\ \textcolor{comment}{/*\ SAF-\/09:\ Im\ Zustand\ SHUTDOWN\ wird\ das\ ACK\ erst\ gesendet,\ wenn\ die}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00287}00287\ \textcolor{comment}{\ *\ Motorsteuerung\ fuer\ eine\ Generation\ ab\ SHUTDOWN\ "{}Motor\ AUS"{}\ gemeldet\ hat.}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00288}00288\ \textcolor{comment}{\ *\ Bleibt\ das\ laenger\ als\ SHUTDOWN\_MOTOR\_WAIT\_MS\ aus,\ wird\ kein\ ACK\ gesendet.}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00289}00289\ \textcolor{comment}{\ *\ Das\ ACK\ beantwortet\ nur\ ein\ STOP\ von\ Pi\ 1\ (stop\_received).\ Endet\ Pi\ 2\ aus}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00290}00290\ \textcolor{comment}{\ *\ eigenem\ Grund\ (Signal),\ erhaelt\ Pi\ 1\ nur\ den\ letzten\ STATUS\ mit\ SHUTDOWN.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00291}\mbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{00291}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\_shutdown}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \mbox{\hyperlink{structshutdown__t}{shutdown\_t}}\ *sd,\ \textcolor{keywordtype}{bool}\ stop\_received)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00272}00272\ \ \ \ \ uint64\_t\ now\_us\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00273}00273\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00274}00274\ \ \ \ \ \textcolor{keywordflow}{if}\ ((conn-\/>\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}}\ !=\ 0U)\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00275}00275\ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(now\_us,\ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}})\ >}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00276}00276\ \ \ \ \ \ \ \ \ \ ((uint64\_t)\doxymbox{\hyperlink{pi2__config_8h_a298efa44fea6e92facd68b0f3bc2f602}{COMM\_PARTIAL\_FRAME\_TIMEOUT\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}})))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00277}00277\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}Frame\ unvollstaendig"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00278}00278\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!conn-\/>\doxymbox{\hyperlink{structconnection__t_a624bb481d25b63e8cc38af850e3b4cac}{peer\_verified}}\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00279}00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(now\_us,\ conn-\/>\doxymbox{\hyperlink{structconnection__t_a0fcd9fba6edc13b807d8f2a2f28f37cf}{last\_auth\_us}})\ >}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00280}00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\doxymbox{\hyperlink{pi2__config_8h_a2bb8fe1070352dff821d2e392df255a5}{COMM\_IDLE\_TIMEOUT\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}})))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00281}00281\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}keine\ gueltige\ Nachricht"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00282}00282\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00283}00283\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Verbindung\ bleibt\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00284}00284\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00285}00285\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00286}00286\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00287}00287\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00288}00288\ \textcolor{comment}{\ *\ STRIDE\ S.6:\ Ist\ eine\ Adresse\ fuer\ Pi\ 1\ vorgegeben,\ wird\ jede\ andere}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00289}00289\ \textcolor{comment}{\ *\ Gegenstelle\ sofort\ getrennt.\ Liefert\ true,\ wenn\ die\ Verbindung\ bleiben\ darf.}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00290}00290\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00291}\doxymbox{\hyperlink{bt__server_8c_a2e63840a3915e430118c85c16f250e1c}{00291}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{bt__server_8c_a2e63840a3915e430118c85c16f250e1c}{check\_peer}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00292}00292\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00293}00293\ \ \ \ \ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00293}00293\ \ \ \ \ \textcolor{keywordtype}{bool}\ keep\ =\ \textcolor{keyword}{true};}
 \DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00294}00294\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00295}00295\ \ \ \ \ \mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&state);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00296}00296\ \ \ \ \ \textcolor{keywordflow}{if}\ ((state.\mbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}\ ==\ \mbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{STATE\_SHUTDOWN}})\ \&\&\ !sd-\/>\mbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00297}00297\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ motor;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00298}00298\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ motor\_is\_off;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00299}00299\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00300}00300\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!sd-\/>\mbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00301}00301\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\mbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00302}00302\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\mbox{\hyperlink{structshutdown__t_ab8fb68a51b408b666a77b70e8d76566e}{generation}}\ =\ state.\mbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00303}00303\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\mbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{since\_us}}\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00304}00304\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00305}00305\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{shared\_motor\_read}}(\&motor);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00306}00306\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Differenz\ ueberlaufsicher:\ Generation\ liegt\ bei\ oder\ nach\ SHUTDOWN\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00307}00307\ \ \ \ \ \ \ \ \ motor\_is\_off\ =\ (motor.\mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\_level}}\ ==\ \mbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{LEVEL\_OFF}})\ \&\&}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00308}00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint32\_t)(motor.\mbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{generation}}\ -\/\ sd-\/>\mbox{\hyperlink{structshutdown__t_ab8fb68a51b408b666a77b70e8d76566e}{generation}})\ <\ 0x80000000UL);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00309}00309\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00310}00310\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (motor\_is\_off)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00311}00311\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Letzter\ STATUS\ (SHUTDOWN),\ danach\ ACK.\ Scheitert\ das\ Senden,\ ist}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00312}00312\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ die\ Verbindung\ bereits\ abgebaut\ und\ es\ gibt\ nichts\ zu\ bestaetigen.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00313}00313\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}})\ \&\&\ \mbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(conn)\ \&\&\ stop\_received\ \&\&}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00314}00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ !\mbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\_frame}}(conn,\ \mbox{\hyperlink{protocol_8h_a8ebbf8c4f35d7067d80e1f1de9a15bfa}{MSG\_ACK}},\ NULL,\ 0U))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00315}00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ ACK\ konnte\ nicht\ gesendet\ werden\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00316}00316\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00317}00317\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\mbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00318}00318\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(\mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}(),\ sd-\/>\mbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{since\_us}})\ >}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00319}00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\mbox{\hyperlink{pi2__config_8h_a2f59fd1959b23e88b84fe1a337ee0fe8}{SHUTDOWN\_MOTOR\_WAIT\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00320}00320\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Motor\ AUS\ nicht\ bestaetigt:\ kein\ ACK\ gesendet\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00321}00321\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\mbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}}\ =\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00322}00322\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00323}00323\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ weiter\ auf\ die\ Rueckmeldung\ der\ Motorsteuerung\ warten\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00324}00324\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00325}00325\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sd-\/>\mbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}})\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00326}00326\ \ \ \ \ \ \ \ \ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}},\ \textcolor{keyword}{true});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00327}00327\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00328}00328\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00329}00329\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00330}00330\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00331}00331\ \textcolor{comment}{/*\ STATUS\ alle\ 100\ ms\ (SAF-\/05);\ bei\ Verspaetung\ wird\ neu\ aufgesetzt.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00332}\mbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{00332}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\_periodic\_status}}(\mbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00333}00333\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00334}00334\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ period\_us\ =\ (uint64\_t)\mbox{\hyperlink{config_8h_a0db9b6da830bafd8bd42e41b5652b5a8}{CFG\_STATUS\_PERIOD\_MS}}\ *\ \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00335}00335\ \ \ \ \ uint64\_t\ now\_us\ =\ \mbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00336}00336\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00337}00337\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn-\/>\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}})\ \&\&\ (now\_us\ >=\ conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}})\ \&\&\ \mbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(conn))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00338}00338\ \ \ \ \ \ \ \ \ conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ +=\ period\_us;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00339}00339\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ <=\ now\_us)\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00340}00340\ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\mbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ =\ now\_us\ +\ period\_us;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00341}00341\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00342}00342\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00343}00343\ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00344}00344\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00345}\mbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{00345}}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\_server\_thread}}(\textcolor{keywordtype}{void}\ *arg)}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00346}00346\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00347}00347\ \ \ \ \ \mbox{\hyperlink{structconnection__t}{connection\_t}}\ conn;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00348}00348\ \ \ \ \ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ comm;\ \textcolor{comment}{/*\ einziger\ Schreiber\ von\ comm\_data\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00349}00349\ \ \ \ \ \mbox{\hyperlink{structshutdown__t}{shutdown\_t}}\ sd\ =\ \{\ \textcolor{keyword}{false},\ \textcolor{keyword}{false},\ 0U,\ 0U\ \};}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00350}00350\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00351}00351\ \ \ \ \ (void)arg;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00352}00352\ \ \ \ \ (void)memset(\&conn,\ 0,\ \textcolor{keyword}{sizeof}(conn));}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00353}00353\ \ \ \ \ (void)memset(\&comm,\ 0,\ \textcolor{keyword}{sizeof}(comm));}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00354}00354\ \ \ \ \ \mbox{\hyperlink{transport_8c_a600b968216d1344d1c5311ee2767b5df}{transport\_init}}(\&conn.\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00355}00355\ \ \ \ \ \mbox{\hyperlink{session_8c_ae8c50eb2750e2e8eaf63363287d438b6}{session\_reset}}(\&conn.\mbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00356}00356\ \ \ \ \ \mbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\&conn.\mbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00357}00357\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00358}00358\ \ \ \ \ \textcolor{comment}{/*\ Kein\ Aufruf\ blockiert\ laenger\ als\ 50\ ms;\ das\ Ausbleiben\ von\ Nachrichten}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00359}00359\ \textcolor{comment}{\ \ \ \ \ *\ bewertet\ die\ Safety-\/Logik\ ueber\ den\ Zeitstempel\ in\ comm\_data.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00360}00360\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}())\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00361}00361\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn.\mbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}}))\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00362}00362\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\_data}}(\&conn,\ \&comm,\ \mbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\_timeout\_ms}}(\&conn));}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00363}00363\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00364}00364\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\_connection}}(\&conn,\ \mbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00365}00365\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00366}00366\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\_shutdown}}(\&conn,\ \&sd,\ comm.\mbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{stop}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00367}00367\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\_periodic\_status}}(\&conn);}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00368}00368\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00369}00369\ }
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00370}00370\ \ \ \ \ \mbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(\&conn,\ \textcolor{stringliteral}{"{}Programmende"{}});}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00371}00371\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
-\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00372}00372\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00295}00295\ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_a624bb481d25b63e8cc38af850e3b4cac}{peer\_verified}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00296}00296\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}}[0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00297}00297\ \ \ \ \ \ \ \ \ int32\_t\ rc\ =\ \doxymbox{\hyperlink{transport_8c_ae3f5edd63f3bd8f6f73839b2a532660d}{transport\_peer\_is}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ \doxymbox{\hyperlink{bt__server_8c_a3b370cbee8233a29a29ad985fb6f0c3d}{g\_peer\_addr}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00298}00298\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00299}00299\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00300}00300\ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_a624bb481d25b63e8cc38af850e3b4cac}{peer\_verified}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00301}00301\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00302}00302\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Verbindung\ abgewiesen:\ \%s\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00303}00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (rc\ ==\ 0)\ ?\ \textcolor{stringliteral}{"{}Gegenstelle\ ist\ nicht\ Pi\ 1"{}}\ :\ \textcolor{stringliteral}{"{}Adresse\ nicht\ pruefbar"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00304}00304\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{transport_8c_a27636db38721c56e48305098d177e61e}{transport\_close}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00305}00305\ \ \ \ \ \ \ \ \ \ \ \ \ keep\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00306}00306\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00307}00307\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00308}00308\ \ \ \ \ \textcolor{keywordflow}{return}\ keep;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00309}00309\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00310}00310\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00311}\doxymbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{00311}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\_connection}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ int32\_t\ timeout\_ms)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00312}00312\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00313}00313\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{transport_8c_ae8128ea567895ddbeefa3b0f71db772f}{transport\_accept}}(\&\doxymbox{\hyperlink{bt__server_8c_a79bccec029943fdcd340b7a829807954}{g\_listener}},\ \&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}},\ timeout\_ms)\ ==\ \doxymbox{\hyperlink{transport_8h_a1482736ea3259a0988b54f13221ab663}{TRANSPORT\_OK}})\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00314}00314\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a2e63840a3915e430118c85c16f250e1c}{check\_peer}}(conn))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00315}00315\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00316}00316\ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aff39b8848c139723453cffd04f1b0c8f}{discarded}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00317}00317\ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_a0fcd9fba6edc13b807d8f2a2f28f37cf}{last\_auth\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00318}00318\ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa16822be8b77859bffbee345fff1fa4b}{partial\_since\_us}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00319}00319\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{session_8c_ab8490cc909bb2f26522322725e0c509b}{session\_start\_server}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}})\ !=\ \doxymbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{SESSION\_OK}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00320}00320\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(conn,\ \textcolor{stringliteral}{"{}keine\ Session-\/ID"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00321}00321\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00322}00322\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Verbindung\ aufgebaut,\ Session-\/ID\ \%08"{}}\ PRIx32\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00323}00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}}.\doxymbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{id}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00324}00324\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Pi\ 2\ sendet\ zuerst\ einen\ STATUS\ mit\ der\ neuen\ Session-\/ID\ (T2).\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00325}00325\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(conn))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00326}00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00327}00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\doxymbox{\hyperlink{config_8h_a0db9b6da830bafd8bd42e41b5652b5a8}{CFG\_STATUS\_PERIOD\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00328}00328\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00329}00329\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00330}00330\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00331}00331\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00332}00332\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00333}00333\ \textcolor{comment}{/*\ -\/-\/-\/\ Ablauf\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00334}00334\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00335}00335\ \textcolor{comment}{/*\ Wartezeit\ fuer\ den\ naechsten\ Empfang:\ hoechstens\ 50\ ms,\ aber\ nicht\ ueber}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00336}00336\ \textcolor{comment}{\ *\ den\ naechsten\ STATUS-\/Zeitpunkt\ hinaus.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00337}\doxymbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{00337}}\ \textcolor{keyword}{static}\ int32\_t\ \doxymbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\_timeout\_ms}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00338}00338\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00339}00339\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ max\_us\ =\ (uint64\_t)\doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00340}00340\ \ \ \ \ uint64\_t\ now\_us\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00341}00341\ \ \ \ \ int32\_t\ timeout\_ms\ =\ \doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00342}00342\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00343}00343\ \ \ \ \ \textcolor{keywordflow}{if}\ (conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ <=\ now\_us)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00344}00344\ \ \ \ \ \ \ \ \ timeout\_ms\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00345}00345\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ -\/\ now\_us)\ <\ max\_us)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00346}00346\ \ \ \ \ \ \ \ \ timeout\_ms\ =\ (int32\_t)((conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ -\/\ now\_us)\ /\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}})\ +\ 1;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00347}00347\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00348}00348\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Standard-\/Timeout\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00349}00349\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00350}00350\ \ \ \ \ \textcolor{keywordflow}{return}\ timeout\_ms;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00351}00351\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00352}00352\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00353}00353\ \textcolor{comment}{/*\ SAF-\/09:\ Im\ Zustand\ SHUTDOWN\ wird\ das\ ACK\ erst\ gesendet,\ wenn\ die}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00354}00354\ \textcolor{comment}{\ *\ Motorsteuerung\ gemeldet\ hat,\ dass\ sie\ den\ Motor\ in\ SHUTDOWN\ abgeschaltet\ hat.}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00355}00355\ \textcolor{comment}{\ *\ Bleibt\ das\ laenger\ als\ SHUTDOWN\_MOTOR\_WAIT\_MS\ aus,\ wird\ kein\ ACK\ gesendet.}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00356}00356\ \textcolor{comment}{\ *\ Das\ ACK\ beantwortet\ nur\ ein\ STOP\ von\ Pi\ 1\ (stop\_received).\ Endet\ Pi\ 2\ aus}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00357}00357\ \textcolor{comment}{\ *\ eigenem\ Grund\ (Signal),\ erhaelt\ Pi\ 1\ nur\ den\ letzten\ STATUS\ mit\ SHUTDOWN.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00358}\doxymbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{00358}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\_shutdown}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn,\ \doxymbox{\hyperlink{structshutdown__t}{shutdown\_t}}\ *sd,\ \textcolor{keywordtype}{bool}\ stop\_received)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00359}00359\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00360}00360\ \ \ \ \ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ state;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00361}00361\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00362}00362\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&state);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00363}00363\ \ \ \ \ \textcolor{keywordflow}{if}\ ((state.\doxymbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}\ ==\ \doxymbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{STATE\_SHUTDOWN}})\ \&\&\ !sd-\/>\doxymbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00364}00364\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ motor;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00365}00365\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00366}00366\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!sd-\/>\doxymbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00367}00367\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\doxymbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00368}00368\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\doxymbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{since\_us}}\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00369}00369\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00370}00370\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{shared\_motor\_read}}(\&motor);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00371}00371\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00372}00372\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (motor.\doxymbox{\hyperlink{structmotor__status__t_ad174c433c0dbe2932f153df90e15325a}{off\_in\_shutdown}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00373}00373\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Letzter\ STATUS\ (SHUTDOWN),\ danach\ ACK.\ Scheitert\ das\ Senden,\ ist}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00374}00374\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ *\ die\ Verbindung\ bereits\ abgebaut\ und\ es\ gibt\ nichts\ zu\ bestaetigen.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00375}00375\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}})\ \&\&\ \doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(conn)\ \&\&\ stop\_received\ \&\&}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00376}00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ !\doxymbox{\hyperlink{bt__server_8c_a2a040b3dfdb79e873a13da3b29bd73ce}{send\_frame}}(conn,\ \doxymbox{\hyperlink{protocol_8h_a8ebbf8c4f35d7067d80e1f1de9a15bfa}{MSG\_ACK}},\ NULL,\ 0U))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00377}00377\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ ACK\ konnte\ nicht\ gesendet\ werden\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00378}00378\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00379}00379\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\doxymbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00380}00380\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{time__utils_8c_abe384e7d55aec1fe1443299339b17212}{time\_age\_us}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}(),\ sd-\/>\doxymbox{\hyperlink{structshutdown__t_a7265dfa0cf4e44601eabdeff38702b4f}{since\_us}})\ >}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00381}00381\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\doxymbox{\hyperlink{pi2__config_8h_a2f59fd1959b23e88b84fe1a337ee0fe8}{SHUTDOWN\_MOTOR\_WAIT\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00382}00382\ \ \ \ \ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}[comm]\ Motor\ AUS\ nicht\ bestaetigt:\ kein\ ACK\ gesendet\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00383}00383\ \ \ \ \ \ \ \ \ \ \ \ \ sd-\/>\doxymbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00384}00384\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00385}00385\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ weiter\ auf\ die\ Rueckmeldung\ der\ Motorsteuerung\ warten\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00386}00386\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00387}00387\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sd-\/>\doxymbox{\hyperlink{structshutdown__t_a6a6af85c577db657ed6497fa2bc97760}{done}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00388}00388\ \ \ \ \ \ \ \ \ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{bt__server_8c_a85b11e821c4467fd80932a2dc45dca90}{g\_shutdown\_acked}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00389}00389\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00390}00390\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00391}00391\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00392}00392\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00393}00393\ \textcolor{comment}{/*\ STATUS\ alle\ 100\ ms\ (SAF-\/05);\ bei\ Verspaetung\ wird\ neu\ aufgesetzt.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00394}\doxymbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{00394}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\_periodic\_status}}(\doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ *conn)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00395}00395\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00396}00396\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ period\_us\ =\ (uint64\_t)\doxymbox{\hyperlink{config_8h_a0db9b6da830bafd8bd42e41b5652b5a8}{CFG\_STATUS\_PERIOD\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00397}00397\ \ \ \ \ uint64\_t\ now\_us\ =\ \doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}();}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00398}00398\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00399}00399\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn-\/>\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}})\ \&\&\ (now\_us\ >=\ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}})\ \&\&\ \doxymbox{\hyperlink{bt__server_8c_aafe8a8c1dd8ca705ea6678a34d22a317}{send\_status}}(conn))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00400}00400\ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ +=\ period\_us;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00401}00401\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ <=\ now\_us)\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00402}00402\ \ \ \ \ \ \ \ \ \ \ \ \ conn-\/>\doxymbox{\hyperlink{structconnection__t_aa59c487b92805ec1de61cbaf2297fac0}{next\_status\_us}}\ =\ now\_us\ +\ period\_us;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00403}00403\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00404}00404\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00405}00405\ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00406}00406\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00407}\doxymbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{00407}}\ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{bt__server_8c_a4a48d2dd5abde0f7bd9425106411cad7}{bt\_server\_thread}}(\textcolor{keywordtype}{void}\ *arg)}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00408}00408\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00409}00409\ \ \ \ \ \doxymbox{\hyperlink{structconnection__t}{connection\_t}}\ conn;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00410}00410\ \ \ \ \ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ comm;\ \textcolor{comment}{/*\ einziger\ Schreiber\ von\ comm\_data\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00411}00411\ \ \ \ \ \doxymbox{\hyperlink{structshutdown__t}{shutdown\_t}}\ sd\ =\ \{\ \textcolor{keyword}{false},\ \textcolor{keyword}{false},\ 0U\ \};}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00412}00412\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00413}00413\ \ \ \ \ (void)arg;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00414}00414\ \ \ \ \ (void)memset(\&conn,\ 0,\ \textcolor{keyword}{sizeof}(conn));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00415}00415\ \ \ \ \ (void)memset(\&comm,\ 0,\ \textcolor{keyword}{sizeof}(comm));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00416}00416\ \ \ \ \ \doxymbox{\hyperlink{transport_8c_a600b968216d1344d1c5311ee2767b5df}{transport\_init}}(\&conn.\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00417}00417\ \ \ \ \ \doxymbox{\hyperlink{session_8c_ae8c50eb2750e2e8eaf63363287d438b6}{session\_reset}}(\&conn.\doxymbox{\hyperlink{structconnection__t_ac39fcac913e4ffe0c92fc03b5c424e86}{session}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00418}00418\ \ \ \ \ \doxymbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\_stream\_reset}}(\&conn.\doxymbox{\hyperlink{structconnection__t_a789aeb17ca58c6c2c47acbff43a68cb4}{stream}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00419}00419\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00420}00420\ \ \ \ \ \textcolor{comment}{/*\ Kein\ Aufruf\ blockiert\ laenger\ als\ 50\ ms;\ das\ Ausbleiben\ von\ Nachrichten}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00421}00421\ \textcolor{comment}{\ \ \ \ \ *\ bewertet\ die\ Safety-\/Logik\ ueber\ den\ Zeitstempel\ in\ comm\_data.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00422}00422\ \ \ \ \ \textcolor{keywordflow}{while}\ (\doxymbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}())\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00423}00423\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn.\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00424}00424\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_aadc1a33c1368a98ca8af66c00d609d2e}{receive\_data}}(\&conn,\ \&comm,\ \doxymbox{\hyperlink{bt__server_8c_aefa45493b4a9765f1d87e313fbc7f25a}{receive\_timeout\_ms}}(\&conn));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00425}00425\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00426}00426\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{transport_8c_a562265bd82f2d44aca36b489745948cb}{transport\_is\_open}}(\&conn.\doxymbox{\hyperlink{structconnection__t_a011fd004bcd57eca08dbc1d20a960db3}{link}}))\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00427}00427\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a57dba46012dbdb4df5a6b8a637c9c57a}{check\_link\_timeouts}}(\&conn);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00428}00428\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!sd.\doxymbox{\hyperlink{structshutdown__t_aac2cb9842ebfe2a0630faadc266521b1}{seen}})\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00429}00429\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a7f767b851ce13e85f291c61d97f9b618}{accept\_connection}}(\&conn,\ \doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00430}00430\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00431}00431\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ SHUTDOWN:\ keine\ neue\ Verbindung\ mehr\ annehmen,\ nur\ noch\ beenden\ */}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00432}00432\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00433}00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint64\_t)\doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{CFG\_COMM\_POLL\_TIMEOUT\_MS}}\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00434}00434\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00435}00435\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a8b3023e5dddf23d7cec21c7dded09491}{handle\_shutdown}}(\&conn,\ \&sd,\ comm.\doxymbox{\hyperlink{structcomm__data__t_a3a2b435dee45e4667eddbfeca5aecb05}{stop}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00436}00436\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_a8977bbbeffc7520b3524cc8653e2bff5}{send\_periodic\_status}}(\&conn);}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00437}00437\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00438}00438\ }
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00439}00439\ \ \ \ \ \doxymbox{\hyperlink{bt__server_8c_ab0c56614a9e4b504cc4b21dec88418b6}{conn\_close}}(\&conn,\ \textcolor{stringliteral}{"{}Programmende"{}});}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00440}00440\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{bt__server_8c_source_l00441}00441\ \}}
 
 \end{DoxyCode}

@@ -1,19 +1,18 @@
-\doxysection{src/pi1\+\_\+host/input.c-\/\+Dateireferenz}
+\doxysection{src/\+pi1\+\_\+host/\+input.c-\/\+Dateireferenz}
 \hypertarget{input_8c}{}\label{input_8c}\index{src/pi1\_host/input.c@{src/pi1\_host/input.c}}
-{\ttfamily \#include "{}input.\+h"{}}\newline
-{\ttfamily \#include $<$errno.\+h$>$}\newline
-{\ttfamily \#include $<$poll.\+h$>$}\newline
-{\ttfamily \#include $<$stdio.\+h$>$}\newline
-{\ttfamily \#include $<$string.\+h$>$}\newline
-{\ttfamily \#include $<$termios.\+h$>$}\newline
-{\ttfamily \#include $<$unistd.\+h$>$}\newline
-{\ttfamily \#include "{}logging.\+h"{}}\newline
-{\ttfamily \#include "{}pi1\+\_\+config.\+h"{}}\newline
-{\ttfamily \#include "{}names.\+h"{}}\newline
-{\ttfamily \#include "{}protocol.\+h"{}}\newline
-{\ttfamily \#include "{}shared.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für input.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}input.\+h"{}}\newline
+{\ttfamily \+\#include $<$errno.\+h$>$}\newline
+{\ttfamily \+\#include $<$poll.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$termios.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include "{}logging.\+h"{}}\newline
+{\ttfamily \+\#include "{}pi1\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}names.\+h"{}}\newline
+{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
+{\ttfamily \+\#include "{}shared.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für input.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -23,52 +22,58 @@ Include-\/\+Abhängigkeitsdiagramm für input.\+c\+:
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-int32\+\_\+t \mbox{\hyperlink{input_8c_ad31949ac204ea555940b07f22f612cbd}{input\+\_\+terminal\+\_\+setup}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{input_8c_ad31949ac204ea555940b07f22f612cbd}{input\+\_\+terminal\+\_\+setup}} (void)
 \item 
-void \mbox{\hyperlink{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b}{input\+\_\+terminal\+\_\+restore}} (void)
+void \doxymbox{\hyperlink{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b}{input\+\_\+terminal\+\_\+restore}} (void)
 \item 
-void \mbox{\hyperlink{input_8c_a08e1634f6c828dda06e8791aed7026c8}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal}} (void)
+void \doxymbox{\hyperlink{input_8c_a08e1634f6c828dda06e8791aed7026c8}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal}} (void)
 \item 
-uint8\+\_\+t \mbox{\hyperlink{input_8c_ae603656eb67fa8f4bdc728ab381ef456}{input\+\_\+decode\+\_\+key}} (\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} key)
+uint8\+\_\+t \doxymbox{\hyperlink{input_8c_ae603656eb67fa8f4bdc728ab381ef456}{input\+\_\+decode\+\_\+key}} (\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} key)
 \item 
-void \mbox{\hyperlink{input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab}{input\+\_\+print\+\_\+help}} (void)
+void \doxymbox{\hyperlink{input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab}{input\+\_\+print\+\_\+help}} (void)
 \item 
-static int32\+\_\+t \mbox{\hyperlink{input_8c_a5c198db1475c086f31f2c4560ebe68b6}{read\+\_\+key}} (\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}key)
+static int32\+\_\+t \doxymbox{\hyperlink{input_8c_a5c198db1475c086f31f2c4560ebe68b6}{read\+\_\+key}} (\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}key)
 \item 
-void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{input_8c_a5be4c4db72f75485b5e80da33c774d12}{input\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{input_8c_a5be4c4db72f75485b5e80da33c774d12}{input\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static struct termios \mbox{\hyperlink{input_8c_ad0c29df0fa04c622f5c0110443feae8d}{g\+\_\+saved\+\_\+termios}}
+static struct termios \doxymbox{\hyperlink{input_8c_ad0c29df0fa04c622f5c0110443feae8d}{g\+\_\+saved\+\_\+termios}}
 \item 
-static volatile bool \mbox{\hyperlink{input_8c_a4d2baea17b954c6d69aca7f46f1c3f3d}{g\+\_\+termios\+\_\+saved}} = false
+static volatile bool \doxymbox{\hyperlink{input_8c_a4d2baea17b954c6d69aca7f46f1c3f3d}{g\+\_\+termios\+\_\+saved}} = false
 \end{DoxyCompactItemize}
 
 
-\label{doc-func-members}
+\label{input_8c_doc-func-members}
 \Hypertarget{input_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{input_8c_ae603656eb67fa8f4bdc728ab381ef456}\index{input.c@{input.c}!input\_decode\_key@{input\_decode\_key}}
 \index{input\_decode\_key@{input\_decode\_key}!input.c@{input.c}}
 \doxysubsubsection{\texorpdfstring{input\_decode\_key()}{input\_decode\_key()}}
 {\footnotesize\ttfamily \label{input_8c_ae603656eb67fa8f4bdc728ab381ef456} 
-uint8\+\_\+t input\+\_\+decode\+\_\+key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{key}{}\end{DoxyParamCaption})}
+uint8\+\_\+t input\+\_\+decode\+\_\+key (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}}}]{key}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00075}{75}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00074}{74}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{input_8h_source_l00040}{INPUT\+\_\+\+KEY\+\_\+\+QUIT}}, \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}} und \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}}.
+Benutzt \doxymbox{\hyperlink{input_8c_source_l00074}{input\+\_\+decode\+\_\+key()}}, \doxymbox{\hyperlink{input_8h_source_l00039}{INPUT\+\_\+\+KEY\+\_\+\+QUIT}}, \doxymbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+HIGH}}, \doxymbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+LOW}} und \doxymbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+MEDIUM}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{input_8c_source_l00129}{input\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00074}{input\+\_\+decode\+\_\+key()}} und \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{d1/d06/input_8c_ae603656eb67fa8f4bdc728ab381ef456_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -83,18 +88,28 @@ void input\+\_\+print\+\_\+help (\begin{DoxyParamCaption}\item[{void}]{}{}\end{D
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00100}{100}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00099}{99}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00210}{main()}}.
+Benutzt \doxymbox{\hyperlink{input_8c_source_l00099}{input\+\_\+print\+\_\+help()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+
+
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00099}{input\+\_\+print\+\_\+help()}} und \doxymbox{\hyperlink{main__pi1_8c_source_l00188}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=252pt]{d1/d06/input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab_icgraph}
+\includegraphics[width=164pt]{d1/d06/input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{d1/d06/input_8c_aecb1d3d0fe3ddcc4c08ed7f24c3d25ab_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b}\index{input.c@{input.c}!input\_terminal\_restore@{input\_terminal\_restore}}
@@ -105,22 +120,28 @@ void input\+\_\+terminal\+\_\+restore (\begin{DoxyParamCaption}\item[{void}]{}{}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00057}{57}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00056}{56}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{input_8c_source_l00028}{g\+\_\+saved\+\_\+termios}} und \mbox{\hyperlink{input_8c_source_l00029}{g\+\_\+termios\+\_\+saved}}.
+Benutzt \doxymbox{\hyperlink{input_8c_source_l00027}{g\+\_\+saved\+\_\+termios}}, \doxymbox{\hyperlink{input_8c_source_l00028}{g\+\_\+termios\+\_\+saved}} und \doxymbox{\hyperlink{input_8c_source_l00056}{input\+\_\+terminal\+\_\+restore()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00210}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00056}{input\+\_\+terminal\+\_\+restore()}} und \doxymbox{\hyperlink{main__pi1_8c_source_l00188}{main()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=284pt]{d1/d06/input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b_icgraph}
+\includegraphics[width=192pt]{d1/d06/input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=267pt]{d1/d06/input_8c_a881a5b9761fc5ce355bed9c4d9f14e9b_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{input_8c_a08e1634f6c828dda06e8791aed7026c8}\index{input.c@{input.c}!input\_terminal\_restore\_from\_signal@{input\_terminal\_restore\_from\_signal}}
@@ -131,18 +152,24 @@ void input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal (\begin{DoxyParamCap
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00068}{68}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00067}{67}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{input_8c_source_l00028}{g\+\_\+saved\+\_\+termios}} und \mbox{\hyperlink{input_8c_source_l00029}{g\+\_\+termios\+\_\+saved}}.
+Benutzt \doxymbox{\hyperlink{input_8c_source_l00027}{g\+\_\+saved\+\_\+termios}}, \doxymbox{\hyperlink{input_8c_source_l00028}{g\+\_\+termios\+\_\+saved}} und \doxymbox{\hyperlink{input_8c_source_l00067}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00061}{on\+\_\+fatal()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00067}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal()}} und \doxymbox{\hyperlink{main__pi1_8c_source_l00061}{on\+\_\+fatal()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=192pt]{d1/d06/input_8c_a08e1634f6c828dda06e8791aed7026c8_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -157,22 +184,28 @@ int32\+\_\+t input\+\_\+terminal\+\_\+setup (\begin{DoxyParamCaption}\item[{void
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00031}{31}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00030}{30}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{input_8c_source_l00028}{g\+\_\+saved\+\_\+termios}} und \mbox{\hyperlink{input_8c_source_l00029}{g\+\_\+termios\+\_\+saved}}.
+Benutzt \doxymbox{\hyperlink{input_8c_source_l00027}{g\+\_\+saved\+\_\+termios}}, \doxymbox{\hyperlink{input_8c_source_l00028}{g\+\_\+termios\+\_\+saved}} und \doxymbox{\hyperlink{input_8c_source_l00030}{input\+\_\+terminal\+\_\+setup()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00210}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00030}{input\+\_\+terminal\+\_\+setup()}} und \doxymbox{\hyperlink{main__pi1_8c_source_l00188}{main()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=276pt]{d1/d06/input_8c_ad31949ac204ea555940b07f22f612cbd_icgraph}
+\includegraphics[width=186pt]{d1/d06/input_8c_ad31949ac204ea555940b07f22f612cbd_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=261pt]{d1/d06/input_8c_ad31949ac204ea555940b07f22f612cbd_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{input_8c_a5be4c4db72f75485b5e80da33c774d12}\index{input.c@{input.c}!input\_thread@{input\_thread}}
@@ -183,61 +216,65 @@ void \texorpdfstring{$\ast$}{*} input\+\_\+thread (\begin{DoxyParamCaption}\item
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00129}{129}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00128}{128}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{input_8c_source_l00075}{input\+\_\+decode\+\_\+key()}}, \mbox{\hyperlink{input_8h_source_l00040}{INPUT\+\_\+\+KEY\+\_\+\+QUIT}}, \mbox{\hyperlink{shared_8h_source_l00030}{operator\+\_\+cmd\+\_\+t\+::level}}, \mbox{\hyperlink{shared_8h_source_l00029}{operator\+\_\+cmd\+\_\+t\+::level\+\_\+chosen}}, \mbox{\hyperlink{logging_8c_source_l00194}{log\+\_\+event()}}, \mbox{\hyperlink{logging_8h_source_l00046}{LOG\+\_\+\+LEVEL\+\_\+\+NONE}}, \mbox{\hyperlink{logging_8h_source_l00038}{LOG\+\_\+\+SRC\+\_\+\+INPUT}}, \mbox{\hyperlink{names_8c_source_l00062}{name\+\_\+level()}}, \mbox{\hyperlink{pi1__config_8h_source_l00037}{PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS}}, \mbox{\hyperlink{pi1__config_8h_source_l00033}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN}}, \mbox{\hyperlink{protocol_8c_source_l00129}{proto\+\_\+level\+\_\+valid()}}, \mbox{\hyperlink{shared_8h_source_l00031}{operator\+\_\+cmd\+\_\+t\+::quit}}, \mbox{\hyperlink{input_8c_source_l00108}{read\+\_\+key()}}, \mbox{\hyperlink{shared_8c_source_l00084}{shared\+\_\+ctrl\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00058}{shared\+\_\+operator\+\_\+write()}} und \mbox{\hyperlink{shared_8h_source_l00037}{app\+\_\+ctrl\+\_\+t\+::stop\+\_\+threads}}.
+Benutzt \doxymbox{\hyperlink{input_8c_source_l00074}{input\+\_\+decode\+\_\+key()}}, \doxymbox{\hyperlink{input_8h_source_l00039}{INPUT\+\_\+\+KEY\+\_\+\+QUIT}}, \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}}, \doxymbox{\hyperlink{shared_8h_source_l00029}{operator\+\_\+cmd\+\_\+t::\+level}}, \doxymbox{\hyperlink{shared_8h_source_l00028}{operator\+\_\+cmd\+\_\+t::\+level\+\_\+chosen}}, \doxymbox{\hyperlink{logging_8c_source_l00193}{log\+\_\+event()}}, \doxymbox{\hyperlink{logging_8h_source_l00045}{LOG\+\_\+\+LEVEL\+\_\+\+NONE}}, \doxymbox{\hyperlink{logging_8h_source_l00037}{LOG\+\_\+\+SRC\+\_\+\+INPUT}}, \doxymbox{\hyperlink{names_8c_source_l00061}{name\+\_\+level()}}, \doxymbox{\hyperlink{pi1__config_8h_source_l00037}{PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS}}, \doxymbox{\hyperlink{pi1__config_8h_source_l00033}{PI1\+\_\+\+LOG\+\_\+\+EVENT\+\_\+\+TEXT\+\_\+\+LEN}}, \doxymbox{\hyperlink{protocol_8c_source_l00128}{proto\+\_\+level\+\_\+valid()}}, \doxymbox{\hyperlink{shared_8h_source_l00030}{operator\+\_\+cmd\+\_\+t::\+quit}}, \doxymbox{\hyperlink{input_8c_source_l00107}{read\+\_\+key()}}, \doxymbox{\hyperlink{shared_8c_source_l00083}{shared\+\_\+ctrl\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00057}{shared\+\_\+operator\+\_\+write()}} und \doxymbox{\hyperlink{shared_8h_source_l00036}{app\+\_\+ctrl\+\_\+t::\+stop\+\_\+threads}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi1_8c_source_l00210}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}} und \doxymbox{\hyperlink{main__pi1_8c_source_l00188}{main()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d1/d06/input_8c_a5be4c4db72f75485b5e80da33c774d12_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=234pt]{d1/d06/input_8c_a5be4c4db72f75485b5e80da33c774d12_icgraph}
+\includegraphics[width=222pt]{d1/d06/input_8c_a5be4c4db72f75485b5e80da33c774d12_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{input_8c_a5c198db1475c086f31f2c4560ebe68b6}\index{input.c@{input.c}!read\_key@{read\_key}}
 \index{read\_key@{read\_key}!input.c@{input.c}}
 \doxysubsubsection{\texorpdfstring{read\_key()}{read\_key()}}
 {\footnotesize\ttfamily \label{input_8c_a5c198db1475c086f31f2c4560ebe68b6} 
-int32\+\_\+t read\+\_\+key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+int32\+\_\+t read\+\_\+key (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00108}{108}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00107}{107}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{pi1__config_8h_source_l00037}{PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS}}.
+Benutzt \doxymbox{\hyperlink{pi1__config_8h_source_l00037}{PI1\+\_\+\+INPUT\+\_\+\+POLL\+\_\+\+MS}} und \doxymbox{\hyperlink{input_8c_source_l00107}{read\+\_\+key()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{input_8c_source_l00129}{input\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00128}{input\+\_\+thread()}} und \doxymbox{\hyperlink{input_8c_source_l00107}{read\+\_\+key()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=331pt]{d1/d06/input_8c_a5c198db1475c086f31f2c4560ebe68b6_icgraph}
+\includegraphics[width=136pt]{d1/d06/input_8c_a5c198db1475c086f31f2c4560ebe68b6_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=314pt]{d1/d06/input_8c_a5c198db1475c086f31f2c4560ebe68b6_icgraph}
 \end{center}
 \end{figure}
 
 
-\label{doc-var-members}
+\label{input_8c_doc-var-members}
 \Hypertarget{input_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{input_8c_ad0c29df0fa04c622f5c0110443feae8d}\index{input.c@{input.c}!g\_saved\_termios@{g\_saved\_termios}}
@@ -248,11 +285,11 @@ struct termios g\+\_\+saved\+\_\+termios\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00028}{28}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00027}{27}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{input_8c_source_l00057}{input\+\_\+terminal\+\_\+restore()}}, \mbox{\hyperlink{input_8c_source_l00068}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal()}} und \mbox{\hyperlink{input_8c_source_l00031}{input\+\_\+terminal\+\_\+setup()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00056}{input\+\_\+terminal\+\_\+restore()}}, \doxymbox{\hyperlink{input_8c_source_l00067}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal()}} und \doxymbox{\hyperlink{input_8c_source_l00030}{input\+\_\+terminal\+\_\+setup()}}.
 
 \Hypertarget{input_8c_a4d2baea17b954c6d69aca7f46f1c3f3d}\index{input.c@{input.c}!g\_termios\_saved@{g\_termios\_saved}}
 \index{g\_termios\_saved@{g\_termios\_saved}!input.c@{input.c}}
@@ -262,9 +299,9 @@ volatile bool g\+\_\+termios\+\_\+saved = false\hspace{0.3cm}{\ttfamily [static]
 
 
 
-Definiert in Zeile \mbox{\hyperlink{input_8c_source_l00029}{29}} der Datei \mbox{\hyperlink{input_8c_source}{input.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{input_8c_source_l00028}{28}} der Datei \doxymbox{\hyperlink{input_8c_source}{input.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{input_8c_source_l00057}{input\+\_\+terminal\+\_\+restore()}}, \mbox{\hyperlink{input_8c_source_l00068}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal()}} und \mbox{\hyperlink{input_8c_source_l00031}{input\+\_\+terminal\+\_\+setup()}}.
+Wird benutzt von \doxymbox{\hyperlink{input_8c_source_l00056}{input\+\_\+terminal\+\_\+restore()}}, \doxymbox{\hyperlink{input_8c_source_l00067}{input\+\_\+terminal\+\_\+restore\+\_\+from\+\_\+signal()}} und \doxymbox{\hyperlink{input_8c_source_l00030}{input\+\_\+terminal\+\_\+setup()}}.
 

@@ -1,6 +1,6 @@
 \doxysection{crypto\+\_\+utils.\+h}
 \hypertarget{crypto__utils_8h_source}{}\label{crypto__utils_8h_source}\index{src/common/crypto\_utils.h@{src/common/crypto\_utils.h}}
-\mbox{\hyperlink{crypto__utils_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{crypto__utils_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00002}00002\ \textcolor{comment}{\ *\ crypto\_utils.h\ -\/\ Absicherung\ der\ Nutzdaten\ eines\ Frames\ mit\ AES-\/256-\/GCM}}
@@ -28,7 +28,7 @@
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00024}00024\ \textcolor{comment}{\ *\ crypto\_random()\ ist\ davon\ nicht\ betroffen\ und\ darf\ ueberall\ verwendet\ werden.}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00025}00025\ \textcolor{comment}{\ *}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00026}00026\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5;}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00027}00027\ \textcolor{comment}{\ *\ Erstfassung\ Claude\ Fable\ 5.2),\ geprueft\ von:\ <Name>}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00027}00027\ \textcolor{comment}{\ *\ Erstfassung\ Claude\ Fable\ 5.2).}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00028}00028\ \textcolor{comment}{\ */}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00029}00029\ \textcolor{preprocessor}{\#ifndef\ CRYPTO\_UTILS\_H}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00030}00030\ \textcolor{preprocessor}{\#define\ CRYPTO\_UTILS\_H}}
@@ -36,66 +36,66 @@
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00032}00032\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00033}00033\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00034}00034\ }
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00035}00035\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00035}00035\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00036}00036\ }
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00037}\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{00037}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_LEN\ \ \ 32U\ }\textcolor{comment}{/*\ AES-\/256:\ 256-\/Bit-\/Schluessel\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00038}\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{00038}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_NONCE\_LEN\ 12U\ }\textcolor{comment}{/*\ 96-\/Bit-\/Nonce\ (SEC-\/01)\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00039}\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{00039}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_TAG\_LEN\ \ \ 16U\ }\textcolor{comment}{/*\ 128-\/Bit-\/Tag\ (SEC-\/02)\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00040}\mbox{\hyperlink{crypto__utils_8h_a957681d6e22093e2ae22ab6ed8d5815b}{00040}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_MAX\_DATA\_LEN\ 64U\ }\textcolor{comment}{/*\ Obergrenze\ fuer\ Nutzdaten\ je\ Aufruf\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00037}\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{00037}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_LEN\ \ \ 32U\ }\textcolor{comment}{/*\ AES-\/256:\ 256-\/Bit-\/Schluessel\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00038}\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{00038}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_NONCE\_LEN\ 12U\ }\textcolor{comment}{/*\ 96-\/Bit-\/Nonce\ (SEC-\/01)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00039}\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{00039}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_TAG\_LEN\ \ \ 16U\ }\textcolor{comment}{/*\ 128-\/Bit-\/Tag\ (SEC-\/02)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00040}\doxymbox{\hyperlink{crypto__utils_8h_a957681d6e22093e2ae22ab6ed8d5815b}{00040}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_MAX\_DATA\_LEN\ 64U\ }\textcolor{comment}{/*\ Obergrenze\ fuer\ Nutzdaten\ je\ Aufruf\ */}\textcolor{preprocessor}{}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00041}00041\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00042}00042\ \textcolor{comment}{/*\ Rueckgabewerte\ von\ crypto\_load\_key\_file()\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00043}\mbox{\hyperlink{crypto__utils_8h_a671a1e6d1b09d2d9efda73c490810c80}{00043}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_OK\ \ \ \ \ \ \ \ \ \ 0}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00044}\mbox{\hyperlink{crypto__utils_8h_afaf89ecba38b88fd5711118e43b5a856}{00044}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_OPEN\ \ \ (-\/1)\ }\textcolor{comment}{/*\ Datei\ fehlt\ oder\ ist\ nicht\ lesbar\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00045}\mbox{\hyperlink{crypto__utils_8h_ad0ecbcbca2f2419a234ec0236704650c}{00045}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_TYPE\ \ \ (-\/2)\ }\textcolor{comment}{/*\ keine\ regulaere\ Datei\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00046}\mbox{\hyperlink{crypto__utils_8h_af27bb3e2954e0de1e40cb2b5d225de58}{00046}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_PERM\ \ \ (-\/3)\ }\textcolor{comment}{/*\ Rechte\ weiter\ als\ 0600\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00047}\mbox{\hyperlink{crypto__utils_8h_a24faefaeee5201ae2812a0d0cd88b84f}{00047}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_SIZE\ \ \ (-\/4)\ }\textcolor{comment}{/*\ nicht\ genau\ CRYPTO\_KEY\_LEN\ Byte\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00048}\mbox{\hyperlink{crypto__utils_8h_a8a5b5a4b8e57ab35808686dc26184f2d}{00048}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_READ\ \ \ (-\/5)\ }\textcolor{comment}{/*\ Lesefehler\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00049}\mbox{\hyperlink{crypto__utils_8h_ace35413d836fb0cfda8cd3f17a6fc1de}{00049}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_ARG\ \ \ \ (-\/6)\ }\textcolor{comment}{/*\ ungueltiges\ Argument\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00043}\doxymbox{\hyperlink{crypto__utils_8h_a671a1e6d1b09d2d9efda73c490810c80}{00043}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_OK\ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00044}\doxymbox{\hyperlink{crypto__utils_8h_afaf89ecba38b88fd5711118e43b5a856}{00044}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_OPEN\ \ \ (-\/1)\ }\textcolor{comment}{/*\ Datei\ fehlt\ oder\ ist\ nicht\ lesbar\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00045}\doxymbox{\hyperlink{crypto__utils_8h_ad0ecbcbca2f2419a234ec0236704650c}{00045}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_TYPE\ \ \ (-\/2)\ }\textcolor{comment}{/*\ keine\ regulaere\ Datei\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00046}\doxymbox{\hyperlink{crypto__utils_8h_af27bb3e2954e0de1e40cb2b5d225de58}{00046}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_PERM\ \ \ (-\/3)\ }\textcolor{comment}{/*\ Rechte\ weiter\ als\ 0600\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00047}\doxymbox{\hyperlink{crypto__utils_8h_a24faefaeee5201ae2812a0d0cd88b84f}{00047}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_SIZE\ \ \ (-\/4)\ }\textcolor{comment}{/*\ nicht\ genau\ CRYPTO\_KEY\_LEN\ Byte\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00048}\doxymbox{\hyperlink{crypto__utils_8h_a8a5b5a4b8e57ab35808686dc26184f2d}{00048}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_READ\ \ \ (-\/5)\ }\textcolor{comment}{/*\ Lesefehler\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00049}\doxymbox{\hyperlink{crypto__utils_8h_ace35413d836fb0cfda8cd3f17a6fc1de}{00049}}\ \textcolor{preprocessor}{\#define\ CRYPTO\_KEY\_ERR\_ARG\ \ \ \ (-\/6)\ }\textcolor{comment}{/*\ ungueltiges\ Argument\ */}\textcolor{preprocessor}{}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00050}00050\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00051}00051\ \textcolor{comment}{/*\ Fuellt\ buf\ mit\ Zufallsbytes\ (getrandom).\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00052}00052\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a46c54d49498edd12d9f7774f51ba4d23}{crypto\_random}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00052}00052\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a46c54d49498edd12d9f7774f51ba4d23}{crypto\_random}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00053}00053\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00054}00054\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00055}00055\ \textcolor{comment}{\ *\ Liest\ den\ Schluessel\ aus\ einer\ Datei:\ genau\ CRYPTO\_KEY\_LEN\ Byte\ Rohdaten,}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00056}00056\ \textcolor{comment}{\ *\ regulaere\ Datei,\ Rechte\ nicht\ weiter\ als\ 0600.\ Liefert\ CRYPTO\_KEY\_OK\ oder}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00057}00057\ \textcolor{comment}{\ *\ einen\ der\ Fehlercodes\ oben.\ Der\ Schluessel\ wird\ nie\ ausgegeben.}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00058}00058\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00059}00059\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\_load\_key\_file}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *path,\ uint8\_t\ key[\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00059}00059\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a86f17e2f36f3ddd9329c32a11983ae69}{crypto\_load\_key\_file}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *path,\ uint8\_t\ key[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00060}00060\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00061}00061\ \textcolor{comment}{/*\ Kurzer\ Text\ zu\ einem\ Fehlercode\ von\ crypto\_load\_key\_file()\ (fuer\ Meldungen).\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00062}00062\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{crypto__utils_8h_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\_key\_error\_text}}(int32\_t\ code);}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00062}00062\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{crypto__utils_8c_a8626f68bb9d7a4a8564184e7a7e965ca}{crypto\_key\_error\_text}}(int32\_t\ code);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00063}00063\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00064}00064\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00065}00065\ \textcolor{comment}{\ *\ Legt\ die\ OpenSSL-\/Kontexte\ an\ und\ setzt\ den\ Schluessel.\ Der\ Aufrufer\ sollte}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00066}00066\ \textcolor{comment}{\ *\ seine\ Kopie\ des\ Schluessels\ danach\ mit\ crypto\_wipe()\ loeschen.}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00067}00067\ \textcolor{comment}{\ *\ 0\ =\ OK,\ -\/1\ =\ Fehler.}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00068}00068\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00069}00069\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\_init}}(\textcolor{keyword}{const}\ uint8\_t\ key[\mbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00069}00069\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a983ab89e09ef6cb0a85150f09b9d2d46}{crypto\_init}}(\textcolor{keyword}{const}\ uint8\_t\ key[\doxymbox{\hyperlink{crypto__utils_8h_a7c9b2ea1fa462115d4c7f8dace4b851e}{CRYPTO\_KEY\_LEN}}]);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00070}00070\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00071}00071\ \textcolor{comment}{/*\ Gibt\ die\ Kontexte\ frei.\ Danach\ schlagen\ crypto\_seal()/crypto\_open()\ fehl.\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00072}00072\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{crypto__utils_8h_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00072}00072\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{crypto__utils_8c_a616ea66b2953396dd3fef3aa95f0ae9c}{crypto\_cleanup}}(\textcolor{keywordtype}{void});}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00073}00073\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00074}00074\ \textcolor{comment}{/*\ Ueberschreibt\ Speicher\ mit\ Nullen\ (OPENSSL\_cleanse),\ z.\ B.\ Schluesselkopien.\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00075}00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{crypto__utils_8h_a8966612d7bbf6cd7f3251266ea152007}{crypto\_wipe}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00075}00075\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{crypto__utils_8c_a8966612d7bbf6cd7f3251266ea152007}{crypto\_wipe}}(uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00076}00076\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00077}00077\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00078}00078\ \textcolor{comment}{\ *\ Verschluesselt\ pt\ (len\ Bytes)\ nach\ ct\ und\ schreibt\ das\ Tag;\ aad\ wird\ nur}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00079}00079\ \textcolor{comment}{\ *\ authentifiziert.\ len\ darf\ 0\ sein\ (STOP,\ ACK).\ 0\ =\ OK,\ -\/1\ =\ Fehler.}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00080}00080\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00081}00081\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_a1d396121973b52f448edd75e32edf9d7}{crypto\_seal}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00081}00081\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_a1d396121973b52f448edd75e32edf9d7}{crypto\_seal}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *pt,\ \textcolor{keywordtype}{size\_t}\ len,}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *ct,\ uint8\_t\ tag[\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}]);}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *ct,\ uint8\_t\ tag[\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}]);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00085}00085\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00086}00086\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00087}00087\ \textcolor{comment}{\ *\ Prueft\ das\ Tag\ und\ liefert\ erst\ danach\ pt\ (SEC-\/02:\ Inhalt\ erst\ nach}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00088}00088\ \textcolor{comment}{\ *\ erfolgreicher\ Tag-\/Pruefung\ verwenden).\ Bei\ ungueltigem\ Tag\ bleibt\ pt}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00089}00089\ \textcolor{comment}{\ *\ unveraendert.\ 0\ =\ OK,\ -\/1\ =\ Tag\ ungueltig\ oder\ Fehler.}}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00090}00090\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00091}00091\ int32\_t\ \mbox{\hyperlink{crypto__utils_8h_ae3ff36654fe5fdc3a929e64b668edef4}{crypto\_open}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\mbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00091}00091\ int32\_t\ \doxymbox{\hyperlink{crypto__utils_8c_ae3ff36654fe5fdc3a929e64b668edef4}{crypto\_open}}(\textcolor{keyword}{const}\ uint8\_t\ *aad,\ \textcolor{keywordtype}{size\_t}\ aad\_len,}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ nonce[\doxymbox{\hyperlink{crypto__utils_8h_aad55cc7c4ff284be6615bf091ce23465}{CRYPTO\_NONCE\_LEN}}],}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *ct,\ \textcolor{keywordtype}{size\_t}\ len,}
-\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ tag[\mbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}],}
+\DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ tag[\doxymbox{\hyperlink{crypto__utils_8h_ada9f78658a87d682680321aad5ba18a4}{CRYPTO\_TAG\_LEN}}],}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *pt);}
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00096}00096\ }
 \DoxyCodeLine{\Hypertarget{crypto__utils_8h_source_l00097}00097\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CRYPTO\_UTILS\_H\ */}\textcolor{preprocessor}{}}

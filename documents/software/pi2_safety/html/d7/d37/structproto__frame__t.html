@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: proto_frame_t Strukturreferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d7/d37/structproto__frame__t.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d7/d37/structproto__frame__t.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,21 +120,21 @@ Zusammengehörigkeiten von proto_frame_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d2/df0/structproto__frame__t__coll__graph.png" border="0" usemap="#aproto__frame__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aproto__frame__t_coll__map" id="aproto__frame__t_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,108,167"/>
+<area shape="rect" title=" " alt="" coords="5,5,96,160"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Datenfelder</h2></td></tr>
-<tr class="memitem:a661867607637600b4341f401eb9f6421" id="r_a661867607637600b4341f401eb9f6421"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a661867607637600b4341f401eb9f6421">type</a></td></tr>
-<tr class="memitem:abce2b3f374ade1f095e9c5a0be04cc7f" id="r_abce2b3f374ade1f095e9c5a0be04cc7f"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abce2b3f374ade1f095e9c5a0be04cc7f">len</a></td></tr>
-<tr class="memitem:a7ba2ae6a1420e4979058f3ecb088e6c9" id="r_a7ba2ae6a1420e4979058f3ecb088e6c9"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ba2ae6a1420e4979058f3ecb088e6c9">session_id</a></td></tr>
-<tr class="memitem:aefea34f6e8b7ba183688aa7ba8f1070d" id="r_aefea34f6e8b7ba183688aa7ba8f1070d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefea34f6e8b7ba183688aa7ba8f1070d">seq</a></td></tr>
-<tr class="memitem:ab912662ff029742bebff079f8f50a40a" id="r_ab912662ff029742bebff079f8f50a40a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab912662ff029742bebff079f8f50a40a">payload</a> [<a class="el" href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">PROTO_MAX_PAYLOAD</a>]</td></tr>
+<tr class="memitem:a661867607637600b4341f401eb9f6421" id="r_a661867607637600b4341f401eb9f6421"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a661867607637600b4341f401eb9f6421">type</a></td></tr>
+<tr class="memitem:abce2b3f374ade1f095e9c5a0be04cc7f" id="r_abce2b3f374ade1f095e9c5a0be04cc7f"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#abce2b3f374ade1f095e9c5a0be04cc7f">len</a></td></tr>
+<tr class="memitem:a7ba2ae6a1420e4979058f3ecb088e6c9" id="r_a7ba2ae6a1420e4979058f3ecb088e6c9"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7ba2ae6a1420e4979058f3ecb088e6c9">session_id</a></td></tr>
+<tr class="memitem:aefea34f6e8b7ba183688aa7ba8f1070d" id="r_aefea34f6e8b7ba183688aa7ba8f1070d"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aefea34f6e8b7ba183688aa7ba8f1070d">seq</a></td></tr>
+<tr class="memitem:ab912662ff029742bebff079f8f50a40a" id="r_ab912662ff029742bebff079f8f50a40a"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ab912662ff029742bebff079f8f50a40a">payload</a> [<a class="el" href="../../d2/d5e/protocol_8h.html#ab910a63a5fc036d8efb36c6a1c8b4088">PROTO_MAX_PAYLOAD</a>]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Ausführliche Beschreibung</h2>
 <div class="textblock">
-<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00062">62</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00061">61</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentation der Felder</h2>
 <a id="abce2b3f374ade1f095e9c5a0be04cc7f" name="abce2b3f374ade1f095e9c5a0be04cc7f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abce2b3f374ade1f095e9c5a0be04cc7f">&#9670;&#160;</a></span>len</h2>
@@ -127,9 +148,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00064">64</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00063">63</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00104">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00112">send_frame()</a>.</p>
 
 </div>
 </div>
@@ -145,9 +166,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00067">67</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00066">66</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00162">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00104">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00170">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00112">send_frame()</a>.</p>
 
 </div>
 </div>
@@ -163,9 +184,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00066">66</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00065">65</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00162">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00104">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00170">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00112">send_frame()</a>.</p>
 
 </div>
 </div>
@@ -181,9 +202,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00065">65</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00064">64</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00162">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00104">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00170">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00112">send_frame()</a>.</p>
 
 </div>
 </div>
@@ -199,9 +220,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00063">63</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00062">62</a> der Datei <a class="el" href="../../d2/d5e/protocol_8h_source.html">protocol.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00162">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00104">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00170">handle_frame()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00112">send_frame()</a>.</p>
 
 </div>
 </div>
@@ -222,7 +243,7 @@ Datenfelder</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

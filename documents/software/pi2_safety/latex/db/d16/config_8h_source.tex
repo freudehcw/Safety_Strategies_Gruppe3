@@ -1,6 +1,6 @@
 \doxysection{config.\+h}
 \hypertarget{config_8h_source}{}\label{config_8h_source}\index{src/common/config.h@{src/common/config.h}}
-\mbox{\hyperlink{config_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{config_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{config_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{config_8h_source_l00002}00002\ \textcolor{comment}{\ *\ config.h\ -\/\ Gemeinsame\ Konstanten\ und\ Grenzwerte\ (Pi\ 1\ und\ Pi\ 2).}}
@@ -8,34 +8,33 @@
 \DoxyCodeLine{\Hypertarget{config_8h_source_l00004}00004\ \textcolor{comment}{\ *\ Alle\ Werte\ sind\ Design-\/Startwerte\ aus\ dem\ Designdokument\ (Abschnitt}}
 \DoxyCodeLine{\Hypertarget{config_8h_source_l00005}00005\ \textcolor{comment}{\ *\ "{}Zentrale\ Designparameter"{})\ und\ muessen\ am\ realen\ Aufbau\ verifiziert\ werden.}}
 \DoxyCodeLine{\Hypertarget{config_8h_source_l00006}00006\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00007}00007\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00008}00008\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00009}00009\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00010}00010\ \textcolor{preprocessor}{\#ifndef\ CONFIG\_H}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00011}00011\ \textcolor{preprocessor}{\#define\ CONFIG\_H}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00012}00012\ }
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00013}00013\ \textcolor{comment}{/*\ -\/-\/-\/\ Kommunikation\ (H2,\ SAF-\/05)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00014}\mbox{\hyperlink{config_8h_a8eaeed70f822a3c8135464d0de1f1fe0}{00014}}\ \textcolor{preprocessor}{\#define\ CFG\_HEARTBEAT\_PERIOD\_MS\ \ \ 100U\ \ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00015}\mbox{\hyperlink{config_8h_a0db9b6da830bafd8bd42e41b5652b5a8}{00015}}\ \textcolor{preprocessor}{\#define\ CFG\_STATUS\_PERIOD\_MS\ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00016}\mbox{\hyperlink{config_8h_a7ea1565e0d196493b9d6fd68dc99313e}{00016}}\ \textcolor{preprocessor}{\#define\ CFG\_COMM\_TIMEOUT\_MS\ \ \ \ \ \ \ 300U\ \ }\textcolor{comment}{/*\ keine\ gueltige\ Nachricht\ -\/>\ Fehler\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00017}\mbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{00017}}\ \textcolor{preprocessor}{\#define\ CFG\_COMM\_POLL\_TIMEOUT\_MS\ \ 50\ \ \ \ }\textcolor{comment}{/*\ poll()-\/Timeout\ Kommunikations-\/Thread\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00018}\mbox{\hyperlink{config_8h_a6dbd083561abf039c850ba881ad335fb}{00018}}\ \textcolor{preprocessor}{\#define\ CFG\_RFCOMM\_CHANNEL\ \ \ \ \ \ \ \ 1U\ \ \ \ }\textcolor{comment}{/*\ fester\ RFCOMM-\/Kanal\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00019}00019\ }
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00020}00020\ \textcolor{comment}{/*\ -\/-\/-\/\ Kryptografie\ (SEC-\/01,\ Abschnitt\ 5.2\ T1)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00021}\mbox{\hyperlink{config_8h_a62613f65d09662f723b179c42c585ff6}{00021}}\ \textcolor{preprocessor}{\#define\ CFG\_PSK\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 32U\ \ \ }\textcolor{comment}{/*\ statischer\ 256-\/Bit-\/Pre-\/Shared-\/Key\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00022}\mbox{\hyperlink{config_8h_abc89018603564b52265ec75bd2343927}{00022}}\ \textcolor{preprocessor}{\#define\ CFG\_PSK\_DEFAULT\_PATH\ \ \ \ \ \ "{}/etc/ssm/psk.bin"{}\ }\textcolor{comment}{/*\ auf\ beiden\ Pis\ identisch\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00023}00023\ }
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00024}00024\ \textcolor{comment}{/*\ -\/-\/-\/\ Safety-\/Logik\ (SAF-\/06)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00025}\mbox{\hyperlink{config_8h_a8c807e41bcce9bbb3c6e90c5dd99d3ca}{00025}}\ \textcolor{preprocessor}{\#define\ CFG\_SAFETY\_PERIOD\_MS\ \ \ \ \ \ 50U}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00026}00026\ }
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00027}00027\ \textcolor{comment}{/*\ -\/-\/-\/\ Sensorplausibilitaet\ (H1,\ H3,\ SAF-\/03,\ SAF-\/04)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00028}\mbox{\hyperlink{config_8h_af88f5e28bd4d2788e9fdafbcb5dac0ba}{00028}}\ \textcolor{preprocessor}{\#define\ CFG\_DIST\_MIN\_MM\ \ \ \ \ \ \ \ \ \ \ 20U\ \ \ }\textcolor{comment}{/*\ P1:\ 2\ cm\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00029}\mbox{\hyperlink{config_8h_acdf4ce1dc2e08499a664e79ba7289279}{00029}}\ \textcolor{preprocessor}{\#define\ CFG\_DIST\_MAX\_MM\ \ \ \ \ \ \ \ \ \ \ 4000U\ }\textcolor{comment}{/*\ P1:\ 400\ cm\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00030}\mbox{\hyperlink{config_8h_a4e4943a745d85a2fd507295104b4846d}{00030}}\ \textcolor{preprocessor}{\#define\ CFG\_MAX\_RATE\_MM\_PER\_MS\ \ \ \ 2U\ \ \ \ }\textcolor{comment}{/*\ P2:\ 0,2\ cm/ms\ =\ 2\ m/s\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00031}\mbox{\hyperlink{config_8h_a151213cf228f2d93f602e546493dc50a}{00031}}\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_DEV\_MAX\_MM\ \ \ \ \ 50U\ \ \ }\textcolor{comment}{/*\ P3:\ 5\ cm\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00032}\mbox{\hyperlink{config_8h_aa1430af8ac63517e862a6aff310c5cbc}{00032}}\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_DEV\_CYCLES\ \ \ \ \ 2U\ \ \ \ }\textcolor{comment}{/*\ P3:\ aufeinanderfolgende\ Messzyklen\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00033}\mbox{\hyperlink{config_8h_a934331a00532b0ca9490f0e5a6ec8ab8}{00033}}\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_MAX\_AGE\_MS\ \ \ \ \ 150U\ \ }\textcolor{comment}{/*\ P4\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00034}00034\ }
-\DoxyCodeLine{\Hypertarget{config_8h_source_l00035}00035\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CONFIG\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00007}00007\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00008}00008\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00009}00009\ \textcolor{preprocessor}{\#ifndef\ CONFIG\_H}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00010}00010\ \textcolor{preprocessor}{\#define\ CONFIG\_H}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00012}00012\ \textcolor{comment}{/*\ -\/-\/-\/\ Kommunikation\ (H2,\ SAF-\/05)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00013}\doxymbox{\hyperlink{config_8h_a8eaeed70f822a3c8135464d0de1f1fe0}{00013}}\ \textcolor{preprocessor}{\#define\ CFG\_HEARTBEAT\_PERIOD\_MS\ \ \ 100U\ \ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00014}\doxymbox{\hyperlink{config_8h_a0db9b6da830bafd8bd42e41b5652b5a8}{00014}}\ \textcolor{preprocessor}{\#define\ CFG\_STATUS\_PERIOD\_MS\ \ \ \ \ \ 100U\ \ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00015}\doxymbox{\hyperlink{config_8h_a7ea1565e0d196493b9d6fd68dc99313e}{00015}}\ \textcolor{preprocessor}{\#define\ CFG\_COMM\_TIMEOUT\_MS\ \ \ \ \ \ \ 300U\ \ }\textcolor{comment}{/*\ keine\ gueltige\ Nachricht\ -\/>\ Fehler\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00016}\doxymbox{\hyperlink{config_8h_adf44fc88ea686b7a7f3d1f3c400e91cc}{00016}}\ \textcolor{preprocessor}{\#define\ CFG\_COMM\_POLL\_TIMEOUT\_MS\ \ 50\ \ \ \ }\textcolor{comment}{/*\ poll()-\/Timeout\ Kommunikations-\/Thread\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00017}\doxymbox{\hyperlink{config_8h_a6dbd083561abf039c850ba881ad335fb}{00017}}\ \textcolor{preprocessor}{\#define\ CFG\_RFCOMM\_CHANNEL\ \ \ \ \ \ \ \ 1U\ \ \ \ }\textcolor{comment}{/*\ fester\ RFCOMM-\/Kanal\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00019}00019\ \textcolor{comment}{/*\ -\/-\/-\/\ Kryptografie\ (SEC-\/01,\ Abschnitt\ 5.2\ T1)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00020}\doxymbox{\hyperlink{config_8h_a62613f65d09662f723b179c42c585ff6}{00020}}\ \textcolor{preprocessor}{\#define\ CFG\_PSK\_LEN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 32U\ \ \ }\textcolor{comment}{/*\ statischer\ 256-\/Bit-\/Pre-\/Shared-\/Key\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00021}\doxymbox{\hyperlink{config_8h_abc89018603564b52265ec75bd2343927}{00021}}\ \textcolor{preprocessor}{\#define\ CFG\_PSK\_DEFAULT\_PATH\ \ \ \ \ \ "{}/etc/ssm/psk.bin"{}\ }\textcolor{comment}{/*\ auf\ beiden\ Pis\ identisch\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00023}00023\ \textcolor{comment}{/*\ -\/-\/-\/\ Safety-\/Logik\ (SAF-\/06)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00024}\doxymbox{\hyperlink{config_8h_a8c807e41bcce9bbb3c6e90c5dd99d3ca}{00024}}\ \textcolor{preprocessor}{\#define\ CFG\_SAFETY\_PERIOD\_MS\ \ \ \ \ \ 50U}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00026}00026\ \textcolor{comment}{/*\ -\/-\/-\/\ Sensorplausibilitaet\ (H1,\ H3,\ SAF-\/03,\ SAF-\/04)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00027}\doxymbox{\hyperlink{config_8h_af88f5e28bd4d2788e9fdafbcb5dac0ba}{00027}}\ \textcolor{preprocessor}{\#define\ CFG\_DIST\_MIN\_MM\ \ \ \ \ \ \ \ \ \ \ 20U\ \ \ }\textcolor{comment}{/*\ P1:\ 2\ cm\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00028}\doxymbox{\hyperlink{config_8h_acdf4ce1dc2e08499a664e79ba7289279}{00028}}\ \textcolor{preprocessor}{\#define\ CFG\_DIST\_MAX\_MM\ \ \ \ \ \ \ \ \ \ \ 4000U\ }\textcolor{comment}{/*\ P1:\ 400\ cm\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00029}\doxymbox{\hyperlink{config_8h_a4e4943a745d85a2fd507295104b4846d}{00029}}\ \textcolor{preprocessor}{\#define\ CFG\_MAX\_RATE\_MM\_PER\_MS\ \ \ \ 2U\ \ \ \ }\textcolor{comment}{/*\ P2:\ 0,2\ cm/ms\ =\ 2\ m/s\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00030}\doxymbox{\hyperlink{config_8h_a151213cf228f2d93f602e546493dc50a}{00030}}\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_DEV\_MAX\_MM\ \ \ \ \ 50U\ \ \ }\textcolor{comment}{/*\ P3:\ 5\ cm\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00031}\doxymbox{\hyperlink{config_8h_aa1430af8ac63517e862a6aff310c5cbc}{00031}}\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_DEV\_CYCLES\ \ \ \ \ 2U\ \ \ \ }\textcolor{comment}{/*\ P3:\ aufeinanderfolgende\ Messzyklen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00032}\doxymbox{\hyperlink{config_8h_a934331a00532b0ca9490f0e5a6ec8ab8}{00032}}\ \textcolor{preprocessor}{\#define\ CFG\_SENSOR\_MAX\_AGE\_MS\ \ \ \ \ 150U\ \ }\textcolor{comment}{/*\ P4\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{config_8h_source_l00034}00034\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CONFIG\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

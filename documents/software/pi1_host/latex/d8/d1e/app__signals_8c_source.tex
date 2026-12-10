@@ -1,0 +1,45 @@
+\doxysection{app\+\_\+signals.\+c}
+\hypertarget{app__signals_8c_source}{}\label{app__signals_8c_source}\index{src/common/app\_signals.c@{src/common/app\_signals.c}}
+\doxymbox{\hyperlink{app__signals_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00002}00002\ \textcolor{comment}{\ *\ app\_signals.c\ -\/\ Gemeinsame\ Einrichtung\ der\ Signal-\/Handler\ (siehe\ app\_signals.h).}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00003}00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00004}00004\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00005}00005\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{app__signals_8h}{app\_signals.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <signal.h>}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00012}\doxymbox{\hyperlink{app__signals_8c_a621e1e77c89a5f87413d989ad7f61eca}{00012}}\ int32\_t\ \doxymbox{\hyperlink{app__signals_8c_a621e1e77c89a5f87413d989ad7f61eca}{app\_install\_signal\_handlers}}(\doxymbox{\hyperlink{app__signals_8h_ad101a3e434e01643d3647f27ac985c47}{app\_signal\_handler\_t}}\ on\_terminate,}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00013}00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__signals_8h_ad101a3e434e01643d3647f27ac985c47}{app\_signal\_handler\_t}}\ on\_fatal)}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00014}00014\ \{}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00015}00015\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ int32\_t\ fatal\_signals[]\ =\ \{\ SIGSEGV,\ SIGBUS,\ SIGFPE,\ SIGILL,\ SIGABRT\ \};}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00016}00016\ \ \ \ \ \textcolor{keyword}{struct\ }sigaction\ sa;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00017}00017\ \ \ \ \ int32\_t\ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}\ ((on\_terminate\ !=\ NULL)\ \&\&\ (on\_fatal\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ i;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00022}00022\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00023}00023\ \ \ \ \ \ \ \ \ (void)memset(\&sa,\ 0,\ \textcolor{keyword}{sizeof}(sa));}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sigemptyset(\&sa.sa\_mask)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00025}00025\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00026}00026\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00027}00027\ \ \ \ \ \ \ \ \ sa.sa\_handler\ =\ on\_terminate;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((sigaction(SIGINT,\ \&sa,\ NULL)\ !=\ 0)\ ||\ (sigaction(SIGTERM,\ \&sa,\ NULL)\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00030}00030\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00031}00031\ \ \ \ \ \ \ \ \ sa.sa\_handler\ =\ on\_fatal;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ (\textcolor{keyword}{sizeof}(fatal\_signals)\ /\ \textcolor{keyword}{sizeof}(fatal\_signals[0]));\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sigaction(fatal\_signals[i],\ \&sa,\ NULL)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00036}00036\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00037}00037\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00038}00038\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{app__signals_8c_source_l00039}00039\ \}}
+
+\end{DoxyCode}

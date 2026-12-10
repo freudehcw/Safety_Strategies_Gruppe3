@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: Globale Elemente</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('globals_defs.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_defs.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,9 @@ $(function(){initNavTree('globals_defs.html','',''); });
 </div>
 
 <div class="contents">
-<div class="textblock">Hier ist eine Lister aller Makros mit verweisen auf bezugnehmenden Dateien:</div>
+<div class="textblock">Hier ist eine Lister aller Makros mit verweisen auf bezugnehmenden Dateien:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_w">W</a></div>
+
 
 <h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
 <li>CFG_COMM_POLL_TIMEOUT_MS&#160;:&#160;<a class="el" href="db/d16/config_8h.html#adf44fc88ea686b7a7f3d1f3c400e91cc">config.h</a></li>
@@ -106,7 +129,10 @@ $(function(){initNavTree('globals_defs.html','',''); });
 <li>CFG_SENSOR_DEV_MAX_MM&#160;:&#160;<a class="el" href="db/d16/config_8h.html#a151213cf228f2d93f602e546493dc50a">config.h</a></li>
 <li>CFG_SENSOR_MAX_AGE_MS&#160;:&#160;<a class="el" href="db/d16/config_8h.html#a934331a00532b0ca9490f0e5a6ec8ab8">config.h</a></li>
 <li>CFG_STATUS_PERIOD_MS&#160;:&#160;<a class="el" href="db/d16/config_8h.html#a0db9b6da830bafd8bd42e41b5652b5a8">config.h</a></li>
-<li>CONSOLE_VALUE_MAX&#160;:&#160;<a class="el" href="d3/db2/main__pi2_8c.html#a9fa897e7b9d0520e860137b7d06ba5ff">main_pi2.c</a></li>
+<li>COMM_IDLE_TIMEOUT_MS&#160;:&#160;<a class="el" href="d2/d08/pi2__config_8h.html#a2bb8fe1070352dff821d2e392df255a5">pi2_config.h</a></li>
+<li>COMM_PARTIAL_FRAME_TIMEOUT_MS&#160;:&#160;<a class="el" href="d2/d08/pi2__config_8h.html#a298efa44fea6e92facd68b0f3bc2f602">pi2_config.h</a></li>
+<li>CONSOLE_LINE_LEN&#160;:&#160;<a class="el" href="dc/d6e/testmode_8c.html#ac4d387e869e005e717dc90caa4ed9439">testmode.c</a></li>
+<li>CONSOLE_VALUE_MAX&#160;:&#160;<a class="el" href="dc/d6e/testmode_8c.html#a9fa897e7b9d0520e860137b7d06ba5ff">testmode.c</a></li>
 <li>CRYPTO_KEY_ERR_ARG&#160;:&#160;<a class="el" href="d9/dce/crypto__utils_8h.html#ace35413d836fb0cfda8cd3f17a6fc1de">crypto_utils.h</a></li>
 <li>CRYPTO_KEY_ERR_OPEN&#160;:&#160;<a class="el" href="d9/dce/crypto__utils_8h.html#afaf89ecba38b88fd5711118e43b5a856">crypto_utils.h</a></li>
 <li>CRYPTO_KEY_ERR_PERM&#160;:&#160;<a class="el" href="d9/dce/crypto__utils_8h.html#af27bb3e2954e0de1e40cb2b5d225de58">crypto_utils.h</a></li>
@@ -250,7 +276,7 @@ $(function(){initNavTree('globals_defs.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

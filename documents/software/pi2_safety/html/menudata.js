@@ -110,7 +110,8 @@ var menudata={children:[
 {text:"t",url:"globals_func_t.html#index_t"},
 {text:"u",url:"globals_func_u.html#index_u"},
 {text:"w",url:"globals_func_w.html#index_w"}]},
-{text:"Variablen",url:"globals_vars.html"},
+{text:"Variablen",url:"globals_vars.html",children:[
+{text:"g",url:"globals_vars.html#index_g"}]},
 {text:"Typdefinitionen",url:"globals_type.html"},
 {text:"Makrodefinitionen",url:"globals_defs.html",children:[
 {text:"c",url:"globals_defs.html#index_c"},

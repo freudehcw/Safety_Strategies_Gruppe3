@@ -1,15 +1,14 @@
-\doxysection{src/pi2\+\_\+safety/safety\+\_\+logic.c-\/\+Dateireferenz}
+\doxysection{src/\+pi2\+\_\+safety/\+safety\+\_\+logic.c-\/\+Dateireferenz}
 \hypertarget{safety__logic_8c}{}\label{safety__logic_8c}\index{src/pi2\_safety/safety\_logic.c@{src/pi2\_safety/safety\_logic.c}}
-{\ttfamily \#include "{}safety\+\_\+logic.\+h"{}}\newline
-{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
-{\ttfamily \#include $<$stddef.\+h$>$}\newline
-{\ttfamily \#include "{}config.\+h"{}}\newline
-{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
-{\ttfamily \#include "{}protocol.\+h"{}}\newline
-{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
-{\ttfamily \#include "{}watchdog.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}safety\+\_\+logic.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
+{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}watchdog.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -19,23 +18,23 @@ Include-\/\+Abhängigkeitsdiagramm für safety\+\_\+logic.\+c\+:
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6}{safety\+\_\+ctx\+\_\+init}} (\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx)
+void \doxymbox{\hyperlink{safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6}{safety\+\_\+ctx\+\_\+init}} (\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx)
 \item 
-uint16\+\_\+t \mbox{\hyperlink{safety__logic_8c_a073e661a52050b4b7e957b920eb361ea}{safety\+\_\+distance\+\_\+mm}} (uint8\+\_\+t level)
+uint16\+\_\+t \doxymbox{\hyperlink{safety__logic_8c_a073e661a52050b4b7e957b920eb361ea}{safety\+\_\+distance\+\_\+mm}} (uint8\+\_\+t level)
 \item 
-bool \mbox{\hyperlink{safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7}{safety\+\_\+config\+\_\+valid}} (void)
+bool \doxymbox{\hyperlink{safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7}{safety\+\_\+config\+\_\+valid}} (void)
 \item 
-static void \mbox{\hyperlink{safety__logic_8c_ac997193d1ea871c647507daaff5eaf6f}{update\+\_\+cross\+\_\+check}} (\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} sensors\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]})
+static void \doxymbox{\hyperlink{safety__logic_8c_ac997193d1ea871c647507daaff5eaf6f}{update\+\_\+cross\+\_\+check}} (\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} sensors\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\+)
 \item 
-void \mbox{\hyperlink{safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549}{safety\+\_\+evaluate}} (\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} sensors\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}, const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, bool local\+\_\+stop, uint64\+\_\+t now\+\_\+us, \mbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}decision)
+void \doxymbox{\hyperlink{safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549}{safety\+\_\+evaluate}} (\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}ctx, const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}} sensors\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\+, const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}comm, bool local\+\_\+stop, uint64\+\_\+t now\+\_\+us, \doxymbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}decision)
 \item 
-bool \mbox{\hyperlink{safety__logic_8c_a13743afa26a23a9ed79907a3211bab78}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date}} (uint32\+\_\+t last\+\_\+generation, const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
+bool \doxymbox{\hyperlink{safety__logic_8c_a13743afa26a23a9ed79907a3211bab78}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date}} (uint32\+\_\+t last\+\_\+generation, const \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}status)
 \item 
-void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{safety__logic_8c_adc6557ace421f8189e17368be0fee169}{safety\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{safety__logic_8c_adc6557ace421f8189e17368be0fee169}{safety\+\_\+thread}} (void \texorpdfstring{$\ast$}{*}arg)
 \end{DoxyCompactItemize}
 
 
-\label{doc-func-members}
+\label{safety__logic_8c_doc-func-members}
 \Hypertarget{safety__logic_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7}\index{safety\_logic.c@{safety\_logic.c}!safety\_config\_valid@{safety\_config\_valid}}
@@ -46,26 +45,24 @@ bool safety\+\_\+config\+\_\+valid (\begin{DoxyParamCaption}\item[{void}]{}{}\en
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00053}{53}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00052}{52}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}}, \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}} und \mbox{\hyperlink{safety__logic_8c_source_l00032}{safety\+\_\+distance\+\_\+mm()}}.
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+HIGH}}, \doxymbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+LOW}}, \doxymbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+MEDIUM}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00052}{safety\+\_\+config\+\_\+valid()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00031}{safety\+\_\+distance\+\_\+mm()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00309}{check\+\_\+preconditions()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00220}{check\+\_\+preconditions()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00052}{safety\+\_\+config\+\_\+valid()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=345pt]{d5/dec/safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7_cgraph}
+\includegraphics[width=323pt]{d5/dec/safety__logic_8c_af29713bcbf973c9b7adb964b6cd5faf7_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -76,26 +73,32 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{safety\_ctx\_init@{safety\_ctx\_init}!safety\_logic.c@{safety\_logic.c}}
 \doxysubsubsection{\texorpdfstring{safety\_ctx\_init()}{safety\_ctx\_init()}}
 {\footnotesize\ttfamily \label{safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6} 
-void safety\+\_\+ctx\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
+void safety\+\_\+ctx\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00019}{19}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00018}{18}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{safety__logic_8h_source_l00020}{safety\+\_\+ctx\+\_\+t\+::last\+\_\+seq}}, \mbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t\+::mismatch\+\_\+cycles}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}} und \mbox{\hyperlink{safety__logic_8h_source_l00022}{safety\+\_\+ctx\+\_\+t\+::shutdown}}.
+Benutzt \doxymbox{\hyperlink{safety__logic_8h_source_l00019}{safety\+\_\+ctx\+\_\+t::\+last\+\_\+seq}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00020}{safety\+\_\+ctx\+\_\+t::\+mismatch\+\_\+cycles}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00018}{safety\+\_\+ctx\+\_\+init()}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00011}{SENSOR\+\_\+\+COUNT}} und \doxymbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t::\+shutdown}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00018}{safety\+\_\+ctx\+\_\+init()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d5/dec/safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6_icgraph}
+\includegraphics[width=160pt]{d5/dec/safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=344pt]{d5/dec/safety__logic_8c_a5ee4e23b42db05ab7e2705a74940a3a6_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{safety__logic_8c_a073e661a52050b4b7e957b920eb361ea}\index{safety\_logic.c@{safety\_logic.c}!safety\_distance\_mm@{safety\_distance\_mm}}
@@ -106,18 +109,24 @@ uint16\+\_\+t safety\+\_\+distance\+\_\+mm (\begin{DoxyParamCaption}\item[{uint8
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00032}{32}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00031}{31}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00034}{LEVEL\+\_\+\+HIGH}}, \mbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+LOW}}, \mbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+MEDIUM}}, \mbox{\hyperlink{pi2__config_8h_source_l00058}{PI2\+\_\+\+S\+\_\+\+HIGH\+\_\+\+MM}}, \mbox{\hyperlink{pi2__config_8h_source_l00056}{PI2\+\_\+\+S\+\_\+\+LOW\+\_\+\+MM}} und \mbox{\hyperlink{pi2__config_8h_source_l00057}{PI2\+\_\+\+S\+\_\+\+MEDIUM\+\_\+\+MM}}.
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00033}{LEVEL\+\_\+\+HIGH}}, \doxymbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+LOW}}, \doxymbox{\hyperlink{protocol_8h_source_l00032}{LEVEL\+\_\+\+MEDIUM}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00060}{PI2\+\_\+\+S\+\_\+\+HIGH\+\_\+\+MM}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00058}{PI2\+\_\+\+S\+\_\+\+LOW\+\_\+\+MM}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00059}{PI2\+\_\+\+S\+\_\+\+MEDIUM\+\_\+\+MM}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00031}{safety\+\_\+distance\+\_\+mm()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00053}{safety\+\_\+config\+\_\+valid()}} und \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00052}{safety\+\_\+config\+\_\+valid()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00031}{safety\+\_\+distance\+\_\+mm()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=187pt]{d5/dec/safety__logic_8c_a073e661a52050b4b7e957b920eb361ea_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -128,56 +137,60 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{safety\_evaluate@{safety\_evaluate}!safety\_logic.c@{safety\_logic.c}}
 \doxysubsubsection{\texorpdfstring{safety\_evaluate()}{safety\_evaluate()}}
 {\footnotesize\ttfamily \label{safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549} 
-void safety\+\_\+evaluate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\mbox{[}\+SENSOR\+\_\+\+COUNT\mbox{]}, }\item[{const \mbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{bool}]{local\+\_\+stop}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{\mbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{decision}{}\end{DoxyParamCaption})}
+void safety\+\_\+evaluate (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\+[\+SENSOR\+\_\+\+COUNT], }\item[{const \doxymbox{\hyperlink{structcomm__data__t}{comm\+\_\+data\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{comm}{, }\item[{bool}]{local\+\_\+stop}{, }\item[{uint64\+\_\+t}]{now\+\_\+us}{, }\item[{\doxymbox{\hyperlink{structsafety__decision__t}{safety\+\_\+decision\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{decision}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00091}{91}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{90}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00016}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}}, \mbox{\hyperlink{config_8h_source_l00032}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+CYCLES}}, \mbox{\hyperlink{config_8h_source_l00033}{CFG\+\_\+\+SENSOR\+\_\+\+MAX\+\_\+\+AGE\+\_\+\+MS}}, \mbox{\hyperlink{protocol_8h_source_l00047}{ERR\+\_\+\+DATENALTER}}, \mbox{\hyperlink{protocol_8h_source_l00046}{ERR\+\_\+\+KOMMUNIKATION}}, \mbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+NONE}}, \mbox{\hyperlink{protocol_8h_source_l00045}{ERR\+\_\+\+SENSOR}}, \mbox{\hyperlink{safety__logic_8h_source_l00027}{safety\+\_\+decision\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t\+::have\+\_\+msg}}, \mbox{\hyperlink{shared_8h_source_l00037}{comm\+\_\+data\+\_\+t\+::last\+\_\+valid\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t\+::level}}, \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}, \mbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t\+::mismatch\+\_\+cycles}}, \mbox{\hyperlink{safety__logic_8h_source_l00028}{safety\+\_\+decision\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{protocol_8c_source_l00129}{proto\+\_\+level\+\_\+valid()}}, \mbox{\hyperlink{safety__logic_8c_source_l00032}{safety\+\_\+distance\+\_\+mm()}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}, \mbox{\hyperlink{safety__logic_8h_source_l00022}{safety\+\_\+ctx\+\_\+t\+::shutdown}}, \mbox{\hyperlink{safety__logic_8h_source_l00026}{safety\+\_\+decision\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00038}{STATE\+\_\+\+BETRIEB}}, \mbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+FEHLER}}, \mbox{\hyperlink{protocol_8h_source_l00039}{STATE\+\_\+\+OBJEKT\+\_\+\+STOPP}}, \mbox{\hyperlink{protocol_8h_source_l00041}{STATE\+\_\+\+SHUTDOWN}}, \mbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t\+::stop}}, \mbox{\hyperlink{time__utils_8c_source_l00037}{time\+\_\+age\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{safety__logic_8c_source_l00070}{update\+\_\+cross\+\_\+check()}}.
+Benutzt \doxymbox{\hyperlink{config_8h_source_l00015}{CFG\+\_\+\+COMM\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{config_8h_source_l00031}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+CYCLES}}, \doxymbox{\hyperlink{config_8h_source_l00032}{CFG\+\_\+\+SENSOR\+\_\+\+MAX\+\_\+\+AGE\+\_\+\+MS}}, \doxymbox{\hyperlink{protocol_8h_source_l00046}{ERR\+\_\+\+DATENALTER}}, \doxymbox{\hyperlink{protocol_8h_source_l00045}{ERR\+\_\+\+KOMMUNIKATION}}, \doxymbox{\hyperlink{protocol_8h_source_l00043}{ERR\+\_\+\+NONE}}, \doxymbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+SENSOR}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00026}{safety\+\_\+decision\+\_\+t::\+error}}, \doxymbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t::\+have\+\_\+msg}}, \doxymbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t::\+last\+\_\+valid\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00033}{comm\+\_\+data\+\_\+t::\+level}}, \doxymbox{\hyperlink{protocol_8h_source_l00030}{LEVEL\+\_\+\+OFF}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00020}{safety\+\_\+ctx\+\_\+t::\+mismatch\+\_\+cycles}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00027}{safety\+\_\+decision\+\_\+t::\+motor\+\_\+level}}, \doxymbox{\hyperlink{protocol_8c_source_l00128}{proto\+\_\+level\+\_\+valid()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00031}{safety\+\_\+distance\+\_\+mm()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00011}{SENSOR\+\_\+\+COUNT}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t::\+shutdown}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00025}{safety\+\_\+decision\+\_\+t::\+state}}, \doxymbox{\hyperlink{protocol_8h_source_l00037}{STATE\+\_\+\+BETRIEB}}, \doxymbox{\hyperlink{protocol_8h_source_l00039}{STATE\+\_\+\+FEHLER}}, \doxymbox{\hyperlink{protocol_8h_source_l00038}{STATE\+\_\+\+OBJEKT\+\_\+\+STOPP}}, \doxymbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+SHUTDOWN}}, \doxymbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t::\+stop}}, \doxymbox{\hyperlink{time__utils_8c_source_l00036}{time\+\_\+age\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00069}{update\+\_\+cross\+\_\+check()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=329pt]{d5/dec/safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549_cgraph}
+\includegraphics[width=308pt]{d5/dec/safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d5/dec/safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549_icgraph}
+\includegraphics[width=349pt]{d5/dec/safety__logic_8c_aa476607a0c65ed15b7ddee1e84418549_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{safety__logic_8c_a13743afa26a23a9ed79907a3211bab78}\index{safety\_logic.c@{safety\_logic.c}!safety\_motor\_up\_to\_date@{safety\_motor\_up\_to\_date}}
 \index{safety\_motor\_up\_to\_date@{safety\_motor\_up\_to\_date}!safety\_logic.c@{safety\_logic.c}}
 \doxysubsubsection{\texorpdfstring{safety\_motor\_up\_to\_date()}{safety\_motor\_up\_to\_date()}}
 {\footnotesize\ttfamily \label{safety__logic_8c_a13743afa26a23a9ed79907a3211bab78} 
-bool safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{const \mbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+bool safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+generation}{, }\item[{const \doxymbox{\hyperlink{structmotor__status__t}{motor\+\_\+status\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00150}{150}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00149}{149}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{shared_8h_source_l00057}{motor\+\_\+status\+\_\+t\+::applied\+\_\+level}}, \mbox{\hyperlink{shared_8h_source_l00058}{motor\+\_\+status\+\_\+t\+::generation}}, \mbox{\hyperlink{shared_8h_source_l00055}{MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN}} und \mbox{\hyperlink{pi2__config_8h_source_l00069}{WATCHDOG\+\_\+\+MAX\+\_\+\+MOTOR\+\_\+\+LAG}}.
+Benutzt \doxymbox{\hyperlink{shared_8h_source_l00056}{motor\+\_\+status\+\_\+t::\+applied\+\_\+level}}, \doxymbox{\hyperlink{shared_8h_source_l00057}{motor\+\_\+status\+\_\+t::\+generation}}, \doxymbox{\hyperlink{shared_8h_source_l00054}{MOTOR\+\_\+\+LEVEL\+\_\+\+UNKNOWN}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00149}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}} und \doxymbox{\hyperlink{pi2__config_8h_source_l00071}{WATCHDOG\+\_\+\+MAX\+\_\+\+MOTOR\+\_\+\+LAG}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00149}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=206pt]{d5/dec/safety__logic_8c_a13743afa26a23a9ed79907a3211bab78_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -192,52 +205,56 @@ void \texorpdfstring{$\ast$}{*} safety\+\_\+thread (\begin{DoxyParamCaption}\ite
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00177}{177}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{176}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00025}{CFG\+\_\+\+SAFETY\+\_\+\+PERIOD\+\_\+\+MS}}, \mbox{\hyperlink{protocol_8h_source_l00044}{ERR\+\_\+\+NONE}}, \mbox{\hyperlink{safety__logic_8h_source_l00027}{safety\+\_\+decision\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00047}{safety\+\_\+state\+\_\+t\+::generation}}, \mbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t\+::have\+\_\+msg}}, \mbox{\hyperlink{shared_8h_source_l00037}{comm\+\_\+data\+\_\+t\+::last\+\_\+valid\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00034}{comm\+\_\+data\+\_\+t\+::level}}, \mbox{\hyperlink{protocol_8h_source_l00031}{LEVEL\+\_\+\+OFF}}, \mbox{\hyperlink{shared_8h_source_l00050}{safety\+\_\+state\+\_\+t\+::max\+\_\+late\+\_\+us}}, \mbox{\hyperlink{safety__logic_8h_source_l00028}{safety\+\_\+decision\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{shared_8h_source_l00044}{safety\+\_\+state\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t\+::overruns}}, \mbox{\hyperlink{safety__logic_8c_source_l00019}{safety\+\_\+ctx\+\_\+init()}}, \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}, \mbox{\hyperlink{safety__logic_8c_source_l00150}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}}, \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}, \mbox{\hyperlink{shared_8c_source_l00119}{shared\+\_\+comm\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00182}{shared\+\_\+motor\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00195}{shared\+\_\+request\+\_\+stop()}}, \mbox{\hyperlink{shared_8c_source_l00210}{shared\+\_\+running()}}, \mbox{\hyperlink{shared_8c_source_l00100}{shared\+\_\+sensor\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00130}{shared\+\_\+state\+\_\+write()}}, \mbox{\hyperlink{shared_8c_source_l00200}{shared\+\_\+stop\+\_\+requested()}}, \mbox{\hyperlink{safety__logic_8h_source_l00026}{safety\+\_\+decision\+\_\+t\+::state}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00037}{STATE\+\_\+\+INIT}}, \mbox{\hyperlink{shared_8h_source_l00046}{safety\+\_\+state\+\_\+t\+::state\+\_\+since\+\_\+us}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t\+::transitions}}, \mbox{\hyperlink{shared_8h_source_l00045}{safety\+\_\+state\+\_\+t\+::updated\+\_\+us}}, \mbox{\hyperlink{watchdog_8c_source_l00055}{watchdog\+\_\+is\+\_\+open()}} und \mbox{\hyperlink{watchdog_8c_source_l00060}{watchdog\+\_\+kick()}}.
+Benutzt \doxymbox{\hyperlink{config_8h_source_l00024}{CFG\+\_\+\+SAFETY\+\_\+\+PERIOD\+\_\+\+MS}}, \doxymbox{\hyperlink{protocol_8h_source_l00043}{ERR\+\_\+\+NONE}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00026}{safety\+\_\+decision\+\_\+t::\+error}}, \doxymbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t::\+error}}, \doxymbox{\hyperlink{shared_8h_source_l00046}{safety\+\_\+state\+\_\+t::\+generation}}, \doxymbox{\hyperlink{shared_8h_source_l00035}{comm\+\_\+data\+\_\+t::\+have\+\_\+msg}}, \doxymbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t::\+last\+\_\+valid\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00033}{comm\+\_\+data\+\_\+t::\+level}}, \doxymbox{\hyperlink{protocol_8h_source_l00030}{LEVEL\+\_\+\+OFF}}, \doxymbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t::\+max\+\_\+late\+\_\+us}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00027}{safety\+\_\+decision\+\_\+t::\+motor\+\_\+level}}, \doxymbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t::\+motor\+\_\+level}}, \doxymbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t::\+overruns}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00018}{safety\+\_\+ctx\+\_\+init()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00149}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00011}{SENSOR\+\_\+\+COUNT}}, \doxymbox{\hyperlink{shared_8c_source_l00118}{shared\+\_\+comm\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00181}{shared\+\_\+motor\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00194}{shared\+\_\+request\+\_\+stop()}}, \doxymbox{\hyperlink{shared_8c_source_l00209}{shared\+\_\+running()}}, \doxymbox{\hyperlink{shared_8c_source_l00099}{shared\+\_\+sensor\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00129}{shared\+\_\+state\+\_\+write()}}, \doxymbox{\hyperlink{shared_8c_source_l00199}{shared\+\_\+stop\+\_\+requested()}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00025}{safety\+\_\+decision\+\_\+t::\+state}}, \doxymbox{\hyperlink{shared_8h_source_l00041}{safety\+\_\+state\+\_\+t::\+state}}, \doxymbox{\hyperlink{protocol_8h_source_l00036}{STATE\+\_\+\+INIT}}, \doxymbox{\hyperlink{shared_8h_source_l00045}{safety\+\_\+state\+\_\+t::\+state\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \doxymbox{\hyperlink{shared_8h_source_l00047}{safety\+\_\+state\+\_\+t::\+transitions}}, \doxymbox{\hyperlink{shared_8h_source_l00044}{safety\+\_\+state\+\_\+t::\+updated\+\_\+us}}, \doxymbox{\hyperlink{watchdog_8c_source_l00054}{watchdog\+\_\+is\+\_\+open()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00059}{watchdog\+\_\+kick()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d5/dec/safety__logic_8c_adc6557ace421f8189e17368be0fee169_cgraph}
+\includegraphics[height=550pt]{d5/dec/safety__logic_8c_adc6557ace421f8189e17368be0fee169_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=240pt]{d5/dec/safety__logic_8c_adc6557ace421f8189e17368be0fee169_icgraph}
+\includegraphics[width=228pt]{d5/dec/safety__logic_8c_adc6557ace421f8189e17368be0fee169_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{safety__logic_8c_ac997193d1ea871c647507daaff5eaf6f}\index{safety\_logic.c@{safety\_logic.c}!update\_cross\_check@{update\_cross\_check}}
 \index{update\_cross\_check@{update\_cross\_check}!safety\_logic.c@{safety\_logic.c}}
 \doxysubsubsection{\texorpdfstring{update\_cross\_check()}{update\_cross\_check()}}
 {\footnotesize\ttfamily \label{safety__logic_8c_ac997193d1ea871c647507daaff5eaf6f} 
-void update\+\_\+cross\+\_\+check (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \mbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\mbox{[}\+SENSOR\+\_\+\+COUNT\mbox{]}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void update\+\_\+cross\+\_\+check (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsafety__ctx__t}{safety\+\_\+ctx\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ctx}{, }\item[{const \doxymbox{\hyperlink{structsensor__data__t}{sensor\+\_\+data\+\_\+t}}}]{sensors}{\+[\+SENSOR\+\_\+\+COUNT]}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{safety__logic_8c_source_l00070}{70}} der Datei \mbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{safety__logic_8c_source_l00069}{69}} der Datei \doxymbox{\hyperlink{safety__logic_8c_source}{safety\+\_\+logic.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00032}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+CYCLES}}, \mbox{\hyperlink{config_8h_source_l00031}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+MAX\+\_\+\+MM}}, \mbox{\hyperlink{safety__logic_8h_source_l00020}{safety\+\_\+ctx\+\_\+t\+::last\+\_\+seq}}, \mbox{\hyperlink{safety__logic_8h_source_l00021}{safety\+\_\+ctx\+\_\+t\+::mismatch\+\_\+cycles}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
+Benutzt \doxymbox{\hyperlink{config_8h_source_l00031}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+CYCLES}}, \doxymbox{\hyperlink{config_8h_source_l00030}{CFG\+\_\+\+SENSOR\+\_\+\+DEV\+\_\+\+MAX\+\_\+\+MM}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00019}{safety\+\_\+ctx\+\_\+t::\+last\+\_\+seq}}, \doxymbox{\hyperlink{safety__logic_8h_source_l00020}{safety\+\_\+ctx\+\_\+t::\+mismatch\+\_\+cycles}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00011}{SENSOR\+\_\+\+COUNT}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00069}{update\+\_\+cross\+\_\+check()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00069}{update\+\_\+cross\+\_\+check()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=186pt]{d5/dec/safety__logic_8c_ac997193d1ea871c647507daaff5eaf6f_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

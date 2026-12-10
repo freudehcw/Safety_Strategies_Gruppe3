@@ -3,7 +3,6 @@ var main__pi2_8c =
     [ "thread_desc_t", "de/d1d/structthread__desc__t.html", "de/d1d/structthread__desc__t" ],
     [ "options_t", "d5/d88/structoptions__t.html", "d5/d88/structoptions__t" ],
     [ "main_loop_t", "d9/d50/structmain__loop__t.html", "d9/d50/structmain__loop__t" ],
-    [ "CONSOLE_VALUE_MAX", "d3/db2/main__pi2_8c.html#a9fa897e7b9d0520e860137b7d06ba5ff", null ],
     [ "MAIN_POLL_MS", "d3/db2/main__pi2_8c.html#aee3c5372f57559c3410c0fc49bca2c31", null ],
     [ "SHUTDOWN_ACK_WAIT_MS", "d3/db2/main__pi2_8c.html#abbb03945a5b76e2a7a98cd9aad18b754", null ],
     [ "SIGNAL_GRACE_MS", "d3/db2/main__pi2_8c.html#a5e7543ee19c90a1772634c355941971c", null ],
@@ -11,7 +10,6 @@ var main__pi2_8c =
     [ "THREAD_STACK_BYTES", "d3/db2/main__pi2_8c.html#af84874ef8bb82584ad14b934593b92ed", null ],
     [ "check_preconditions", "d3/db2/main__pi2_8c.html#a31ca9975b38c9860de9126356bddd9b9", null ],
     [ "init_system", "d3/db2/main__pi2_8c.html#a8d1bc9eb62390704540a13e7e5b9946b", null ],
-    [ "install_signal_handlers", "d3/db2/main__pi2_8c.html#ae4a8742f6092a09b3714856aaed59d4e", null ],
     [ "lock_memory", "d3/db2/main__pi2_8c.html#a0288d8765b2174d9fca51783911beb79", null ],
     [ "log_state", "d3/db2/main__pi2_8c.html#aa2c4914be31028621834a4aecf9de874", null ],
     [ "main", "d3/db2/main__pi2_8c.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
@@ -25,7 +23,7 @@ var main__pi2_8c =
     [ "shutdown_system", "d3/db2/main__pi2_8c.html#adfd8b30dbbc5cc3bc59019ee8d351d8d", null ],
     [ "start_all_threads", "d3/db2/main__pi2_8c.html#acdd08df8a5bef171a23bfe9bb88b695c", null ],
     [ "start_thread", "d3/db2/main__pi2_8c.html#a8972b87b083480dc0fc96f4464970240", null ],
-    [ "wait_one_round", "d3/db2/main__pi2_8c.html#a9f36b2cebaf69370bdd747ae77d11cb7", null ],
+    [ "wait_one_round", "d3/db2/main__pi2_8c.html#a54176c60ac278f41c31da7cdef787b1d", null ],
     [ "g_sensor_index", "d3/db2/main__pi2_8c.html#a859925e42678bfa6188f70db7712fa47", null ],
     [ "g_signal_received", "d3/db2/main__pi2_8c.html#adf4ae317ae9d4cefe43aa85c4489f1c9", null ]
 ];

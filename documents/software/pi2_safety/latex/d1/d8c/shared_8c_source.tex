@@ -1,219 +1,218 @@
 \doxysection{shared.\+c}
 \hypertarget{shared_8c_source}{}\label{shared_8c_source}\index{src/pi2\_safety/shared.c@{src/pi2\_safety/shared.c}}
-\mbox{\hyperlink{shared_8c}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{shared_8c}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{shared_8c_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{shared_8c_source_l00002}00002\ \textcolor{comment}{\ *\ shared.c\ -\/\ Gemeinsame\ Datensaetze\ von\ Pi\ 2\ mit\ je\ einem\ Mutex}}
 \DoxyCodeLine{\Hypertarget{shared_8c_source_l00003}00003\ \textcolor{comment}{\ *\ (Regeln\ siehe\ shared.h).}}
 \DoxyCodeLine{\Hypertarget{shared_8c_source_l00004}00004\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00006}00006\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00007}00007\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shared_8h}{shared.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00009}00009\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <errno.h>}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdatomic.h>}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <string.h>}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <time.h>}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00015}00015\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00016}\mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{00016}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00017}\mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{00017}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ \mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}[\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00018}00018\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00019}\mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{00019}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00020}\mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{00020}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ \mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00021}00021\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00022}\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{00022}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00023}\mbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{00023}}\ \textcolor{keyword}{static}\ pthread\_cond\_t\ \mbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00024}\mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{00024}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ \mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00025}00025\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00026}\mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{00026}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00027}\mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{00027}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ \mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00028}00028\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00029}\mbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{00029}}\ \textcolor{keyword}{static}\ atomic\_bool\ \mbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00030}\mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{00030}}\ \textcolor{keyword}{static}\ atomic\_bool\ \mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00031}00031\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00032}\mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{00032}}\ \textcolor{keyword}{static}\ int32\_t\ \mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(pthread\_mutex\_t\ *mutex)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00033}00033\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00034}00034\ \ \ \ \ pthread\_mutexattr\_t\ attr;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00035}00035\ \ \ \ \ int32\_t\ rc\ =\ pthread\_mutexattr\_init(\&attr);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00036}00036\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00038}00038\ \ \ \ \ \ \ \ \ rc\ =\ pthread\_mutexattr\_setprotocol(\&attr,\ PTHREAD\_PRIO\_INHERIT);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00039}00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_mutex\_init(mutex,\ \&attr);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00041}00041\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00042}00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutexattr\_destroy(\&attr)\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00044}00044\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00045}00045\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{return}\ rc;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00047}00047\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00048}00048\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00049}\mbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{00049}}\ int32\_t\ \mbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00050}00050\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00051}00051\ \ \ \ \ pthread\_condattr\_t\ cattr;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00052}00052\ \ \ \ \ uint32\_t\ i;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00053}00053\ \ \ \ \ int32\_t\ rc\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00054}00054\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00055}00055\ \ \ \ \ (void)memset(\mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}},\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00056}00056\ \ \ \ \ (void)memset(\&\mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}},\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}}));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00057}00057\ \ \ \ \ (void)memset(\&\mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}},\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}));\ \textcolor{comment}{/*\ STATE\_INIT,\ Motor\ AUS\ */}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00058}00058\ \ \ \ \ (void)memset(\&\mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}},\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}}));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00059}00059\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}},\ \textcolor{keyword}{false});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00060}00060\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}},\ \textcolor{keyword}{true});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00061}00061\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00062}00062\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}};\ i++)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[i])\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00065}00065\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00066}00066\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ rc\ =\ \mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00069}00069\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00070}00070\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ rc\ =\ \mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00072}00072\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ rc\ =\ \mbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00075}00075\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00076}00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ rc\ =\ pthread\_condattr\_init(\&cattr);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_condattr\_setclock(\&cattr,\ CLOCK\_MONOTONIC);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_cond\_init(\&\mbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}},\ \&cattr);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_condattr\_destroy(\&cattr)\ !=\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ -\/1;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00086}00086\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00087}00087\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00088}00088\ \ \ \ \ \textcolor{keywordflow}{return}\ (rc\ ==\ 0)\ ?\ 0\ :\ -\/1;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00089}00089\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00090}00090\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00091}\mbox{\hyperlink{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{00091}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\_sensor\_write}}(uint32\_t\ idx,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00092}00092\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (data\ !=\ NULL)\ \&\&}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx])\ ==\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00095}00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}[idx]\ =\ *data;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00096}00096\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx]);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00097}00097\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00098}00098\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00099}00099\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00100}\mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{00100}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(uint32\_t\ idx,\ \mbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00101}00101\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{if}\ (data\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00103}00103\ \ \ \ \ \ \ \ \ (void)memset(data,\ 0,\ \textcolor{keyword}{sizeof}(*data));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx])\ ==\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \mbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}[idx];}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx]);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00107}00107\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00108}00108\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00109}00109\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00110}00110\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00111}\mbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{00111}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00112}00112\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00113}00113\ \ \ \ \ \textcolor{keywordflow}{if}\ ((data\ !=\ NULL)\ \&\&\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}})\ ==\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00114}00114\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}}\ =\ *data;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00115}00115\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00116}00116\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00117}00117\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00118}00118\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00119}\mbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{00119}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{shared\_comm\_read}}(\mbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00120}00120\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00121}00121\ \ \ \ \ \textcolor{keywordflow}{if}\ (data\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00122}00122\ \ \ \ \ \ \ \ \ (void)memset(data,\ 0,\ \textcolor{keyword}{sizeof}(*data));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00123}00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \mbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00126}00126\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00127}00127\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00128}00128\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00129}00129\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00130}\mbox{\hyperlink{shared_8c_a7df21bef4385e77060711271c69a8dc0}{00130}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a7df21bef4385e77060711271c69a8dc0}{shared\_state\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00131}00131\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{if}\ ((state\ !=\ NULL)\ \&\&\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}})\ ==\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00133}00133\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}\ =\ *state;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00134}00134\ \ \ \ \ \ \ \ \ (void)pthread\_cond\_broadcast(\&\mbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00135}00135\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00136}00136\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00137}00137\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00138}00138\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00139}\mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{00139}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00140}00140\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00141}00141\ \ \ \ \ \textcolor{keywordflow}{if}\ (state\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00142}00142\ \ \ \ \ \ \ \ \ (void)memset(state,\ 0,\ \textcolor{keyword}{sizeof}(*state));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ *state\ =\ \mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00146}00146\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00147}00147\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00148}00148\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00149}00149\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00150}\mbox{\hyperlink{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}{00150}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}{shared\_state\_wait}}(uint32\_t\ last\_generation,\ uint64\_t\ deadline\_us,\ \mbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00151}00151\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00152}00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_new\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00153}00153\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00154}00154\ \ \ \ \ \textcolor{keywordflow}{if}\ (state\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ (void)memset(state,\ 0,\ \textcolor{keyword}{sizeof}(*state));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00156}00156\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ ts;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ int32\_t\ rc\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00159}00159\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ ts.tv\_sec\ =\ (time\_t)(deadline\_us\ /\ 1000000ULL);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00161}00161\ \ \ \ \ \ \ \ \ \ \ \ \ ts.tv\_nsec\ =\ (int32\_t)((deadline\_us\ \%\ 1000000ULL)\ *\ 1000ULL);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00162}00162\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ ((\mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}.generation\ ==\ last\_generation)\ \&\&\ (rc\ ==\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_cond\_timedwait(\&\mbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}},\ \&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}},\ \&ts);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ *state\ =\ \mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ is\_new\ =\ (\mbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}.generation\ !=\ last\_generation);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00169}00169\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00170}00170\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00171}00171\ \ \ \ \ \textcolor{keywordflow}{return}\ is\_new;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00172}00172\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00173}00173\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00174}\mbox{\hyperlink{shared_8c_a5f699b46a972a8d33e2b97adcf055484}{00174}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a5f699b46a972a8d33e2b97adcf055484}{shared\_motor\_write}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00175}00175\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00176}00176\ \ \ \ \ \textcolor{keywordflow}{if}\ ((status\ !=\ NULL)\ \&\&\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}})\ ==\ 0))\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00177}00177\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}}\ =\ *status;}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00178}00178\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00179}00179\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00180}00180\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00181}00181\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00182}\mbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{00182}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{shared\_motor\_read}}(\mbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00183}00183\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00184}00184\ \ \ \ \ \textcolor{keywordflow}{if}\ (status\ !=\ NULL)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Bei\ Fehler:\ Generation\ 0\ gilt\ nie\ als\ aktuelle\ Rueckmeldung.\ */}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ (void)memset(status,\ 0,\ \textcolor{keyword}{sizeof}(*status));}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00187}00187\ \ \ \ \ \ \ \ \ status-\/>\mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\_level}}\ =\ \mbox{\hyperlink{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}{MOTOR\_LEVEL\_UNKNOWN}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ *status\ =\ \mbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}};}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\mbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00191}00191\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00192}00192\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00193}00193\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00194}00194\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00195}\mbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{00195}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00196}00196\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00197}00197\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}},\ \textcolor{keyword}{true});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00198}00198\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00199}00199\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00200}\mbox{\hyperlink{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df}{00200}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\_stop\_requested}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00201}00201\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00202}00202\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\mbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00203}00203\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00204}00204\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00205}\mbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{00205}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{shared\_set\_running}}(\textcolor{keywordtype}{bool}\ running)}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00206}00206\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00207}00207\ \ \ \ \ atomic\_store(\&\mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}},\ running);}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00208}00208\ \}}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00209}00209\ }
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00210}\mbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{00210}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00211}00211\ \{}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00212}00212\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\mbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}});}
-\DoxyCodeLine{\Hypertarget{shared_8c_source_l00213}00213\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00006}00006\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{shared_8h}{shared.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <errno.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <stdatomic.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00015}\doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{00015}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00016}\doxymbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{00016}}\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ \doxymbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00018}\doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{00018}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00019}\doxymbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{00019}}\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ \doxymbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00021}\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{00021}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00022}\doxymbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{00022}}\ \textcolor{keyword}{static}\ pthread\_cond\_t\ \doxymbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00023}\doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{00023}}\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ \doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00025}\doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{00025}}\ \textcolor{keyword}{static}\ pthread\_mutex\_t\ \doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00026}\doxymbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{00026}}\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ \doxymbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00028}\doxymbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{00028}}\ \textcolor{keyword}{static}\ atomic\_bool\ \doxymbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00029}\doxymbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{00029}}\ \textcolor{keyword}{static}\ atomic\_bool\ \doxymbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00031}\doxymbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{00031}}\ \textcolor{keyword}{static}\ int32\_t\ \doxymbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(pthread\_mutex\_t\ *mutex)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00032}00032\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00033}00033\ \ \ \ \ pthread\_mutexattr\_t\ attr;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00034}00034\ \ \ \ \ int32\_t\ rc\ =\ pthread\_mutexattr\_init(\&attr);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00037}00037\ \ \ \ \ \ \ \ \ rc\ =\ pthread\_mutexattr\_setprotocol(\&attr,\ PTHREAD\_PRIO\_INHERIT);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00038}00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_mutex\_init(mutex,\ \&attr);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00040}00040\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00041}00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutexattr\_destroy(\&attr)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00045}00045\ \ \ \ \ \textcolor{keywordflow}{return}\ rc;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00046}00046\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00048}\doxymbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{00048}}\ int32\_t\ \doxymbox{\hyperlink{shared_8c_a40ffccc890dc63ab9c234bb3a2e98772}{shared\_init}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00049}00049\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00050}00050\ \ \ \ \ pthread\_condattr\_t\ cattr;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00051}00051\ \ \ \ \ uint32\_t\ i;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00052}00052\ \ \ \ \ int32\_t\ rc\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00054}00054\ \ \ \ \ (void)memset(\doxymbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}},\ 0,\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00055}00055\ \ \ \ \ (void)memset(\&\doxymbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}},\ 0,\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}}));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00056}00056\ \ \ \ \ (void)memset(\&\doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}},\ 0,\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}));\ \textcolor{comment}{/*\ STATE\_INIT,\ Motor\ AUS\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00057}00057\ \ \ \ \ (void)memset(\&\doxymbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}},\ 0,\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}}));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00058}00058\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00059}00059\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{for}\ (i\ =\ 0U;\ i\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}};\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[i])\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00064}00064\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00065}00065\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ rc\ =\ \doxymbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00068}00068\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00069}00069\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ rc\ =\ \doxymbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00071}00071\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00072}00072\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00073}00073\ \ \ \ \ \ \ \ \ rc\ =\ \doxymbox{\hyperlink{shared_8c_aef56fbf3055f3f83bc98c8354025c468}{init\_mutex}}(\&\doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00074}00074\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00075}00075\ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00076}00076\ \ \ \ \ \ \ \ \ rc\ =\ pthread\_condattr\_init(\&cattr);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_condattr\_setclock(\&cattr,\ CLOCK\_MONOTONIC);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rc\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_cond\_init(\&\doxymbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}},\ \&cattr);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_condattr\_destroy(\&cattr)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00086}00086\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00087}00087\ \ \ \ \ \textcolor{keywordflow}{return}\ (rc\ ==\ 0)\ ?\ 0\ :\ -\/1;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00088}00088\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00090}\doxymbox{\hyperlink{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{00090}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_ac3bfdd7cf5c440acd79cb5f4ce7c1191}{shared\_sensor\_write}}(uint32\_t\ idx,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00091}00091\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (data\ !=\ NULL)\ \&\&}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00093}00093\ \ \ \ \ \ \ \ \ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx])\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}[idx]\ =\ *data;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00095}00095\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx]);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00096}00096\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00097}00097\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00099}\doxymbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{00099}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a7403ba9f55839fa7dac10d49b6eb3a90}{shared\_sensor\_read}}(uint32\_t\ idx,\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *data)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00100}00100\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00101}00101\ \ \ \ \ \textcolor{keywordflow}{if}\ (data\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00102}00102\ \ \ \ \ \ \ \ \ (void)memset(data,\ 0,\ \textcolor{keyword}{sizeof}(*data));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((idx\ <\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}})\ \&\&\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx])\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \doxymbox{\hyperlink{shared_8c_a74a443c07f299719dc398267b4a94dad}{g\_sensor}}[idx];}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a1113d08b4fe2951a070f3146de83173c}{g\_sensor\_mutex}}[idx]);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00107}00107\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00108}00108\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00110}\doxymbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{00110}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a2247b67962aef4d9b519f5a43c1a1a6a}{shared\_comm\_write}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00111}00111\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00112}00112\ \ \ \ \ \textcolor{keywordflow}{if}\ ((data\ !=\ NULL)\ \&\&\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}})\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00113}00113\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}}\ =\ *data;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00114}00114\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00115}00115\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00116}00116\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00118}\doxymbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{00118}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a2abb6e7b0dab0d80cc031356416228df}{shared\_comm\_read}}(\doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *data)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00119}00119\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00120}00120\ \ \ \ \ \textcolor{keywordflow}{if}\ (data\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00121}00121\ \ \ \ \ \ \ \ \ (void)memset(data,\ 0,\ \textcolor{keyword}{sizeof}(*data));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00122}00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \doxymbox{\hyperlink{shared_8c_a6f60a3a8c61550a6c67f2598afe8ab03}{g\_comm}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a60695f466d63b4235c2aadeadee6f8fc}{g\_comm\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00125}00125\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00126}00126\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00127}00127\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00129}\doxymbox{\hyperlink{shared_8c_a7df21bef4385e77060711271c69a8dc0}{00129}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a7df21bef4385e77060711271c69a8dc0}{shared\_state\_write}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00130}00130\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00131}00131\ \ \ \ \ \textcolor{keywordflow}{if}\ ((state\ !=\ NULL)\ \&\&\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}})\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00132}00132\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}\ =\ *state;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00133}00133\ \ \ \ \ \ \ \ \ (void)pthread\_cond\_broadcast(\&\doxymbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00134}00134\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00135}00135\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00136}00136\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00138}\doxymbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{00138}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00139}00139\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00140}00140\ \ \ \ \ \textcolor{keywordflow}{if}\ (state\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00141}00141\ \ \ \ \ \ \ \ \ (void)memset(state,\ 0,\ \textcolor{keyword}{sizeof}(*state));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00142}00142\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ *state\ =\ \doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00145}00145\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00146}00146\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00147}00147\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00149}\doxymbox{\hyperlink{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}{00149}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{shared_8c_ac5686f0234ef0182fe3a6df3e74db656}{shared\_state\_wait}}(uint32\_t\ last\_generation,\ uint64\_t\ deadline\_us,\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00150}00150\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00151}00151\ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_new\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00152}00152\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00153}00153\ \ \ \ \ \textcolor{keywordflow}{if}\ (state\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00154}00154\ \ \ \ \ \ \ \ \ (void)memset(state,\ 0,\ \textcolor{keyword}{sizeof}(*state));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ ts;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ int32\_t\ rc\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ ts.tv\_sec\ =\ (time\_t)(deadline\_us\ /\ 1000000ULL);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ ts.tv\_nsec\ =\ (int32\_t)((deadline\_us\ \%\ 1000000ULL)\ *\ 1000ULL);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ ((\doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}.\doxymbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}}\ ==\ last\_generation)\ \&\&\ (rc\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rc\ =\ pthread\_cond\_timedwait(\&\doxymbox{\hyperlink{shared_8c_aa854eb049a8682db70af8f18701d0ac1}{g\_state\_cond}},\ \&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}},\ \&ts);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ *state\ =\ \doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ is\_new\ =\ (\doxymbox{\hyperlink{shared_8c_a71be016550d8398c395b2f24643fb973}{g\_state}}.\doxymbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}}\ !=\ last\_generation);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_a76a89fb42a40982c2c88645077eee110}{g\_state\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00168}00168\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00169}00169\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00170}00170\ \ \ \ \ \textcolor{keywordflow}{return}\ is\_new;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00171}00171\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00172}00172\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00173}\doxymbox{\hyperlink{shared_8c_a5f699b46a972a8d33e2b97adcf055484}{00173}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a5f699b46a972a8d33e2b97adcf055484}{shared\_motor\_write}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00174}00174\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00175}00175\ \ \ \ \ \textcolor{keywordflow}{if}\ ((status\ !=\ NULL)\ \&\&\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}})\ ==\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00176}00176\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}}\ =\ *status;}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00177}00177\ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00178}00178\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00179}00179\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00180}00180\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00181}\doxymbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{00181}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a95cc72819e3c924523a8ac407e02b0af}{shared\_motor\_read}}(\doxymbox{\hyperlink{structmotor__status__t}{motor\_status\_t}}\ *status)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00182}00182\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00183}00183\ \ \ \ \ \textcolor{keywordflow}{if}\ (status\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Bei\ Fehler:\ Generation\ 0\ gilt\ nie\ als\ aktuelle\ Rueckmeldung.\ */}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00185}00185\ \ \ \ \ \ \ \ \ (void)memset(status,\ 0,\ \textcolor{keyword}{sizeof}(*status));}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00186}00186\ \ \ \ \ \ \ \ \ status-\/>\doxymbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\_level}}\ =\ \doxymbox{\hyperlink{shared_8h_a68ef6fcdabe85d7571816b91933a72f5}{MOTOR\_LEVEL\_UNKNOWN}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00187}00187\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pthread\_mutex\_lock(\&\doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ *status\ =\ \doxymbox{\hyperlink{shared_8c_ab78d8d1d8b91de89cbc5ea6dade6c101}{g\_motor}};}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ (void)pthread\_mutex\_unlock(\&\doxymbox{\hyperlink{shared_8c_aaa67dc078a12249cbb4febce5208db79}{g\_motor\_mutex}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00190}00190\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00191}00191\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00192}00192\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00194}\doxymbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{00194}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00195}00195\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00196}00196\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00197}00197\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00198}00198\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00199}\doxymbox{\hyperlink{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df}{00199}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{shared_8c_a0e26f646e9f7bb2659cbe3a1677b10df}{shared\_stop\_requested}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00200}00200\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00201}00201\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\doxymbox{\hyperlink{shared_8c_a89d621328765cf07ad066554cbf20fa0}{g\_stop\_requested}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00202}00202\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00204}\doxymbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{00204}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{shared_8c_a8d0000febb04a57d0bb146e6fe7202cd}{shared\_set\_running}}(\textcolor{keywordtype}{bool}\ running)}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00205}00205\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00206}00206\ \ \ \ \ atomic\_store(\&\doxymbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}},\ running);}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00207}00207\ \}}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00208}00208\ }
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00209}\doxymbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{00209}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{shared_8c_a811ea7ef37e60bef3d02f6bd83268134}{shared\_running}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00210}00210\ \{}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00211}00211\ \ \ \ \ \textcolor{keywordflow}{return}\ atomic\_load(\&\doxymbox{\hyperlink{shared_8c_a9c69930c0df193bba410919d3cd4f8db}{g\_running}});}
+\DoxyCodeLine{\Hypertarget{shared_8c_source_l00212}00212\ \}}
 
 \end{DoxyCode}

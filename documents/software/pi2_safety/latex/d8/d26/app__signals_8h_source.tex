@@ -1,0 +1,34 @@
+\doxysection{app\+\_\+signals.\+h}
+\hypertarget{app__signals_8h_source}{}\label{app__signals_8h_source}\index{src/common/app\_signals.h@{src/common/app\_signals.h}}
+\doxymbox{\hyperlink{app__signals_8h}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00002}00002\ \textcolor{comment}{\ *\ app\_signals.h\ -\/\ Gemeinsame\ Einrichtung\ der\ Signal-\/Handler\ fuer\ Pi\ 1\ und\ Pi\ 2.}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00003}00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00004}00004\ \textcolor{comment}{\ *\ SIGINT\ und\ SIGTERM\ fuehren\ in\ beiden\ Programmen\ zum\ kontrollierten\ Beenden}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00005}00005\ \textcolor{comment}{\ *\ (Festlegung\ 4\ bzw.\ 12\ der\ Auftraege),\ Programmfehler\ (SIGSEGV,\ SIGBUS,}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00006}00006\ \textcolor{comment}{\ *\ SIGFPE,\ SIGILL,\ SIGABRT)\ zu\ einer\ programmspezifischen\ Notreaktion.\ Die}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00007}00007\ \textcolor{comment}{\ *\ Handler\ selbst\ bleiben\ im\ jeweiligen\ Programm,\ weil\ sie\ dort\ Verschiedenes}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00008}00008\ \textcolor{comment}{\ *\ tun\ (Pi\ 2:\ Motor\ AUS,\ Pi\ 1:\ Terminal\ wiederherstellen).}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00009}00009\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00010}00010\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00011}00011\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00012}00012\ \textcolor{preprocessor}{\#ifndef\ APP\_SIGNALS\_H}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00013}00013\ \textcolor{preprocessor}{\#define\ APP\_SIGNALS\_H}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00017}00017\ \textcolor{comment}{/*\ Signatur\ eines\ Signal-\/Handlers;\ durch\ <signal.h>\ vorgegeben\ (Dir\ 4.6).\ */}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00018}\doxymbox{\hyperlink{app__signals_8h_ad101a3e434e01643d3647f27ac985c47}{00018}}\ \textcolor{keyword}{typedef}\ void\ (*\doxymbox{\hyperlink{app__signals_8h_ad101a3e434e01643d3647f27ac985c47}{app\_signal\_handler\_t}})(\textcolor{keywordtype}{int}\ signum);}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00020}00020\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00021}00021\ \textcolor{comment}{\ *\ Installiert\ on\_terminate\ fuer\ SIGINT\ und\ SIGTERM\ und\ on\_fatal\ fuer\ die}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00022}00022\ \textcolor{comment}{\ *\ Programmfehler-\/Signale.\ Es\ werden\ alle\ Signale\ versucht,\ auch\ wenn\ eines}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00023}00023\ \textcolor{comment}{\ *\ scheitert.\ 0\ =\ OK,\ -\/1\ =\ mindestens\ ein\ Handler\ nicht\ installiert.}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00024}00024\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00025}00025\ int32\_t\ \doxymbox{\hyperlink{app__signals_8c_a621e1e77c89a5f87413d989ad7f61eca}{app\_install\_signal\_handlers}}(\doxymbox{\hyperlink{app__signals_8h_ad101a3e434e01643d3647f27ac985c47}{app\_signal\_handler\_t}}\ on\_terminate,}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00026}00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__signals_8h_ad101a3e434e01643d3647f27ac985c47}{app\_signal\_handler\_t}}\ on\_fatal);}
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{app__signals_8h_source_l00028}00028\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ APP\_SIGNALS\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,16 +1,15 @@
-\doxysection{src/pi2\+\_\+safety/watchdog.c-\/\+Dateireferenz}
+\doxysection{src/\+pi2\+\_\+safety/\+watchdog.c-\/\+Dateireferenz}
 \hypertarget{watchdog_8c}{}\label{watchdog_8c}\index{src/pi2\_safety/watchdog.c@{src/pi2\_safety/watchdog.c}}
-{\ttfamily \#include "{}watchdog.\+h"{}}\newline
-{\ttfamily \#include $<$fcntl.\+h$>$}\newline
-{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
-{\ttfamily \#include $<$sys/ioctl.\+h$>$}\newline
-{\ttfamily \#include $<$sys/types.\+h$>$}\newline
-{\ttfamily \#include $<$unistd.\+h$>$}\newline
-{\ttfamily \#include $<$linux/watchdog.\+h$>$}\newline
-{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
-{\ttfamily \#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für watchdog.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}watchdog.\+h"{}}\newline
+{\ttfamily \+\#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+ioctl.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+types.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include $<$linux/\+watchdog.\+h$>$}\newline
+{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für watchdog.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -20,46 +19,46 @@ Include-\/\+Abhängigkeitsdiagramm für watchdog.\+c\+:
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}~(-\/1)
+\+\#define \doxymbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}~(-\/1)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-int32\+\_\+t \mbox{\hyperlink{watchdog_8c_ae79447c3022419cacc52a58e027a4e47}{watchdog\+\_\+open}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{watchdog_8c_ae79447c3022419cacc52a58e027a4e47}{watchdog\+\_\+open}} (void)
 \item 
-bool \mbox{\hyperlink{watchdog_8c_aa9c4a0091b303c998c2d7335b21b915c}{watchdog\+\_\+is\+\_\+open}} (void)
+bool \doxymbox{\hyperlink{watchdog_8c_aa9c4a0091b303c998c2d7335b21b915c}{watchdog\+\_\+is\+\_\+open}} (void)
 \item 
-int32\+\_\+t \mbox{\hyperlink{watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1}{watchdog\+\_\+kick}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1}{watchdog\+\_\+kick}} (void)
 \item 
-int32\+\_\+t \mbox{\hyperlink{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a}{watchdog\+\_\+close}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a}{watchdog\+\_\+close}} (void)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static \+\_\+\+Atomic int32\+\_\+t \mbox{\hyperlink{watchdog_8c_a589cb97e71321ef254b53d931544e7bf}{g\+\_\+fd}} = \mbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}
+static \+\_\+\+Atomic int32\+\_\+t \doxymbox{\hyperlink{watchdog_8c_a589cb97e71321ef254b53d931544e7bf}{g\+\_\+fd}} = \doxymbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{watchdog_8c_doc-define-members}
 \Hypertarget{watchdog_8c_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}\index{watchdog.c@{watchdog.c}!WATCHDOG\_FD\_CLOSED@{WATCHDOG\_FD\_CLOSED}}
 \index{WATCHDOG\_FD\_CLOSED@{WATCHDOG\_FD\_CLOSED}!watchdog.c@{watchdog.c}}
 \doxysubsubsection{\texorpdfstring{WATCHDOG\_FD\_CLOSED}{WATCHDOG\_FD\_CLOSED}}
 {\footnotesize\ttfamily \label{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff} 
-\#define WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED~(-\/1)}
+\+\#define WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED~(-\/1)}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00021}{21}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{watchdog_8c_source_l00020}{20}} der Datei \doxymbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{watchdog_8c_source_l00071}{watchdog\+\_\+close()}}, \mbox{\hyperlink{watchdog_8c_source_l00055}{watchdog\+\_\+is\+\_\+open()}} und \mbox{\hyperlink{watchdog_8c_source_l00060}{watchdog\+\_\+kick()}}.
+Wird benutzt von \doxymbox{\hyperlink{watchdog_8c_source_l00070}{watchdog\+\_\+close()}}, \doxymbox{\hyperlink{watchdog_8c_source_l00054}{watchdog\+\_\+is\+\_\+open()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00059}{watchdog\+\_\+kick()}}.
 
 
 
-\label{doc-func-members}
+\label{watchdog_8c_doc-func-members}
 \Hypertarget{watchdog_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a}\index{watchdog.c@{watchdog.c}!watchdog\_close@{watchdog\_close}}
@@ -70,18 +69,24 @@ int32\+\_\+t watchdog\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{
 
 
 
-Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00071}{71}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{watchdog_8c_source_l00070}{70}} der Datei \doxymbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}} und \mbox{\hyperlink{watchdog_8c_source_l00021}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
+Benutzt \doxymbox{\hyperlink{watchdog_8c_source_l00023}{g\+\_\+fd}}, \doxymbox{\hyperlink{watchdog_8c_source_l00070}{watchdog\+\_\+close()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00020}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00070}{watchdog\+\_\+close()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{d6/d88/watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -96,18 +101,24 @@ bool watchdog\+\_\+is\+\_\+open (\begin{DoxyParamCaption}\item[{void}]{}{}\end{D
 
 
 
-Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00055}{55}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{watchdog_8c_source_l00054}{54}} der Datei \doxymbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}} und \mbox{\hyperlink{watchdog_8c_source_l00021}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
+Benutzt \doxymbox{\hyperlink{watchdog_8c_source_l00023}{g\+\_\+fd}}, \doxymbox{\hyperlink{watchdog_8c_source_l00020}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}} und \doxymbox{\hyperlink{watchdog_8c_source_l00054}{watchdog\+\_\+is\+\_\+open()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00054}{watchdog\+\_\+is\+\_\+open()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=177pt]{d6/d88/watchdog_8c_aa9c4a0091b303c998c2d7335b21b915c_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -122,22 +133,28 @@ int32\+\_\+t watchdog\+\_\+kick (\begin{DoxyParamCaption}\item[{void}]{}{}\end{D
 
 
 
-Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00060}{60}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{watchdog_8c_source_l00059}{59}} der Datei \doxymbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}} und \mbox{\hyperlink{watchdog_8c_source_l00021}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}.
+Benutzt \doxymbox{\hyperlink{watchdog_8c_source_l00023}{g\+\_\+fd}}, \doxymbox{\hyperlink{watchdog_8c_source_l00020}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}} und \doxymbox{\hyperlink{watchdog_8c_source_l00059}{watchdog\+\_\+kick()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00059}{watchdog\+\_\+kick()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d6/d88/watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1_icgraph}
+\includegraphics[width=161pt]{d6/d88/watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{d6/d88/watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{watchdog_8c_ae79447c3022419cacc52a58e027a4e47}\index{watchdog.c@{watchdog.c}!watchdog\_open@{watchdog\_open}}
@@ -148,18 +165,24 @@ int32\+\_\+t watchdog\+\_\+open (\begin{DoxyParamCaption}\item[{void}]{}{}\end{D
 
 
 
-Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00026}{26}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{watchdog_8c_source_l00025}{25}} der Datei \doxymbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{watchdog_8c_source_l00024}{g\+\_\+fd}}, \mbox{\hyperlink{pi2__config_8h_source_l00065}{WATCHDOG\+\_\+\+DEVICE}} und \mbox{\hyperlink{pi2__config_8h_source_l00066}{WATCHDOG\+\_\+\+TIMEOUT\+\_\+S}}.
+Benutzt \doxymbox{\hyperlink{watchdog_8c_source_l00023}{g\+\_\+fd}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00067}{WATCHDOG\+\_\+\+DEVICE}}, \doxymbox{\hyperlink{watchdog_8c_source_l00025}{watchdog\+\_\+open()}} und \doxymbox{\hyperlink{pi2__config_8h_source_l00068}{WATCHDOG\+\_\+\+TIMEOUT\+\_\+S}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00372}{open\+\_\+watchdog()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00283}{open\+\_\+watchdog()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00025}{watchdog\+\_\+open()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{d6/d88/watchdog_8c_ae79447c3022419cacc52a58e027a4e47_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -168,20 +191,20 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \end{figure}
 
 
-\label{doc-var-members}
+\label{watchdog_8c_doc-var-members}
 \Hypertarget{watchdog_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{watchdog_8c_a589cb97e71321ef254b53d931544e7bf}\index{watchdog.c@{watchdog.c}!g\_fd@{g\_fd}}
 \index{g\_fd@{g\_fd}!watchdog.c@{watchdog.c}}
 \doxysubsubsection{\texorpdfstring{g\_fd}{g\_fd}}
 {\footnotesize\ttfamily \label{watchdog_8c_a589cb97e71321ef254b53d931544e7bf} 
-\+\_\+\+Atomic int32\+\_\+t g\+\_\+fd = \mbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}\hspace{0.3cm}{\ttfamily [static]}}
+\+\_\+\+Atomic int32\+\_\+t g\+\_\+fd = \doxymbox{\hyperlink{watchdog_8c_a2af87c49e26e4e73a07a65ca553db1ff}{WATCHDOG\+\_\+\+FD\+\_\+\+CLOSED}}\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{watchdog_8c_source_l00024}{24}} der Datei \mbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{watchdog_8c_source_l00023}{23}} der Datei \doxymbox{\hyperlink{watchdog_8c_source}{watchdog.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{watchdog_8c_source_l00071}{watchdog\+\_\+close()}}, \mbox{\hyperlink{watchdog_8c_source_l00055}{watchdog\+\_\+is\+\_\+open()}}, \mbox{\hyperlink{watchdog_8c_source_l00060}{watchdog\+\_\+kick()}} und \mbox{\hyperlink{watchdog_8c_source_l00026}{watchdog\+\_\+open()}}.
+Wird benutzt von \doxymbox{\hyperlink{watchdog_8c_source_l00070}{watchdog\+\_\+close()}}, \doxymbox{\hyperlink{watchdog_8c_source_l00054}{watchdog\+\_\+is\+\_\+open()}}, \doxymbox{\hyperlink{watchdog_8c_source_l00059}{watchdog\+\_\+kick()}} und \doxymbox{\hyperlink{watchdog_8c_source_l00025}{watchdog\+\_\+open()}}.
 

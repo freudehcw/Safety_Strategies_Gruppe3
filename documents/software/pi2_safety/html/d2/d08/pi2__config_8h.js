@@ -1,5 +1,7 @@
 var pi2__config_8h =
 [
+    [ "COMM_IDLE_TIMEOUT_MS", "d2/d08/pi2__config_8h.html#a2bb8fe1070352dff821d2e392df255a5", null ],
+    [ "COMM_PARTIAL_FRAME_TIMEOUT_MS", "d2/d08/pi2__config_8h.html#a298efa44fea6e92facd68b0f3bc2f602", null ],
     [ "MOTOR_DUTY_HIGH_PM", "d2/d08/pi2__config_8h.html#a89b2bc3071462bd016faf485ddc982d7", null ],
     [ "MOTOR_DUTY_LOW_PM", "d2/d08/pi2__config_8h.html#ab79d919afe89d38543b68145c5412c7d", null ],
     [ "MOTOR_DUTY_MEDIUM_PM", "d2/d08/pi2__config_8h.html#aa5c0c6ef1cd6600ccbd27a487ad99e4a", null ],

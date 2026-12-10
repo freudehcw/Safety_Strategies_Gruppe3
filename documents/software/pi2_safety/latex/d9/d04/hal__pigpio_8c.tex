@@ -1,13 +1,12 @@
-\doxysection{src/pi2\+\_\+safety/hal\+\_\+pigpio.c-\/\+Dateireferenz}
+\doxysection{src/\+pi2\+\_\+safety/\+hal\+\_\+pigpio.c-\/\+Dateireferenz}
 \hypertarget{hal__pigpio_8c}{}\label{hal__pigpio_8c}\index{src/pi2\_safety/hal\_pigpio.c@{src/pi2\_safety/hal\_pigpio.c}}
-{\ttfamily \#include "{}hal.\+h"{}}\newline
-{\ttfamily \#include $<$stdatomic.\+h$>$}\newline
-{\ttfamily \#include $<$stddef.\+h$>$}\newline
-{\ttfamily \#include $<$pigpio.\+h$>$}\newline
-{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
-{\ttfamily \#include "{}types.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für hal\+\_\+pigpio.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}hal.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdatomic.\+h$>$}\newline
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$pigpio.\+h$>$}\newline
+{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für hal\+\_\+pigpio.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -17,72 +16,72 @@ Include-\/\+Abhängigkeitsdiagramm für hal\+\_\+pigpio.\+c\+:
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431}{PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE}}~1000U /\texorpdfstring{$\ast$}{*} pigpio\+: Tastverhaeltnis 0..\+1000000 \texorpdfstring{$\ast$}{*}/
+\+\#define \doxymbox{\hyperlink{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431}{PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE}}~1000U
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-static void \mbox{\hyperlink{hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918}{echo\+\_\+callback}} (int gpio, int level, uint32\+\_\+t tick, void \texorpdfstring{$\ast$}{*}userdata)
+static void \doxymbox{\hyperlink{hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918}{echo\+\_\+callback}} (int gpio, int level, uint32\+\_\+t tick, void \texorpdfstring{$\ast$}{*}userdata)
 \item 
-int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_ad8dfb118f8f797c109e635bfca0e846b}{hal\+\_\+init}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_ad8dfb118f8f797c109e635bfca0e846b}{hal\+\_\+init}} (void)
 \item 
-int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a799244c4873dd2715df7658ced53f953}{hal\+\_\+shutdown}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a799244c4873dd2715df7658ced53f953}{hal\+\_\+shutdown}} (void)
 \item 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44}{hal\+\_\+name}} (void)
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44}{hal\+\_\+name}} (void)
 \item 
-bool \mbox{\hyperlink{hal__pigpio_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\+\_\+is\+\_\+simulation}} (void)
+bool \doxymbox{\hyperlink{hal__pigpio_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}{hal\+\_\+is\+\_\+simulation}} (void)
 \item 
-void \mbox{\hyperlink{hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30}{hal\+\_\+motor\+\_\+emergency\+\_\+off}} (void)
+void \doxymbox{\hyperlink{hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30}{hal\+\_\+motor\+\_\+emergency\+\_\+off}} (void)
 \item 
-int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\+\_\+motor\+\_\+off}} (void)
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}{hal\+\_\+motor\+\_\+off}} (void)
 \item 
-int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_abe60ab8ad99885875927c8ed24bbf81b}{hal\+\_\+motor\+\_\+run}} (uint32\+\_\+t duty\+\_\+permille)
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_abe60ab8ad99885875927c8ed24bbf81b}{hal\+\_\+motor\+\_\+run}} (uint32\+\_\+t duty\+\_\+permille)
 \item 
-int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_af6a26c05ac7003214738fed56cf9f2d1}{hal\+\_\+sonar\+\_\+trigger}} (uint32\+\_\+t idx)
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_af6a26c05ac7003214738fed56cf9f2d1}{hal\+\_\+sonar\+\_\+trigger}} (uint32\+\_\+t idx)
 \item 
-bool \mbox{\hyperlink{hal__pigpio_8c_a13725409c2fb68b949fcfd0b6ba73580}{hal\+\_\+sonar\+\_\+result}} (uint32\+\_\+t idx, uint32\+\_\+t \texorpdfstring{$\ast$}{*}echo\+\_\+us)
+bool \doxymbox{\hyperlink{hal__pigpio_8c_a13725409c2fb68b949fcfd0b6ba73580}{hal\+\_\+sonar\+\_\+result}} (uint32\+\_\+t idx, uint32\+\_\+t \texorpdfstring{$\ast$}{*}echo\+\_\+us)
 \item 
-int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm}} (uint32\+\_\+t idx, uint32\+\_\+t distance\+\_\+mm)
+int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_aa69369e8327c1e140f68fd4d15f2aac3}{hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm}} (uint32\+\_\+t idx, uint32\+\_\+t distance\+\_\+mm)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static const uint32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f}{g\+\_\+trig\+\_\+pin}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ \mbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{PIN\+\_\+\+SONAR1\+\_\+\+TRIG}}, \mbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{PIN\+\_\+\+SONAR2\+\_\+\+TRIG}} \}
+static const uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f}{g\+\_\+trig\+\_\+pin}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{PIN\+\_\+\+SONAR1\+\_\+\+TRIG}}, \doxymbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{PIN\+\_\+\+SONAR2\+\_\+\+TRIG}} \}
 \item 
-static const uint32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7}{g\+\_\+echo\+\_\+pin}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ \mbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{PIN\+\_\+\+SONAR1\+\_\+\+ECHO}}, \mbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{PIN\+\_\+\+SONAR2\+\_\+\+ECHO}} \}
+static const uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7}{g\+\_\+echo\+\_\+pin}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{PIN\+\_\+\+SONAR1\+\_\+\+ECHO}}, \doxymbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{PIN\+\_\+\+SONAR2\+\_\+\+ECHO}} \}
 \item 
-static const uint32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\+\_\+sensor\+\_\+index}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ 0U, 1U \}
+static const uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}{g\+\_\+sensor\+\_\+index}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ 0U, 1U \}
 \item 
-static \+\_\+\+Atomic uint32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989}{g\+\_\+rise\+\_\+tick}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}
+static \+\_\+\+Atomic uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989}{g\+\_\+rise\+\_\+tick}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]
 \item 
-static \+\_\+\+Atomic uint32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491}{g\+\_\+echo\+\_\+us}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}
+static \+\_\+\+Atomic uint32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491}{g\+\_\+echo\+\_\+us}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]
 \item 
-static \+\_\+\+Atomic int32\+\_\+t \mbox{\hyperlink{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e}{g\+\_\+echo\+\_\+phase}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}
+static \+\_\+\+Atomic int32\+\_\+t \doxymbox{\hyperlink{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e}{g\+\_\+echo\+\_\+phase}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]
 \item 
-static atomic\+\_\+bool \mbox{\hyperlink{hal__pigpio_8c_ae68b31ff89d423f9cd5d2f587e4b90db}{g\+\_\+initialised}}
+static atomic\+\_\+bool \doxymbox{\hyperlink{hal__pigpio_8c_ae68b31ff89d423f9cd5d2f587e4b90db}{g\+\_\+initialised}}
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{hal__pigpio_8c_doc-define-members}
 \Hypertarget{hal__pigpio_8c_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431}\index{hal\_pigpio.c@{hal\_pigpio.c}!PWM\_DUTY\_PER\_PERMILLE@{PWM\_DUTY\_PER\_PERMILLE}}
 \index{PWM\_DUTY\_PER\_PERMILLE@{PWM\_DUTY\_PER\_PERMILLE}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{PWM\_DUTY\_PER\_PERMILLE}{PWM\_DUTY\_PER\_PERMILLE}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a1a6a6c81eb523508766ba8e8a7476431} 
-\#define PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE~1000U /\texorpdfstring{$\ast$}{*} pigpio\+: Tastverhaeltnis 0..\+1000000 \texorpdfstring{$\ast$}{*}/}
+\+\#define PWM\+\_\+\+DUTY\+\_\+\+PER\+\_\+\+PERMILLE~1000U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00023}{23}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00022}{22}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{hal\+\_\+motor\+\_\+run()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00142}{hal\+\_\+motor\+\_\+run()}}.
 
 
 
-\label{doc-func-members}
+\label{hal__pigpio_8c_doc-func-members}
 \Hypertarget{hal__pigpio_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918}\index{hal\_pigpio.c@{hal\_pigpio.c}!echo\_callback@{echo\_callback}}
@@ -93,18 +92,24 @@ void echo\+\_\+callback (\begin{DoxyParamCaption}\item[{int}]{gpio}{, }\item[{in
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00036}{36}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00035}{35}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00032}{g\+\_\+echo\+\_\+phase}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00031}{g\+\_\+echo\+\_\+us}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00030}{g\+\_\+rise\+\_\+tick}} und \mbox{\hyperlink{pi2__config_8h_source_l00012}{SENSOR\+\_\+\+COUNT}}.
+Benutzt \doxymbox{\hyperlink{hal__pigpio_8c_source_l00035}{echo\+\_\+callback()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00031}{g\+\_\+echo\+\_\+phase}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00030}{g\+\_\+echo\+\_\+us}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00029}{g\+\_\+rise\+\_\+tick}} und \doxymbox{\hyperlink{pi2__config_8h_source_l00011}{SENSOR\+\_\+\+COUNT}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00035}{echo\+\_\+callback()}} und \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=158pt]{d9/d04/hal__pigpio_8c_af1d1d649293ad185234fd9aff1d2f918_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -119,7 +124,7 @@ int32\+\_\+t hal\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyPa
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{57}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{56}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_a2c310760e2b20ed5ef66f1ef7e4ed3a2}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_is\_simulation@{hal\_is\_simulation}}
 \index{hal\_is\_simulation@{hal\_is\_simulation}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -129,7 +134,7 @@ bool hal\+\_\+is\+\_\+simulation (\begin{DoxyParamCaption}\item[{void}]{}{}\end{
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00118}{118}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00117}{117}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_motor\_emergency\_off@{hal\_motor\_emergency\_off}}
 \index{hal\_motor\_emergency\_off@{hal\_motor\_emergency\_off}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -139,20 +144,8 @@ void hal\+\_\+motor\+\_\+emergency\+\_\+off (\begin{DoxyParamCaption}\item[{void
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00123}{123}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00122}{122}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
-
-
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{hal\+\_\+motor\+\_\+run()}}.
-
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=350pt]{d9/d04/hal__pigpio_8c_ad3a3de502630bcff951bb053a91b3f30_icgraph}
-\end{center}
-\end{figure}
 \Hypertarget{hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_motor\_off@{hal\_motor\_off}}
 \index{hal\_motor\_off@{hal\_motor\_off}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{hal\_motor\_off()}{hal\_motor\_off()}}
@@ -161,20 +154,8 @@ int32\+\_\+t hal\+\_\+motor\+\_\+off (\begin{DoxyParamCaption}\item[{void}]{}{}\
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00130}{130}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00129}{129}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
-
-
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{hal\+\_\+motor\+\_\+run()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{hal\+\_\+shutdown()}}.
-
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=350pt]{d9/d04/hal__pigpio_8c_a1eee390c7ab5ffb75702a4ebbd0bd342_icgraph}
-\end{center}
-\end{figure}
 \Hypertarget{hal__pigpio_8c_abe60ab8ad99885875927c8ed24bbf81b}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_motor\_run@{hal\_motor\_run}}
 \index{hal\_motor\_run@{hal\_motor\_run}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{hal\_motor\_run()}{hal\_motor\_run()}}
@@ -183,17 +164,17 @@ int32\+\_\+t hal\+\_\+motor\+\_\+run (\begin{DoxyParamCaption}\item[{uint32\+\_\
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00143}{143}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00142}{142}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_name@{hal\_name}}
 \index{hal\_name@{hal\_name}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{hal\_name()}{hal\_name()}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a7518ba9ec206adda4bdaf139ac70ec44} 
-const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} hal\+\_\+name (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00113}{113}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00112}{112}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_a799244c4873dd2715df7658ced53f953}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_shutdown@{hal\_shutdown}}
 \index{hal\_shutdown@{hal\_shutdown}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -203,7 +184,7 @@ int32\+\_\+t hal\+\_\+shutdown (\begin{DoxyParamCaption}\item[{void}]{}{}\end{Do
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{97}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00096}{96}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_a13725409c2fb68b949fcfd0b6ba73580}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_sonar\_result@{hal\_sonar\_result}}
 \index{hal\_sonar\_result@{hal\_sonar\_result}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -213,7 +194,7 @@ bool hal\+\_\+sonar\+\_\+result (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00181}{181}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00180}{180}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_af6a26c05ac7003214738fed56cf9f2d1}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_sonar\_trigger@{hal\_sonar\_trigger}}
 \index{hal\_sonar\_trigger@{hal\_sonar\_trigger}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -223,7 +204,7 @@ int32\+\_\+t hal\+\_\+sonar\+\_\+trigger (\begin{DoxyParamCaption}\item[{uint32\
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00168}{168}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00167}{167}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 \Hypertarget{hal__pigpio_8c_aa69369e8327c1e140f68fd4d15f2aac3}\index{hal\_pigpio.c@{hal\_pigpio.c}!hal\_test\_set\_distance\_mm@{hal\_test\_set\_distance\_mm}}
 \index{hal\_test\_set\_distance\_mm@{hal\_test\_set\_distance\_mm}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -233,54 +214,54 @@ int32\+\_\+t hal\+\_\+test\+\_\+set\+\_\+distance\+\_\+mm (\begin{DoxyParamCapti
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00193}{193}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00192}{192}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-\label{doc-var-members}
+\label{hal__pigpio_8c_doc-var-members}
 \Hypertarget{hal__pigpio_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_echo\_phase@{g\_echo\_phase}}
 \index{g\_echo\_phase@{g\_echo\_phase}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{g\_echo\_phase}{g\_echo\_phase}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a3c0eea607f9062375ff5c8c149bd187e} 
-\+\_\+\+Atomic int32\+\_\+t g\+\_\+echo\+\_\+phase\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+\+\_\+\+Atomic int32\+\_\+t g\+\_\+echo\+\_\+phase\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00032}{32}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00031}{31}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00036}{echo\+\_\+callback()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00181}{hal\+\_\+sonar\+\_\+result()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00168}{hal\+\_\+sonar\+\_\+trigger()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00035}{echo\+\_\+callback()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00180}{hal\+\_\+sonar\+\_\+result()}} und \doxymbox{\hyperlink{hal__pigpio_8c_source_l00167}{hal\+\_\+sonar\+\_\+trigger()}}.
 
 \Hypertarget{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_echo\_pin@{g\_echo\_pin}}
 \index{g\_echo\_pin@{g\_echo\_pin}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{g\_echo\_pin}{g\_echo\_pin}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_aa26ad9c4d24b5c4ed9849dafc71b7ca7} 
-const uint32\+\_\+t g\+\_\+echo\+\_\+pin\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ \mbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{PIN\+\_\+\+SONAR1\+\_\+\+ECHO}}, \mbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{PIN\+\_\+\+SONAR2\+\_\+\+ECHO}} \}\hspace{0.3cm}{\ttfamily [static]}}
+const uint32\+\_\+t g\+\_\+echo\+\_\+pin\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a24aa3bc0ff86932bf77871d3474457d9}{PIN\+\_\+\+SONAR1\+\_\+\+ECHO}}, \doxymbox{\hyperlink{pi2__config_8h_a456d15bdfb26789f51240c44be02dcdd}{PIN\+\_\+\+SONAR2\+\_\+\+ECHO}} \}\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00026}{26}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00025}{25}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{hal\+\_\+shutdown()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}} und \doxymbox{\hyperlink{hal__pigpio_8c_source_l00096}{hal\+\_\+shutdown()}}.
 
 \Hypertarget{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_echo\_us@{g\_echo\_us}}
 \index{g\_echo\_us@{g\_echo\_us}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{g\_echo\_us}{g\_echo\_us}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a6aebbb7aafa702a605eb27a2a392a491} 
-\+\_\+\+Atomic uint32\+\_\+t g\+\_\+echo\+\_\+us\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+\+\_\+\+Atomic uint32\+\_\+t g\+\_\+echo\+\_\+us\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00031}{31}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00030}{30}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00036}{echo\+\_\+callback()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00181}{hal\+\_\+sonar\+\_\+result()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00035}{echo\+\_\+callback()}} und \doxymbox{\hyperlink{hal__pigpio_8c_source_l00180}{hal\+\_\+sonar\+\_\+result()}}.
 
 \Hypertarget{hal__pigpio_8c_ae68b31ff89d423f9cd5d2f587e4b90db}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_initialised@{g\_initialised}}
 \index{g\_initialised@{g\_initialised}!hal\_pigpio.c@{hal\_pigpio.c}}
@@ -290,51 +271,51 @@ atomic\+\_\+bool g\+\_\+initialised\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00034}{34}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00033}{33}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{hal\+\_\+shutdown()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}} und \doxymbox{\hyperlink{hal__pigpio_8c_source_l00096}{hal\+\_\+shutdown()}}.
 
 \Hypertarget{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_rise\_tick@{g\_rise\_tick}}
 \index{g\_rise\_tick@{g\_rise\_tick}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{g\_rise\_tick}{g\_rise\_tick}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a62af3a2f44c05224af0e8f57609bd989} 
-\+\_\+\+Atomic uint32\+\_\+t g\+\_\+rise\+\_\+tick\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+\+\_\+\+Atomic uint32\+\_\+t g\+\_\+rise\+\_\+tick\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}]\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00030}{30}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00029}{29}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00036}{echo\+\_\+callback()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00035}{echo\+\_\+callback()}}.
 
 \Hypertarget{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_sensor\_index@{g\_sensor\_index}}
 \index{g\_sensor\_index@{g\_sensor\_index}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{g\_sensor\_index}{g\_sensor\_index}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a859925e42678bfa6188f70db7712fa47} 
-const uint32\+\_\+t g\+\_\+sensor\+\_\+index\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ 0U, 1U \}\hspace{0.3cm}{\ttfamily [static]}}
+const uint32\+\_\+t g\+\_\+sensor\+\_\+index\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ 0U, 1U \}\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00027}{27}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00026}{26}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}} und \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}}.
 
 \Hypertarget{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f}\index{hal\_pigpio.c@{hal\_pigpio.c}!g\_trig\_pin@{g\_trig\_pin}}
 \index{g\_trig\_pin@{g\_trig\_pin}!hal\_pigpio.c@{hal\_pigpio.c}}
 \doxysubsubsection{\texorpdfstring{g\_trig\_pin}{g\_trig\_pin}}
 {\footnotesize\ttfamily \label{hal__pigpio_8c_a5309a795120607fd0c4600cd7d97ea2f} 
-const uint32\+\_\+t g\+\_\+trig\+\_\+pin\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ \mbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{PIN\+\_\+\+SONAR1\+\_\+\+TRIG}}, \mbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{PIN\+\_\+\+SONAR2\+\_\+\+TRIG}} \}\hspace{0.3cm}{\ttfamily [static]}}
+const uint32\+\_\+t g\+\_\+trig\+\_\+pin\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ \doxymbox{\hyperlink{pi2__config_8h_a10fc4da205e4dd01592942eed2ac33c6}{PIN\+\_\+\+SONAR1\+\_\+\+TRIG}}, \doxymbox{\hyperlink{pi2__config_8h_a2dd047f196272199619dae054df5bcd2}{PIN\+\_\+\+SONAR2\+\_\+\+TRIG}} \}\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{hal__pigpio_8c_source_l00025}{25}} der Datei \mbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{hal__pigpio_8c_source_l00024}{24}} der Datei \doxymbox{\hyperlink{hal__pigpio_8c_source}{hal\+\_\+pigpio.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00168}{hal\+\_\+sonar\+\_\+trigger()}}.
+Wird benutzt von \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}} und \doxymbox{\hyperlink{hal__pigpio_8c_source_l00167}{hal\+\_\+sonar\+\_\+trigger()}}.
 

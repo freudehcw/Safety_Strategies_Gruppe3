@@ -2,83 +2,98 @@
 \hypertarget{structmotor__status__t}{}\label{structmotor__status__t}\index{motor\_status\_t@{motor\_status\_t}}
 
 
-{\ttfamily \#include $<$shared.\+h$>$}
+{\ttfamily \+\#include $<$shared.\+h$>$}
 
 
 
-Zusammengehörigkeiten von motor\+\_\+status\+\_\+t\+:
-\nopagebreak
+Zusammengehörigkeiten von motor\+\_\+status\+\_\+t:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=166pt]{d6/d30/structmotor__status__t__coll__graph}
+\includegraphics[width=169pt]{d6/d30/structmotor__status__t__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Datenfelder}
 \begin{DoxyCompactItemize}
 \item 
-uint8\+\_\+t \mbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\+\_\+level}}
+uint8\+\_\+t \doxymbox{\hyperlink{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}{applied\+\_\+level}}
 \item 
-uint32\+\_\+t \mbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{generation}}
+uint32\+\_\+t \doxymbox{\hyperlink{structmotor__status__t_a567754595735066dd6e76e248a73aae7}{generation}}
 \item 
-uint64\+\_\+t \mbox{\hyperlink{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}{updated\+\_\+us}}
+uint64\+\_\+t \doxymbox{\hyperlink{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}{updated\+\_\+us}}
+\item 
+bool \doxymbox{\hyperlink{structmotor__status__t_ad174c433c0dbe2932f153df90e15325a}{off\+\_\+in\+\_\+shutdown}}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{Ausführliche Beschreibung}
 
 
-Definiert in Zeile \mbox{\hyperlink{shared_8h_source_l00056}{56}} der Datei \mbox{\hyperlink{shared_8h_source}{shared.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{shared_8h_source_l00055}{55}} der Datei \doxymbox{\hyperlink{shared_8h_source}{shared.\+h}}.
 
 
 
-\label{doc-variable-members}
+\label{structmotor__status__t_doc-variable-members}
 \Hypertarget{structmotor__status__t_doc-variable-members}
 \doxysubsection{Dokumentation der Felder}
 \Hypertarget{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8}\index{motor\_status\_t@{motor\_status\_t}!applied\_level@{applied\_level}}
 \index{applied\_level@{applied\_level}!motor\_status\_t@{motor\_status\_t}}
 \doxysubsubsection{\texorpdfstring{applied\_level}{applied\_level}}
 {\footnotesize\ttfamily \label{structmotor__status__t_a54509d89a00c62e96d552fd4b4f8fdb8} 
-uint8\+\_\+t motor\+\_\+status\+\_\+t\+::applied\+\_\+level}
+uint8\+\_\+t motor\+\_\+status\+\_\+t::\+applied\+\_\+level}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{shared_8h_source_l00057}{57}} der Datei \mbox{\hyperlink{shared_8h_source}{shared.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{shared_8h_source_l00056}{56}} der Datei \doxymbox{\hyperlink{shared_8h_source}{shared.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}, \mbox{\hyperlink{safety__logic_8c_source_l00150}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}} und \mbox{\hyperlink{shared_8c_source_l00182}{shared\+\_\+motor\+\_\+read()}}.
+Wird benutzt von \doxymbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00149}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}} und \doxymbox{\hyperlink{shared_8c_source_l00181}{shared\+\_\+motor\+\_\+read()}}.
 
 \Hypertarget{structmotor__status__t_a567754595735066dd6e76e248a73aae7}\index{motor\_status\_t@{motor\_status\_t}!generation@{generation}}
 \index{generation@{generation}!motor\_status\_t@{motor\_status\_t}}
 \doxysubsubsection{\texorpdfstring{generation}{generation}}
 {\footnotesize\ttfamily \label{structmotor__status__t_a567754595735066dd6e76e248a73aae7} 
-uint32\+\_\+t motor\+\_\+status\+\_\+t\+::generation}
+uint32\+\_\+t motor\+\_\+status\+\_\+t::\+generation}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{shared_8h_source_l00058}{58}} der Datei \mbox{\hyperlink{shared_8h_source}{shared.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{shared_8h_source_l00057}{57}} der Datei \doxymbox{\hyperlink{shared_8h_source}{shared.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}} und \mbox{\hyperlink{safety__logic_8c_source_l00150}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}}.
+Wird benutzt von \doxymbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00149}{safety\+\_\+motor\+\_\+up\+\_\+to\+\_\+date()}}.
+
+\Hypertarget{structmotor__status__t_ad174c433c0dbe2932f153df90e15325a}\index{motor\_status\_t@{motor\_status\_t}!off\_in\_shutdown@{off\_in\_shutdown}}
+\index{off\_in\_shutdown@{off\_in\_shutdown}!motor\_status\_t@{motor\_status\_t}}
+\doxysubsubsection{\texorpdfstring{off\_in\_shutdown}{off\_in\_shutdown}}
+{\footnotesize\ttfamily \label{structmotor__status__t_ad174c433c0dbe2932f153df90e15325a} 
+bool motor\+\_\+status\+\_\+t::\+off\+\_\+in\+\_\+shutdown}
+
+
+
+Definiert in Zeile \doxymbox{\hyperlink{shared_8h_source_l00059}{59}} der Datei \doxymbox{\hyperlink{shared_8h_source}{shared.\+h}}.
+
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}} und \doxymbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}.
 
 \Hypertarget{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d}\index{motor\_status\_t@{motor\_status\_t}!updated\_us@{updated\_us}}
 \index{updated\_us@{updated\_us}!motor\_status\_t@{motor\_status\_t}}
 \doxysubsubsection{\texorpdfstring{updated\_us}{updated\_us}}
 {\footnotesize\ttfamily \label{structmotor__status__t_ad7875e845a3d1e4e2ae0e805efc8974d} 
-uint64\+\_\+t motor\+\_\+status\+\_\+t\+::updated\+\_\+us}
+uint64\+\_\+t motor\+\_\+status\+\_\+t::\+updated\+\_\+us}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{shared_8h_source_l00059}{59}} der Datei \mbox{\hyperlink{shared_8h_source}{shared.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{shared_8h_source_l00058}{58}} der Datei \doxymbox{\hyperlink{shared_8h_source}{shared.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}.
+Wird benutzt von \doxymbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}.
 
 
 
-Die Dokumentation für diese Struktur wurde erzeugt aufgrund der Datei\+:\begin{DoxyCompactItemize}
+Die Dokumentation für diese Struktur wurde erzeugt aufgrund der Datei:\begin{DoxyCompactItemize}
 \item 
-src/pi2\+\_\+safety/\mbox{\hyperlink{shared_8h}{shared.\+h}}\end{DoxyCompactItemize}
+src/\+pi2\+\_\+safety/\doxymbox{\hyperlink{shared_8h}{shared.\+h}}\end{DoxyCompactItemize}

@@ -1,90 +1,89 @@
 \doxysection{names.\+c}
 \hypertarget{names_8c_source}{}\label{names_8c_source}\index{src/common/names.c@{src/common/names.c}}
-\mbox{\hyperlink{names_8c}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{names_8c}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{names_8c_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{names_8c_source_l00002}00002\ \textcolor{comment}{\ *\ names.c\ -\/\ Klartextnamen\ fuer\ Zustand,\ Fehlercode\ und\ Stufe.}}
 \DoxyCodeLine{\Hypertarget{names_8c_source_l00003}00003\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00004}00004\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00005}00005\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00006}00006\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{names_8h}{names.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00008}00008\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00011}\mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{00011}}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(uint8\_t\ state)}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00012}00012\ \{}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00013}00013\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00014}00014\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00015}00015\ \ \ \ \ \textcolor{keywordflow}{switch}\ (state)\ \{}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00016}00016\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_ac9490021f62253125a5e7fb3a53cdd71}{STATE\_INIT}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00017}00017\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}INIT"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a6adafa7fa95de3587d588a81d202456c}{STATE\_BETRIEB}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00020}00020\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}BETRIEB"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00022}00022\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_aa30cae242da6c781eeec242874b5977e}{STATE\_OBJEKT\_STOPP}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00023}00023\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}OBJEKT\_STOPP"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_ad10675526299ca7d36838f096f5b50c8}{STATE\_FEHLER}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00026}00026\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}FEHLER"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00028}00028\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{STATE\_SHUTDOWN}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00029}00029\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}SHUTDOWN"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00032}00032\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}?"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00034}00034\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00036}00036\ \}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00037}00037\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00038}\mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{00038}}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(uint8\_t\ error)}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00039}00039\ \{}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00040}00040\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00041}00041\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{switch}\ (error)\ \{}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00043}00043\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_aff0d3fb76f11f6e8ea4002d826bbd23c}{ERR\_NONE}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00044}00044\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}-\/"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a3f1cda638c0ca00e2540000e9e25f836}{ERR\_SENSOR}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00047}00047\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}SENSOR"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00049}00049\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a756f0ab6db0b54ac8696428cd3f13524}{ERR\_KOMMUNIKATION}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00050}00050\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}KOMMUNIKATION"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00052}00052\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a0d7a1797695c94d2d280e3f93bf559e7}{ERR\_DATENALTER}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00053}00053\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}DATENALTER"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00055}00055\ \ \ \ \ \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00056}00056\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}?"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00058}00058\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00059}00059\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00060}00060\ \}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00061}00061\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00062}\mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{00062}}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\mbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(uint8\_t\ level)}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00063}00063\ \{}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00064}00064\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00065}00065\ }
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{switch}\ (level)\ \{}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{LEVEL\_OFF}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}AUS"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00070}00070\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{LEVEL\_LOW}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}LOW"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_aa6ac30e07e337fc09c92384499c69ae5}{LEVEL\_MEDIUM}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}MEDIUM"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00076}00076\ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{LEVEL\_HIGH}}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}HIGH"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00079}00079\ \ \ \ \ \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}?"{}};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00081}00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00082}00082\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00083}00083\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
-\DoxyCodeLine{\Hypertarget{names_8c_source_l00084}00084\ \}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00004}00004\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00005}00005\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{names_8h}{names.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00010}\doxymbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{00010}}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(uint8\_t\ state)}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00011}00011\ \{}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00012}00012\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00014}00014\ \ \ \ \ \textcolor{keywordflow}{switch}\ (state)\ \{}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00015}00015\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_ac9490021f62253125a5e7fb3a53cdd71}{STATE\_INIT}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00016}00016\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}INIT"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00017}00017\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00018}00018\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a6adafa7fa95de3587d588a81d202456c}{STATE\_BETRIEB}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00019}00019\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}BETRIEB"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00021}00021\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_aa30cae242da6c781eeec242874b5977e}{STATE\_OBJEKT\_STOPP}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00022}00022\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}OBJEKT\_STOPP"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00024}00024\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_ad10675526299ca7d36838f096f5b50c8}{STATE\_FEHLER}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00025}00025\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}FEHLER"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00026}00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{STATE\_SHUTDOWN}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00028}00028\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}SHUTDOWN"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00029}00029\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00031}00031\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}?"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00033}00033\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00034}00034\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00035}00035\ \}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00037}\doxymbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{00037}}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(uint8\_t\ error)}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00038}00038\ \{}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00039}00039\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{switch}\ (error)\ \{}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_aff0d3fb76f11f6e8ea4002d826bbd23c}{ERR\_NONE}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}-\/"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00044}00044\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00045}00045\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a3f1cda638c0ca00e2540000e9e25f836}{ERR\_SENSOR}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00046}00046\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}SENSOR"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a756f0ab6db0b54ac8696428cd3f13524}{ERR\_KOMMUNIKATION}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00049}00049\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}KOMMUNIKATION"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a0d7a1797695c94d2d280e3f93bf559e7}{ERR\_DATENALTER}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00052}00052\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}DATENALTER"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00055}00055\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}?"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00056}00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00057}00057\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00058}00058\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00059}00059\ \}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00061}\doxymbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{00061}}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\doxymbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(uint8\_t\ level)}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00062}00062\ \{}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00063}00063\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *text;}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{switch}\ (level)\ \{}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{LEVEL\_OFF}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}AUS"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00069}00069\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{LEVEL\_LOW}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}LOW"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00072}00072\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_aa6ac30e07e337fc09c92384499c69ae5}{LEVEL\_MEDIUM}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00073}00073\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}MEDIUM"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00075}00075\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{LEVEL\_HIGH}}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00076}00076\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}HIGH"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00079}00079\ \ \ \ \ \ \ \ \ text\ =\ \textcolor{stringliteral}{"{}?"{}};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00081}00081\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{return}\ text;}
+\DoxyCodeLine{\Hypertarget{names_8c_source_l00083}00083\ \}}
 
 \end{DoxyCode}

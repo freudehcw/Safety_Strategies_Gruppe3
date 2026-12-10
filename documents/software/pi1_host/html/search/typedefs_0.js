@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['char_5ft_0',['char_t',['../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201',1,'types.h']]]
+  ['app_5fsignal_5fhandler_5ft_0',['app_signal_handler_t',['../d8/d26/app__signals_8h.html#ad101a3e434e01643d3647f27ac985c47',1,'app_signals.h']]]
 ];

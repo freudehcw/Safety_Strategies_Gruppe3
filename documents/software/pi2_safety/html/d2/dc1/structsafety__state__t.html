@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: safety_state_t Strukturreferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d2/dc1/structsafety__state__t.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/dc1/structsafety__state__t.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,25 +120,25 @@ Zusammengehörigkeiten von safety_state_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d0/dd1/structsafety__state__t__coll__graph.png" border="0" usemap="#asafety__state__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="asafety__state__t_coll__map" id="asafety__state__t_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,128,256"/>
+<area shape="rect" title=" " alt="" coords="5,5,117,245"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Datenfelder</h2></td></tr>
-<tr class="memitem:a124ff007d848d82ef54ae61956bf7e96" id="r_a124ff007d848d82ef54ae61956bf7e96"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a124ff007d848d82ef54ae61956bf7e96">state</a></td></tr>
-<tr class="memitem:a7cd54c1095c89f9f088ae579097049c8" id="r_a7cd54c1095c89f9f088ae579097049c8"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cd54c1095c89f9f088ae579097049c8">error</a></td></tr>
-<tr class="memitem:a44d8543b86ec7fb789f24cccfd0d19ad" id="r_a44d8543b86ec7fb789f24cccfd0d19ad"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44d8543b86ec7fb789f24cccfd0d19ad">motor_level</a></td></tr>
-<tr class="memitem:a50ee0eb3f747fdf89773e74de9be173a" id="r_a50ee0eb3f747fdf89773e74de9be173a"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50ee0eb3f747fdf89773e74de9be173a">updated_us</a></td></tr>
-<tr class="memitem:a8453c1fb5362213ee232a2d0b8ee8f9e" id="r_a8453c1fb5362213ee232a2d0b8ee8f9e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8453c1fb5362213ee232a2d0b8ee8f9e">state_since_us</a></td></tr>
-<tr class="memitem:ac68a335523946c2ba665e30943acfe31" id="r_ac68a335523946c2ba665e30943acfe31"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac68a335523946c2ba665e30943acfe31">generation</a></td></tr>
-<tr class="memitem:a96e22c523461a6c61fc0f2fc9b1a68e9" id="r_a96e22c523461a6c61fc0f2fc9b1a68e9"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96e22c523461a6c61fc0f2fc9b1a68e9">transitions</a></td></tr>
-<tr class="memitem:a9c4cdf3d8faf11f50f07dd6f29de1369" id="r_a9c4cdf3d8faf11f50f07dd6f29de1369"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a></td></tr>
-<tr class="memitem:a97a6d75940a4260b453fb98757184abb" id="r_a97a6d75940a4260b453fb98757184abb"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97a6d75940a4260b453fb98757184abb">max_late_us</a></td></tr>
+<tr class="memitem:a124ff007d848d82ef54ae61956bf7e96" id="r_a124ff007d848d82ef54ae61956bf7e96"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a124ff007d848d82ef54ae61956bf7e96">state</a></td></tr>
+<tr class="memitem:a7cd54c1095c89f9f088ae579097049c8" id="r_a7cd54c1095c89f9f088ae579097049c8"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a7cd54c1095c89f9f088ae579097049c8">error</a></td></tr>
+<tr class="memitem:a44d8543b86ec7fb789f24cccfd0d19ad" id="r_a44d8543b86ec7fb789f24cccfd0d19ad"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a44d8543b86ec7fb789f24cccfd0d19ad">motor_level</a></td></tr>
+<tr class="memitem:a50ee0eb3f747fdf89773e74de9be173a" id="r_a50ee0eb3f747fdf89773e74de9be173a"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a50ee0eb3f747fdf89773e74de9be173a">updated_us</a></td></tr>
+<tr class="memitem:a8453c1fb5362213ee232a2d0b8ee8f9e" id="r_a8453c1fb5362213ee232a2d0b8ee8f9e"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a8453c1fb5362213ee232a2d0b8ee8f9e">state_since_us</a></td></tr>
+<tr class="memitem:ac68a335523946c2ba665e30943acfe31" id="r_ac68a335523946c2ba665e30943acfe31"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ac68a335523946c2ba665e30943acfe31">generation</a></td></tr>
+<tr class="memitem:a96e22c523461a6c61fc0f2fc9b1a68e9" id="r_a96e22c523461a6c61fc0f2fc9b1a68e9"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a96e22c523461a6c61fc0f2fc9b1a68e9">transitions</a></td></tr>
+<tr class="memitem:a9c4cdf3d8faf11f50f07dd6f29de1369" id="r_a9c4cdf3d8faf11f50f07dd6f29de1369"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a></td></tr>
+<tr class="memitem:a97a6d75940a4260b453fb98757184abb" id="r_a97a6d75940a4260b453fb98757184abb"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a97a6d75940a4260b453fb98757184abb">max_late_us</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Ausführliche Beschreibung</h2>
 <div class="textblock">
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00041">41</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00040">40</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentation der Felder</h2>
 <a id="a7cd54c1095c89f9f088ae579097049c8" name="a7cd54c1095c89f9f088ae579097049c8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7cd54c1095c89f9f088ae579097049c8">&#9670;&#160;</a></span>error</h2>
@@ -131,9 +152,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00043">43</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00042">42</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00137">send_status()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00101">log_state()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00145">send_status()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00119">testmode_log_row()</a>.</p>
 
 </div>
 </div>
@@ -149,9 +170,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00047">47</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00046">46</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00291">handle_shutdown()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00073">motor_thread()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00074">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d1/d8c/shared_8c_source.html#l00149">shared_state_wait()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00148">testmode_end()</a>.</p>
 
 </div>
 </div>
@@ -167,9 +188,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00050">50</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00049">49</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00494">main_loop_round()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00148">testmode_end()</a>, <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00119">testmode_log_row()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00134">testmode_overruns_changed()</a>.</p>
 
 </div>
 </div>
@@ -185,9 +206,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00044">44</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00043">43</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00073">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00137">send_status()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00101">log_state()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00074">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00145">send_status()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00119">testmode_log_row()</a>.</p>
 
 </div>
 </div>
@@ -203,9 +224,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00049">49</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00048">48</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00494">main_loop_round()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00148">testmode_end()</a>, <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00119">testmode_log_row()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00134">testmode_overruns_changed()</a>.</p>
 
 </div>
 </div>
@@ -221,9 +242,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00042">42</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00041">41</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00291">handle_shutdown()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00494">main_loop_round()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00073">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a> und <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00137">send_status()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00358">handle_shutdown()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00101">log_state()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00389">main_loop_round()</a>, <a class="el" href="../../d6/de4/motor_8c_source.html#l00074">motor_thread()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>, <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00145">send_status()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00119">testmode_log_row()</a>.</p>
 
 </div>
 </div>
@@ -239,9 +260,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00046">46</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00045">45</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00124">log_state()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00101">log_state()</a>, <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a> und <a class="el" href="../../dc/d6e/testmode_8c_source.html#l00119">testmode_log_row()</a>.</p>
 
 </div>
 </div>
@@ -257,9 +278,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00048">48</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00047">47</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00494">main_loop_round()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00389">main_loop_round()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>.</p>
 
 </div>
 </div>
@@ -275,9 +296,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00045">45</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../da/db4/shared_8h_source.html#l00044">44</a> der Datei <a class="el" href="../../da/db4/shared_8h_source.html">shared.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00073">motor_thread()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00177">safety_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d6/de4/motor_8c_source.html#l00074">motor_thread()</a> und <a class="el" href="../../d5/dec/safety__logic_8c_source.html#l00176">safety_thread()</a>.</p>
 
 </div>
 </div>
@@ -298,7 +319,7 @@ Datenfelder</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

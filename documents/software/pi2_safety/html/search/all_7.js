@@ -14,9 +14,10 @@ var searchData=
   ['hal_5fsonar_5ftrigger_11',['hal_sonar_trigger',['../d8/d4b/hal_8h.html#af6a26c05ac7003214738fed56cf9f2d1',1,'hal_sonar_trigger(uint32_t idx):&#160;hal_pigpio.c'],['../d9/d04/hal__pigpio_8c.html#af6a26c05ac7003214738fed56cf9f2d1',1,'hal_sonar_trigger(uint32_t idx):&#160;hal_pigpio.c'],['../d5/d37/hal__sim_8c.html#af6a26c05ac7003214738fed56cf9f2d1',1,'hal_sonar_trigger(uint32_t idx):&#160;hal_sim.c']]],
   ['hal_5ftest_5fset_5fdistance_5fmm_12',['hal_test_set_distance_mm',['../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3',1,'hal_test_set_distance_mm(uint32_t idx, uint32_t distance_mm):&#160;hal_pigpio.c'],['../d9/d04/hal__pigpio_8c.html#aa69369e8327c1e140f68fd4d15f2aac3',1,'hal_test_set_distance_mm(uint32_t idx, uint32_t distance_mm):&#160;hal_pigpio.c'],['../d5/d37/hal__sim_8c.html#aa69369e8327c1e140f68fd4d15f2aac3',1,'hal_test_set_distance_mm(uint32_t idx, uint32_t distance_mm):&#160;hal_sim.c']]],
   ['handle_13',['handle',['../de/d1d/structthread__desc__t.html#afa841cf4344575c1ff2415c754420562',1,'thread_desc_t']]],
-  ['handle_5fframe_14',['handle_frame',['../d3/da7/bt__server_8c.html#a30f1f5aea40a123e6c862afd04ce0c51',1,'bt_server.c']]],
-  ['handle_5fshutdown_15',['handle_shutdown',['../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491',1,'bt_server.c']]],
-  ['have_5fmsg_16',['have_msg',['../db/ddc/structcomm__data__t.html#a7ec775e6d6f8fb159e416ff1a1bb26c5',1,'comm_data_t']]],
-  ['have_5fprev_17',['have_prev',['../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd',1,'sensor_check_t']]],
-  ['host_18',['host',['../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681',1,'transport_cfg_t']]]
+  ['handle_5fconsole_5fline_14',['handle_console_line',['../dc/d6e/testmode_8c.html#ae099198799d3d87786daaec62c59f303',1,'testmode.c']]],
+  ['handle_5fframe_15',['handle_frame',['../d3/da7/bt__server_8c.html#a30f1f5aea40a123e6c862afd04ce0c51',1,'bt_server.c']]],
+  ['handle_5fshutdown_16',['handle_shutdown',['../d3/da7/bt__server_8c.html#a8b3023e5dddf23d7cec21c7dded09491',1,'bt_server.c']]],
+  ['have_5fmsg_17',['have_msg',['../db/ddc/structcomm__data__t.html#a7ec775e6d6f8fb159e416ff1a1bb26c5',1,'comm_data_t']]],
+  ['have_5fprev_18',['have_prev',['../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd',1,'sensor_check_t']]],
+  ['host_19',['host',['../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681',1,'transport_cfg_t']]]
 ];

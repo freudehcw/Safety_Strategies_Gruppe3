@@ -1,6 +1,6 @@
 \doxysection{options.\+h}
 \hypertarget{options_8h_source}{}\label{options_8h_source}\index{src/pi1\_host/options.h@{src/pi1\_host/options.h}}
-\mbox{\hyperlink{options_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{options_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{options_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{options_8h_source_l00002}00002\ \textcolor{comment}{\ *\ options.h\ -\/\ Kommandozeilenoptionen\ von\ Pi\ 1\ (Festlegung\ 7).}}
@@ -17,43 +17,42 @@
 \DoxyCodeLine{\Hypertarget{options_8h_source_l00013}00013\ \textcolor{comment}{\ *\ \ \ -\/-\/log-\/dir\ PFAD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Log-\/Verzeichnis\ (Standard\ ./logs)}}
 \DoxyCodeLine{\Hypertarget{options_8h_source_l00014}00014\ \textcolor{comment}{\ *\ \ \ -\/-\/help\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Hilfe}}
 \DoxyCodeLine{\Hypertarget{options_8h_source_l00015}00015\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00016}00016\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00017}00017\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00018}00018\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00019}00019\ \textcolor{preprocessor}{\#ifndef\ PI1\_OPTIONS\_H}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00020}00020\ \textcolor{preprocessor}{\#define\ PI1\_OPTIONS\_H}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00021}00021\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00023}00023\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00024}00024\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00025}00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pi1__config_8h}{pi1\_config.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00026}00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{transport_8h}{transport.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00027}00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{types_8h}{types.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00028}00028\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00029}\mbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{00029}}\ \textcolor{preprocessor}{\#define\ OPTIONS\_PATH\_LEN\ 256U}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00030}00030\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00031}\mbox{\hyperlink{structoptions__t}{00031}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00032}\mbox{\hyperlink{structoptions__t_a063badda85450ee15725fb0bb0f59717}{00032}}\ \ \ \ \ \mbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ \mbox{\hyperlink{structoptions__t_a063badda85450ee15725fb0bb0f59717}{transport}};}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00033}\mbox{\hyperlink{structoptions__t_a8e047619ad37e1660b58a77a6e3d1b7f}{00033}}\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \mbox{\hyperlink{structoptions__t_a8e047619ad37e1660b58a77a6e3d1b7f}{key\_path}}[\mbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\_PATH\_LEN}}];}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00034}\mbox{\hyperlink{structoptions__t_a5d1e2df6f30f82393b16ea47bb06e668}{00034}}\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \mbox{\hyperlink{structoptions__t_a5d1e2df6f30f82393b16ea47bb06e668}{i2c\_bus}}[\mbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\_PATH\_LEN}}];}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00035}\mbox{\hyperlink{structoptions__t_ae3bc9202a28c91eb49a8e9130d18e11a}{00035}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structoptions__t_ae3bc9202a28c91eb49a8e9130d18e11a}{lcd\_addr}};}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00036}\mbox{\hyperlink{structoptions__t_aa7091ffc899e662d43ebb8b9b989448a}{00036}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structoptions__t_aa7091ffc899e662d43ebb8b9b989448a}{lcd\_console}};}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00037}\mbox{\hyperlink{structoptions__t_a87a597445fce616262925922ee5834b2}{00037}}\ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \mbox{\hyperlink{structoptions__t_a87a597445fce616262925922ee5834b2}{log\_dir}}[\mbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\_PATH\_LEN}}];}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00038}\mbox{\hyperlink{structoptions__t_a93514eee365ca71e5e6f48e5e642b5ae}{00038}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structoptions__t_a93514eee365ca71e5e6f48e5e642b5ae}{help}};}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00039}00039\ \}\ \mbox{\hyperlink{structoptions__t}{options\_t}};}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00040}00040\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00041}00041\ \textcolor{comment}{/*\ Setzt\ die\ Standardwerte.\ */}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00042}00042\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{options_8h_ad2f516107524d48414d3ddcb18353299}{options\_defaults}}(\mbox{\hyperlink{structoptions__t}{options\_t}}\ *opt);}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00043}00043\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00044}00044\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00045}00045\ \textcolor{comment}{\ *\ Wertet\ argv\ aus.\ 0\ =\ OK,\ -\/1\ =\ ungueltig\ (Meldung\ steht\ in\ err).}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00046}00046\ \textcolor{comment}{\ *\ Ohne\ -\/-\/tcp\ ist\ -\/-\/bt-\/addr\ Pflicht.}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00047}00047\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00048}00048\ int32\_t\ \mbox{\hyperlink{options_8h_ab84324efe7b0cece1a8bbe76ad7beabc}{options\_parse}}(int32\_t\ argc,\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\textcolor{keyword}{const}\ argv[],\ \mbox{\hyperlink{structoptions__t}{options\_t}}\ *opt,}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00049}00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *err,\ \textcolor{keywordtype}{size\_t}\ err\_cap);}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00050}00050\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00051}00051\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{options_8h_adef97e7b0573fa91d1704b8830bb525c}{options\_print\_usage}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *prog);}
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00052}00052\ }
-\DoxyCodeLine{\Hypertarget{options_8h_source_l00053}00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_OPTIONS\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00016}00016\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00017}00017\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00018}00018\ \textcolor{preprocessor}{\#ifndef\ PI1\_OPTIONS\_H}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00019}00019\ \textcolor{preprocessor}{\#define\ PI1\_OPTIONS\_H}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00024}00024\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pi1__config_8h}{pi1\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00025}00025\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{transport_8h}{transport.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00026}00026\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00028}\doxymbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{00028}}\ \textcolor{preprocessor}{\#define\ OPTIONS\_PATH\_LEN\ 256U}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00030}\doxymbox{\hyperlink{structoptions__t}{00030}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00031}\doxymbox{\hyperlink{structoptions__t_a063badda85450ee15725fb0bb0f59717}{00031}}\ \ \ \ \ \doxymbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ \doxymbox{\hyperlink{structoptions__t_a063badda85450ee15725fb0bb0f59717}{transport}};}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00032}\doxymbox{\hyperlink{structoptions__t_a8e047619ad37e1660b58a77a6e3d1b7f}{00032}}\ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \doxymbox{\hyperlink{structoptions__t_a8e047619ad37e1660b58a77a6e3d1b7f}{key\_path}}[\doxymbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\_PATH\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00033}\doxymbox{\hyperlink{structoptions__t_a5d1e2df6f30f82393b16ea47bb06e668}{00033}}\ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \doxymbox{\hyperlink{structoptions__t_a5d1e2df6f30f82393b16ea47bb06e668}{i2c\_bus}}[\doxymbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\_PATH\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00034}\doxymbox{\hyperlink{structoptions__t_ae3bc9202a28c91eb49a8e9130d18e11a}{00034}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structoptions__t_ae3bc9202a28c91eb49a8e9130d18e11a}{lcd\_addr}};}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00035}\doxymbox{\hyperlink{structoptions__t_aa7091ffc899e662d43ebb8b9b989448a}{00035}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structoptions__t_aa7091ffc899e662d43ebb8b9b989448a}{lcd\_console}};}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00036}\doxymbox{\hyperlink{structoptions__t_a87a597445fce616262925922ee5834b2}{00036}}\ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ \doxymbox{\hyperlink{structoptions__t_a87a597445fce616262925922ee5834b2}{log\_dir}}[\doxymbox{\hyperlink{options_8h_a52882bfc9bb9418f3ccf198d5023babc}{OPTIONS\_PATH\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00037}\doxymbox{\hyperlink{structoptions__t_a93514eee365ca71e5e6f48e5e642b5ae}{00037}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structoptions__t_a93514eee365ca71e5e6f48e5e642b5ae}{help}};}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00038}00038\ \}\ \doxymbox{\hyperlink{structoptions__t}{options\_t}};}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00040}00040\ \textcolor{comment}{/*\ Setzt\ die\ Standardwerte.\ */}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00041}00041\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{options_8c_ad2f516107524d48414d3ddcb18353299}{options\_defaults}}(\doxymbox{\hyperlink{structoptions__t}{options\_t}}\ *opt);}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00043}00043\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00044}00044\ \textcolor{comment}{\ *\ Wertet\ argv\ aus.\ 0\ =\ OK,\ -\/1\ =\ ungueltig\ (Meldung\ steht\ in\ err).}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00045}00045\ \textcolor{comment}{\ *\ Ohne\ -\/-\/tcp\ ist\ -\/-\/bt-\/addr\ Pflicht.}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00046}00046\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00047}00047\ int32\_t\ \doxymbox{\hyperlink{options_8c_ab84324efe7b0cece1a8bbe76ad7beabc}{options\_parse}}(int32\_t\ argc,\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *\textcolor{keyword}{const}\ argv[],\ \doxymbox{\hyperlink{structoptions__t}{options\_t}}\ *opt,}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *err,\ \textcolor{keywordtype}{size\_t}\ err\_cap);}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00050}00050\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{options_8c_adef97e7b0573fa91d1704b8830bb525c}{options\_print\_usage}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *prog);}
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{options_8h_source_l00052}00052\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_OPTIONS\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

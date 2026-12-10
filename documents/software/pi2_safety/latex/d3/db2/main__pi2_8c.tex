@@ -1,33 +1,33 @@
-\doxysection{src/pi2\+\_\+safety/main\+\_\+pi2.c-\/\+Dateireferenz}
+\doxysection{src/\+pi2\+\_\+safety/\+main\+\_\+pi2.c-\/\+Dateireferenz}
 \hypertarget{main__pi2_8c}{}\label{main__pi2_8c}\index{src/pi2\_safety/main\_pi2.c@{src/pi2\_safety/main\_pi2.c}}
-{\ttfamily \#include $<$errno.\+h$>$}\newline
-{\ttfamily \#include $<$inttypes.\+h$>$}\newline
-{\ttfamily \#include $<$poll.\+h$>$}\newline
-{\ttfamily \#include $<$pthread.\+h$>$}\newline
-{\ttfamily \#include $<$sched.\+h$>$}\newline
-{\ttfamily \#include $<$signal.\+h$>$}\newline
-{\ttfamily \#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \#include $<$stdio.\+h$>$}\newline
-{\ttfamily \#include $<$stdlib.\+h$>$}\newline
-{\ttfamily \#include $<$string.\+h$>$}\newline
-{\ttfamily \#include $<$sys/mman.\+h$>$}\newline
-{\ttfamily \#include $<$unistd.\+h$>$}\newline
-{\ttfamily \#include "{}bt\+\_\+server.\+h"{}}\newline
-{\ttfamily \#include "{}config.\+h"{}}\newline
-{\ttfamily \#include "{}crypto\+\_\+utils.\+h"{}}\newline
-{\ttfamily \#include "{}hal.\+h"{}}\newline
-{\ttfamily \#include "{}motor.\+h"{}}\newline
-{\ttfamily \#include "{}names.\+h"{}}\newline
-{\ttfamily \#include "{}pi2\+\_\+config.\+h"{}}\newline
-{\ttfamily \#include "{}protocol.\+h"{}}\newline
-{\ttfamily \#include "{}safety\+\_\+logic.\+h"{}}\newline
-{\ttfamily \#include "{}sensors.\+h"{}}\newline
-{\ttfamily \#include "{}shared.\+h"{}}\newline
-{\ttfamily \#include "{}time\+\_\+utils.\+h"{}}\newline
-{\ttfamily \#include "{}types.\+h"{}}\newline
-{\ttfamily \#include "{}watchdog.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für main\+\_\+pi2.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include $<$errno.\+h$>$}\newline
+{\ttfamily \+\#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \+\#include $<$pthread.\+h$>$}\newline
+{\ttfamily \+\#include $<$sched.\+h$>$}\newline
+{\ttfamily \+\#include $<$signal.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+mman.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include "{}app\+\_\+signals.\+h"{}}\newline
+{\ttfamily \+\#include "{}bt\+\_\+server.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}crypto\+\_\+utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}hal.\+h"{}}\newline
+{\ttfamily \+\#include "{}motor.\+h"{}}\newline
+{\ttfamily \+\#include "{}names.\+h"{}}\newline
+{\ttfamily \+\#include "{}pi2\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}protocol.\+h"{}}\newline
+{\ttfamily \+\#include "{}safety\+\_\+logic.\+h"{}}\newline
+{\ttfamily \+\#include "{}sensors.\+h"{}}\newline
+{\ttfamily \+\#include "{}shared.\+h"{}}\newline
+{\ttfamily \+\#include "{}time\+\_\+utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}transport.\+h"{}}\newline
+{\ttfamily \+\#include "{}types.\+h"{}}\newline
+{\ttfamily \+\#include "{}watchdog.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für main\+\_\+pi2.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -37,261 +37,209 @@ Include-\/\+Abhängigkeitsdiagramm für main\+\_\+pi2.\+c\+:
 \doxysubsubsection*{Datenstrukturen}
 \begin{DoxyCompactItemize}
 \item 
-struct \mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}}
+struct \doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}}
 \item 
-struct \mbox{\hyperlink{structoptions__t}{options\+\_\+t}}
+struct \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}}
 \item 
-struct \mbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}}
+struct \doxymbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\+\_\+\+POLL\+\_\+\+MS}}~10
+\+\#define \doxymbox{\hyperlink{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}{MAIN\+\_\+\+POLL\+\_\+\+MS}}~10
 \item 
-\#define \mbox{\hyperlink{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}{SHUTDOWN\+\_\+\+ACK\+\_\+\+WAIT\+\_\+\+MS}}~700U
+\+\#define \doxymbox{\hyperlink{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}{SHUTDOWN\+\_\+\+ACK\+\_\+\+WAIT\+\_\+\+MS}}~700U
 \item 
-\#define \mbox{\hyperlink{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}{SIGNAL\+\_\+\+GRACE\+\_\+\+MS}}~300U
+\+\#define \doxymbox{\hyperlink{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}{SIGNAL\+\_\+\+GRACE\+\_\+\+MS}}~300U
 \item 
-\#define \mbox{\hyperlink{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}{THREAD\+\_\+\+STACK\+\_\+\+BYTES}}~(256U \texorpdfstring{$\ast$}{*} 1024U)
+\+\#define \doxymbox{\hyperlink{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}{THREAD\+\_\+\+STACK\+\_\+\+BYTES}}~(256U \texorpdfstring{$\ast$}{*} 1024U)
 \item 
-\#define \mbox{\hyperlink{main__pi2_8c_a9fa897e7b9d0520e860137b7d06ba5ff}{CONSOLE\+\_\+\+VALUE\+\_\+\+MAX}}~100000
-\item 
-\#define \mbox{\hyperlink{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}{TCP\+\_\+\+PORT\+\_\+\+MAX}}~65535
+\+\#define \doxymbox{\hyperlink{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}{TCP\+\_\+\+PORT\+\_\+\+MAX}}~65535
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-static void \mbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{on\+\_\+terminate}} (int signum)
+static void \doxymbox{\hyperlink{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}{on\+\_\+terminate}} (int signum)
 \item 
-static void \mbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{on\+\_\+fatal}} (int signum)
+static void \doxymbox{\hyperlink{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}{on\+\_\+fatal}} (int signum)
 \item 
-static int32\+\_\+t \mbox{\hyperlink{main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e}{install\+\_\+signal\+\_\+handlers}} (void)
+static void \doxymbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\+\_\+state}} (const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
 \item 
-static void \mbox{\hyperlink{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}{log\+\_\+state}} (const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+static bool \doxymbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{parse\+\_\+port}} (const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t \texorpdfstring{$\ast$}{*}port)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}{parse\+\_\+port}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t \texorpdfstring{$\ast$}{*}port)
+static bool \doxymbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{parse\+\_\+options}} (int32\+\_\+t argc, \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const argv\+[$\,$]\+, \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}{parse\+\_\+options}} (int32\+\_\+t argc, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const argv\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
+static void \doxymbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{start\+\_\+thread}} (\doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} \texorpdfstring{$\ast$}{*}desc)
 \item 
-static void \mbox{\hyperlink{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}{start\+\_\+thread}} (\mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} \texorpdfstring{$\ast$}{*}desc)
+static bool \doxymbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{check\+\_\+preconditions}} (const \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}{check\+\_\+preconditions}} (const \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
+static void \doxymbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\+\_\+after\+\_\+init\+\_\+failure}} (bool comm\+\_\+open)
 \item 
-static void \mbox{\hyperlink{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}{release\+\_\+after\+\_\+init\+\_\+failure}} (bool comm\+\_\+open)
+static bool \doxymbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{lock\+\_\+memory}} (void)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}{lock\+\_\+memory}} (void)
+static bool \doxymbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{open\+\_\+watchdog}} (const \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}{open\+\_\+watchdog}} (const \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
+static bool \doxymbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{init\+\_\+system}} (const \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}{init\+\_\+system}} (const \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}options)
+static bool \doxymbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{start\+\_\+all\+\_\+threads}} (\doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} threads\+[$\,$]\+, size\+\_\+t count)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}{start\+\_\+all\+\_\+threads}} (\mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} threads\mbox{[}$\,$\mbox{]}, size\+\_\+t count)
+static void \doxymbox{\hyperlink{main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d}{wait\+\_\+one\+\_\+round}} (void)
 \item 
-static void \mbox{\hyperlink{main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7}{wait\+\_\+one\+\_\+round}} (\mbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}} \texorpdfstring{$\ast$}{*}loop)
+static bool \doxymbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{main\+\_\+loop\+\_\+round}} (\doxymbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}} \texorpdfstring{$\ast$}{*}loop, bool \texorpdfstring{$\ast$}{*}failed)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}{main\+\_\+loop\+\_\+round}} (\mbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}} \texorpdfstring{$\ast$}{*}loop, bool \texorpdfstring{$\ast$}{*}failed)
+static bool \doxymbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{shutdown\+\_\+system}} (\doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} threads\+[$\,$]\+, size\+\_\+t count)
 \item 
-static bool \mbox{\hyperlink{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}{shutdown\+\_\+system}} (\mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} threads\mbox{[}$\,$\mbox{]}, size\+\_\+t count)
-\item 
-int \mbox{\hyperlink{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
+int \doxymbox{\hyperlink{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static volatile sig\+\_\+atomic\+\_\+t \mbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\+\_\+signal\+\_\+received}} = 0
+static volatile sig\+\_\+atomic\+\_\+t \doxymbox{\hyperlink{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}{g\+\_\+signal\+\_\+received}} = 0
 \item 
-static const uint32\+\_\+t \mbox{\hyperlink{main__pi2_8c_a859925e42678bfa6188f70db7712fa47}{g\+\_\+sensor\+\_\+index}} \mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ 0U, 1U \}
+static const uint32\+\_\+t \doxymbox{\hyperlink{main__pi2_8c_a859925e42678bfa6188f70db7712fa47}{g\+\_\+sensor\+\_\+index}} \+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ 0U, 1U \}
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{main__pi2_8c_doc-define-members}
 \Hypertarget{main__pi2_8c_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
-\Hypertarget{main__pi2_8c_a9fa897e7b9d0520e860137b7d06ba5ff}\index{main\_pi2.c@{main\_pi2.c}!CONSOLE\_VALUE\_MAX@{CONSOLE\_VALUE\_MAX}}
-\index{CONSOLE\_VALUE\_MAX@{CONSOLE\_VALUE\_MAX}!main\_pi2.c@{main\_pi2.c}}
-\doxysubsubsection{\texorpdfstring{CONSOLE\_VALUE\_MAX}{CONSOLE\_VALUE\_MAX}}
-{\footnotesize\ttfamily \label{main__pi2_8c_a9fa897e7b9d0520e860137b7d06ba5ff} 
-\#define CONSOLE\+\_\+\+VALUE\+\_\+\+MAX~100000}
-
-
-
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00054}{54}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
-
 \Hypertarget{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31}\index{main\_pi2.c@{main\_pi2.c}!MAIN\_POLL\_MS@{MAIN\_POLL\_MS}}
 \index{MAIN\_POLL\_MS@{MAIN\_POLL\_MS}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{MAIN\_POLL\_MS}{MAIN\_POLL\_MS}}
 {\footnotesize\ttfamily \label{main__pi2_8c_aee3c5372f57559c3410c0fc49bca2c31} 
-\#define MAIN\+\_\+\+POLL\+\_\+\+MS~10}
+\+\#define MAIN\+\_\+\+POLL\+\_\+\+MS~10}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00049}{49}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00055}{55}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}} und \mbox{\hyperlink{main__pi2_8c_source_l00468}{wait\+\_\+one\+\_\+round()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
 
 \Hypertarget{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754}\index{main\_pi2.c@{main\_pi2.c}!SHUTDOWN\_ACK\_WAIT\_MS@{SHUTDOWN\_ACK\_WAIT\_MS}}
 \index{SHUTDOWN\_ACK\_WAIT\_MS@{SHUTDOWN\_ACK\_WAIT\_MS}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{SHUTDOWN\_ACK\_WAIT\_MS}{SHUTDOWN\_ACK\_WAIT\_MS}}
 {\footnotesize\ttfamily \label{main__pi2_8c_abbb03945a5b76e2a7a98cd9aad18b754} 
-\#define SHUTDOWN\+\_\+\+ACK\+\_\+\+WAIT\+\_\+\+MS~700U}
+\+\#define SHUTDOWN\+\_\+\+ACK\+\_\+\+WAIT\+\_\+\+MS~700U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00051}{51}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00057}{57}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}.
 
 \Hypertarget{main__pi2_8c_a5e7543ee19c90a1772634c355941971c}\index{main\_pi2.c@{main\_pi2.c}!SIGNAL\_GRACE\_MS@{SIGNAL\_GRACE\_MS}}
 \index{SIGNAL\_GRACE\_MS@{SIGNAL\_GRACE\_MS}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{SIGNAL\_GRACE\_MS}{SIGNAL\_GRACE\_MS}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a5e7543ee19c90a1772634c355941971c} 
-\#define SIGNAL\+\_\+\+GRACE\+\_\+\+MS~300U}
+\+\#define SIGNAL\+\_\+\+GRACE\+\_\+\+MS~300U}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00052}{52}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00058}{58}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}.
 
 \Hypertarget{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84}\index{main\_pi2.c@{main\_pi2.c}!TCP\_PORT\_MAX@{TCP\_PORT\_MAX}}
 \index{TCP\_PORT\_MAX@{TCP\_PORT\_MAX}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{TCP\_PORT\_MAX}{TCP\_PORT\_MAX}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a6bdde81b00d29764d71a325647a7bf84} 
-\#define TCP\+\_\+\+PORT\+\_\+\+MAX~65535}
+\+\#define TCP\+\_\+\+PORT\+\_\+\+MAX~65535}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00055}{55}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00060}{60}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00229}{parse\+\_\+port()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00130}{parse\+\_\+port()}}.
 
 \Hypertarget{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed}\index{main\_pi2.c@{main\_pi2.c}!THREAD\_STACK\_BYTES@{THREAD\_STACK\_BYTES}}
 \index{THREAD\_STACK\_BYTES@{THREAD\_STACK\_BYTES}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{THREAD\_STACK\_BYTES}{THREAD\_STACK\_BYTES}}
 {\footnotesize\ttfamily \label{main__pi2_8c_af84874ef8bb82584ad14b934593b92ed} 
-\#define THREAD\+\_\+\+STACK\+\_\+\+BYTES~(256U \texorpdfstring{$\ast$}{*} 1024U)}
+\+\#define THREAD\+\_\+\+STACK\+\_\+\+BYTES~(256U \texorpdfstring{$\ast$}{*} 1024U)}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00053}{53}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00059}{59}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00278}{start\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00189}{start\+\_\+thread()}}.
 
 
 
-\label{doc-func-members}
+\label{main__pi2_8c_doc-func-members}
 \Hypertarget{main__pi2_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9}\index{main\_pi2.c@{main\_pi2.c}!check\_preconditions@{check\_preconditions}}
 \index{check\_preconditions@{check\_preconditions}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{check\_preconditions()}{check\_preconditions()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9} 
-bool check\+\_\+preconditions (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool check\+\_\+preconditions (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00309}{309}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00220}{220}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{crypto__utils_8c_source_l00163}{crypto\+\_\+init()}}, \mbox{\hyperlink{crypto__utils_8c_source_l00124}{crypto\+\_\+key\+\_\+error\+\_\+text()}}, \mbox{\hyperlink{crypto__utils_8h_source_l00037}{CRYPTO\+\_\+\+KEY\+\_\+\+LEN}}, \mbox{\hyperlink{crypto__utils_8h_source_l00043}{CRYPTO\+\_\+\+KEY\+\_\+\+OK}}, \mbox{\hyperlink{crypto__utils_8c_source_l00088}{crypto\+\_\+load\+\_\+key\+\_\+file()}}, \mbox{\hyperlink{crypto__utils_8c_source_l00154}{crypto\+\_\+wipe()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00118}{hal\+\_\+is\+\_\+simulation()}}, \mbox{\hyperlink{main__pi2_8c_source_l00069}{options\+\_\+t\+::key\+\_\+path}} und \mbox{\hyperlink{safety__logic_8c_source_l00053}{safety\+\_\+config\+\_\+valid()}}.
+Benutzt \doxymbox{\hyperlink{main__pi2_8c_source_l00220}{check\+\_\+preconditions()}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00163}{crypto\+\_\+init()}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00124}{crypto\+\_\+key\+\_\+error\+\_\+text()}}, \doxymbox{\hyperlink{crypto__utils_8h_source_l00037}{CRYPTO\+\_\+\+KEY\+\_\+\+LEN}}, \doxymbox{\hyperlink{crypto__utils_8h_source_l00043}{CRYPTO\+\_\+\+KEY\+\_\+\+OK}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00088}{crypto\+\_\+load\+\_\+key\+\_\+file()}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00154}{crypto\+\_\+wipe()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00117}{hal\+\_\+is\+\_\+simulation()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00074}{options\+\_\+t::\+key\+\_\+path}} und \doxymbox{\hyperlink{safety__logic_8c_source_l00052}{safety\+\_\+config\+\_\+valid()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00220}{check\+\_\+preconditions()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/db2/main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=273pt]{d3/db2/main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9_icgraph}
+\includegraphics[width=260pt]{d3/db2/main__pi2_8c_a31ca9975b38c9860de9126356bddd9b9_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b}\index{main\_pi2.c@{main\_pi2.c}!init\_system@{init\_system}}
 \index{init\_system@{init\_system}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{init\_system()}{init\_system()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b} 
-bool init\+\_\+system (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool init\+\_\+system (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00395}{395}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{306}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00056}{bt\+\_\+server\+\_\+init()}}, \mbox{\hyperlink{main__pi2_8c_source_l00068}{options\+\_\+t\+::comm}}, \mbox{\hyperlink{crypto__utils_8c_source_l00191}{crypto\+\_\+cleanup()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00057}{hal\+\_\+init()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00130}{hal\+\_\+motor\+\_\+off()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00113}{hal\+\_\+name()}}, \mbox{\hyperlink{main__pi2_8c_source_l00097}{install\+\_\+signal\+\_\+handlers()}}, \mbox{\hyperlink{main__pi2_8c_source_l00355}{lock\+\_\+memory()}}, \mbox{\hyperlink{main__pi2_8c_source_l00372}{open\+\_\+watchdog()}}, \mbox{\hyperlink{main__pi2_8c_source_l00340}{release\+\_\+after\+\_\+init\+\_\+failure()}}, \mbox{\hyperlink{shared_8c_source_l00049}{shared\+\_\+init()}} und \mbox{\hyperlink{bt__server_8h_source_l00017}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::use\+\_\+tcp}}.
+Benutzt \doxymbox{\hyperlink{app__signals_8c_source_l00012}{app\+\_\+install\+\_\+signal\+\_\+handlers()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00060}{bt\+\_\+server\+\_\+init()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00073}{options\+\_\+t::\+comm}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00191}{crypto\+\_\+cleanup()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00056}{hal\+\_\+init()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00129}{hal\+\_\+motor\+\_\+off()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00112}{hal\+\_\+name()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00266}{lock\+\_\+memory()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00090}{on\+\_\+fatal()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00083}{on\+\_\+terminate()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00283}{open\+\_\+watchdog()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00251}{release\+\_\+after\+\_\+init\+\_\+failure()}}, \doxymbox{\hyperlink{shared_8c_source_l00048}{shared\+\_\+init()}} und \doxymbox{\hyperlink{bt__server_8h_source_l00020}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+use\+\_\+tcp}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/db2/main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=230pt]{d3/db2/main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b_icgraph}
-\end{center}
-\end{figure}
-\Hypertarget{main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e}\index{main\_pi2.c@{main\_pi2.c}!install\_signal\_handlers@{install\_signal\_handlers}}
-\index{install\_signal\_handlers@{install\_signal\_handlers}!main\_pi2.c@{main\_pi2.c}}
-\doxysubsubsection{\texorpdfstring{install\_signal\_handlers()}{install\_signal\_handlers()}}
-{\footnotesize\ttfamily \label{main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e} 
-int32\+\_\+t install\+\_\+signal\+\_\+handlers (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
-
-
-
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00097}{97}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
-
-
-
-Benutzt \mbox{\hyperlink{main__pi2_8c_source_l00088}{on\+\_\+fatal()}} und \mbox{\hyperlink{main__pi2_8c_source_l00081}{on\+\_\+terminate()}}.
-
-
-
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
-
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e_cgraph}
-\end{center}
-\end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_ae4a8742f6092a09b3714856aaed59d4e_icgraph}
+\includegraphics[width=219pt]{d3/db2/main__pi2_8c_a8d1bc9eb62390704540a13e7e5b9946b_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a0288d8765b2174d9fca51783911beb79}\index{main\_pi2.c@{main\_pi2.c}!lock\_memory@{lock\_memory}}
@@ -302,64 +250,60 @@ bool lock\+\_\+memory (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCa
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00355}{355}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00266}{266}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00118}{hal\+\_\+is\+\_\+simulation()}}.
+Benutzt \doxymbox{\hyperlink{hal__pigpio_8c_source_l00117}{hal\+\_\+is\+\_\+simulation()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00266}{lock\+\_\+memory()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00266}{lock\+\_\+memory()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=300pt]{d3/db2/main__pi2_8c_a0288d8765b2174d9fca51783911beb79_cgraph}
+\includegraphics[width=282pt]{d3/db2/main__pi2_8c_a0288d8765b2174d9fca51783911beb79_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=349pt]{d3/db2/main__pi2_8c_a0288d8765b2174d9fca51783911beb79_icgraph}
+\includegraphics[width=330pt]{d3/db2/main__pi2_8c_a0288d8765b2174d9fca51783911beb79_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_aa2c4914be31028621834a4aecf9de874}\index{main\_pi2.c@{main\_pi2.c}!log\_state@{log\_state}}
 \index{log\_state@{log\_state}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{log\_state()}{log\_state()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_aa2c4914be31028621834a4aecf9de874} 
-void log\+\_\+state (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void log\+\_\+state (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structsafety__state__t}{safety\+\_\+state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00124}{124}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00101}{101}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{protocol_8h_source_l00049}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \mbox{\hyperlink{shared_8h_source_l00026}{sensor\+\_\+data\+\_\+t\+::distance\+\_\+mm}}, \mbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t\+::error}}, \mbox{\hyperlink{shared_8h_source_l00037}{comm\+\_\+data\+\_\+t\+::last\+\_\+valid\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00050}{safety\+\_\+state\+\_\+t\+::max\+\_\+late\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00044}{safety\+\_\+state\+\_\+t\+::motor\+\_\+level}}, \mbox{\hyperlink{names_8c_source_l00038}{name\+\_\+error()}}, \mbox{\hyperlink{names_8c_source_l00062}{name\+\_\+level()}}, \mbox{\hyperlink{names_8c_source_l00011}{name\+\_\+state()}}, \mbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t\+::overruns}}, \mbox{\hyperlink{shared_8c_source_l00119}{shared\+\_\+comm\+\_\+read()}}, \mbox{\hyperlink{shared_8c_source_l00100}{shared\+\_\+sensor\+\_\+read()}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}}, \mbox{\hyperlink{shared_8h_source_l00046}{safety\+\_\+state\+\_\+t\+::state\+\_\+since\+\_\+us}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{shared_8h_source_l00027}{sensor\+\_\+data\+\_\+t\+::valid}}.
+Benutzt \doxymbox{\hyperlink{protocol_8h_source_l00048}{DIST\+\_\+\+INVALID\+\_\+\+MM}}, \doxymbox{\hyperlink{shared_8h_source_l00025}{sensor\+\_\+data\+\_\+t::\+distance\+\_\+mm}}, \doxymbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t::\+error}}, \doxymbox{\hyperlink{shared_8h_source_l00036}{comm\+\_\+data\+\_\+t::\+last\+\_\+valid\+\_\+us}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00101}{log\+\_\+state()}}, \doxymbox{\hyperlink{shared_8h_source_l00043}{safety\+\_\+state\+\_\+t::\+motor\+\_\+level}}, \doxymbox{\hyperlink{names_8c_source_l00037}{name\+\_\+error()}}, \doxymbox{\hyperlink{names_8c_source_l00061}{name\+\_\+level()}}, \doxymbox{\hyperlink{names_8c_source_l00010}{name\+\_\+state()}}, \doxymbox{\hyperlink{shared_8c_source_l00118}{shared\+\_\+comm\+\_\+read()}}, \doxymbox{\hyperlink{shared_8c_source_l00099}{shared\+\_\+sensor\+\_\+read()}}, \doxymbox{\hyperlink{shared_8h_source_l00041}{safety\+\_\+state\+\_\+t::\+state}}, \doxymbox{\hyperlink{shared_8h_source_l00045}{safety\+\_\+state\+\_\+t::\+state\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{testmode_8c_source_l00119}{testmode\+\_\+log\+\_\+row()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \doxymbox{\hyperlink{shared_8h_source_l00026}{sensor\+\_\+data\+\_\+t::\+valid}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00101}{log\+\_\+state()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=291pt]{d3/db2/main__pi2_8c_aa2c4914be31028621834a4aecf9de874_cgraph}
+\includegraphics[width=350pt]{d3/db2/main__pi2_8c_aa2c4914be31028621834a4aecf9de874_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_aa2c4914be31028621834a4aecf9de874_icgraph}
+\includegraphics[width=335pt]{d3/db2/main__pi2_8c_aa2c4914be31028621834a4aecf9de874_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627}\index{main\_pi2.c@{main\_pi2.c}!main@{main}}
@@ -370,52 +314,60 @@ int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstr
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00615}{615}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{480}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00345}{bt\+\_\+server\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00309}{check\+\_\+preconditions()}}, \mbox{\hyperlink{main__pi2_8c_source_l00068}{options\+\_\+t\+::comm}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00027}{g\+\_\+sensor\+\_\+index}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00113}{hal\+\_\+name()}}, \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}, \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}, \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00249}{parse\+\_\+options()}}, \mbox{\hyperlink{pi2__config_8h_source_l00078}{PRIO\+\_\+\+COMM}}, \mbox{\hyperlink{pi2__config_8h_source_l00076}{PRIO\+\_\+\+MOTOR}}, \mbox{\hyperlink{pi2__config_8h_source_l00075}{PRIO\+\_\+\+SAFETY}}, \mbox{\hyperlink{pi2__config_8h_source_l00077}{PRIO\+\_\+\+SENSOR}}, \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}, \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}, \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}} und \mbox{\hyperlink{bt__server_8h_source_l00017}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::use\+\_\+tcp}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00220}{check\+\_\+preconditions()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00073}{options\+\_\+t::\+comm}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00084}{COMM\+\_\+\+IDLE\+\_\+\+TIMEOUT\+\_\+\+MS}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00026}{g\+\_\+sensor\+\_\+index}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00112}{hal\+\_\+name()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}, \doxymbox{\hyperlink{motor_8c_source_l00074}{motor\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00150}{parse\+\_\+options()}}, \doxymbox{\hyperlink{bt__server_8h_source_l00024}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+peer\+\_\+addr}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00090}{PRIO\+\_\+\+COMM}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00088}{PRIO\+\_\+\+MOTOR}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00087}{PRIO\+\_\+\+SAFETY}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00089}{PRIO\+\_\+\+SENSOR}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}, \doxymbox{\hyperlink{sensors_8c_source_l00077}{sensor\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{start\+\_\+all\+\_\+threads()}}, \doxymbox{\hyperlink{testmode_8c_source_l00078}{testmode\+\_\+begin()}} und \doxymbox{\hyperlink{bt__server_8h_source_l00020}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+use\+\_\+tcp}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+
+
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[height=550pt]{d3/db2/main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627_cgraph}
 \end{center}
 \end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=117pt]{d3/db2/main__pi2_8c_a3c04138a5bfe5d72780bb7e82a18e627_icgraph}
+\end{center}
+\end{figure}
 \Hypertarget{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d}\index{main\_pi2.c@{main\_pi2.c}!main\_loop\_round@{main\_loop\_round}}
 \index{main\_loop\_round@{main\_loop\_round}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{main\_loop\_round()}{main\_loop\_round()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_af69edee5445cf19cc1f420190b6b909d} 
-bool main\+\_\+loop\+\_\+round (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{loop}{, }\item[{bool \texorpdfstring{$\ast$}{*}}]{failed}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool main\+\_\+loop\+\_\+round (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{loop}{, }\item[{bool \texorpdfstring{$\ast$}{*}}]{failed}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00494}{494}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{389}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{main__pi2_8c_source_l00073}{g\+\_\+signal\+\_\+received}}, \mbox{\hyperlink{main__pi2_8c_source_l00124}{log\+\_\+state()}}, \mbox{\hyperlink{main__pi2_8c_source_l00459}{main\+\_\+loop\+\_\+t\+::logged\+\_\+off\+\_\+failures}}, \mbox{\hyperlink{main__pi2_8c_source_l00458}{main\+\_\+loop\+\_\+t\+::logged\+\_\+transitions}}, \mbox{\hyperlink{shared_8h_source_l00050}{safety\+\_\+state\+\_\+t\+::max\+\_\+late\+\_\+us}}, \mbox{\hyperlink{motor_8c_source_l00047}{motor\+\_\+off\+\_\+failures()}}, \mbox{\hyperlink{shared_8h_source_l00049}{safety\+\_\+state\+\_\+t\+::overruns}}, \mbox{\hyperlink{shared_8c_source_l00195}{shared\+\_\+request\+\_\+stop()}}, \mbox{\hyperlink{shared_8c_source_l00139}{shared\+\_\+state\+\_\+read()}}, \mbox{\hyperlink{main__pi2_8c_source_l00052}{SIGNAL\+\_\+\+GRACE\+\_\+\+MS}}, \mbox{\hyperlink{main__pi2_8c_source_l00460}{main\+\_\+loop\+\_\+t\+::signal\+\_\+since\+\_\+us}}, \mbox{\hyperlink{shared_8h_source_l00042}{safety\+\_\+state\+\_\+t\+::state}}, \mbox{\hyperlink{protocol_8h_source_l00041}{STATE\+\_\+\+SHUTDOWN}}, \mbox{\hyperlink{time__utils_8c_source_l00037}{time\+\_\+age\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \mbox{\hyperlink{shared_8h_source_l00048}{safety\+\_\+state\+\_\+t\+::transitions}} und \mbox{\hyperlink{main__pi2_8c_source_l00468}{wait\+\_\+one\+\_\+round()}}.
+Benutzt \doxymbox{\hyperlink{main__pi2_8c_source_l00078}{g\+\_\+signal\+\_\+received}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00101}{log\+\_\+state()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00372}{main\+\_\+loop\+\_\+t::\+logged\+\_\+off\+\_\+failures}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00371}{main\+\_\+loop\+\_\+t::\+logged\+\_\+transitions}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}, \doxymbox{\hyperlink{motor_8c_source_l00048}{motor\+\_\+off\+\_\+failures()}}, \doxymbox{\hyperlink{shared_8c_source_l00194}{shared\+\_\+request\+\_\+stop()}}, \doxymbox{\hyperlink{shared_8c_source_l00138}{shared\+\_\+state\+\_\+read()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00058}{SIGNAL\+\_\+\+GRACE\+\_\+\+MS}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00373}{main\+\_\+loop\+\_\+t::\+signal\+\_\+since\+\_\+us}}, \doxymbox{\hyperlink{shared_8h_source_l00041}{safety\+\_\+state\+\_\+t::\+state}}, \doxymbox{\hyperlink{protocol_8h_source_l00040}{STATE\+\_\+\+SHUTDOWN}}, \doxymbox{\hyperlink{testmode_8c_source_l00134}{testmode\+\_\+overruns\+\_\+changed()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00036}{time\+\_\+age\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}, \doxymbox{\hyperlink{shared_8h_source_l00047}{safety\+\_\+state\+\_\+t::\+transitions}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/db2/main__pi2_8c_af69edee5445cf19cc1f420190b6b909d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=257pt]{d3/db2/main__pi2_8c_af69edee5445cf19cc1f420190b6b909d_icgraph}
+\includegraphics[width=243pt]{d3/db2/main__pi2_8c_af69edee5445cf19cc1f420190b6b909d_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a7f38eef6eaefe511a351af8697463790}\index{main\_pi2.c@{main\_pi2.c}!on\_fatal@{on\_fatal}}
@@ -426,30 +378,28 @@ void on\+\_\+fatal (\begin{DoxyParamCaption}\item[{int}]{signum}{}\end{DoxyParam
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00088}{88}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00090}{90}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00123}{hal\+\_\+motor\+\_\+emergency\+\_\+off()}}.
+Benutzt \doxymbox{\hyperlink{hal__pigpio_8c_source_l00122}{hal\+\_\+motor\+\_\+emergency\+\_\+off()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00097}{install\+\_\+signal\+\_\+handlers()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=316pt]{d3/db2/main__pi2_8c_a7f38eef6eaefe511a351af8697463790_cgraph}
+\includegraphics[width=294pt]{d3/db2/main__pi2_8c_a7f38eef6eaefe511a351af8697463790_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a7f38eef6eaefe511a351af8697463790_icgraph}
+\includegraphics[width=306pt]{d3/db2/main__pi2_8c_a7f38eef6eaefe511a351af8697463790_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b}\index{main\_pi2.c@{main\_pi2.c}!on\_terminate@{on\_terminate}}
@@ -460,116 +410,117 @@ void on\+\_\+terminate (\begin{DoxyParamCaption}\item[{int}]{signum}{}\end{DoxyP
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00081}{81}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00083}{83}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{main__pi2_8c_source_l00073}{g\+\_\+signal\+\_\+received}}.
+Benutzt \doxymbox{\hyperlink{main__pi2_8c_source_l00078}{g\+\_\+signal\+\_\+received}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00097}{install\+\_\+signal\+\_\+handlers()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b_icgraph}
+\includegraphics[width=328pt]{d3/db2/main__pi2_8c_a3cf98bbc3ae35830ddfc097184452b2b_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b}\index{main\_pi2.c@{main\_pi2.c}!open\_watchdog@{open\_watchdog}}
 \index{open\_watchdog@{open\_watchdog}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{open\_watchdog()}{open\_watchdog()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a02ef8997916808854ab1bcb34628f93b} 
-bool open\+\_\+watchdog (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool open\+\_\+watchdog (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00372}{372}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00283}{283}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00118}{hal\+\_\+is\+\_\+simulation()}}, \mbox{\hyperlink{main__pi2_8c_source_l00070}{options\+\_\+t\+::use\+\_\+watchdog}}, \mbox{\hyperlink{pi2__config_8h_source_l00065}{WATCHDOG\+\_\+\+DEVICE}}, \mbox{\hyperlink{watchdog_8c_source_l00026}{watchdog\+\_\+open()}} und \mbox{\hyperlink{pi2__config_8h_source_l00066}{WATCHDOG\+\_\+\+TIMEOUT\+\_\+S}}.
+Benutzt \doxymbox{\hyperlink{hal__pigpio_8c_source_l00117}{hal\+\_\+is\+\_\+simulation()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00283}{open\+\_\+watchdog()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00075}{options\+\_\+t::\+use\+\_\+watchdog}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00067}{WATCHDOG\+\_\+\+DEVICE}}, \doxymbox{\hyperlink{watchdog_8c_source_l00025}{watchdog\+\_\+open()}} und \doxymbox{\hyperlink{pi2__config_8h_source_l00068}{WATCHDOG\+\_\+\+TIMEOUT\+\_\+S}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00283}{open\+\_\+watchdog()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=310pt]{d3/db2/main__pi2_8c_a02ef8997916808854ab1bcb34628f93b_cgraph}
+\includegraphics[width=291pt]{d3/db2/main__pi2_8c_a02ef8997916808854ab1bcb34628f93b_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a02ef8997916808854ab1bcb34628f93b_icgraph}
+\includegraphics[width=340pt]{d3/db2/main__pi2_8c_a02ef8997916808854ab1bcb34628f93b_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a13950670e45150ea2b95962dca385f6d}\index{main\_pi2.c@{main\_pi2.c}!parse\_options@{parse\_options}}
 \index{parse\_options@{parse\_options}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{parse\_options()}{parse\_options()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a13950670e45150ea2b95962dca385f6d} 
-bool parse\+\_\+options (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{argc}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const}]{argv}{\mbox{[}$\,$\mbox{]}, }\item[{\mbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool parse\+\_\+options (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{argc}{, }\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}const}]{argv}{\+[$\,$], }\item[{\doxymbox{\hyperlink{structoptions__t}{options\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{options}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00249}{249}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00150}{150}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{config_8h_source_l00022}{CFG\+\_\+\+PSK\+\_\+\+DEFAULT\+\_\+\+PATH}}, \mbox{\hyperlink{main__pi2_8c_source_l00068}{options\+\_\+t\+::comm}}, \mbox{\hyperlink{main__pi2_8c_source_l00069}{options\+\_\+t\+::key\+\_\+path}}, \mbox{\hyperlink{main__pi2_8c_source_l00229}{parse\+\_\+port()}}, \mbox{\hyperlink{bt__server_8h_source_l00018}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::tcp\+\_\+port}}, \mbox{\hyperlink{bt__server_8h_source_l00017}{bt\+\_\+server\+\_\+cfg\+\_\+t\+::use\+\_\+tcp}} und \mbox{\hyperlink{main__pi2_8c_source_l00070}{options\+\_\+t\+::use\+\_\+watchdog}}.
+Benutzt \doxymbox{\hyperlink{config_8h_source_l00021}{CFG\+\_\+\+PSK\+\_\+\+DEFAULT\+\_\+\+PATH}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00073}{options\+\_\+t::\+comm}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00074}{options\+\_\+t::\+key\+\_\+path}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00150}{parse\+\_\+options()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00130}{parse\+\_\+port()}}, \doxymbox{\hyperlink{bt__server_8h_source_l00024}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+peer\+\_\+addr}}, \doxymbox{\hyperlink{bt__server_8h_source_l00021}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+tcp\+\_\+port}}, \doxymbox{\hyperlink{transport_8c_source_l00415}{transport\+\_\+bt\+\_\+addr\+\_\+valid()}}, \doxymbox{\hyperlink{bt__server_8h_source_l00020}{bt\+\_\+server\+\_\+cfg\+\_\+t::\+use\+\_\+tcp}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00075}{options\+\_\+t::\+use\+\_\+watchdog}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00150}{parse\+\_\+options()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=268pt]{d3/db2/main__pi2_8c_a13950670e45150ea2b95962dca385f6d_cgraph}
+\includegraphics[width=310pt]{d3/db2/main__pi2_8c_a13950670e45150ea2b95962dca385f6d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=241pt]{d3/db2/main__pi2_8c_a13950670e45150ea2b95962dca385f6d_icgraph}
+\includegraphics[width=230pt]{d3/db2/main__pi2_8c_a13950670e45150ea2b95962dca385f6d_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3}\index{main\_pi2.c@{main\_pi2.c}!parse\_port@{parse\_port}}
 \index{parse\_port@{parse\_port}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{parse\_port()}{parse\_port()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3} 
-bool parse\+\_\+port (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool parse\+\_\+port (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00229}{229}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00130}{130}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{main__pi2_8c_source_l00055}{TCP\+\_\+\+PORT\+\_\+\+MAX}}.
+Benutzt \doxymbox{\hyperlink{main__pi2_8c_source_l00130}{parse\+\_\+port()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00060}{TCP\+\_\+\+PORT\+\_\+\+MAX}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00249}{parse\+\_\+options()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00150}{parse\+\_\+options()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00130}{parse\+\_\+port()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=345pt]{d3/db2/main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3_icgraph}
+\includegraphics[width=142pt]{d3/db2/main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{d3/db2/main__pi2_8c_a89750ea9a6c252545fce3c50972bacf3_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8}\index{main\_pi2.c@{main\_pi2.c}!release\_after\_init\_failure@{release\_after\_init\_failure}}
@@ -580,174 +531,172 @@ void release\+\_\+after\+\_\+init\+\_\+failure (\begin{DoxyParamCaption}\item[{b
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00340}{340}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00251}{251}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00082}{bt\+\_\+server\+\_\+close()}}, \mbox{\hyperlink{crypto__utils_8c_source_l00191}{crypto\+\_\+cleanup()}} und \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{hal\+\_\+shutdown()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00090}{bt\+\_\+server\+\_\+close()}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00191}{crypto\+\_\+cleanup()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00096}{hal\+\_\+shutdown()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00251}{release\+\_\+after\+\_\+init\+\_\+failure()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00395}{init\+\_\+system()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00306}{init\+\_\+system()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00251}{release\+\_\+after\+\_\+init\+\_\+failure()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/db2/main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8_icgraph}
+\includegraphics[width=346pt]{d3/db2/main__pi2_8c_a1ec132c872f24f191d6206eda06ab5f8_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d}\index{main\_pi2.c@{main\_pi2.c}!shutdown\_system@{shutdown\_system}}
 \index{shutdown\_system@{shutdown\_system}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{shutdown\_system()}{shutdown\_system()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d} 
-bool shutdown\+\_\+system (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}}}]{threads}{\mbox{[}$\,$\mbox{]}, }\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool shutdown\+\_\+system (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}}}]{threads}{\+[$\,$], }\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00573}{573}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{438}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{bt__server_8c_source_l00082}{bt\+\_\+server\+\_\+close()}}, \mbox{\hyperlink{bt__server_8c_source_l00087}{bt\+\_\+server\+\_\+shutdown\+\_\+acked()}}, \mbox{\hyperlink{crypto__utils_8c_source_l00191}{crypto\+\_\+cleanup()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00130}{hal\+\_\+motor\+\_\+off()}}, \mbox{\hyperlink{hal__pigpio_8c_source_l00097}{hal\+\_\+shutdown()}}, \mbox{\hyperlink{main__pi2_8c_source_l00049}{MAIN\+\_\+\+POLL\+\_\+\+MS}}, \mbox{\hyperlink{motor_8c_source_l00047}{motor\+\_\+off\+\_\+failures()}}, \mbox{\hyperlink{shared_8c_source_l00205}{shared\+\_\+set\+\_\+running()}}, \mbox{\hyperlink{main__pi2_8c_source_l00051}{SHUTDOWN\+\_\+\+ACK\+\_\+\+WAIT\+\_\+\+MS}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \mbox{\hyperlink{watchdog_8c_source_l00071}{watchdog\+\_\+close()}}.
+Benutzt \doxymbox{\hyperlink{bt__server_8c_source_l00090}{bt\+\_\+server\+\_\+close()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00095}{bt\+\_\+server\+\_\+shutdown\+\_\+acked()}}, \doxymbox{\hyperlink{crypto__utils_8c_source_l00191}{crypto\+\_\+cleanup()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00129}{hal\+\_\+motor\+\_\+off()}}, \doxymbox{\hyperlink{hal__pigpio_8c_source_l00096}{hal\+\_\+shutdown()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00055}{MAIN\+\_\+\+POLL\+\_\+\+MS}}, \doxymbox{\hyperlink{motor_8c_source_l00048}{motor\+\_\+off\+\_\+failures()}}, \doxymbox{\hyperlink{shared_8c_source_l00204}{shared\+\_\+set\+\_\+running()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00057}{SHUTDOWN\+\_\+\+ACK\+\_\+\+WAIT\+\_\+\+MS}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}, \doxymbox{\hyperlink{testmode_8c_source_l00148}{testmode\+\_\+end()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \doxymbox{\hyperlink{watchdog_8c_source_l00070}{watchdog\+\_\+close()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{d3/db2/main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=261pt]{d3/db2/main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d_icgraph}
+\includegraphics[width=249pt]{d3/db2/main__pi2_8c_adfd8b30dbbc5cc3bc59019ee8d351d8d_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c}\index{main\_pi2.c@{main\_pi2.c}!start\_all\_threads@{start\_all\_threads}}
 \index{start\_all\_threads@{start\_all\_threads}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{start\_all\_threads()}{start\_all\_threads()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c} 
-bool start\+\_\+all\+\_\+threads (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}}}]{threads}{\mbox{[}$\,$\mbox{]}, }\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+bool start\+\_\+all\+\_\+threads (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}}}]{threads}{\+[$\,$], }\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00420}{420}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{333}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{hal__pigpio_8c_source_l00118}{hal\+\_\+is\+\_\+simulation()}}, \mbox{\hyperlink{main__pi2_8c_source_l00064}{thread\+\_\+desc\+\_\+t\+::realtime}}, \mbox{\hyperlink{pi2__config_8h_source_l00034}{SENSOR\+\_\+\+START\+\_\+\+DELAY\+\_\+\+MS}}, \mbox{\hyperlink{sensors_8c_source_l00151}{sensors\+\_\+set\+\_\+start\+\_\+time()}}, \mbox{\hyperlink{shared_8c_source_l00195}{shared\+\_\+request\+\_\+stop()}}, \mbox{\hyperlink{main__pi2_8c_source_l00278}{start\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00063}{thread\+\_\+desc\+\_\+t\+::started}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}} und \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+Benutzt \doxymbox{\hyperlink{hal__pigpio_8c_source_l00117}{hal\+\_\+is\+\_\+simulation()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00069}{thread\+\_\+desc\+\_\+t::\+realtime}}, \doxymbox{\hyperlink{pi2__config_8h_source_l00033}{SENSOR\+\_\+\+START\+\_\+\+DELAY\+\_\+\+MS}}, \doxymbox{\hyperlink{sensors_8c_source_l00150}{sensors\+\_\+set\+\_\+start\+\_\+time()}}, \doxymbox{\hyperlink{shared_8c_source_l00194}{shared\+\_\+request\+\_\+stop()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{start\+\_\+all\+\_\+threads()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00189}{start\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00068}{thread\+\_\+desc\+\_\+t::\+started}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}} und \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00615}{main()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00480}{main()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{start\+\_\+all\+\_\+threads()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=343pt]{d3/db2/main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c_cgraph}
+\includegraphics[width=322pt]{d3/db2/main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=255pt]{d3/db2/main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c_icgraph}
+\includegraphics[width=241pt]{d3/db2/main__pi2_8c_acdd08df8a5bef171a23bfe9bb88b695c_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{main__pi2_8c_a8972b87b083480dc0fc96f4464970240}\index{main\_pi2.c@{main\_pi2.c}!start\_thread@{start\_thread}}
 \index{start\_thread@{start\_thread}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{start\_thread()}{start\_thread()}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a8972b87b083480dc0fc96f4464970240} 
-void start\+\_\+thread (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{desc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void start\+\_\+thread (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structthread__desc__t}{thread\+\_\+desc\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{desc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00278}{278}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00189}{189}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{main__pi2_8c_source_l00060}{thread\+\_\+desc\+\_\+t\+::arg}}, \mbox{\hyperlink{main__pi2_8c_source_l00059}{thread\+\_\+desc\+\_\+t\+::entry}}, \mbox{\hyperlink{main__pi2_8c_source_l00058}{thread\+\_\+desc\+\_\+t\+::handle}}, \mbox{\hyperlink{main__pi2_8c_source_l00062}{thread\+\_\+desc\+\_\+t\+::name}}, \mbox{\hyperlink{main__pi2_8c_source_l00061}{thread\+\_\+desc\+\_\+t\+::priority}}, \mbox{\hyperlink{main__pi2_8c_source_l00064}{thread\+\_\+desc\+\_\+t\+::realtime}}, \mbox{\hyperlink{main__pi2_8c_source_l00063}{thread\+\_\+desc\+\_\+t\+::started}} und \mbox{\hyperlink{main__pi2_8c_source_l00053}{THREAD\+\_\+\+STACK\+\_\+\+BYTES}}.
+Benutzt \doxymbox{\hyperlink{main__pi2_8c_source_l00065}{thread\+\_\+desc\+\_\+t::\+arg}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00064}{thread\+\_\+desc\+\_\+t::\+entry}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00063}{thread\+\_\+desc\+\_\+t::\+handle}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00067}{thread\+\_\+desc\+\_\+t::\+name}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00066}{thread\+\_\+desc\+\_\+t::\+priority}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00069}{thread\+\_\+desc\+\_\+t::\+realtime}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00189}{start\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00068}{thread\+\_\+desc\+\_\+t::\+started}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00059}{THREAD\+\_\+\+STACK\+\_\+\+BYTES}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{start\+\_\+all\+\_\+threads()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00189}{start\+\_\+thread()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a8972b87b083480dc0fc96f4464970240_icgraph}
+\includegraphics[width=148pt]{d3/db2/main__pi2_8c_a8972b87b083480dc0fc96f4464970240_cgraph}
 \end{center}
 \end{figure}
-\Hypertarget{main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7}\index{main\_pi2.c@{main\_pi2.c}!wait\_one\_round@{wait\_one\_round}}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{d3/db2/main__pi2_8c_a8972b87b083480dc0fc96f4464970240_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d}\index{main\_pi2.c@{main\_pi2.c}!wait\_one\_round@{wait\_one\_round}}
 \index{wait\_one\_round@{wait\_one\_round}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{wait\_one\_round()}{wait\_one\_round()}}
-{\footnotesize\ttfamily \label{main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7} 
-void wait\+\_\+one\+\_\+round (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmain__loop__t}{main\+\_\+loop\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{loop}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+{\footnotesize\ttfamily \label{main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d} 
+void wait\+\_\+one\+\_\+round (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00468}{468}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{377}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{main__pi2_8c_source_l00049}{MAIN\+\_\+\+POLL\+\_\+\+MS}}, \mbox{\hyperlink{time__utils_8c_source_l00013}{time\+\_\+now\+\_\+us()}}, \mbox{\hyperlink{time__utils_8c_source_l00024}{time\+\_\+sleep\+\_\+until\+\_\+us()}} und \mbox{\hyperlink{time__utils_8h_source_l00013}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}.
+Benutzt \doxymbox{\hyperlink{main__pi2_8c_source_l00055}{MAIN\+\_\+\+POLL\+\_\+\+MS}}, \doxymbox{\hyperlink{testmode_8c_source_l00100}{testmode\+\_\+wait()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}}, \doxymbox{\hyperlink{time__utils_8h_source_l00012}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=323pt]{d3/db2/main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7_cgraph}
+\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a9f36b2cebaf69370bdd747ae77d11cb7_icgraph}
+\includegraphics[width=350pt]{d3/db2/main__pi2_8c_a54176c60ac278f41c31da7cdef787b1d_icgraph}
 \end{center}
 \end{figure}
 
 
-\label{doc-var-members}
+\label{main__pi2_8c_doc-var-members}
 \Hypertarget{main__pi2_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{main__pi2_8c_a859925e42678bfa6188f70db7712fa47}\index{main\_pi2.c@{main\_pi2.c}!g\_sensor\_index@{g\_sensor\_index}}
 \index{g\_sensor\_index@{g\_sensor\_index}!main\_pi2.c@{main\_pi2.c}}
 \doxysubsubsection{\texorpdfstring{g\_sensor\_index}{g\_sensor\_index}}
 {\footnotesize\ttfamily \label{main__pi2_8c_a859925e42678bfa6188f70db7712fa47} 
-const uint32\+\_\+t g\+\_\+sensor\+\_\+index\mbox{[}\mbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}\mbox{]} = \{ 0U, 1U \}\hspace{0.3cm}{\ttfamily [static]}}
+const uint32\+\_\+t g\+\_\+sensor\+\_\+index\+[\doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\+\_\+\+COUNT}}] = \{ 0U, 1U \}\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00074}{74}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00079}{79}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 \Hypertarget{main__pi2_8c_adf4ae317ae9d4cefe43aa85c4489f1c9}\index{main\_pi2.c@{main\_pi2.c}!g\_signal\_received@{g\_signal\_received}}
 \index{g\_signal\_received@{g\_signal\_received}!main\_pi2.c@{main\_pi2.c}}
@@ -757,9 +706,9 @@ volatile sig\+\_\+atomic\+\_\+t g\+\_\+signal\+\_\+received = 0\hspace{0.3cm}{\t
 
 
 
-Definiert in Zeile \mbox{\hyperlink{main__pi2_8c_source_l00073}{73}} der Datei \mbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{main__pi2_8c_source_l00078}{78}} der Datei \doxymbox{\hyperlink{main__pi2_8c_source}{main\+\_\+pi2.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}} und \mbox{\hyperlink{main__pi2_8c_source_l00081}{on\+\_\+terminate()}}.
+Wird benutzt von \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00083}{on\+\_\+terminate()}}.
 

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/hal_pigpio.c Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d9/d04/hal__pigpio_8c_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/d04/hal__pigpio_8c_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,251 +122,250 @@ $(function(){initNavTree('d9/d04/hal__pigpio_8c_source.html','../../',''); });
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * TB6612FNG Kanal A: Hardware-PWM an PWMA, Richtung ueber AIN1/AIN2,</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * STBY als Enable.</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d4b/hal_8h.html">hal.h</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stdatomic.h&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;pigpio.h&gt;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a>&quot;</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a1a6a6c81eb523508766ba8e8a7476431">   23</a></span><span class="preprocessor">#define PWM_DUTY_PER_PERMILLE 1000U </span><span class="comment">/* pigpio: Tastverhaeltnis 0..1000000 */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">   25</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>] = { <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a10fc4da205e4dd01592942eed2ac33c6">PIN_SONAR1_TRIG</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a2dd047f196272199619dae054df5bcd2">PIN_SONAR2_TRIG</a> };</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">   26</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>] = { <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a24aa3bc0ff86932bf77871d3474457d9">PIN_SONAR1_ECHO</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a456d15bdfb26789f51240c44be02dcdd">PIN_SONAR2_ECHO</a> };</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">   27</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">g_sensor_index</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>] = { 0U, 1U };</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/* Vom pigpio-Callback-Thread geschrieben, vom Sensor-Thread gelesen. */</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">   30</a></span><span class="keyword">static</span> _Atomic uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>];</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">   31</a></span><span class="keyword">static</span> _Atomic uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>];</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">   32</a></span><span class="keyword">static</span> _Atomic int32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>]; <span class="comment">/* 0 = warten, 1 = Echo laeuft, 2 = fertig */</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">   34</a></span><span class="keyword">static</span> atomic_bool <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a>;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">   36</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">echo_callback</a>(<span class="keywordtype">int</span> gpio, <span class="keywordtype">int</span> level, uint32_t tick, <span class="keywordtype">void</span> *userdata)</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>{</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">const</span> uint32_t *idx_ptr = (<span class="keyword">const</span> uint32_t *)userdata;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    (void)gpio;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">if</span> ((idx_ptr != NULL) &amp;&amp; (*idx_ptr &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>)) {</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        uint32_t idx = *idx_ptr;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">if</span> ((level == 1) &amp;&amp; (atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx]) == 0)) {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a>[idx], tick);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx], 1);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((level == 0) &amp;&amp; (atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx]) == 1)) {</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            <span class="comment">/* uint32-Differenz ist auch beim Ueberlauf des Ticks korrekt */</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a>[idx], tick - atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a>[idx]));</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx], 2);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="comment">/* Watchdog-Meldung oder Flanke ausserhalb einer Messung: ignorieren */</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d4b/hal_8h.html">hal.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;stdatomic.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;pigpio.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a1a6a6c81eb523508766ba8e8a7476431">   22</a></span><span class="preprocessor">#define PWM_DUTY_PER_PERMILLE 1000U </span><span class="comment">/* pigpio: Tastverhaeltnis 0..1000000 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">   24</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>] = { <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a10fc4da205e4dd01592942eed2ac33c6">PIN_SONAR1_TRIG</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a2dd047f196272199619dae054df5bcd2">PIN_SONAR2_TRIG</a> };</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">   25</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>] = { <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a24aa3bc0ff86932bf77871d3474457d9">PIN_SONAR1_ECHO</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a456d15bdfb26789f51240c44be02dcdd">PIN_SONAR2_ECHO</a> };</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">   26</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">g_sensor_index</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>] = { 0U, 1U };</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">/* Vom pigpio-Callback-Thread geschrieben, vom Sensor-Thread gelesen. */</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">   29</a></span><span class="keyword">static</span> _Atomic uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>];</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">   30</a></span><span class="keyword">static</span> _Atomic uint32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>];</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">   31</a></span><span class="keyword">static</span> _Atomic int32_t <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>]; <span class="comment">/* 0 = warten, 1 = Echo laeuft, 2 = fertig */</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">   33</a></span><span class="keyword">static</span> atomic_bool <a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="}">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">   35</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">echo_callback</a>(<span class="keywordtype">int</span> gpio, <span class="keywordtype">int</span> level, uint32_t tick, <span class="keywordtype">void</span> *userdata)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">const</span> uint32_t *idx_ptr = (<span class="keyword">const</span> uint32_t *)userdata;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    (void)gpio;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">if</span> ((idx_ptr != NULL) &amp;&amp; (*idx_ptr &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>)) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        uint32_t idx = *idx_ptr;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordflow">if</span> ((level == 1) &amp;&amp; (atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx]) == 0)) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a>[idx], tick);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx], 1);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((level == 0) &amp;&amp; (atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx]) == 1)) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            <span class="comment">/* uint32-Differenz ist auch beim Ueberlauf des Ticks korrekt */</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a>[idx], tick - atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a>[idx]));</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx], 2);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            <span class="comment">/* Watchdog-Meldung oder Flanke ausserhalb einer Messung: ignorieren */</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#ad8dfb118f8f797c109e635bfca0e846b">   57</a></span>int32_t <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#ad8dfb118f8f797c109e635bfca0e846b">hal_init</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    int32_t result = -1;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    uint32_t i;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="comment">/* Eigene Signal-Handler behalten (kontrolliertes Beenden, Motor AUS). */</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> ((gpioCfgSetInternals(gpioCfgGetInternals() | PI_CFG_NOSIGHANDLER) == 0) &amp;&amp;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        (gpioInitialise() &gt;= 0)) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        int32_t rc = 0;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="comment">/* Zuerst den sicheren Zustand herstellen (SAF-02). */</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        rc |= gpioSetMode(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, PI_OUTPUT);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 0);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        rc |= gpioSetMode(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, PI_OUTPUT);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, 0);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        rc |= gpioSetMode(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, PI_OUTPUT);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, 0);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        rc |= gpioHardwarePWM(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a>, 0U);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">for</span> (i = 0U; i &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>; i++) {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[i], 0);</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            rc |= gpioSetMode(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[i], PI_OUTPUT);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            rc |= gpioWrite(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[i], 0);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            rc |= gpioSetMode(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], PI_INPUT);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            rc |= gpioSetPullUpDown(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], PI_PUD_OFF);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            rc |= gpioSetAlertFuncEx(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">echo_callback</a>,</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                                     (<span class="keywordtype">void</span> *)&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">g_sensor_index</a>[i]);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        }</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">if</span> (rc == 0) {</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a>, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            result = 0;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a>();</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            gpioTerminate();</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>}</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#ad8dfb118f8f797c109e635bfca0e846b">   56</a></span>int32_t <a class="code hl_function" href="../../d8/d4b/hal_8h.html#ad8dfb118f8f797c109e635bfca0e846b">hal_init</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>{</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    int32_t result = -1;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    uint32_t i;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">/* Eigene Signal-Handler behalten (kontrolliertes Beenden, Motor AUS). */</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> ((gpioCfgSetInternals(gpioCfgGetInternals() | PI_CFG_NOSIGHANDLER) == 0) &amp;&amp;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        (gpioInitialise() &gt;= 0)) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        int32_t rc = 0;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="comment">/* Zuerst den sicheren Zustand herstellen (SAF-02). */</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        rc |= gpioSetMode(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, PI_OUTPUT);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 0);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        rc |= gpioSetMode(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, PI_OUTPUT);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, 0);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        rc |= gpioSetMode(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, PI_OUTPUT);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, 0);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        rc |= gpioHardwarePWM(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a>, 0U);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">for</span> (i = 0U; i &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[i], 0);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            rc |= gpioSetMode(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[i], PI_OUTPUT);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            rc |= gpioWrite(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[i], 0);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            rc |= gpioSetMode(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], PI_INPUT);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            rc |= gpioSetPullUpDown(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], PI_PUD_OFF);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            rc |= gpioSetAlertFuncEx(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">echo_callback</a>,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                                     (<span class="keywordtype">void</span> *)&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">g_sensor_index</a>[i]);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">if</span> (rc == 0) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a>, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            result = 0;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            <a class="code hl_function" href="../../d8/d4b/hal_8h.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a>();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            gpioTerminate();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>}</div>
 </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="foldopen" id="foldopen00097" data-start="{" data-end="}">
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a799244c4873dd2715df7658ced53f953">   97</a></span>int32_t <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a799244c4873dd2715df7658ced53f953">hal_shutdown</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>{</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    int32_t rc = 0;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">if</span> (atomic_exchange(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a>, <span class="keyword">false</span>)) {</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        uint32_t i;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        rc |= <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>();</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">for</span> (i = 0U; i &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>; i++) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            rc |= gpioSetAlertFuncEx(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], NULL, NULL);</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        gpioTerminate();</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">return</span> (rc == 0) ? 0 : -1;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="foldopen" id="foldopen00096" data-start="{" data-end="}">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a799244c4873dd2715df7658ced53f953">   96</a></span>int32_t <a class="code hl_function" href="../../d8/d4b/hal_8h.html#a799244c4873dd2715df7658ced53f953">hal_shutdown</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>{</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    int32_t rc = 0;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> (atomic_exchange(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a>, <span class="keyword">false</span>)) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        uint32_t i;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        rc |= <a class="code hl_function" href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>();</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">for</span> (i = 0U; i &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            rc |= gpioSetAlertFuncEx(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a>[i], NULL, NULL);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        gpioTerminate();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">return</span> (rc == 0) ? 0 : -1;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a7518ba9ec206adda4bdaf139ac70ec44">  113</a></span><span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *<a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a7518ba9ec206adda4bdaf139ac70ec44">hal_name</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>{</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;pigpio&quot;</span>;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>}</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="foldopen" id="foldopen00112" data-start="{" data-end="}">
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a7518ba9ec206adda4bdaf139ac70ec44">  112</a></span><span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *<a class="code hl_function" href="../../d8/d4b/hal_8h.html#a7518ba9ec206adda4bdaf139ac70ec44">hal_name</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>{</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;pigpio&quot;</span>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
 </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="foldopen" id="foldopen00118" data-start="{" data-end="}">
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a2c310760e2b20ed5ef66f1ef7e4ed3a2">  118</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a2c310760e2b20ed5ef66f1ef7e4ed3a2">hal_is_simulation</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>{</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a2c310760e2b20ed5ef66f1ef7e4ed3a2">  117</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d8/d4b/hal_8h.html#a2c310760e2b20ed5ef66f1ef7e4ed3a2">hal_is_simulation</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>{</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
 </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="foldopen" id="foldopen00123" data-start="{" data-end="}">
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#ad3a3de502630bcff951bb053a91b3f30">  123</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>{</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="comment">/* Dir 4.7: bewusst ungeprueft - Aufruf aus Signal-Handler bzw. Fehlerpfad,</span></div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">     * in dem keine weitere Reaktion moeglich ist. */</span></div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    (void)gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 0);</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>}</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#ad3a3de502630bcff951bb053a91b3f30">  122</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d8/d4b/hal_8h.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>{</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="comment">/* Dir 4.7: bewusst ungeprueft - Aufruf aus Signal-Handler bzw. Fehlerpfad,</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">     * in dem keine weitere Reaktion moeglich ist. */</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    (void)gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 0);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>}</div>
 </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">  130</a></span>int32_t <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>{</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    int32_t rc = 0;</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="comment">/* Zuerst Enable wegnehmen, dann PWM und Richtung zuruecksetzen. Alle</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="comment">     * Ausgaenge werden auch dann gesetzt, wenn ein vorheriger Aufruf scheitert. */</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 0);</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    rc |= gpioHardwarePWM(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a>, 0U);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, 0);</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, 0);</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">return</span> (rc == 0) ? 0 : -1;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>}</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="foldopen" id="foldopen00129" data-start="{" data-end="}">
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">  129</a></span>int32_t <a class="code hl_function" href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>{</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    int32_t rc = 0;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="comment">/* Zuerst Enable wegnehmen, dann PWM und Richtung zuruecksetzen. Alle</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment">     * Ausgaenge werden auch dann gesetzt, wenn ein vorheriger Aufruf scheitert. */</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 0);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    rc |= gpioHardwarePWM(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a>, 0U);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, 0);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, 0);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">return</span> (rc == 0) ? 0 : -1;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>}</div>
 </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="foldopen" id="foldopen00143" data-start="{" data-end="}">
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#abe60ab8ad99885875927c8ed24bbf81b">  143</a></span>int32_t <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a>(uint32_t duty_permille)</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>{</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    int32_t result = -1;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordflow">if</span> ((duty_permille &gt; 0U) &amp;&amp; (duty_permille &lt;= 1000U)) {</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        int32_t rc = 0;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, 1);</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, 0);</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        rc |= gpioHardwarePWM(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a>,</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                              duty_permille * <a class="code hl_define" href="../../d9/d04/hal__pigpio_8c.html#a1a6a6c81eb523508766ba8e8a7476431">PWM_DUTY_PER_PERMILLE</a>);</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keywordflow">if</span> (rc == 0) {</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>            rc = gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 1);</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        }</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordflow">if</span> (rc == 0) {</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            result = 0;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>() != 0) {</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a>();</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="comment">/* Motor ist AUS, Fehler wird ueber result gemeldet */</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        }</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    }</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#abe60ab8ad99885875927c8ed24bbf81b">  142</a></span>int32_t <a class="code hl_function" href="../../d8/d4b/hal_8h.html#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a>(uint32_t duty_permille)</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>{</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    int32_t result = -1;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">if</span> ((duty_permille &gt; 0U) &amp;&amp; (duty_permille &lt;= 1000U)) {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        int32_t rc = 0;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a>, 1);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        rc |= gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a>, 0);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        rc |= gpioHardwarePWM(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a>,</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                              duty_permille * <a class="code hl_define" href="../../d9/d04/hal__pigpio_8c.html#a1a6a6c81eb523508766ba8e8a7476431">PWM_DUTY_PER_PERMILLE</a>);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordflow">if</span> (rc == 0) {</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            rc = gpioWrite(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a>, 1);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">if</span> (rc == 0) {</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            result = 0;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a>() != 0) {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            <a class="code hl_function" href="../../d8/d4b/hal_8h.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a>();</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="comment">/* Motor ist AUS, Fehler wird ueber result gemeldet */</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        }</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
 </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
-<div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#af6a26c05ac7003214738fed56cf9f2d1">  168</a></span>int32_t <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#af6a26c05ac7003214738fed56cf9f2d1">hal_sonar_trigger</a>(uint32_t idx)</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>{</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    int32_t result = -1;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordflow">if</span> (idx &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>) {</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx], 0);</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="keywordflow">if</span> (gpioTrigger(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[idx], <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#afa9df570a7b3c2bdda133a0f0a991e11">SONAR_TRIGGER_PULSE_US</a>, 1U) == 0) {</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            result = 0;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    }</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>}</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="foldopen" id="foldopen00167" data-start="{" data-end="}">
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#af6a26c05ac7003214738fed56cf9f2d1">  167</a></span>int32_t <a class="code hl_function" href="../../d8/d4b/hal_8h.html#af6a26c05ac7003214738fed56cf9f2d1">hal_sonar_trigger</a>(uint32_t idx)</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>{</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    int32_t result = -1;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keywordflow">if</span> (idx &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>) {</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        atomic_store(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx], 0);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="keywordflow">if</span> (gpioTrigger(<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a>[idx], <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#afa9df570a7b3c2bdda133a0f0a991e11">SONAR_TRIGGER_PULSE_US</a>, 1U) == 0) {</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            result = 0;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    }</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>}</div>
 </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
-<div class="foldopen" id="foldopen00181" data-start="{" data-end="}">
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a13725409c2fb68b949fcfd0b6ba73580">  181</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#a13725409c2fb68b949fcfd0b6ba73580">hal_sonar_result</a>(uint32_t idx, uint32_t *echo_us)</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>{</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordtype">bool</span> have_echo = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">if</span> ((idx &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>) &amp;&amp; (echo_us != NULL) &amp;&amp;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        (atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx]) == 2)) {</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        *echo_us = atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a>[idx]);</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        have_echo = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    }</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">return</span> have_echo;</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>}</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#a13725409c2fb68b949fcfd0b6ba73580">  180</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d8/d4b/hal_8h.html#a13725409c2fb68b949fcfd0b6ba73580">hal_sonar_result</a>(uint32_t idx, uint32_t *echo_us)</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>{</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordtype">bool</span> have_echo = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordflow">if</span> ((idx &lt; <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>) &amp;&amp; (echo_us != NULL) &amp;&amp;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        (atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a>[idx]) == 2)) {</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        *echo_us = atomic_load(&amp;<a class="code hl_variable" href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a>[idx]);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        have_echo = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordflow">return</span> have_echo;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
 </div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
-<div class="foldopen" id="foldopen00193" data-start="{" data-end="}">
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3">  193</a></span>int32_t <a class="code hl_function" href="../../d9/d04/hal__pigpio_8c.html#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a>(uint32_t idx, uint32_t distance_mm)</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>{</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    (void)idx;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    (void)distance_mm;</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordflow">return</span> -1; <span class="comment">/* reale Hardware: Abstand kann nicht vorgegeben werden */</span></div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>}</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="foldopen" id="foldopen00192" data-start="{" data-end="}">
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="../../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3">  192</a></span>int32_t <a class="code hl_function" href="../../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a>(uint32_t idx, uint32_t distance_mm)</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>{</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    (void)idx;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    (void)distance_mm;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordflow">return</span> -1; <span class="comment">/* reale Hardware: Abstand kann nicht vorgegeben werden */</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>}</div>
 </div>
 <div class="ttc" id="ahal_8h_html"><div class="ttname"><a href="../../d8/d4b/hal_8h.html">hal.h</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a13725409c2fb68b949fcfd0b6ba73580"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a13725409c2fb68b949fcfd0b6ba73580">hal_sonar_result</a></div><div class="ttdeci">bool hal_sonar_result(uint32_t idx, uint32_t *echo_us)</div><div class="ttdef"><b>Definition</b> <a href="#l00181">hal_pigpio.c:181</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a1a6a6c81eb523508766ba8e8a7476431"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a1a6a6c81eb523508766ba8e8a7476431">PWM_DUTY_PER_PERMILLE</a></div><div class="ttdeci">#define PWM_DUTY_PER_PERMILLE</div><div class="ttdef"><b>Definition</b> <a href="#l00023">hal_pigpio.c:23</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a1eee390c7ab5ffb75702a4ebbd0bd342"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a></div><div class="ttdeci">int32_t hal_motor_off(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00130">hal_pigpio.c:130</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a2c310760e2b20ed5ef66f1ef7e4ed3a2"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a2c310760e2b20ed5ef66f1ef7e4ed3a2">hal_is_simulation</a></div><div class="ttdeci">bool hal_is_simulation(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00118">hal_pigpio.c:118</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a3c0eea607f9062375ff5c8c149bd187e"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a></div><div class="ttdeci">static _Atomic int32_t g_echo_phase[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00032">hal_pigpio.c:32</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a5309a795120607fd0c4600cd7d97ea2f"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a></div><div class="ttdeci">static const uint32_t g_trig_pin[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00025">hal_pigpio.c:25</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a62af3a2f44c05224af0e8f57609bd989"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a></div><div class="ttdeci">static _Atomic uint32_t g_rise_tick[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00030">hal_pigpio.c:30</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a6aebbb7aafa702a605eb27a2a392a491"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a></div><div class="ttdeci">static _Atomic uint32_t g_echo_us[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00031">hal_pigpio.c:31</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a7518ba9ec206adda4bdaf139ac70ec44"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a7518ba9ec206adda4bdaf139ac70ec44">hal_name</a></div><div class="ttdeci">const char_t * hal_name(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00113">hal_pigpio.c:113</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a799244c4873dd2715df7658ced53f953"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a799244c4873dd2715df7658ced53f953">hal_shutdown</a></div><div class="ttdeci">int32_t hal_shutdown(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00097">hal_pigpio.c:97</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_a859925e42678bfa6188f70db7712fa47"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">g_sensor_index</a></div><div class="ttdeci">static const uint32_t g_sensor_index[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00027">hal_pigpio.c:27</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_aa26ad9c4d24b5c4ed9849dafc71b7ca7"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a></div><div class="ttdeci">static const uint32_t g_echo_pin[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00026">hal_pigpio.c:26</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_aa69369e8327c1e140f68fd4d15f2aac3"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a></div><div class="ttdeci">int32_t hal_test_set_distance_mm(uint32_t idx, uint32_t distance_mm)</div><div class="ttdef"><b>Definition</b> <a href="#l00193">hal_pigpio.c:193</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_abe60ab8ad99885875927c8ed24bbf81b"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a></div><div class="ttdeci">int32_t hal_motor_run(uint32_t duty_permille)</div><div class="ttdef"><b>Definition</b> <a href="#l00143">hal_pigpio.c:143</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_ad3a3de502630bcff951bb053a91b3f30"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a></div><div class="ttdeci">void hal_motor_emergency_off(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00123">hal_pigpio.c:123</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_ad8dfb118f8f797c109e635bfca0e846b"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#ad8dfb118f8f797c109e635bfca0e846b">hal_init</a></div><div class="ttdeci">int32_t hal_init(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00057">hal_pigpio.c:57</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_ae68b31ff89d423f9cd5d2f587e4b90db"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a></div><div class="ttdeci">static atomic_bool g_initialised</div><div class="ttdef"><b>Definition</b> <a href="#l00034">hal_pigpio.c:34</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_af1d1d649293ad185234fd9aff1d2f918"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">echo_callback</a></div><div class="ttdeci">static void echo_callback(int gpio, int level, uint32_t tick, void *userdata)</div><div class="ttdef"><b>Definition</b> <a href="#l00036">hal_pigpio.c:36</a></div></div>
-<div class="ttc" id="ahal__pigpio_8c_html_af6a26c05ac7003214738fed56cf9f2d1"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#af6a26c05ac7003214738fed56cf9f2d1">hal_sonar_trigger</a></div><div class="ttdeci">int32_t hal_sonar_trigger(uint32_t idx)</div><div class="ttdef"><b>Definition</b> <a href="#l00168">hal_pigpio.c:168</a></div></div>
+<div class="ttc" id="ahal_8h_html_a13725409c2fb68b949fcfd0b6ba73580"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#a13725409c2fb68b949fcfd0b6ba73580">hal_sonar_result</a></div><div class="ttdeci">bool hal_sonar_result(uint32_t idx, uint32_t *echo_us)</div><div class="ttdef"><b>Definition</b> <a href="#l00180">hal_pigpio.c:180</a></div></div>
+<div class="ttc" id="ahal_8h_html_a1eee390c7ab5ffb75702a4ebbd0bd342"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#a1eee390c7ab5ffb75702a4ebbd0bd342">hal_motor_off</a></div><div class="ttdeci">int32_t hal_motor_off(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00129">hal_pigpio.c:129</a></div></div>
+<div class="ttc" id="ahal_8h_html_a2c310760e2b20ed5ef66f1ef7e4ed3a2"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#a2c310760e2b20ed5ef66f1ef7e4ed3a2">hal_is_simulation</a></div><div class="ttdeci">bool hal_is_simulation(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00117">hal_pigpio.c:117</a></div></div>
+<div class="ttc" id="ahal_8h_html_a7518ba9ec206adda4bdaf139ac70ec44"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#a7518ba9ec206adda4bdaf139ac70ec44">hal_name</a></div><div class="ttdeci">const char_t * hal_name(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00112">hal_pigpio.c:112</a></div></div>
+<div class="ttc" id="ahal_8h_html_a799244c4873dd2715df7658ced53f953"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#a799244c4873dd2715df7658ced53f953">hal_shutdown</a></div><div class="ttdeci">int32_t hal_shutdown(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00096">hal_pigpio.c:96</a></div></div>
+<div class="ttc" id="ahal_8h_html_aa69369e8327c1e140f68fd4d15f2aac3"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a></div><div class="ttdeci">int32_t hal_test_set_distance_mm(uint32_t idx, uint32_t distance_mm)</div><div class="ttdef"><b>Definition</b> <a href="#l00192">hal_pigpio.c:192</a></div></div>
+<div class="ttc" id="ahal_8h_html_abe60ab8ad99885875927c8ed24bbf81b"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#abe60ab8ad99885875927c8ed24bbf81b">hal_motor_run</a></div><div class="ttdeci">int32_t hal_motor_run(uint32_t duty_permille)</div><div class="ttdef"><b>Definition</b> <a href="#l00142">hal_pigpio.c:142</a></div></div>
+<div class="ttc" id="ahal_8h_html_ad3a3de502630bcff951bb053a91b3f30"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#ad3a3de502630bcff951bb053a91b3f30">hal_motor_emergency_off</a></div><div class="ttdeci">void hal_motor_emergency_off(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00122">hal_pigpio.c:122</a></div></div>
+<div class="ttc" id="ahal_8h_html_ad8dfb118f8f797c109e635bfca0e846b"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#ad8dfb118f8f797c109e635bfca0e846b">hal_init</a></div><div class="ttdeci">int32_t hal_init(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00056">hal_pigpio.c:56</a></div></div>
+<div class="ttc" id="ahal_8h_html_af6a26c05ac7003214738fed56cf9f2d1"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#af6a26c05ac7003214738fed56cf9f2d1">hal_sonar_trigger</a></div><div class="ttdeci">int32_t hal_sonar_trigger(uint32_t idx)</div><div class="ttdef"><b>Definition</b> <a href="#l00167">hal_pigpio.c:167</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_a1a6a6c81eb523508766ba8e8a7476431"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a1a6a6c81eb523508766ba8e8a7476431">PWM_DUTY_PER_PERMILLE</a></div><div class="ttdeci">#define PWM_DUTY_PER_PERMILLE</div><div class="ttdef"><b>Definition</b> <a href="#l00022">hal_pigpio.c:22</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_a3c0eea607f9062375ff5c8c149bd187e"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a3c0eea607f9062375ff5c8c149bd187e">g_echo_phase</a></div><div class="ttdeci">static _Atomic int32_t g_echo_phase[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00031">hal_pigpio.c:31</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_a5309a795120607fd0c4600cd7d97ea2f"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a5309a795120607fd0c4600cd7d97ea2f">g_trig_pin</a></div><div class="ttdeci">static const uint32_t g_trig_pin[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00024">hal_pigpio.c:24</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_a62af3a2f44c05224af0e8f57609bd989"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a62af3a2f44c05224af0e8f57609bd989">g_rise_tick</a></div><div class="ttdeci">static _Atomic uint32_t g_rise_tick[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00029">hal_pigpio.c:29</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_a6aebbb7aafa702a605eb27a2a392a491"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a6aebbb7aafa702a605eb27a2a392a491">g_echo_us</a></div><div class="ttdeci">static _Atomic uint32_t g_echo_us[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00030">hal_pigpio.c:30</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_a859925e42678bfa6188f70db7712fa47"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#a859925e42678bfa6188f70db7712fa47">g_sensor_index</a></div><div class="ttdeci">static const uint32_t g_sensor_index[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00026">hal_pigpio.c:26</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_aa26ad9c4d24b5c4ed9849dafc71b7ca7"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#aa26ad9c4d24b5c4ed9849dafc71b7ca7">g_echo_pin</a></div><div class="ttdeci">static const uint32_t g_echo_pin[SENSOR_COUNT]</div><div class="ttdef"><b>Definition</b> <a href="#l00025">hal_pigpio.c:25</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_ae68b31ff89d423f9cd5d2f587e4b90db"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#ae68b31ff89d423f9cd5d2f587e4b90db">g_initialised</a></div><div class="ttdeci">static atomic_bool g_initialised</div><div class="ttdef"><b>Definition</b> <a href="#l00033">hal_pigpio.c:33</a></div></div>
+<div class="ttc" id="ahal__pigpio_8c_html_af1d1d649293ad185234fd9aff1d2f918"><div class="ttname"><a href="../../d9/d04/hal__pigpio_8c.html#af1d1d649293ad185234fd9aff1d2f918">echo_callback</a></div><div class="ttdeci">static void echo_callback(int gpio, int level, uint32_t tick, void *userdata)</div><div class="ttdef"><b>Definition</b> <a href="#l00035">hal_pigpio.c:35</a></div></div>
 <div class="ttc" id="api2__config_8h_html"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a10fc4da205e4dd01592942eed2ac33c6"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a10fc4da205e4dd01592942eed2ac33c6">PIN_SONAR1_TRIG</a></div><div class="ttdeci">#define PIN_SONAR1_TRIG</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00015">pi2_config.h:15</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a1613169c87a853c1f2577f6c13da7e64"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a></div><div class="ttdeci">#define PIN_MOTOR_AIN1</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00021">pi2_config.h:21</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a24aa3bc0ff86932bf77871d3474457d9"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a24aa3bc0ff86932bf77871d3474457d9">PIN_SONAR1_ECHO</a></div><div class="ttdeci">#define PIN_SONAR1_ECHO</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00016">pi2_config.h:16</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a2dd047f196272199619dae054df5bcd2"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a2dd047f196272199619dae054df5bcd2">PIN_SONAR2_TRIG</a></div><div class="ttdeci">#define PIN_SONAR2_TRIG</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00017">pi2_config.h:17</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a3e6c2baeee55d5876ed3c99b25a717db"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a></div><div class="ttdeci">#define PIN_MOTOR_STBY</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00020">pi2_config.h:20</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a456d15bdfb26789f51240c44be02dcdd"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a456d15bdfb26789f51240c44be02dcdd">PIN_SONAR2_ECHO</a></div><div class="ttdeci">#define PIN_SONAR2_ECHO</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00018">pi2_config.h:18</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a53b14e77eaa9b7782c8bb3142e847c55"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a></div><div class="ttdeci">#define MOTOR_PWM_FREQ_HZ</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00041">pi2_config.h:41</a></div></div>
-<div class="ttc" id="api2__config_8h_html_a670184457f8c58b53e13214c6755b1f1"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a></div><div class="ttdeci">#define PIN_MOTOR_AIN2</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00022">pi2_config.h:22</a></div></div>
-<div class="ttc" id="api2__config_8h_html_adb6af7ed8689b3af8abc20736f75d26a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a></div><div class="ttdeci">#define SENSOR_COUNT</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00012">pi2_config.h:12</a></div></div>
-<div class="ttc" id="api2__config_8h_html_af99627ee2d54f16877d266c4dda98933"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a></div><div class="ttdeci">#define PIN_MOTOR_PWMA</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00019">pi2_config.h:19</a></div></div>
-<div class="ttc" id="api2__config_8h_html_afa9df570a7b3c2bdda133a0f0a991e11"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#afa9df570a7b3c2bdda133a0f0a991e11">SONAR_TRIGGER_PULSE_US</a></div><div class="ttdeci">#define SONAR_TRIGGER_PULSE_US</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00035">pi2_config.h:35</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a10fc4da205e4dd01592942eed2ac33c6"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a10fc4da205e4dd01592942eed2ac33c6">PIN_SONAR1_TRIG</a></div><div class="ttdeci">#define PIN_SONAR1_TRIG</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00014">pi2_config.h:14</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a1613169c87a853c1f2577f6c13da7e64"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a1613169c87a853c1f2577f6c13da7e64">PIN_MOTOR_AIN1</a></div><div class="ttdeci">#define PIN_MOTOR_AIN1</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00020">pi2_config.h:20</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a24aa3bc0ff86932bf77871d3474457d9"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a24aa3bc0ff86932bf77871d3474457d9">PIN_SONAR1_ECHO</a></div><div class="ttdeci">#define PIN_SONAR1_ECHO</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00015">pi2_config.h:15</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a2dd047f196272199619dae054df5bcd2"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a2dd047f196272199619dae054df5bcd2">PIN_SONAR2_TRIG</a></div><div class="ttdeci">#define PIN_SONAR2_TRIG</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00016">pi2_config.h:16</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a3e6c2baeee55d5876ed3c99b25a717db"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a3e6c2baeee55d5876ed3c99b25a717db">PIN_MOTOR_STBY</a></div><div class="ttdeci">#define PIN_MOTOR_STBY</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00019">pi2_config.h:19</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a456d15bdfb26789f51240c44be02dcdd"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a456d15bdfb26789f51240c44be02dcdd">PIN_SONAR2_ECHO</a></div><div class="ttdeci">#define PIN_SONAR2_ECHO</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00017">pi2_config.h:17</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a53b14e77eaa9b7782c8bb3142e847c55"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a53b14e77eaa9b7782c8bb3142e847c55">MOTOR_PWM_FREQ_HZ</a></div><div class="ttdeci">#define MOTOR_PWM_FREQ_HZ</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00043">pi2_config.h:43</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a670184457f8c58b53e13214c6755b1f1"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a670184457f8c58b53e13214c6755b1f1">PIN_MOTOR_AIN2</a></div><div class="ttdeci">#define PIN_MOTOR_AIN2</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00021">pi2_config.h:21</a></div></div>
+<div class="ttc" id="api2__config_8h_html_adb6af7ed8689b3af8abc20736f75d26a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a></div><div class="ttdeci">#define SENSOR_COUNT</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00011">pi2_config.h:11</a></div></div>
+<div class="ttc" id="api2__config_8h_html_af99627ee2d54f16877d266c4dda98933"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#af99627ee2d54f16877d266c4dda98933">PIN_MOTOR_PWMA</a></div><div class="ttdeci">#define PIN_MOTOR_PWMA</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00018">pi2_config.h:18</a></div></div>
+<div class="ttc" id="api2__config_8h_html_afa9df570a7b3c2bdda133a0f0a991e11"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#afa9df570a7b3c2bdda133a0f0a991e11">SONAR_TRIGGER_PULSE_US</a></div><div class="ttdeci">#define SONAR_TRIGGER_PULSE_US</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00034">pi2_config.h:34</a></div></div>
 <div class="ttc" id="atypes_8h_html"><div class="ttname"><a href="../../d9/d49/types_8h.html">types.h</a></div></div>
-<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00017">types.h:17</a></div></div>
+<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00016">types.h:16</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -353,7 +373,7 @@ $(function(){initNavTree('d9/d04/hal__pigpio_8c_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d9/d04/hal__pigpio_8c.html">hal_pigpio.c</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

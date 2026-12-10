@@ -3,7 +3,6 @@ var main__pi1_8c =
     [ "thread_desc_t", "de/d1d/structthread__desc__t.html", "de/d1d/structthread__desc__t" ],
     [ "THREAD_COUNT", "d7/d17/main__pi1_8c.html#ae4f10e3506669382a3a5b19ce7a5eb7c", null ],
     [ "init_crypto", "d7/d17/main__pi1_8c.html#ae56b6886b202f474c2a0455099f284bc", null ],
-    [ "install_signal_handlers", "d7/d17/main__pi1_8c.html#ae4a8742f6092a09b3714856aaed59d4e", null ],
     [ "join_thread", "d7/d17/main__pi1_8c.html#a2aacd2c945873f4a3b9661be3883c80a", null ],
     [ "main", "d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
     [ "main_loop", "d7/d17/main__pi1_8c.html#ac9adf23e9668c60e307d353478aec787", null ],

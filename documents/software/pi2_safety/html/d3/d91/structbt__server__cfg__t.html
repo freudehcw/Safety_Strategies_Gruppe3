@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: bt_server_cfg_t Strukturreferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d3/d91/structbt__server__cfg__t.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d3/d91/structbt__server__cfg__t.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,19 +120,38 @@ Zusammengehörigkeiten von bt_server_cfg_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d6/d5d/structbt__server__cfg__t__coll__graph.png" border="0" usemap="#abt__server__cfg__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="abt__server__cfg__t_coll__map" id="abt__server__cfg__t_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,116,100"/>
+<area shape="rect" title=" " alt="" coords="5,5,106,117"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Datenfelder</h2></td></tr>
-<tr class="memitem:a8c879688d0775c877fbb740195ff9f62" id="r_a8c879688d0775c877fbb740195ff9f62"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c879688d0775c877fbb740195ff9f62">use_tcp</a></td></tr>
-<tr class="memitem:a8978a3514a677f88ed178925e9bdb630" id="r_a8978a3514a677f88ed178925e9bdb630"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8978a3514a677f88ed178925e9bdb630">tcp_port</a></td></tr>
+<tr class="memitem:a8c879688d0775c877fbb740195ff9f62" id="r_a8c879688d0775c877fbb740195ff9f62"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8c879688d0775c877fbb740195ff9f62">use_tcp</a></td></tr>
+<tr class="memitem:a8978a3514a677f88ed178925e9bdb630" id="r_a8978a3514a677f88ed178925e9bdb630"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a8978a3514a677f88ed178925e9bdb630">tcp_port</a></td></tr>
+<tr class="memitem:a1b14b88ebd2d40a5d8d9025bf44fc4c2" id="r_a1b14b88ebd2d40a5d8d9025bf44fc4c2"><td class="memItemLeft"><a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1b14b88ebd2d40a5d8d9025bf44fc4c2">peer_addr</a> [<a class="el" href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a>]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Ausführliche Beschreibung</h2>
 <div class="textblock">
-<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00016">16</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00019">19</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentation der Felder</h2>
+<a id="a1b14b88ebd2d40a5d8d9025bf44fc4c2" name="a1b14b88ebd2d40a5d8d9025bf44fc4c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b14b88ebd2d40a5d8d9025bf44fc4c2">&#9670;&#160;</a></span>peer_addr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> bt_server_cfg_t::peer_addr[<a class="el" href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00024">24</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00060">bt_server_init()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00480">main()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00150">parse_options()</a>.</p>
+
+</div>
+</div>
 <a id="a8978a3514a677f88ed178925e9bdb630" name="a8978a3514a677f88ed178925e9bdb630"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8978a3514a677f88ed178925e9bdb630">&#9670;&#160;</a></span>tcp_port</h2>
 
@@ -124,9 +164,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00018">18</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00021">21</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00056">bt_server_init()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00249">parse_options()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00060">bt_server_init()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00150">parse_options()</a>.</p>
 
 </div>
 </div>
@@ -142,9 +182,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00017">17</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d6/d65/bt__server_8h_source.html#l00020">20</a> der Datei <a class="el" href="../../d6/d65/bt__server_8h_source.html">bt_server.h</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00056">bt_server_init()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00395">init_system()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00615">main()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00249">parse_options()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d3/da7/bt__server_8c_source.html#l00060">bt_server_init()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00306">init_system()</a>, <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00480">main()</a> und <a class="el" href="../../d3/db2/main__pi2_8c_source.html#l00150">parse_options()</a>.</p>
 
 </div>
 </div>
@@ -165,7 +205,7 @@ Datenfelder</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d3/d91/structbt__server__cfg__t.html">bt_server_cfg_t</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

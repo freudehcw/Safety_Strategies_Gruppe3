@@ -1,51 +1,56 @@
-\doxysection{src/common/proto\+\_\+stream.c-\/\+Dateireferenz}
+\doxysection{src/\+common/\+proto\+\_\+stream.c-\/\+Dateireferenz}
 \hypertarget{proto__stream_8c}{}\label{proto__stream_8c}\index{src/common/proto\_stream.c@{src/common/proto\_stream.c}}
-{\ttfamily \#include "{}proto\+\_\+stream.\+h"{}}\newline
-{\ttfamily \#include $<$string.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für proto\+\_\+stream.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}proto\+\_\+stream.\+h"{}}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+Include-\/\+Abhängigkeitsdiagramm für proto\+\_\+stream.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=305pt]{dd/d3f/proto__stream_8c__incl}
+\includegraphics[width=288pt]{dd/d3f/proto__stream_8c__incl}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\+\_\+stream\+\_\+reset}} (\mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st)
+void \doxymbox{\hyperlink{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1}{proto\+\_\+stream\+\_\+reset}} (\doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st)
 \item 
-size\+\_\+t \mbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{proto\+\_\+stream\+\_\+free}} (const \mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st)
+size\+\_\+t \doxymbox{\hyperlink{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}{proto\+\_\+stream\+\_\+free}} (const \doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st)
 \item 
-int32\+\_\+t \mbox{\hyperlink{proto__stream_8c_aa1f4f769689144d7313193b41dad562d}{proto\+\_\+stream\+\_\+push}} (\mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
+int32\+\_\+t \doxymbox{\hyperlink{proto__stream_8c_aa1f4f769689144d7313193b41dad562d}{proto\+\_\+stream\+\_\+push}} (\doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
 \item 
-int32\+\_\+t \mbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\+\_\+stream\+\_\+next}} (\mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame, size\+\_\+t cap, size\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+len)
+int32\+\_\+t \doxymbox{\hyperlink{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294}{proto\+\_\+stream\+\_\+next}} (\doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}st, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame, size\+\_\+t cap, size\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+len)
 \end{DoxyCompactItemize}
 
 
-\label{doc-func-members}
+\label{proto__stream_8c_doc-func-members}
 \Hypertarget{proto__stream_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7}\index{proto\_stream.c@{proto\_stream.c}!proto\_stream\_free@{proto\_stream\_free}}
 \index{proto\_stream\_free@{proto\_stream\_free}!proto\_stream.c@{proto\_stream.c}}
 \doxysubsubsection{\texorpdfstring{proto\_stream\_free()}{proto\_stream\_free()}}
 {\footnotesize\ttfamily \label{proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7} 
-size\+\_\+t proto\+\_\+stream\+\_\+free (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{}\end{DoxyParamCaption})}
+size\+\_\+t proto\+\_\+stream\+\_\+free (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{proto__stream_8c_source_l00019}{19}} der Datei \mbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{proto__stream_8c_source_l00018}{18}} der Datei \doxymbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t\+::buf}} und \mbox{\hyperlink{proto__stream_8h_source_l00034}{proto\+\_\+stream\+\_\+t\+::len}}.
+Benutzt \doxymbox{\hyperlink{proto__stream_8h_source_l00032}{proto\+\_\+stream\+\_\+t::\+buf}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t::\+len}} und \doxymbox{\hyperlink{proto__stream_8c_source_l00018}{proto\+\_\+stream\+\_\+free()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{proto__stream_8c_source_l00029}{proto\+\_\+stream\+\_\+push()}} und \mbox{\hyperlink{bt__client_8c_source_l00254}{receive()}}.
+Wird benutzt von \doxymbox{\hyperlink{proto__stream_8c_source_l00018}{proto\+\_\+stream\+\_\+free()}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00028}{proto\+\_\+stream\+\_\+push()}} und \doxymbox{\hyperlink{bt__client_8c_source_l00262}{receive()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{de/d20/proto__stream_8c_abee73cc8ceb845c557d17d6f8e987be7_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -56,30 +61,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{proto\_stream\_next@{proto\_stream\_next}!proto\_stream.c@{proto\_stream.c}}
 \doxysubsubsection{\texorpdfstring{proto\_stream\_next()}{proto\_stream\_next()}}
 {\footnotesize\ttfamily \label{proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294} 
-int32\+\_\+t proto\+\_\+stream\+\_\+next (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+len}{}\end{DoxyParamCaption})}
+int32\+\_\+t proto\+\_\+stream\+\_\+next (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+len}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{proto__stream_8c_source_l00043}{43}} der Datei \mbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{proto__stream_8c_source_l00042}{42}} der Datei \doxymbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t\+::buf}}, \mbox{\hyperlink{proto__stream_8h_source_l00034}{proto\+\_\+stream\+\_\+t\+::len}}, \mbox{\hyperlink{protocol_8h_source_l00057}{PROTO\+\_\+\+MAX\+\_\+\+FRAME}}, \mbox{\hyperlink{protocol_8c_source_l00061}{proto\+\_\+peek()}}, \mbox{\hyperlink{proto__stream_8h_source_l00030}{PROTO\+\_\+\+STREAM\+\_\+\+DESYNC}}, \mbox{\hyperlink{proto__stream_8h_source_l00028}{PROTO\+\_\+\+STREAM\+\_\+\+FRAME}}, \mbox{\hyperlink{proto__stream_8h_source_l00029}{PROTO\+\_\+\+STREAM\+\_\+\+NEED\+\_\+\+MORE}} und \mbox{\hyperlink{protocol_8h_source_l00051}{PROTO\+\_\+\+TYPE\+\_\+\+LEN\+\_\+\+BYTES}}.
+Benutzt \doxymbox{\hyperlink{proto__stream_8h_source_l00032}{proto\+\_\+stream\+\_\+t::\+buf}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t::\+len}}, \doxymbox{\hyperlink{protocol_8h_source_l00056}{PROTO\+\_\+\+MAX\+\_\+\+FRAME}}, \doxymbox{\hyperlink{protocol_8c_source_l00060}{proto\+\_\+peek()}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00029}{PROTO\+\_\+\+STREAM\+\_\+\+DESYNC}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00027}{PROTO\+\_\+\+STREAM\+\_\+\+FRAME}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00028}{PROTO\+\_\+\+STREAM\+\_\+\+NEED\+\_\+\+MORE}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00042}{proto\+\_\+stream\+\_\+next()}} und \doxymbox{\hyperlink{protocol_8h_source_l00050}{PROTO\+\_\+\+TYPE\+\_\+\+LEN\+\_\+\+BYTES}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00254}{receive()}}.
+Wird benutzt von \doxymbox{\hyperlink{proto__stream_8c_source_l00042}{proto\+\_\+stream\+\_\+next()}} und \doxymbox{\hyperlink{bt__client_8c_source_l00262}{receive()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{de/d20/proto__stream_8c_a30edcbbbe9d956f8f781dff29ee7f294_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -90,30 +93,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{proto\_stream\_push@{proto\_stream\_push}!proto\_stream.c@{proto\_stream.c}}
 \doxysubsubsection{\texorpdfstring{proto\_stream\_push()}{proto\_stream\_push()}}
 {\footnotesize\ttfamily \label{proto__stream_8c_aa1f4f769689144d7313193b41dad562d} 
-int32\+\_\+t proto\+\_\+stream\+\_\+push (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+int32\+\_\+t proto\+\_\+stream\+\_\+push (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{proto__stream_8c_source_l00029}{29}} der Datei \mbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{proto__stream_8c_source_l00028}{28}} der Datei \doxymbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t\+::buf}}, \mbox{\hyperlink{proto__stream_8h_source_l00034}{proto\+\_\+stream\+\_\+t\+::len}} und \mbox{\hyperlink{proto__stream_8c_source_l00019}{proto\+\_\+stream\+\_\+free()}}.
+Benutzt \doxymbox{\hyperlink{proto__stream_8h_source_l00032}{proto\+\_\+stream\+\_\+t::\+buf}}, \doxymbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t::\+len}}, \doxymbox{\hyperlink{proto__stream_8c_source_l00018}{proto\+\_\+stream\+\_\+free()}} und \doxymbox{\hyperlink{proto__stream_8c_source_l00028}{proto\+\_\+stream\+\_\+push()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00254}{receive()}}.
+Wird benutzt von \doxymbox{\hyperlink{proto__stream_8c_source_l00028}{proto\+\_\+stream\+\_\+push()}} und \doxymbox{\hyperlink{bt__client_8c_source_l00262}{receive()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=332pt]{de/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_cgraph}
+\includegraphics[width=310pt]{de/d20/proto__stream_8c_aa1f4f769689144d7313193b41dad562d_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -124,22 +125,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{proto\_stream\_reset@{proto\_stream\_reset}!proto\_stream.c@{proto\_stream.c}}
 \doxysubsubsection{\texorpdfstring{proto\_stream\_reset()}{proto\_stream\_reset()}}
 {\footnotesize\ttfamily \label{proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1} 
-void proto\+\_\+stream\+\_\+reset (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{}\end{DoxyParamCaption})}
+void proto\+\_\+stream\+\_\+reset (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structproto__stream__t}{proto\+\_\+stream\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{st}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{proto__stream_8c_source_l00012}{12}} der Datei \mbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{proto__stream_8c_source_l00011}{11}} der Datei \doxymbox{\hyperlink{proto__stream_8c_source}{proto\+\_\+stream.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{proto__stream_8h_source_l00034}{proto\+\_\+stream\+\_\+t\+::len}}.
+Benutzt \doxymbox{\hyperlink{proto__stream_8h_source_l00033}{proto\+\_\+stream\+\_\+t::\+len}} und \doxymbox{\hyperlink{proto__stream_8c_source_l00011}{proto\+\_\+stream\+\_\+reset()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__client_8c_source_l00477}{comm\+\_\+thread()}}, \mbox{\hyperlink{bt__client_8c_source_l00080}{disconnect()}} und \mbox{\hyperlink{bt__client_8c_source_l00340}{on\+\_\+connected()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__client_8c_source_l00497}{comm\+\_\+thread()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00081}{disconnect()}}, \doxymbox{\hyperlink{bt__client_8c_source_l00348}{on\+\_\+connected()}} und \doxymbox{\hyperlink{proto__stream_8c_source_l00011}{proto\+\_\+stream\+\_\+reset()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=180pt]{de/d20/proto__stream_8c_a7e5069fe6e1f15877bf7fd5408c550f1_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

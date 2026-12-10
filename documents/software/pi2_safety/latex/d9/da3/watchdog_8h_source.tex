@@ -1,6 +1,6 @@
 \doxysection{watchdog.\+h}
 \hypertarget{watchdog_8h_source}{}\label{watchdog_8h_source}\index{src/pi2\_safety/watchdog.h@{src/pi2\_safety/watchdog.h}}
-\mbox{\hyperlink{watchdog_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{watchdog_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00002}00002\ \textcolor{comment}{\ *\ watchdog.h\ -\/\ Hardware-\/Watchdog\ des\ Raspberry\ Pi\ (/dev/watchdog).}}
@@ -10,29 +10,28 @@
 \DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00006}00006\ \textcolor{comment}{\ *\ an.\ Der\ Watchdog\ setzt\ den\ Pi\ dann\ nach\ WATCHDOG\_TIMEOUT\_S\ zurueck;\ nach\ dem}}
 \DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00007}00007\ \textcolor{comment}{\ *\ Reset\ sind\ die\ GPIOs\ Eingaenge\ und\ STBY\ liegt\ ueber\ den\ Pull-\/down\ auf\ LOW.}}
 \DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00008}00008\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00009}00009\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00010}00010\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00011}00011\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00012}00012\ \textcolor{preprocessor}{\#ifndef\ WATCHDOG\_H}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00013}00013\ \textcolor{preprocessor}{\#define\ WATCHDOG\_H}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00014}00014\ }
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00017}00017\ }
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00018}00018\ \textcolor{comment}{/*\ Oeffnet\ den\ Watchdog\ und\ setzt\ den\ Timeout.\ 0\ =\ OK,\ -\/1\ =\ Fehler\ (Geraet}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00019}00019\ \textcolor{comment}{\ *\ fehlt,\ keine\ Rechte\ oder\ bereits\ von\ systemd\ belegt).\ */}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00020}00020\ int32\_t\ \mbox{\hyperlink{watchdog_8h_ae79447c3022419cacc52a58e027a4e47}{watchdog\_open}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00021}00021\ }
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00022}00022\ \textcolor{comment}{/*\ true,\ wenn\ der\ Watchdog\ geoeffnet\ ist\ und\ bedient\ werden\ muss.\ */}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00023}00023\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{watchdog_8h_aa9c4a0091b303c998c2d7335b21b915c}{watchdog\_is\_open}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00024}00024\ }
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00025}00025\ \textcolor{comment}{/*\ Bedient\ den\ Watchdog.\ 0\ =\ OK,\ -\/1\ =\ Fehler\ oder\ nicht\ geoeffnet.\ */}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00026}00026\ int32\_t\ \mbox{\hyperlink{watchdog_8h_a6c4967257576f930ebf02ea2b0927ee1}{watchdog\_kick}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00027}00027\ }
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00028}00028\ \textcolor{comment}{/*\ Schliesst\ den\ Watchdog\ ordnungsgemaess\ ("{}Magic\ Close"{});\ er\ loest\ danach}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00029}00029\ \textcolor{comment}{\ *\ nicht\ mehr\ aus.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00030}00030\ int32\_t\ \mbox{\hyperlink{watchdog_8h_a8e0451624d8ac88eecf1c7d23b3e674a}{watchdog\_close}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00031}00031\ }
-\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00032}00032\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ WATCHDOG\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00009}00009\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00010}00010\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00011}00011\ \textcolor{preprocessor}{\#ifndef\ WATCHDOG\_H}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00012}00012\ \textcolor{preprocessor}{\#define\ WATCHDOG\_H}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00017}00017\ \textcolor{comment}{/*\ Oeffnet\ den\ Watchdog\ und\ setzt\ den\ Timeout.\ 0\ =\ OK,\ -\/1\ =\ Fehler\ (Geraet}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00018}00018\ \textcolor{comment}{\ *\ fehlt,\ keine\ Rechte\ oder\ bereits\ von\ systemd\ belegt).\ */}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00019}00019\ int32\_t\ \doxymbox{\hyperlink{watchdog_8c_ae79447c3022419cacc52a58e027a4e47}{watchdog\_open}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00021}00021\ \textcolor{comment}{/*\ true,\ wenn\ der\ Watchdog\ geoeffnet\ ist\ und\ bedient\ werden\ muss.\ */}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00022}00022\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{watchdog_8c_aa9c4a0091b303c998c2d7335b21b915c}{watchdog\_is\_open}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00024}00024\ \textcolor{comment}{/*\ Bedient\ den\ Watchdog.\ 0\ =\ OK,\ -\/1\ =\ Fehler\ oder\ nicht\ geoeffnet.\ */}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00025}00025\ int32\_t\ \doxymbox{\hyperlink{watchdog_8c_a6c4967257576f930ebf02ea2b0927ee1}{watchdog\_kick}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00027}00027\ \textcolor{comment}{/*\ Schliesst\ den\ Watchdog\ ordnungsgemaess\ ("{}Magic\ Close"{});\ er\ loest\ danach}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00028}00028\ \textcolor{comment}{\ *\ nicht\ mehr\ aus.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00029}00029\ int32\_t\ \doxymbox{\hyperlink{watchdog_8c_a8e0451624d8ac88eecf1c7d23b3e674a}{watchdog\_close}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{watchdog_8h_source_l00031}00031\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ WATCHDOG\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

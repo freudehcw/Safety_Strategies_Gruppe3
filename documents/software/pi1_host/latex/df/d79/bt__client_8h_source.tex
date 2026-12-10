@@ -1,6 +1,6 @@
 \doxysection{bt\+\_\+client.\+h}
 \hypertarget{bt__client_8h_source}{}\label{bt__client_8h_source}\index{src/pi1\_host/bt\_client.h@{src/pi1\_host/bt\_client.h}}
-\mbox{\hyperlink{bt__client_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{bt__client_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00002}00002\ \textcolor{comment}{\ *\ bt\_client.h\ -\/\ Kommunikations-\/\ und\ Heartbeat-\/Thread\ von\ Pi\ 1\ (Client).}}
@@ -8,7 +8,7 @@
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00004}00004\ \textcolor{comment}{\ *}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00005}00005\ \textcolor{comment}{\ *\ Ablauf\ (Phasen):}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00006}00006\ \textcolor{comment}{\ *\ \ \ GETRENNT\ \ \ -\/>\ jede\ Sekunde\ ein\ Verbindungsversuch\ (RFCOMM\ oder\ TCP)}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00007}00007\ \textcolor{comment}{\ *\ \ \ VERBINDEN\ \ -\/>\ nicht\ blockierender\ Verbindungsaufbau\ (hoechstens\ 5\ s)}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00007}00007\ \textcolor{comment}{\ *\ \ \ VERBINDEN\ \ -\/>\ nicht\ blockierender\ Verbindungsaufbau\ (hoechstens\ 10\ s)}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00008}00008\ \textcolor{comment}{\ *\ \ \ WARTEN\ \ \ \ \ -\/>\ auf\ die\ erste\ STATUS-\/Nachricht\ warten\ und\ daraus\ die}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00009}00009\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Session-\/ID\ uebernehmen\ (hoechstens\ 1\ s,\ sonst\ neu\ verbinden)}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00010}00010\ \textcolor{comment}{\ *\ \ \ ONLINE\ \ \ \ \ -\/>\ alle\ 100\ ms\ HEARTBEAT\ mit\ der\ Sollstufe\ (nur\ wenn\ eine\ Stufe}}
@@ -19,21 +19,20 @@
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00015}00015\ \textcolor{comment}{\ *\ Der\ Thread\ ist\ der\ einzige\ Schreiber\ von\ link\_status\ und\ der\ einzige}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00016}00016\ \textcolor{comment}{\ *\ Nutzer\ von\ crypto\_seal/crypto\_open\ (siehe\ crypto\_utils.h).}}
 \DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00017}00017\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00018}00018\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00019}00019\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00020}00020\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00021}00021\ \textcolor{preprocessor}{\#ifndef\ PI1\_BT\_CLIENT\_H}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00022}00022\ \textcolor{preprocessor}{\#define\ PI1\_BT\_CLIENT\_H}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00023}00023\ }
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00024}00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{transport_8h}{transport.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00025}00025\ }
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00026}\mbox{\hyperlink{structcomm__cfg__t}{00026}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00027}\mbox{\hyperlink{structcomm__cfg__t_abe9d3095c1e3203dedf0b9f7f4e0dce8}{00027}}\ \ \ \ \ \mbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ \mbox{\hyperlink{structcomm__cfg__t_abe9d3095c1e3203dedf0b9f7f4e0dce8}{transport}};\ \textcolor{comment}{/*\ Ziel:\ RFCOMM-\/Adresse\ oder\ TCP-\/Host/Port\ */}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00028}00028\ \}\ \mbox{\hyperlink{structcomm__cfg__t}{comm\_cfg\_t}};}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00029}00029\ }
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00030}00030\ \textcolor{comment}{/*\ arg\ zeigt\ auf\ ein\ comm\_cfg\_t,\ das\ bis\ zum\ Thread-\/Ende\ gueltig\ bleibt.\ */}}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00031}00031\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{bt__client_8h_a37e0ba3f2ec411cd88f01a3625e2ce5b}{comm\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00032}00032\ }
-\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00033}00033\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_BT\_CLIENT\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00018}00018\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00019}00019\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00020}00020\ \textcolor{preprocessor}{\#ifndef\ PI1\_BT\_CLIENT\_H}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00021}00021\ \textcolor{preprocessor}{\#define\ PI1\_BT\_CLIENT\_H}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00023}00023\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{transport_8h}{transport.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00025}\doxymbox{\hyperlink{structcomm__cfg__t}{00025}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00026}\doxymbox{\hyperlink{structcomm__cfg__t_abe9d3095c1e3203dedf0b9f7f4e0dce8}{00026}}\ \ \ \ \ \doxymbox{\hyperlink{structtransport__cfg__t}{transport\_cfg\_t}}\ \doxymbox{\hyperlink{structcomm__cfg__t_abe9d3095c1e3203dedf0b9f7f4e0dce8}{transport}};\ \textcolor{comment}{/*\ Ziel:\ RFCOMM-\/Adresse\ oder\ TCP-\/Host/Port\ */}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00027}00027\ \}\ \doxymbox{\hyperlink{structcomm__cfg__t}{comm\_cfg\_t}};}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00029}00029\ \textcolor{comment}{/*\ arg\ zeigt\ auf\ ein\ comm\_cfg\_t,\ das\ bis\ zum\ Thread-\/Ende\ gueltig\ bleibt.\ */}}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00030}00030\ \textcolor{keywordtype}{void}\ *\doxymbox{\hyperlink{bt__client_8c_a37e0ba3f2ec411cd88f01a3625e2ce5b}{comm\_thread}}(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{bt__client_8h_source_l00032}00032\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PI1\_BT\_CLIENT\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

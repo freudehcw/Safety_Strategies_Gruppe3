@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/common/transport.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d2/d02/transport_8h_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/d02/transport_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,129 +121,147 @@ $(function(){initNavTree('d2/d02/transport_8h_source.html','../../',''); });
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * simulierter Pi 2, genau eine Verbindung). Protokoll und Kryptografie sind</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * fuer beide Uebertragungsarten identisch und liegen nicht hier.</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * Kein Aufruf blockiert laenger als der uebergebene Timeout. Sockets sind</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * nicht blockierend; gewartet wird nur mit poll(). Deshalb ist auch der</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * Verbindungsaufbau zweigeteilt (transport_connect_start/_poll): Ein</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * RFCOMM-Verbindungsaufbau kann mehrere Sekunden dauern und darf den</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * Kommunikations-Thread nicht aufhalten.</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5),</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifndef TRANSPORT_H</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#define TRANSPORT_H</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * RFCOMM-Sockets verlangen BT_SECURITY_HIGH: Verbindungen sind nur zwischen</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * Geraeten moeglich, die mit Bestaetigung des Zahlencodes gekoppelt wurden.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * Kein Aufruf blockiert laenger als der uebergebene Timeout. Sockets sind</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * nicht blockierend; gewartet wird nur mit poll(). Deshalb ist auch der</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * Verbindungsaufbau zweigeteilt (transport_connect_start/_poll): Ein</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * RFCOMM-Verbindungsaufbau kann mehrere Sekunden dauern und darf den</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * Kommunikations-Thread nicht aufhalten.</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Opus 5.5).</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifndef TRANSPORT_H</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define TRANSPORT_H</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">/* Uebertragungsart */</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ab7b493e047031c90af14faf4d4e5e2d8">   28</a></span><span class="preprocessor">#define TRANSPORT_KIND_TCP    1U</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ab6a8b64a896f69c8a59a6e70702b4c8f">   29</a></span><span class="preprocessor">#define TRANSPORT_KIND_RFCOMM 2U</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">   31</a></span><span class="preprocessor">#define TRANSPORT_HOST_LEN    64U </span><span class="comment">/* IPv4-Adresse als Text, inkl. &#39;\0&#39; */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">   32</a></span><span class="preprocessor">#define TRANSPORT_BTADDR_LEN  18U </span><span class="comment">/* &quot;AA:BB:CC:DD:EE:FF&quot; inkl. &#39;\0&#39; */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">/* Rueckgabewerte */</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#a1482736ea3259a0988b54f13221ab663">   35</a></span><span class="preprocessor">#define TRANSPORT_OK          0</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#aa31347a33d3ee8b3d7b3d4183ad9fa07">   36</a></span><span class="preprocessor">#define TRANSPORT_PENDING     1  </span><span class="comment">/* Verbindungsaufbau laeuft noch / nichts angenommen */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#af7fe4f10caa0eb31ea0ee77dcaf49a1e">   37</a></span><span class="preprocessor">#define TRANSPORT_ERR        (-1) </span><span class="comment">/* Fehler; Verbindung ist geschlossen */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#afb8398951132d18dd585e89e3e88b350">   38</a></span><span class="preprocessor">#define TRANSPORT_CLOSED     (-2) </span><span class="comment">/* Gegenseite hat die Verbindung geschlossen */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html">   40</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">   41</a></span>    uint8_t <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">kind</a>;                        <span class="comment">/* TRANSPORT_KIND_TCP oder _RFCOMM */</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681">   42</a></span>    <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681">host</a>[<a class="code hl_define" href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">TRANSPORT_HOST_LEN</a>];     <span class="comment">/* TCP: Adresse (Client: Ziel, Server: Bind-Adresse) */</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577">   43</a></span>    uint16_t <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577">tcp_port</a>;                   <span class="comment">/* TCP: Port */</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a68901139697d02c042cc184bd71816f9">   44</a></span>    <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a68901139697d02c042cc184bd71816f9">bt_addr</a>[<a class="code hl_define" href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a>]; <span class="comment">/* RFCOMM-Client: Adresse des Servers */</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a5e5560db9ef8bf12e027f5787ce0ef78">   45</a></span>    uint8_t <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a5e5560db9ef8bf12e027f5787ce0ef78">rfcomm_channel</a>;              <span class="comment">/* RFCOMM: Kanal (Standard CFG_RFCOMM_CHANNEL) */</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>} <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/* Uebertragungsart */</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ab7b493e047031c90af14faf4d4e5e2d8">   30</a></span><span class="preprocessor">#define TRANSPORT_KIND_TCP    1U</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ab6a8b64a896f69c8a59a6e70702b4c8f">   31</a></span><span class="preprocessor">#define TRANSPORT_KIND_RFCOMM 2U</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">   33</a></span><span class="preprocessor">#define TRANSPORT_HOST_LEN    64U </span><span class="comment">/* IPv4-Adresse als Text, inkl. &#39;\0&#39; */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">   34</a></span><span class="preprocessor">#define TRANSPORT_BTADDR_LEN  18U </span><span class="comment">/* &quot;AA:BB:CC:DD:EE:FF&quot; inkl. &#39;\0&#39; */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* Rueckgabewerte */</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#a1482736ea3259a0988b54f13221ab663">   37</a></span><span class="preprocessor">#define TRANSPORT_OK          0</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#aa31347a33d3ee8b3d7b3d4183ad9fa07">   38</a></span><span class="preprocessor">#define TRANSPORT_PENDING     1  </span><span class="comment">/* Verbindungsaufbau laeuft noch / nichts angenommen */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#af7fe4f10caa0eb31ea0ee77dcaf49a1e">   39</a></span><span class="preprocessor">#define TRANSPORT_ERR        (-1) </span><span class="comment">/* Fehler; Verbindung ist geschlossen */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../d2/d02/transport_8h.html#afb8398951132d18dd585e89e3e88b350">   40</a></span><span class="preprocessor">#define TRANSPORT_CLOSED     (-2) </span><span class="comment">/* Gegenseite hat die Verbindung geschlossen */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html">   42</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">   43</a></span>    uint8_t <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">kind</a>;                        <span class="comment">/* TRANSPORT_KIND_TCP oder _RFCOMM */</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681">   44</a></span>    <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681">host</a>[<a class="code hl_define" href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">TRANSPORT_HOST_LEN</a>];     <span class="comment">/* TCP: Adresse (Client: Ziel, Server: Bind-Adresse) */</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577">   45</a></span>    uint16_t <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577">tcp_port</a>;                   <span class="comment">/* TCP: Port */</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a68901139697d02c042cc184bd71816f9">   46</a></span>    <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a68901139697d02c042cc184bd71816f9">bt_addr</a>[<a class="code hl_define" href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a>]; <span class="comment">/* RFCOMM-Client: Adresse des Servers */</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../d4/de2/structtransport__cfg__t.html#a5e5560db9ef8bf12e027f5787ce0ef78">   47</a></span>    uint8_t <a class="code hl_variable" href="../../d4/de2/structtransport__cfg__t.html#a5e5560db9ef8bf12e027f5787ce0ef78">rfcomm_channel</a>;              <span class="comment">/* RFCOMM: Kanal (Standard CFG_RFCOMM_CHANNEL) */</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>} <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a>;</div>
 </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="foldopen" id="foldopen00048" data-start="{" data-end="};">
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../d3/d4e/structtransport__t.html">   48</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">   49</a></span>    int32_t <a class="code hl_variable" href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">fd</a>;   <span class="comment">/* -1 = nicht offen */</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">   50</a></span>    uint8_t <a class="code hl_variable" href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">kind</a>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>} <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="../../d3/d4e/structtransport__t.html">   50</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">   51</a></span>    int32_t <a class="code hl_variable" href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">fd</a>;   <span class="comment">/* -1 = nicht offen */</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">   52</a></span>    uint8_t <a class="code hl_variable" href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">kind</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>} <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a>;</div>
 </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">/* Markiert t als geschlossen (fd = -1). Vor der ersten Verwendung aufrufen. */</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d02/transport_8h.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">/* true, wenn t einen offenen Socket hat. */</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d2/d02/transport_8h.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">/* Schliesst den Socket (falls offen). */</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d02/transport_8h.html#a27636db38721c56e48305098d177e61e">transport_close</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">/* --- Client ---------------------------------------------------------------- */</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">/* Markiert t als geschlossen (fd = -1). Vor der ersten Verwendung aufrufen. */</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment">/* true, wenn t einen offenen Socket hat. */</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">/* Schliesst den Socket (falls offen). */</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a27636db38721c56e48305098d177e61e">transport_close</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t);</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment"> * Startet den Verbindungsaufbau (nicht blockierend). TRANSPORT_OK = sofort</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"> * verbunden, TRANSPORT_PENDING = laeuft, weiter mit transport_connect_poll(),</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment"> * TRANSPORT_ERR = fehlgeschlagen.</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment"> * Wartet hoechstens timeout_ms auf den Abschluss des Verbindungsaufbaus.</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment"> * TRANSPORT_OK = verbunden, TRANSPORT_PENDING = laeuft noch,</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment"> * TRANSPORT_ERR = fehlgeschlagen (Socket geschlossen).</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, int32_t timeout_ms);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">/* --- Server ---------------------------------------------------------------- */</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">/* --- Client ---------------------------------------------------------------- */</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment"> * Startet den Verbindungsaufbau (nicht blockierend). TRANSPORT_OK = sofort</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> * verbunden, TRANSPORT_PENDING = laeuft, weiter mit transport_connect_poll(),</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment"> * TRANSPORT_ERR = fehlgeschlagen.</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment"> * Wartet hoechstens timeout_ms auf den Abschluss des Verbindungsaufbaus.</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment"> * TRANSPORT_OK = verbunden, TRANSPORT_PENDING = laeuft noch,</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment"> * TRANSPORT_ERR = fehlgeschlagen (Socket geschlossen).</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, int32_t timeout_ms);</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">/* Oeffnet einen lauschenden Socket. TRANSPORT_OK oder TRANSPORT_ERR. */</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> * Wartet hoechstens timeout_ms auf eine Verbindung. TRANSPORT_OK = conn ist</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment"> * verbunden, TRANSPORT_PENDING = keine Verbindung, TRANSPORT_ERR = Fehler.</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *conn, int32_t timeout_ms);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">/* --- Senden und Empfangen -------------------------------------------------- */</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">/* --- Server ---------------------------------------------------------------- */</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment">/* Oeffnet einen lauschenden Socket. TRANSPORT_OK oder TRANSPORT_ERR. */</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a> *cfg);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"> * Wartet hoechstens timeout_ms auf eine Verbindung. TRANSPORT_OK = conn ist</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment"> * verbunden, TRANSPORT_PENDING = keine Verbindung, TRANSPORT_ERR = Fehler.</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *listener, <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *conn, int32_t timeout_ms);</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment"> * Sendet genau len Bytes; wartet dafuer insgesamt hoechstens timeout_ms.</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment"> * TRANSPORT_OK oder TRANSPORT_ERR. Bei TRANSPORT_ERR ist der Frame</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment"> * moeglicherweise nur teilweise gesendet: Der Aufrufer muss die Verbindung</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment"> * abbauen, weil der Datenstrom nicht mehr synchron ist.</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> len, int32_t timeout_ms);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment"> * Wartet hoechstens timeout_ms auf Daten und liest hoechstens cap Bytes.</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> * TRANSPORT_OK (got = Anzahl, 0 bei Timeout), TRANSPORT_CLOSED oder TRANSPORT_ERR.</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>int32_t <a class="code hl_function" href="../../d2/d02/transport_8h.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, uint8_t *buf, <span class="keywordtype">size_t</span> cap, <span class="keywordtype">size_t</span> *got, int32_t timeout_ms);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="preprocessor">#endif </span><span class="comment">/* TRANSPORT_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="astructtransport__cfg__t_html"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00040">transport.h:40</a></div></div>
-<div class="ttc" id="astructtransport__cfg__t_html_a0cf2145458680fafa5aa6deb33917531"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">transport_cfg_t::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdef"><b>Definition</b> <a href="#l00041">transport.h:41</a></div></div>
-<div class="ttc" id="astructtransport__cfg__t_html_a4017a1e1c66a093e7fbb2070c4563681"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681">transport_cfg_t::host</a></div><div class="ttdeci">char_t host[TRANSPORT_HOST_LEN]</div><div class="ttdef"><b>Definition</b> <a href="#l00042">transport.h:42</a></div></div>
-<div class="ttc" id="astructtransport__cfg__t_html_a410c3f956e3213d774dc570e4c63f577"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577">transport_cfg_t::tcp_port</a></div><div class="ttdeci">uint16_t tcp_port</div><div class="ttdef"><b>Definition</b> <a href="#l00043">transport.h:43</a></div></div>
-<div class="ttc" id="astructtransport__cfg__t_html_a5e5560db9ef8bf12e027f5787ce0ef78"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a5e5560db9ef8bf12e027f5787ce0ef78">transport_cfg_t::rfcomm_channel</a></div><div class="ttdeci">uint8_t rfcomm_channel</div><div class="ttdef"><b>Definition</b> <a href="#l00045">transport.h:45</a></div></div>
-<div class="ttc" id="astructtransport__cfg__t_html_a68901139697d02c042cc184bd71816f9"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a68901139697d02c042cc184bd71816f9">transport_cfg_t::bt_addr</a></div><div class="ttdeci">char_t bt_addr[TRANSPORT_BTADDR_LEN]</div><div class="ttdef"><b>Definition</b> <a href="#l00044">transport.h:44</a></div></div>
-<div class="ttc" id="astructtransport__t_html"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html">transport_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00048">transport.h:48</a></div></div>
-<div class="ttc" id="astructtransport__t_html_a039995349e36e2b30d261d2065f5d51f"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">transport_t::fd</a></div><div class="ttdeci">int32_t fd</div><div class="ttdef"><b>Definition</b> <a href="#l00049">transport.h:49</a></div></div>
-<div class="ttc" id="astructtransport__t_html_a1bf86eafe7744a0047eca951fbf61d88"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">transport_t::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdef"><b>Definition</b> <a href="#l00050">transport.h:50</a></div></div>
-<div class="ttc" id="atransport_8h_html_a27636db38721c56e48305098d177e61e"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a27636db38721c56e48305098d177e61e">transport_close</a></div><div class="ttdeci">void transport_close(transport_t *t)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00047">transport.c:47</a></div></div>
-<div class="ttc" id="atransport_8h_html_a3bc13fdcbc9528fedf518857d0fb5b36"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a></div><div class="ttdeci">int32_t transport_connect_start(transport_t *t, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00171">transport.c:171</a></div></div>
-<div class="ttc" id="atransport_8h_html_a562265bd82f2d44aca36b489745948cb"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a></div><div class="ttdeci">bool transport_is_open(const transport_t *t)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00042">transport.c:42</a></div></div>
-<div class="ttc" id="atransport_8h_html_a5d7303e873b6681c5abad5ff1a0a29ab"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a></div><div class="ttdeci">int32_t transport_recv(transport_t *t, uint8_t *buf, size_t cap, size_t *got, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00358">transport.c:358</a></div></div>
-<div class="ttc" id="atransport_8h_html_a5e5c020275ff7e9f4c612c3b2d3684ab"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a></div><div class="ttdeci">int32_t transport_connect_poll(transport_t *t, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00189">transport.c:189</a></div></div>
-<div class="ttc" id="atransport_8h_html_a600b968216d1344d1c5311ee2767b5df"><div class="ttname"><a href="../../d2/d02/transport_8h.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a></div><div class="ttdeci">void transport_init(transport_t *t)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00034">transport.c:34</a></div></div>
-<div class="ttc" id="atransport_8h_html_aa03405a486d8a54a74cc69b1a8bf3c6d"><div class="ttname"><a href="../../d2/d02/transport_8h.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a></div><div class="ttdeci">int32_t transport_listen(transport_t *listener, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00273">transport.c:273</a></div></div>
-<div class="ttc" id="atransport_8h_html_ab302271a414a0cab830163d5748062f3"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a></div><div class="ttdeci">#define TRANSPORT_BTADDR_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00032">transport.h:32</a></div></div>
-<div class="ttc" id="atransport_8h_html_ac0b928558b9b1e6a8df7b17f1e4b7582"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">TRANSPORT_HOST_LEN</a></div><div class="ttdeci">#define TRANSPORT_HOST_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00031">transport.h:31</a></div></div>
-<div class="ttc" id="atransport_8h_html_ae8128ea567895ddbeefa3b0f71db772f"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a></div><div class="ttdeci">int32_t transport_accept(transport_t *listener, transport_t *conn, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00291">transport.c:291</a></div></div>
-<div class="ttc" id="atransport_8h_html_ae8fbef754b9f4e04f7e5cad13a140ad7"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a></div><div class="ttdeci">int32_t transport_send(transport_t *t, const uint8_t *buf, size_t len, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00323">transport.c:323</a></div></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">/* --- Senden und Empfangen -------------------------------------------------- */</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment"> * Sendet genau len Bytes; wartet dafuer insgesamt hoechstens timeout_ms.</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment"> * TRANSPORT_OK oder TRANSPORT_ERR. Bei TRANSPORT_ERR ist der Frame</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment"> * moeglicherweise nur teilweise gesendet: Der Aufrufer muss die Verbindung</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment"> * abbauen, weil der Datenstrom nicht mehr synchron ist.</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, <span class="keyword">const</span> uint8_t *buf, <span class="keywordtype">size_t</span> len, int32_t timeout_ms);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * Wartet hoechstens timeout_ms auf Daten und liest hoechstens cap Bytes.</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> * TRANSPORT_OK (got = Anzahl, 0 bei Timeout), TRANSPORT_CLOSED oder TRANSPORT_ERR.</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a>(<a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *t, uint8_t *buf, <span class="keywordtype">size_t</span> cap, <span class="keywordtype">size_t</span> *got, int32_t timeout_ms);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment">/* --- Bluetooth-Adressen ----------------------------------------------------- */</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment">/* true, wenn bt_addr eine gueltige Bluetooth-Adresse &quot;AA:BB:CC:DD:EE:FF&quot; ist.</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment"> * Ohne BlueZ gebaut immer false. */</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d2/d62/transport_8c.html#a16e9a26eb80cf2fd2041f7c0e6e2f00b">transport_bt_addr_valid</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *bt_addr);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment"> * Vergleicht die Adresse der Gegenstelle einer RFCOMM-Verbindung mit bt_addr</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment"> * (die Adresse stammt vom Kernel, nicht aus einer Nachricht).</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment"> * 1 = gleich, 0 = andere Gegenstelle, TRANSPORT_ERR = nicht pruefbar</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment"> * (keine RFCOMM-Verbindung, ungueltige Adresse oder ohne BlueZ gebaut).</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>int32_t <a class="code hl_function" href="../../d2/d62/transport_8c.html#ae3f5edd63f3bd8f6f73839b2a532660d">transport_peer_is</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/d4e/structtransport__t.html">transport_t</a> *conn, <span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *bt_addr);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="preprocessor">#endif </span><span class="comment">/* TRANSPORT_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="astructtransport__cfg__t_html"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html">transport_cfg_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00042">transport.h:42</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html_a0cf2145458680fafa5aa6deb33917531"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a0cf2145458680fafa5aa6deb33917531">transport_cfg_t::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdef"><b>Definition</b> <a href="#l00043">transport.h:43</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html_a4017a1e1c66a093e7fbb2070c4563681"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a4017a1e1c66a093e7fbb2070c4563681">transport_cfg_t::host</a></div><div class="ttdeci">char_t host[TRANSPORT_HOST_LEN]</div><div class="ttdef"><b>Definition</b> <a href="#l00044">transport.h:44</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html_a410c3f956e3213d774dc570e4c63f577"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577">transport_cfg_t::tcp_port</a></div><div class="ttdeci">uint16_t tcp_port</div><div class="ttdef"><b>Definition</b> <a href="#l00045">transport.h:45</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html_a5e5560db9ef8bf12e027f5787ce0ef78"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a5e5560db9ef8bf12e027f5787ce0ef78">transport_cfg_t::rfcomm_channel</a></div><div class="ttdeci">uint8_t rfcomm_channel</div><div class="ttdef"><b>Definition</b> <a href="#l00047">transport.h:47</a></div></div>
+<div class="ttc" id="astructtransport__cfg__t_html_a68901139697d02c042cc184bd71816f9"><div class="ttname"><a href="../../d4/de2/structtransport__cfg__t.html#a68901139697d02c042cc184bd71816f9">transport_cfg_t::bt_addr</a></div><div class="ttdeci">char_t bt_addr[TRANSPORT_BTADDR_LEN]</div><div class="ttdef"><b>Definition</b> <a href="#l00046">transport.h:46</a></div></div>
+<div class="ttc" id="astructtransport__t_html"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html">transport_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00050">transport.h:50</a></div></div>
+<div class="ttc" id="astructtransport__t_html_a039995349e36e2b30d261d2065f5d51f"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html#a039995349e36e2b30d261d2065f5d51f">transport_t::fd</a></div><div class="ttdeci">int32_t fd</div><div class="ttdef"><b>Definition</b> <a href="#l00051">transport.h:51</a></div></div>
+<div class="ttc" id="astructtransport__t_html_a1bf86eafe7744a0047eca951fbf61d88"><div class="ttname"><a href="../../d3/d4e/structtransport__t.html#a1bf86eafe7744a0047eca951fbf61d88">transport_t::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdef"><b>Definition</b> <a href="#l00052">transport.h:52</a></div></div>
+<div class="ttc" id="atransport_8c_html_a16e9a26eb80cf2fd2041f7c0e6e2f00b"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a16e9a26eb80cf2fd2041f7c0e6e2f00b">transport_bt_addr_valid</a></div><div class="ttdeci">bool transport_bt_addr_valid(const char_t *bt_addr)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00415">transport.c:415</a></div></div>
+<div class="ttc" id="atransport_8c_html_a27636db38721c56e48305098d177e61e"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a27636db38721c56e48305098d177e61e">transport_close</a></div><div class="ttdeci">void transport_close(transport_t *t)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00046">transport.c:46</a></div></div>
+<div class="ttc" id="atransport_8c_html_a3bc13fdcbc9528fedf518857d0fb5b36"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a3bc13fdcbc9528fedf518857d0fb5b36">transport_connect_start</a></div><div class="ttdeci">int32_t transport_connect_start(transport_t *t, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00194">transport.c:194</a></div></div>
+<div class="ttc" id="atransport_8c_html_a562265bd82f2d44aca36b489745948cb"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a562265bd82f2d44aca36b489745948cb">transport_is_open</a></div><div class="ttdeci">bool transport_is_open(const transport_t *t)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00041">transport.c:41</a></div></div>
+<div class="ttc" id="atransport_8c_html_a5d7303e873b6681c5abad5ff1a0a29ab"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a5d7303e873b6681c5abad5ff1a0a29ab">transport_recv</a></div><div class="ttdeci">int32_t transport_recv(transport_t *t, uint8_t *buf, size_t cap, size_t *got, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00382">transport.c:382</a></div></div>
+<div class="ttc" id="atransport_8c_html_a5e5c020275ff7e9f4c612c3b2d3684ab"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a5e5c020275ff7e9f4c612c3b2d3684ab">transport_connect_poll</a></div><div class="ttdeci">int32_t transport_connect_poll(transport_t *t, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00212">transport.c:212</a></div></div>
+<div class="ttc" id="atransport_8c_html_a600b968216d1344d1c5311ee2767b5df"><div class="ttname"><a href="../../d2/d62/transport_8c.html#a600b968216d1344d1c5311ee2767b5df">transport_init</a></div><div class="ttdeci">void transport_init(transport_t *t)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00033">transport.c:33</a></div></div>
+<div class="ttc" id="atransport_8c_html_aa03405a486d8a54a74cc69b1a8bf3c6d"><div class="ttname"><a href="../../d2/d62/transport_8c.html#aa03405a486d8a54a74cc69b1a8bf3c6d">transport_listen</a></div><div class="ttdeci">int32_t transport_listen(transport_t *listener, const transport_cfg_t *cfg)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00297">transport.c:297</a></div></div>
+<div class="ttc" id="atransport_8c_html_ae3f5edd63f3bd8f6f73839b2a532660d"><div class="ttname"><a href="../../d2/d62/transport_8c.html#ae3f5edd63f3bd8f6f73839b2a532660d">transport_peer_is</a></div><div class="ttdeci">int32_t transport_peer_is(const transport_t *conn, const char_t *bt_addr)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00428">transport.c:428</a></div></div>
+<div class="ttc" id="atransport_8c_html_ae8128ea567895ddbeefa3b0f71db772f"><div class="ttname"><a href="../../d2/d62/transport_8c.html#ae8128ea567895ddbeefa3b0f71db772f">transport_accept</a></div><div class="ttdeci">int32_t transport_accept(transport_t *listener, transport_t *conn, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00315">transport.c:315</a></div></div>
+<div class="ttc" id="atransport_8c_html_ae8fbef754b9f4e04f7e5cad13a140ad7"><div class="ttname"><a href="../../d2/d62/transport_8c.html#ae8fbef754b9f4e04f7e5cad13a140ad7">transport_send</a></div><div class="ttdeci">int32_t transport_send(transport_t *t, const uint8_t *buf, size_t len, int32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d62/transport_8c_source.html#l00347">transport.c:347</a></div></div>
+<div class="ttc" id="atransport_8h_html_ab302271a414a0cab830163d5748062f3"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ab302271a414a0cab830163d5748062f3">TRANSPORT_BTADDR_LEN</a></div><div class="ttdeci">#define TRANSPORT_BTADDR_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00034">transport.h:34</a></div></div>
+<div class="ttc" id="atransport_8h_html_ac0b928558b9b1e6a8df7b17f1e4b7582"><div class="ttname"><a href="../../d2/d02/transport_8h.html#ac0b928558b9b1e6a8df7b17f1e4b7582">TRANSPORT_HOST_LEN</a></div><div class="ttdeci">#define TRANSPORT_HOST_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00033">transport.h:33</a></div></div>
 <div class="ttc" id="atypes_8h_html"><div class="ttname"><a href="../../d9/d49/types_8h.html">types.h</a></div></div>
-<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00017">types.h:17</a></div></div>
+<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00016">types.h:16</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -230,7 +269,7 @@ $(function(){initNavTree('d2/d02/transport_8h_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../d2/d02/transport_8h.html">transport.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

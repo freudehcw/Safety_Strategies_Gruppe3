@@ -1,6 +1,6 @@
 \doxysection{session.\+h}
 \hypertarget{session_8h_source}{}\label{session_8h_source}\index{src/common/session.h@{src/common/session.h}}
-\mbox{\hyperlink{session_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{session_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{session_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{session_8h_source_l00002}00002\ \textcolor{comment}{\ *\ session.h\ -\/\ Session-\/ID\ und\ Sequenznummern\ einer\ Verbindung}}
@@ -15,61 +15,60 @@
 \DoxyCodeLine{\Hypertarget{session_8h_source_l00011}00011\ \textcolor{comment}{\ *\ Die\ Funktionen\ werten\ nur\ Zahlen\ aus.\ Das\ GCM-\/Tag\ muss\ VORHER\ gueltig}}
 \DoxyCodeLine{\Hypertarget{session_8h_source_l00012}00012\ \textcolor{comment}{\ *\ sein\ (Pruefreihenfolge\ Tag,\ Session-\/ID,\ Sequenznummer,\ Wertebereich).}}
 \DoxyCodeLine{\Hypertarget{session_8h_source_l00013}00013\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00014}00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5),}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00015}00015\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00016}00016\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00017}00017\ \textcolor{preprocessor}{\#ifndef\ SESSION\_H}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00018}00018\ \textcolor{preprocessor}{\#define\ SESSION\_H}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00019}00019\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00022}00022\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00023}00023\ \textcolor{comment}{/*\ Rueckgabewerte\ von\ session\_check\_rx()\ und\ session\_next\_tx\_seq()\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00024}\mbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{00024}}\ \textcolor{preprocessor}{\#define\ SESSION\_OK\ \ \ \ \ \ \ \ \ \ \ \ 0}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00025}\mbox{\hyperlink{session_8h_ae3eec06c73849633b1f320150d631049}{00025}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_INACTIVE\ \ (-\/1)\ }\textcolor{comment}{/*\ keine\ Session\ vorhanden\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00026}\mbox{\hyperlink{session_8h_a04fa8126f9bf2a5b1a27f2e67356cee7}{00026}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_ID\ \ \ \ \ \ \ \ (-\/2)\ }\textcolor{comment}{/*\ fremde\ Session-\/ID\ -\/>\ verwerfen\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00027}\mbox{\hyperlink{session_8h_a3ebf44357ad0db0bb2009f60764e6a38}{00027}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_OLD\_SEQ\ \ \ (-\/3)\ }\textcolor{comment}{/*\ Sequenznummer\ <=\ zuletzt\ akzeptierte\ -\/>\ verwerfen\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00028}\mbox{\hyperlink{session_8h_a60c7e350f1c974ee5fc3e5ce3b0b5d9b}{00028}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_EXHAUSTED\ (-\/4)\ }\textcolor{comment}{/*\ eigene\ Sequenznummer\ hat\ UINT32\_MAX\ erreicht\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00029}\mbox{\hyperlink{session_8h_a3bbcc2bd0839ddd2f762290d327d187d}{00029}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_RANDOM\ \ \ \ (-\/5)\ }\textcolor{comment}{/*\ getrandom()\ fehlgeschlagen\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00030}\mbox{\hyperlink{session_8h_af26639c1389300e23ca164ea073b08df}{00030}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_ARG\ \ \ \ \ \ \ (-\/6)\ }\textcolor{comment}{/*\ ungueltiges\ Argument\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00031}00031\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00032}\mbox{\hyperlink{structsession__t}{00032}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00033}\mbox{\hyperlink{structsession__t_af3fd73872b1874677ef03bcd4b41d8e4}{00033}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structsession__t_af3fd73872b1874677ef03bcd4b41d8e4}{active}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ true,\ sobald\ die\ Session-\/ID\ bekannt\ ist\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00034}\mbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{00034}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{id}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Session-\/ID\ dieser\ Verbindung\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00035}\mbox{\hyperlink{structsession__t_a028f76f575848ea6e1c6a2eb65340e78}{00035}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsession__t_a028f76f575848ea6e1c6a2eb65340e78}{tx\_seq}};\ \ \ \ \ \ \textcolor{comment}{/*\ zuletzt\ vergebene\ eigene\ Sequenznummer\ (0\ =\ noch\ keine)\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00036}\mbox{\hyperlink{structsession__t_a655c066dc9dc0b1aa8f12d36f5d93c92}{00036}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structsession__t_a655c066dc9dc0b1aa8f12d36f5d93c92}{rx\_last\_seq}};\ \textcolor{comment}{/*\ zuletzt\ akzeptierte\ Sequenznummer\ der\ Gegenseite\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00037}00037\ \}\ \mbox{\hyperlink{structsession__t}{session\_t}};}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00038}00038\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00039}00039\ \textcolor{comment}{/*\ Setzt\ die\ Session\ zurueck\ (inaktiv,\ alle\ Zaehler\ 0),\ z.\ B.\ nach\ Verbindungsabbau.\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00040}00040\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{session_8h_ae8c50eb2750e2e8eaf63363287d438b6}{session\_reset}}(\mbox{\hyperlink{structsession__t}{session\_t}}\ *s);}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00041}00041\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00042}00042\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00043}00043\ \textcolor{comment}{\ *\ Server-\/Seite:\ neue\ zufaellige\ Session-\/ID\ (getrandom),\ Zaehler\ auf\ 0,}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00044}00044\ \textcolor{comment}{\ *\ Session\ aktiv.\ SESSION\_OK\ oder\ SESSION\_ERR\_RANDOM\ /\ SESSION\_ERR\_ARG.}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00045}00045\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00046}00046\ int32\_t\ \mbox{\hyperlink{session_8h_ab8490cc909bb2f26522322725e0c509b}{session\_start\_server}}(\mbox{\hyperlink{structsession__t}{session\_t}}\ *s);}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00047}00047\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00048}00048\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00049}00049\ \textcolor{comment}{\ *\ Client-\/Seite:\ uebernimmt\ Session-\/ID\ und\ Sequenznummer\ aus\ der\ ersten}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00050}00050\ \textcolor{comment}{\ *\ gueltigen\ Nachricht\ der\ Gegenseite\ (Tag\ bereits\ geprueft).\ Die\ eigene}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00051}00051\ \textcolor{comment}{\ *\ erste\ Nachricht\ traegt\ danach\ die\ Sequenznummer\ 1.}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00052}00052\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00053}00053\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{session_8h_a1c4a0989b25b5b2605988b9382b29bfe}{session\_adopt}}(\mbox{\hyperlink{structsession__t}{session\_t}}\ *s,\ uint32\_t\ \textcolor{keywordtype}{id},\ uint32\_t\ seq);}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00054}00054\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00055}00055\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00056}00056\ \textcolor{comment}{\ *\ Prueft\ Session-\/ID\ und\ Sequenznummer\ einer\ empfangenen\ Nachricht.\ Nur\ bei}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00057}00057\ \textcolor{comment}{\ *\ SESSION\_OK\ wird\ die\ Sequenznummer\ als\ zuletzt\ akzeptierte\ gespeichert.}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00058}00058\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00059}00059\ int32\_t\ \mbox{\hyperlink{session_8h_af3519f6980c7b237e85beadc62428a8f}{session\_check\_rx}}(\mbox{\hyperlink{structsession__t}{session\_t}}\ *s,\ uint32\_t\ \textcolor{keywordtype}{id},\ uint32\_t\ seq);}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00060}00060\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00061}00061\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00062}00062\ \textcolor{comment}{\ *\ Liefert\ die\ Sequenznummer\ fuer\ die\ naechste\ eigene\ Nachricht\ (1,\ 2,\ ...).}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00063}00063\ \textcolor{comment}{\ *\ Ist\ UINT32\_MAX\ bereits\ vergeben,\ wird\ SESSION\_ERR\_EXHAUSTED\ geliefert:\ Der}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00064}00064\ \textcolor{comment}{\ *\ Aufrufer\ muss\ die\ Verbindung\ abbauen;\ nach\ dem\ Neuaufbau\ gibt\ es\ eine\ neue}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00065}00065\ \textcolor{comment}{\ *\ Session\ und\ die\ Zaehlung\ beginnt\ wieder\ bei\ 1\ (kein\ Ueberlauf,\ Abschnitt\ 5.2).}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00066}00066\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00067}00067\ int32\_t\ \mbox{\hyperlink{session_8h_a29618332d126bfbd91341a6b74ca04a7}{session\_next\_tx\_seq}}(\mbox{\hyperlink{structsession__t}{session\_t}}\ *s,\ uint32\_t\ *seq);}
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00068}00068\ }
-\DoxyCodeLine{\Hypertarget{session_8h_source_l00069}00069\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SESSION\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00014}00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00015}00015\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00016}00016\ \textcolor{preprocessor}{\#ifndef\ SESSION\_H}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00017}00017\ \textcolor{preprocessor}{\#define\ SESSION\_H}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00022}00022\ \textcolor{comment}{/*\ Rueckgabewerte\ von\ session\_check\_rx()\ und\ session\_next\_tx\_seq()\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00023}\doxymbox{\hyperlink{session_8h_ace149ad3911b2bae887b4b65c9ddcd03}{00023}}\ \textcolor{preprocessor}{\#define\ SESSION\_OK\ \ \ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00024}\doxymbox{\hyperlink{session_8h_ae3eec06c73849633b1f320150d631049}{00024}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_INACTIVE\ \ (-\/1)\ }\textcolor{comment}{/*\ keine\ Session\ vorhanden\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00025}\doxymbox{\hyperlink{session_8h_a04fa8126f9bf2a5b1a27f2e67356cee7}{00025}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_ID\ \ \ \ \ \ \ \ (-\/2)\ }\textcolor{comment}{/*\ fremde\ Session-\/ID\ -\/>\ verwerfen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00026}\doxymbox{\hyperlink{session_8h_a3ebf44357ad0db0bb2009f60764e6a38}{00026}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_OLD\_SEQ\ \ \ (-\/3)\ }\textcolor{comment}{/*\ Sequenznummer\ <=\ zuletzt\ akzeptierte\ -\/>\ verwerfen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00027}\doxymbox{\hyperlink{session_8h_a60c7e350f1c974ee5fc3e5ce3b0b5d9b}{00027}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_EXHAUSTED\ (-\/4)\ }\textcolor{comment}{/*\ eigene\ Sequenznummer\ hat\ UINT32\_MAX\ erreicht\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00028}\doxymbox{\hyperlink{session_8h_a3bbcc2bd0839ddd2f762290d327d187d}{00028}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_RANDOM\ \ \ \ (-\/5)\ }\textcolor{comment}{/*\ getrandom()\ fehlgeschlagen\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00029}\doxymbox{\hyperlink{session_8h_af26639c1389300e23ca164ea073b08df}{00029}}\ \textcolor{preprocessor}{\#define\ SESSION\_ERR\_ARG\ \ \ \ \ \ \ (-\/6)\ }\textcolor{comment}{/*\ ungueltiges\ Argument\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00031}\doxymbox{\hyperlink{structsession__t}{00031}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00032}\doxymbox{\hyperlink{structsession__t_af3fd73872b1874677ef03bcd4b41d8e4}{00032}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structsession__t_af3fd73872b1874677ef03bcd4b41d8e4}{active}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ true,\ sobald\ die\ Session-\/ID\ bekannt\ ist\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00033}\doxymbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{00033}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structsession__t_aa42d2d45929cc2cea725d570b6a35b2c}{id}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Session-\/ID\ dieser\ Verbindung\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00034}\doxymbox{\hyperlink{structsession__t_a028f76f575848ea6e1c6a2eb65340e78}{00034}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structsession__t_a028f76f575848ea6e1c6a2eb65340e78}{tx\_seq}};\ \ \ \ \ \ \textcolor{comment}{/*\ zuletzt\ vergebene\ eigene\ Sequenznummer\ (0\ =\ noch\ keine)\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00035}\doxymbox{\hyperlink{structsession__t_a655c066dc9dc0b1aa8f12d36f5d93c92}{00035}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structsession__t_a655c066dc9dc0b1aa8f12d36f5d93c92}{rx\_last\_seq}};\ \textcolor{comment}{/*\ zuletzt\ akzeptierte\ Sequenznummer\ der\ Gegenseite\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00036}00036\ \}\ \doxymbox{\hyperlink{structsession__t}{session\_t}};}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00038}00038\ \textcolor{comment}{/*\ Setzt\ die\ Session\ zurueck\ (inaktiv,\ alle\ Zaehler\ 0),\ z.\ B.\ nach\ Verbindungsabbau.\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00039}00039\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{session_8c_ae8c50eb2750e2e8eaf63363287d438b6}{session\_reset}}(\doxymbox{\hyperlink{structsession__t}{session\_t}}\ *s);}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00041}00041\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00042}00042\ \textcolor{comment}{\ *\ Server-\/Seite:\ neue\ zufaellige\ Session-\/ID\ (getrandom),\ Zaehler\ auf\ 0,}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00043}00043\ \textcolor{comment}{\ *\ Session\ aktiv.\ SESSION\_OK\ oder\ SESSION\_ERR\_RANDOM\ /\ SESSION\_ERR\_ARG.}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00044}00044\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00045}00045\ int32\_t\ \doxymbox{\hyperlink{session_8c_ab8490cc909bb2f26522322725e0c509b}{session\_start\_server}}(\doxymbox{\hyperlink{structsession__t}{session\_t}}\ *s);}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00047}00047\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00048}00048\ \textcolor{comment}{\ *\ Client-\/Seite:\ uebernimmt\ Session-\/ID\ und\ Sequenznummer\ aus\ der\ ersten}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00049}00049\ \textcolor{comment}{\ *\ gueltigen\ Nachricht\ der\ Gegenseite\ (Tag\ bereits\ geprueft).\ Die\ eigene}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00050}00050\ \textcolor{comment}{\ *\ erste\ Nachricht\ traegt\ danach\ die\ Sequenznummer\ 1.}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00051}00051\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00052}00052\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{session_8c_a1c4a0989b25b5b2605988b9382b29bfe}{session\_adopt}}(\doxymbox{\hyperlink{structsession__t}{session\_t}}\ *s,\ uint32\_t\ \textcolor{keywordtype}{id},\ uint32\_t\ seq);}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00054}00054\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00055}00055\ \textcolor{comment}{\ *\ Prueft\ Session-\/ID\ und\ Sequenznummer\ einer\ empfangenen\ Nachricht.\ Nur\ bei}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00056}00056\ \textcolor{comment}{\ *\ SESSION\_OK\ wird\ die\ Sequenznummer\ als\ zuletzt\ akzeptierte\ gespeichert.}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00057}00057\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00058}00058\ int32\_t\ \doxymbox{\hyperlink{session_8c_af3519f6980c7b237e85beadc62428a8f}{session\_check\_rx}}(\doxymbox{\hyperlink{structsession__t}{session\_t}}\ *s,\ uint32\_t\ \textcolor{keywordtype}{id},\ uint32\_t\ seq);}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00060}00060\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00061}00061\ \textcolor{comment}{\ *\ Liefert\ die\ Sequenznummer\ fuer\ die\ naechste\ eigene\ Nachricht\ (1,\ 2,\ ...).}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00062}00062\ \textcolor{comment}{\ *\ Ist\ UINT32\_MAX\ bereits\ vergeben,\ wird\ SESSION\_ERR\_EXHAUSTED\ geliefert:\ Der}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00063}00063\ \textcolor{comment}{\ *\ Aufrufer\ muss\ die\ Verbindung\ abbauen;\ nach\ dem\ Neuaufbau\ gibt\ es\ eine\ neue}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00064}00064\ \textcolor{comment}{\ *\ Session\ und\ die\ Zaehlung\ beginnt\ wieder\ bei\ 1\ (kein\ Ueberlauf,\ Abschnitt\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00065}00065\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00066}00066\ int32\_t\ \doxymbox{\hyperlink{session_8c_a29618332d126bfbd91341a6b74ca04a7}{session\_next\_tx\_seq}}(\doxymbox{\hyperlink{structsession__t}{session\_t}}\ *s,\ uint32\_t\ *seq);}
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{session_8h_source_l00068}00068\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SESSION\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

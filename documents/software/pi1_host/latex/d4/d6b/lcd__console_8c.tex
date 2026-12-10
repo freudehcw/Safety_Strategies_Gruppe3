@@ -1,14 +1,13 @@
-\doxysection{src/pi1\+\_\+host/lcd\+\_\+console.c-\/\+Dateireferenz}
+\doxysection{src/\+pi1\+\_\+host/\+lcd\+\_\+console.c-\/\+Dateireferenz}
 \hypertarget{lcd__console_8c}{}\label{lcd__console_8c}\index{src/pi1\_host/lcd\_console.c@{src/pi1\_host/lcd\_console.c}}
-{\ttfamily \#include "{}lcd\+\_\+backend.\+h"{}}\newline
-{\ttfamily \#include $<$stdbool.\+h$>$}\newline
-{\ttfamily \#include $<$stdio.\+h$>$}\newline
-{\ttfamily \#include $<$string.\+h$>$}\newline
-{\ttfamily \#include $<$sys/ioctl.\+h$>$}\newline
-{\ttfamily \#include $<$unistd.\+h$>$}\newline
-{\ttfamily \#include "{}pi1\+\_\+config.\+h"{}}\newline
-Include-\/\+Abhängigkeitsdiagramm für lcd\+\_\+console.\+c\+:
-\nopagebreak
+{\ttfamily \+\#include "{}lcd\+\_\+backend.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+ioctl.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include "{}pi1\+\_\+config.\+h"{}}\newline
+Include-\/\+Abhängigkeitsdiagramm für lcd\+\_\+console.\+c:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -18,52 +17,52 @@ Include-\/\+Abhängigkeitsdiagramm für lcd\+\_\+console.\+c\+:
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0}{CONSOLE\+\_\+\+OUT\+\_\+\+LEN}}~(5U + (\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}) + 9U + 1U)
+\+\#define \doxymbox{\hyperlink{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0}{CONSOLE\+\_\+\+OUT\+\_\+\+LEN}}~(5U + (\doxymbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}) + 9U + 1U)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739}{lcd\+\_\+console\+\_\+init}} (void)
+void \doxymbox{\hyperlink{lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739}{lcd\+\_\+console\+\_\+init}} (void)
 \item 
-int32\+\_\+t \mbox{\hyperlink{lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4}{lcd\+\_\+console\+\_\+write\+\_\+line}} (uint8\+\_\+t row, const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text)
+int32\+\_\+t \doxymbox{\hyperlink{lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4}{lcd\+\_\+console\+\_\+write\+\_\+line}} (uint8\+\_\+t row, const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}text)
 \item 
-static void \mbox{\hyperlink{lcd__console_8c_ac21a98ffb401aa3de925292cad42b450}{trimmed}} (const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}in, \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
+static void \doxymbox{\hyperlink{lcd__console_8c_ac21a98ffb401aa3de925292cad42b450}{trimmed}} (const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}in, \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap)
 \item 
-void \mbox{\hyperlink{lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8}{lcd\+\_\+console\+\_\+refresh}} (void)
+void \doxymbox{\hyperlink{lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8}{lcd\+\_\+console\+\_\+refresh}} (void)
 \item 
-void \mbox{\hyperlink{lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926}{lcd\+\_\+console\+\_\+close}} (void)
+void \doxymbox{\hyperlink{lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926}{lcd\+\_\+console\+\_\+close}} (void)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variablen}
 \begin{DoxyCompactItemize}
 \item 
-static bool \mbox{\hyperlink{lcd__console_8c_affe46c540237fb9b40ab13eb2b6e1fb0}{g\+\_\+is\+\_\+tty}} = false
+static bool \doxymbox{\hyperlink{lcd__console_8c_affe46c540237fb9b40ab13eb2b6e1fb0}{g\+\_\+is\+\_\+tty}} = false
 \item 
-static bool \mbox{\hyperlink{lcd__console_8c_a63f4d49ca2cf592e0a5de447ee5e9e43}{g\+\_\+changed}} = false
+static bool \doxymbox{\hyperlink{lcd__console_8c_a63f4d49ca2cf592e0a5de447ee5e9e43}{g\+\_\+changed}} = false
 \item 
-static \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \mbox{\hyperlink{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975}{g\+\_\+lines}} \mbox{[}\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}\mbox{]}\mbox{[}\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}+1U\mbox{]}
+static \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \doxymbox{\hyperlink{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975}{g\+\_\+lines}} \+[\doxymbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}]\+\+[\doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}+1U]
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{lcd__console_8c_doc-define-members}
 \Hypertarget{lcd__console_8c_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0}\index{lcd\_console.c@{lcd\_console.c}!CONSOLE\_OUT\_LEN@{CONSOLE\_OUT\_LEN}}
 \index{CONSOLE\_OUT\_LEN@{CONSOLE\_OUT\_LEN}!lcd\_console.c@{lcd\_console.c}}
 \doxysubsubsection{\texorpdfstring{CONSOLE\_OUT\_LEN}{CONSOLE\_OUT\_LEN}}
 {\footnotesize\ttfamily \label{lcd__console_8c_ad7ae43fe83073c1eef30a838583abdd0} 
-\#define CONSOLE\+\_\+\+OUT\+\_\+\+LEN~(5U + (\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}) + 9U + 1U)}
+\+\#define CONSOLE\+\_\+\+OUT\+\_\+\+LEN~(5U + (\doxymbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}) + 9U + 1U)}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00023}{23}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00022}{22}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}}.
 
 
 
-\label{doc-func-members}
+\label{lcd__console_8c_doc-func-members}
 \Hypertarget{lcd__console_8c_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926}\index{lcd\_console.c@{lcd\_console.c}!lcd\_console\_close@{lcd\_console\_close}}
@@ -74,18 +73,24 @@ void lcd\+\_\+console\+\_\+close (\begin{DoxyParamCaption}\item[{void}]{}{}\end{
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00104}{104}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00103}{103}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{lcd__console_8c_source_l00025}{g\+\_\+is\+\_\+tty}}.
+Benutzt \doxymbox{\hyperlink{lcd__console_8c_source_l00024}{g\+\_\+is\+\_\+tty}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00103}{lcd\+\_\+console\+\_\+close()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{ui__lcd_8c_source_l00168}{display\+\_\+thread()}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00103}{lcd\+\_\+console\+\_\+close()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=176pt]{d4/d6b/lcd__console_8c_a63eb8fdff69c0d7d97cb85da7f9ee926_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -100,18 +105,24 @@ void lcd\+\_\+console\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{D
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00029}{29}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00028}{28}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{lcd__console_8c_source_l00026}{g\+\_\+changed}}, \mbox{\hyperlink{lcd__console_8c_source_l00025}{g\+\_\+is\+\_\+tty}} und \mbox{\hyperlink{lcd__console_8c_source_l00027}{g\+\_\+lines}}.
+Benutzt \doxymbox{\hyperlink{lcd__console_8c_source_l00025}{g\+\_\+changed}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00024}{g\+\_\+is\+\_\+tty}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00026}{g\+\_\+lines}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00028}{lcd\+\_\+console\+\_\+init()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00167}{display\+\_\+thread()}}.
+Wird benutzt von \doxymbox{\hyperlink{ui__lcd_8c_source_l00168}{display\+\_\+thread()}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00028}{lcd\+\_\+console\+\_\+init()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=166pt]{d4/d6b/lcd__console_8c_a4bca0196caf59c7750d4a4ba50a14739_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -126,26 +137,24 @@ void lcd\+\_\+console\+\_\+refresh (\begin{DoxyParamCaption}\item[{void}]{}{}\en
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00068}{68}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{67}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{lcd__console_8c_source_l00023}{CONSOLE\+\_\+\+OUT\+\_\+\+LEN}}, \mbox{\hyperlink{lcd__console_8c_source_l00026}{g\+\_\+changed}}, \mbox{\hyperlink{lcd__console_8c_source_l00025}{g\+\_\+is\+\_\+tty}}, \mbox{\hyperlink{lcd__console_8c_source_l00027}{g\+\_\+lines}}, \mbox{\hyperlink{pi1__config_8h_source_l00025}{PI1\+\_\+\+LCD\+\_\+\+COLS}}, \mbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} und \mbox{\hyperlink{lcd__console_8c_source_l00051}{trimmed()}}.
+Benutzt \doxymbox{\hyperlink{lcd__console_8c_source_l00022}{CONSOLE\+\_\+\+OUT\+\_\+\+LEN}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00025}{g\+\_\+changed}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00024}{g\+\_\+is\+\_\+tty}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00026}{g\+\_\+lines}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}}, \doxymbox{\hyperlink{pi1__config_8h_source_l00025}{PI1\+\_\+\+LCD\+\_\+\+COLS}}, \doxymbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00050}{trimmed()}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00142}{output\+\_\+lines()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}} und \doxymbox{\hyperlink{ui__lcd_8c_source_l00141}{output\+\_\+lines()}}.
 
-Hier ist ein Graph, der zeigt, was diese Funktion aufruft\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=287pt]{d4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph}
+\includegraphics[width=270pt]{d4/d6b/lcd__console_8c_a85b2a7ce5def4dfd7d74e9ca478c84c8_cgraph}
 \end{center}
 \end{figure}
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -156,22 +165,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{lcd\_console\_write\_line@{lcd\_console\_write\_line}!lcd\_console.c@{lcd\_console.c}}
 \doxysubsubsection{\texorpdfstring{lcd\_console\_write\_line()}{lcd\_console\_write\_line()}}
 {\footnotesize\ttfamily \label{lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4} 
-int32\+\_\+t lcd\+\_\+console\+\_\+write\+\_\+line (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{row}{, }\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})}
+int32\+\_\+t lcd\+\_\+console\+\_\+write\+\_\+line (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{row}{, }\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text}{}\end{DoxyParamCaption})}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00036}{36}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{35}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Benutzt \mbox{\hyperlink{lcd__console_8c_source_l00026}{g\+\_\+changed}}, \mbox{\hyperlink{lcd__console_8c_source_l00027}{g\+\_\+lines}}, \mbox{\hyperlink{pi1__config_8h_source_l00025}{PI1\+\_\+\+LCD\+\_\+\+COLS}} und \mbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}.
+Benutzt \doxymbox{\hyperlink{lcd__console_8c_source_l00025}{g\+\_\+changed}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00026}{g\+\_\+lines}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{lcd\+\_\+console\+\_\+write\+\_\+line()}}, \doxymbox{\hyperlink{pi1__config_8h_source_l00025}{PI1\+\_\+\+LCD\+\_\+\+COLS}} und \doxymbox{\hyperlink{pi1__config_8h_source_l00026}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{ui__lcd_8c_source_l00142}{output\+\_\+lines()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{lcd\+\_\+console\+\_\+write\+\_\+line()}} und \doxymbox{\hyperlink{ui__lcd_8c_source_l00141}{output\+\_\+lines()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=194pt]{d4/d6b/lcd__console_8c_a33f65ecbc7eb7ea3fb1e379aa88aa7c4_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -182,18 +197,28 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \index{trimmed@{trimmed}!lcd\_console.c@{lcd\_console.c}}
 \doxysubsubsection{\texorpdfstring{trimmed()}{trimmed()}}
 {\footnotesize\ttfamily \label{lcd__console_8c_ac21a98ffb401aa3de925292cad42b450} 
-void trimmed (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+void trimmed (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00051}{51}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00050}{50}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}}.
+Benutzt \doxymbox{\hyperlink{lcd__console_8c_source_l00050}{trimmed()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+
+
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00050}{trimmed()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=131pt]{d4/d6b/lcd__console_8c_ac21a98ffb401aa3de925292cad42b450_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -202,7 +227,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
 \end{figure}
 
 
-\label{doc-var-members}
+\label{lcd__console_8c_doc-var-members}
 \Hypertarget{lcd__console_8c_doc-var-members}
 \doxysubsection{Variablen-\/\+Dokumentation}
 \Hypertarget{lcd__console_8c_a63f4d49ca2cf592e0a5de447ee5e9e43}\index{lcd\_console.c@{lcd\_console.c}!g\_changed@{g\_changed}}
@@ -213,11 +238,11 @@ bool g\+\_\+changed = false\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00026}{26}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00025}{25}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{lcd__console_8c_source_l00029}{lcd\+\_\+console\+\_\+init()}}, \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}} und \mbox{\hyperlink{lcd__console_8c_source_l00036}{lcd\+\_\+console\+\_\+write\+\_\+line()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00028}{lcd\+\_\+console\+\_\+init()}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{lcd\+\_\+console\+\_\+write\+\_\+line()}}.
 
 \Hypertarget{lcd__console_8c_affe46c540237fb9b40ab13eb2b6e1fb0}\index{lcd\_console.c@{lcd\_console.c}!g\_is\_tty@{g\_is\_tty}}
 \index{g\_is\_tty@{g\_is\_tty}!lcd\_console.c@{lcd\_console.c}}
@@ -227,23 +252,23 @@ bool g\+\_\+is\+\_\+tty = false\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00025}{25}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00024}{24}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{lcd__console_8c_source_l00104}{lcd\+\_\+console\+\_\+close()}}, \mbox{\hyperlink{lcd__console_8c_source_l00029}{lcd\+\_\+console\+\_\+init()}} und \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00103}{lcd\+\_\+console\+\_\+close()}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00028}{lcd\+\_\+console\+\_\+init()}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}}.
 
 \Hypertarget{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975}\index{lcd\_console.c@{lcd\_console.c}!g\_lines@{g\_lines}}
 \index{g\_lines@{g\_lines}!lcd\_console.c@{lcd\_console.c}}
 \doxysubsubsection{\texorpdfstring{g\_lines}{g\_lines}}
 {\footnotesize\ttfamily \label{lcd__console_8c_a870eec0c9c574a13f1dc7fa32b5db975} 
-\mbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} g\+\_\+lines\mbox{[}\mbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}\mbox{]}\mbox{[}\mbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}+1U\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+\doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\+\_\+t}} g\+\_\+lines\+[\doxymbox{\hyperlink{pi1__config_8h_a31fcd66c81e871c4c555d99d238e381a}{PI1\+\_\+\+LCD\+\_\+\+ROWS}}]\+\+[\doxymbox{\hyperlink{pi1__config_8h_a3d27d8b50cf356c38eea94fe179e7855}{PI1\+\_\+\+LCD\+\_\+\+COLS}}+1U]\hspace{0.3cm}{\ttfamily [static]}}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{lcd__console_8c_source_l00027}{27}} der Datei \mbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{lcd__console_8c_source_l00026}{26}} der Datei \doxymbox{\hyperlink{lcd__console_8c_source}{lcd\+\_\+console.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{lcd__console_8c_source_l00029}{lcd\+\_\+console\+\_\+init()}}, \mbox{\hyperlink{lcd__console_8c_source_l00068}{lcd\+\_\+console\+\_\+refresh()}} und \mbox{\hyperlink{lcd__console_8c_source_l00036}{lcd\+\_\+console\+\_\+write\+\_\+line()}}.
+Wird benutzt von \doxymbox{\hyperlink{lcd__console_8c_source_l00028}{lcd\+\_\+console\+\_\+init()}}, \doxymbox{\hyperlink{lcd__console_8c_source_l00067}{lcd\+\_\+console\+\_\+refresh()}} und \doxymbox{\hyperlink{lcd__console_8c_source_l00035}{lcd\+\_\+console\+\_\+write\+\_\+line()}}.
 

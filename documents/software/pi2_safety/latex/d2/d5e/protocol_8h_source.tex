@@ -1,6 +1,6 @@
 \doxysection{protocol.\+h}
 \hypertarget{protocol_8h_source}{}\label{protocol_8h_source}\index{src/common/protocol.h@{src/common/protocol.h}}
-\mbox{\hyperlink{protocol_8h}{gehe zur Dokumentation dieser Datei}}
+\doxymbox{\hyperlink{protocol_8h}{gehe zur Dokumentation dieser Datei}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{protocol_8h_source_l00001}00001\ \textcolor{comment}{/*}}
 \DoxyCodeLine{\Hypertarget{protocol_8h_source_l00002}00002\ \textcolor{comment}{\ *\ protocol.h\ -\/\ Nachrichtenformat\ zwischen\ Pi\ 1\ und\ Pi\ 2\ (Designdokument,}}
@@ -15,93 +15,92 @@
 \DoxyCodeLine{\Hypertarget{protocol_8h_source_l00011}00011\ \textcolor{comment}{\ *\ \ \ 23\ \ \ \ \ Nutzdaten\ \ \ \ \ \ n\ B}}
 \DoxyCodeLine{\Hypertarget{protocol_8h_source_l00012}00012\ \textcolor{comment}{\ *\ \ \ 23+n\ \ \ Tag\ \ \ \ \ \ \ \ \ \ \ 16\ B}}
 \DoxyCodeLine{\Hypertarget{protocol_8h_source_l00013}00013\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00014}00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2),}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00015}00015\ \textcolor{comment}{\ *\ geprueft\ von:\ <Name>}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00016}00016\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00017}00017\ \textcolor{preprocessor}{\#ifndef\ PROTOCOL\_H}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00018}00018\ \textcolor{preprocessor}{\#define\ PROTOCOL\_H}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00019}00019\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00023}00023\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00024}00024\ \textcolor{comment}{/*\ Nachrichtentypen\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00025}\mbox{\hyperlink{protocol_8h_a197b7208e11f1e986952e05c7ad8a440}{00025}}\ \textcolor{preprocessor}{\#define\ MSG\_HEARTBEAT\ 0x01U\ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2,\ n\ =\ 1:\ Sollstufe\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00026}\mbox{\hyperlink{protocol_8h_ae4340a17e992bc78408d3c840faa569a}{00026}}\ \textcolor{preprocessor}{\#define\ MSG\_STOP\ \ \ \ \ \ 0x02U\ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2,\ n\ =\ 0\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00027}\mbox{\hyperlink{protocol_8h_a96b6a190d7648808eaeb3106a6519d42}{00027}}\ \textcolor{preprocessor}{\#define\ MSG\_STATUS\ \ \ \ 0x03U\ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1,\ n\ =\ 7\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00028}\mbox{\hyperlink{protocol_8h_a8ebbf8c4f35d7067d80e1f1de9a15bfa}{00028}}\ \textcolor{preprocessor}{\#define\ MSG\_ACK\ \ \ \ \ \ \ 0x04U\ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1,\ n\ =\ 0\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00029}00029\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00030}00030\ \textcolor{comment}{/*\ Geschwindigkeitsstufen\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00031}\mbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{00031}}\ \textcolor{preprocessor}{\#define\ LEVEL\_OFF\ \ \ \ 0x00U\ }\textcolor{comment}{/*\ nur\ in\ STATUS:\ Motor\ AUS\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00032}\mbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{00032}}\ \textcolor{preprocessor}{\#define\ LEVEL\_LOW\ \ \ \ 0x01U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00033}\mbox{\hyperlink{protocol_8h_aa6ac30e07e337fc09c92384499c69ae5}{00033}}\ \textcolor{preprocessor}{\#define\ LEVEL\_MEDIUM\ 0x02U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00034}\mbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{00034}}\ \textcolor{preprocessor}{\#define\ LEVEL\_HIGH\ \ \ 0x03U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00035}00035\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00036}00036\ \textcolor{comment}{/*\ Systemzustaende\ von\ Pi\ 2\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00037}\mbox{\hyperlink{protocol_8h_ac9490021f62253125a5e7fb3a53cdd71}{00037}}\ \textcolor{preprocessor}{\#define\ STATE\_INIT\ \ \ \ \ \ \ \ \ 0x00U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00038}\mbox{\hyperlink{protocol_8h_a6adafa7fa95de3587d588a81d202456c}{00038}}\ \textcolor{preprocessor}{\#define\ STATE\_BETRIEB\ \ \ \ \ \ 0x01U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00039}\mbox{\hyperlink{protocol_8h_aa30cae242da6c781eeec242874b5977e}{00039}}\ \textcolor{preprocessor}{\#define\ STATE\_OBJEKT\_STOPP\ 0x02U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00040}\mbox{\hyperlink{protocol_8h_ad10675526299ca7d36838f096f5b50c8}{00040}}\ \textcolor{preprocessor}{\#define\ STATE\_FEHLER\ \ \ \ \ \ \ 0x03U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00041}\mbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{00041}}\ \textcolor{preprocessor}{\#define\ STATE\_SHUTDOWN\ \ \ \ \ 0x04U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00042}00042\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00043}00043\ \textcolor{comment}{/*\ Fehlercodes\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00044}\mbox{\hyperlink{protocol_8h_aff0d3fb76f11f6e8ea4002d826bbd23c}{00044}}\ \textcolor{preprocessor}{\#define\ ERR\_NONE\ \ \ \ \ \ \ \ \ \ 0x00U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00045}\mbox{\hyperlink{protocol_8h_a3f1cda638c0ca00e2540000e9e25f836}{00045}}\ \textcolor{preprocessor}{\#define\ ERR\_SENSOR\ \ \ \ \ \ \ \ 0x01U\ }\textcolor{comment}{/*\ P1-\/P3\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00046}\mbox{\hyperlink{protocol_8h_a756f0ab6db0b54ac8696428cd3f13524}{00046}}\ \textcolor{preprocessor}{\#define\ ERR\_KOMMUNIKATION\ 0x02U\ }\textcolor{comment}{/*\ Timeout\ oder\ ungueltiger\ Befehl\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00047}\mbox{\hyperlink{protocol_8h_a0d7a1797695c94d2d280e3f93bf559e7}{00047}}\ \textcolor{preprocessor}{\#define\ ERR\_DATENALTER\ \ \ \ 0x03U\ }\textcolor{comment}{/*\ P4\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00048}00048\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00049}\mbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{00049}}\ \textcolor{preprocessor}{\#define\ DIST\_INVALID\_MM\ 0xFFFFU\ }\textcolor{comment}{/*\ kein\ gueltiger\ Messwert\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00050}00050\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00051}\mbox{\hyperlink{protocol_8h_a5763697a8d50af9b8d576caee0226930}{00051}}\ \textcolor{preprocessor}{\#define\ PROTO\_TYPE\_LEN\_BYTES\ 3U\ \ }\textcolor{comment}{/*\ Typ\ +\ Laenge\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00052}\mbox{\hyperlink{protocol_8h_a7160e037065a37f1de4fa43df6e9e0c7}{00052}}\ \textcolor{preprocessor}{\#define\ PROTO\_AAD\_LEN\ \ \ \ \ \ \ \ 11U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00053}\mbox{\hyperlink{protocol_8h_a52134e1490e5040c7ece5cd8b3a5ab7f}{00053}}\ \textcolor{preprocessor}{\#define\ PROTO\_NONCE\_LEN\ \ \ \ \ \ 12U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00054}\mbox{\hyperlink{protocol_8h_a7ec53d385aa6463fdeb2f226afd0af18}{00054}}\ \textcolor{preprocessor}{\#define\ PROTO\_TAG\_LEN\ \ \ \ \ \ \ \ 16U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00055}\mbox{\hyperlink{protocol_8h_a65ec94479e9ab2e83a291c70f7c0e99d}{00055}}\ \textcolor{preprocessor}{\#define\ PROTO\_OVERHEAD\ \ \ \ \ \ \ (PROTO\_AAD\_LEN\ +\ PROTO\_NONCE\_LEN\ +\ PROTO\_TAG\_LEN)}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00056}\mbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{00056}}\ \textcolor{preprocessor}{\#define\ PROTO\_MAX\_PAYLOAD\ \ \ \ 7U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00057}\mbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{00057}}\ \textcolor{preprocessor}{\#define\ PROTO\_MAX\_FRAME\ \ \ \ \ \ (PROTO\_OVERHEAD\ +\ PROTO\_MAX\_PAYLOAD)}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00058}00058\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00059}\mbox{\hyperlink{protocol_8h_af3f51c585de445932c8e34797c630b61}{00059}}\ \textcolor{preprocessor}{\#define\ PROTO\_HEARTBEAT\_LEN\ 1U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00060}\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{00060}}\ \textcolor{preprocessor}{\#define\ PROTO\_STATUS\_LEN\ \ \ \ 7U}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00061}00061\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00062}\mbox{\hyperlink{structproto__frame__t}{00062}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00063}\mbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{00063}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00064}\mbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{00064}}\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{len}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00065}\mbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{00065}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00066}\mbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{00066}}\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00067}\mbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{00067}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[\mbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{PROTO\_MAX\_PAYLOAD}}];}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00068}00068\ \}\ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00069}00069\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00070}\mbox{\hyperlink{structproto__status__t}{00070}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00071}\mbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{00071}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00072}\mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{00072}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00073}\mbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{00073}}\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00074}\mbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{00074}}\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00075}\mbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{00075}}\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00076}00076\ \}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}};}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00077}00077\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00078}00078\ \textcolor{comment}{/*\ Nutzdatenlaenge\ fuer\ einen\ Typ;\ -\/1\ bei\ unbekanntem\ Typ.\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00079}00079\ int32\_t\ \mbox{\hyperlink{protocol_8h_a2d2b67d7cbe49df3b0e4a5c8c55cae88}{proto\_payload\_len}}(uint8\_t\ type);}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00080}00080\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00081}00081\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00082}00082\ \textcolor{comment}{\ *\ Prueft\ Typ\ und\ Laenge\ aus\ den\ ersten\ 3\ Bytes\ eines\ Frames.\ Der\ Aufrufer}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00083}00083\ \textcolor{comment}{\ *\ muss\ sicherstellen,\ dass\ buf\ mindestens\ PROTO\_TYPE\_LEN\_BYTES\ Bytes\ enthaelt.}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00084}00084\ \textcolor{comment}{\ *\ 0\ =\ OK\ (total\_len\ =\ Gesamtlaenge\ des\ Frames),\ -\/1\ =\ unbekannter\ Typ\ oder}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00085}00085\ \textcolor{comment}{\ *\ falsche\ Laenge\ (Datenstrom\ nicht\ mehr\ synchron\ -\/>\ Verbindung\ abbauen).}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00086}00086\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00087}00087\ int32\_t\ \mbox{\hyperlink{protocol_8h_a7ee725022e6ac7b43a812a0961a10fef}{proto\_peek}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ *total\_len);}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00088}00088\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00089}00089\ \textcolor{comment}{/*\ Serialisiert\ und\ schuetzt\ einen\ Frame.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00090}00090\ int32\_t\ \mbox{\hyperlink{protocol_8h_a0e86ddc1b63373a28feda355e0276c7b}{proto\_encode}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame,\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *out\_len);}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00091}00091\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00092}00092\ \textcolor{comment}{/*\ Prueft\ Format\ und\ Tag\ eines\ vollstaendigen\ Frames.\ 0\ =\ OK,\ -\/1\ =\ verwerfen.\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00093}00093\ int32\_t\ \mbox{\hyperlink{protocol_8h_a7247ecb608e1ddb50e40d1bc225832bb}{proto\_decode}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len,\ \mbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame);}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00094}00094\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00095}00095\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{protocol_8h_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\_level\_valid}}(uint8\_t\ level);\ \textcolor{comment}{/*\ LOW,\ MEDIUM\ oder\ HIGH\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00096}00096\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00097}00097\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{protocol_8h_a15e16ce2322f9e627fd6914e57936492}{proto\_status\_pack}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status,\ uint8\_t\ payload[\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}]);}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00098}00098\ \textcolor{comment}{/*\ 0\ =\ OK,\ -\/1\ =\ Wert\ ausserhalb\ des\ definierten\ Bereichs.\ */}}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00099}00099\ int32\_t\ \mbox{\hyperlink{protocol_8h_a77211f2a6049be96c62e5849b74f7ae8}{proto\_status\_unpack}}(\textcolor{keyword}{const}\ uint8\_t\ payload[\mbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}],\ \mbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status);}
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00100}00100\ }
-\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00101}00101\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PROTOCOL\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00014}00014\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2).}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00015}00015\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00016}00016\ \textcolor{preprocessor}{\#ifndef\ PROTOCOL\_H}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00017}00017\ \textcolor{preprocessor}{\#define\ PROTOCOL\_H}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00023}00023\ \textcolor{comment}{/*\ Nachrichtentypen\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00024}\doxymbox{\hyperlink{protocol_8h_a197b7208e11f1e986952e05c7ad8a440}{00024}}\ \textcolor{preprocessor}{\#define\ MSG\_HEARTBEAT\ 0x01U\ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2,\ n\ =\ 1:\ Sollstufe\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00025}\doxymbox{\hyperlink{protocol_8h_ae4340a17e992bc78408d3c840faa569a}{00025}}\ \textcolor{preprocessor}{\#define\ MSG\_STOP\ \ \ \ \ \ 0x02U\ }\textcolor{comment}{/*\ Pi\ 1\ -\/>\ Pi\ 2,\ n\ =\ 0\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00026}\doxymbox{\hyperlink{protocol_8h_a96b6a190d7648808eaeb3106a6519d42}{00026}}\ \textcolor{preprocessor}{\#define\ MSG\_STATUS\ \ \ \ 0x03U\ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1,\ n\ =\ 7\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00027}\doxymbox{\hyperlink{protocol_8h_a8ebbf8c4f35d7067d80e1f1de9a15bfa}{00027}}\ \textcolor{preprocessor}{\#define\ MSG\_ACK\ \ \ \ \ \ \ 0x04U\ }\textcolor{comment}{/*\ Pi\ 2\ -\/>\ Pi\ 1,\ n\ =\ 0\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00029}00029\ \textcolor{comment}{/*\ Geschwindigkeitsstufen\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00030}\doxymbox{\hyperlink{protocol_8h_af43a01f904c31ae04d62e8e79714b74f}{00030}}\ \textcolor{preprocessor}{\#define\ LEVEL\_OFF\ \ \ \ 0x00U\ }\textcolor{comment}{/*\ nur\ in\ STATUS:\ Motor\ AUS\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00031}\doxymbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{00031}}\ \textcolor{preprocessor}{\#define\ LEVEL\_LOW\ \ \ \ 0x01U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00032}\doxymbox{\hyperlink{protocol_8h_aa6ac30e07e337fc09c92384499c69ae5}{00032}}\ \textcolor{preprocessor}{\#define\ LEVEL\_MEDIUM\ 0x02U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00033}\doxymbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{00033}}\ \textcolor{preprocessor}{\#define\ LEVEL\_HIGH\ \ \ 0x03U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00035}00035\ \textcolor{comment}{/*\ Systemzustaende\ von\ Pi\ 2\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00036}\doxymbox{\hyperlink{protocol_8h_ac9490021f62253125a5e7fb3a53cdd71}{00036}}\ \textcolor{preprocessor}{\#define\ STATE\_INIT\ \ \ \ \ \ \ \ \ 0x00U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00037}\doxymbox{\hyperlink{protocol_8h_a6adafa7fa95de3587d588a81d202456c}{00037}}\ \textcolor{preprocessor}{\#define\ STATE\_BETRIEB\ \ \ \ \ \ 0x01U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00038}\doxymbox{\hyperlink{protocol_8h_aa30cae242da6c781eeec242874b5977e}{00038}}\ \textcolor{preprocessor}{\#define\ STATE\_OBJEKT\_STOPP\ 0x02U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00039}\doxymbox{\hyperlink{protocol_8h_ad10675526299ca7d36838f096f5b50c8}{00039}}\ \textcolor{preprocessor}{\#define\ STATE\_FEHLER\ \ \ \ \ \ \ 0x03U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00040}\doxymbox{\hyperlink{protocol_8h_a9efb651717996165bc173bf0c02d1ee5}{00040}}\ \textcolor{preprocessor}{\#define\ STATE\_SHUTDOWN\ \ \ \ \ 0x04U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00042}00042\ \textcolor{comment}{/*\ Fehlercodes\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00043}\doxymbox{\hyperlink{protocol_8h_aff0d3fb76f11f6e8ea4002d826bbd23c}{00043}}\ \textcolor{preprocessor}{\#define\ ERR\_NONE\ \ \ \ \ \ \ \ \ \ 0x00U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00044}\doxymbox{\hyperlink{protocol_8h_a3f1cda638c0ca00e2540000e9e25f836}{00044}}\ \textcolor{preprocessor}{\#define\ ERR\_SENSOR\ \ \ \ \ \ \ \ 0x01U\ }\textcolor{comment}{/*\ P1-\/P3\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00045}\doxymbox{\hyperlink{protocol_8h_a756f0ab6db0b54ac8696428cd3f13524}{00045}}\ \textcolor{preprocessor}{\#define\ ERR\_KOMMUNIKATION\ 0x02U\ }\textcolor{comment}{/*\ Timeout\ oder\ ungueltiger\ Befehl\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00046}\doxymbox{\hyperlink{protocol_8h_a0d7a1797695c94d2d280e3f93bf559e7}{00046}}\ \textcolor{preprocessor}{\#define\ ERR\_DATENALTER\ \ \ \ 0x03U\ }\textcolor{comment}{/*\ P4\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00048}\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{00048}}\ \textcolor{preprocessor}{\#define\ DIST\_INVALID\_MM\ 0xFFFFU\ }\textcolor{comment}{/*\ kein\ gueltiger\ Messwert\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00050}\doxymbox{\hyperlink{protocol_8h_a5763697a8d50af9b8d576caee0226930}{00050}}\ \textcolor{preprocessor}{\#define\ PROTO\_TYPE\_LEN\_BYTES\ 3U\ \ }\textcolor{comment}{/*\ Typ\ +\ Laenge\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00051}\doxymbox{\hyperlink{protocol_8h_a7160e037065a37f1de4fa43df6e9e0c7}{00051}}\ \textcolor{preprocessor}{\#define\ PROTO\_AAD\_LEN\ \ \ \ \ \ \ \ 11U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00052}\doxymbox{\hyperlink{protocol_8h_a52134e1490e5040c7ece5cd8b3a5ab7f}{00052}}\ \textcolor{preprocessor}{\#define\ PROTO\_NONCE\_LEN\ \ \ \ \ \ 12U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00053}\doxymbox{\hyperlink{protocol_8h_a7ec53d385aa6463fdeb2f226afd0af18}{00053}}\ \textcolor{preprocessor}{\#define\ PROTO\_TAG\_LEN\ \ \ \ \ \ \ \ 16U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00054}\doxymbox{\hyperlink{protocol_8h_a65ec94479e9ab2e83a291c70f7c0e99d}{00054}}\ \textcolor{preprocessor}{\#define\ PROTO\_OVERHEAD\ \ \ \ \ \ \ (PROTO\_AAD\_LEN\ +\ PROTO\_NONCE\_LEN\ +\ PROTO\_TAG\_LEN)}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00055}\doxymbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{00055}}\ \textcolor{preprocessor}{\#define\ PROTO\_MAX\_PAYLOAD\ \ \ \ 7U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00056}\doxymbox{\hyperlink{protocol_8h_abb22408075455803556d0ec61c265638}{00056}}\ \textcolor{preprocessor}{\#define\ PROTO\_MAX\_FRAME\ \ \ \ \ \ (PROTO\_OVERHEAD\ +\ PROTO\_MAX\_PAYLOAD)}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00058}\doxymbox{\hyperlink{protocol_8h_af3f51c585de445932c8e34797c630b61}{00058}}\ \textcolor{preprocessor}{\#define\ PROTO\_HEARTBEAT\_LEN\ 1U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00059}\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{00059}}\ \textcolor{preprocessor}{\#define\ PROTO\_STATUS\_LEN\ \ \ \ 7U}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00061}\doxymbox{\hyperlink{structproto__frame__t}{00061}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00062}\doxymbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{00062}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__frame__t_a661867607637600b4341f401eb9f6421}{type}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00063}\doxymbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{00063}}\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structproto__frame__t_abce2b3f374ade1f095e9c5a0be04cc7f}{len}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00064}\doxymbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{00064}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structproto__frame__t_a7ba2ae6a1420e4979058f3ecb088e6c9}{session\_id}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00065}\doxymbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{00065}}\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structproto__frame__t_aefea34f6e8b7ba183688aa7ba8f1070d}{seq}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00066}\doxymbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{00066}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__frame__t_ab912662ff029742bebff079f8f50a40a}{payload}}[\doxymbox{\hyperlink{protocol_8h_ab910a63a5fc036d8efb36c6a1c8b4088}{PROTO\_MAX\_PAYLOAD}}];}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00067}00067\ \}\ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00069}\doxymbox{\hyperlink{structproto__status__t}{00069}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00070}\doxymbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{00070}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__status__t_ae88f515d6edc1f1cdc59df84cb6dbacf}{state}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00071}\doxymbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{00071}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__status__t_afb440833ebed0b08c1329319dab2165e}{error}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00072}\doxymbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{00072}}\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structproto__status__t_a0558806d60fbae65b0d74c29a635d498}{level}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00073}\doxymbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{00073}}\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structproto__status__t_a562c744592a5fd669a5dd7e3fde501d8}{d1\_mm}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00074}\doxymbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{00074}}\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structproto__status__t_a79da5417ff8839c8994bca17980b7697}{d2\_mm}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00075}00075\ \}\ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}};}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00077}00077\ \textcolor{comment}{/*\ Nutzdatenlaenge\ fuer\ einen\ Typ;\ -\/1\ bei\ unbekanntem\ Typ.\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00078}00078\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88}{proto\_payload\_len}}(uint8\_t\ type);}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00080}00080\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00081}00081\ \textcolor{comment}{\ *\ Prueft\ Typ\ und\ Laenge\ aus\ den\ ersten\ 3\ Bytes\ eines\ Frames.\ Der\ Aufrufer}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00082}00082\ \textcolor{comment}{\ *\ muss\ sicherstellen,\ dass\ buf\ mindestens\ PROTO\_TYPE\_LEN\_BYTES\ Bytes\ enthaelt.}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00083}00083\ \textcolor{comment}{\ *\ 0\ =\ OK\ (total\_len\ =\ Gesamtlaenge\ des\ Frames),\ -\/1\ =\ unbekannter\ Typ\ oder}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00084}00084\ \textcolor{comment}{\ *\ falsche\ Laenge\ (Datenstrom\ nicht\ mehr\ synchron\ -\/>\ Verbindung\ abbauen).}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00085}00085\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00086}00086\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a7ee725022e6ac7b43a812a0961a10fef}{proto\_peek}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ *total\_len);}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00088}00088\ \textcolor{comment}{/*\ Serialisiert\ und\ schuetzt\ einen\ Frame.\ 0\ =\ OK,\ -\/1\ =\ Fehler.\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00089}00089\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a0e86ddc1b63373a28feda355e0276c7b}{proto\_encode}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame,\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}\ *out\_len);}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00091}00091\ \textcolor{comment}{/*\ Prueft\ Format\ und\ Tag\ eines\ vollstaendigen\ Frames.\ 0\ =\ OK,\ -\/1\ =\ verwerfen.\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00092}00092\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb}{proto\_decode}}(\textcolor{keyword}{const}\ uint8\_t\ *buf,\ \textcolor{keywordtype}{size\_t}\ len,\ \doxymbox{\hyperlink{structproto__frame__t}{proto\_frame\_t}}\ *frame);}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00094}00094\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc}{proto\_level\_valid}}(uint8\_t\ level);\ \textcolor{comment}{/*\ LOW,\ MEDIUM\ oder\ HIGH\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00096}00096\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{protocol_8c_a15e16ce2322f9e627fd6914e57936492}{proto\_status\_pack}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status,\ uint8\_t\ payload[\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}]);}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00097}00097\ \textcolor{comment}{/*\ 0\ =\ OK,\ -\/1\ =\ Wert\ ausserhalb\ des\ definierten\ Bereichs.\ */}}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00098}00098\ int32\_t\ \doxymbox{\hyperlink{protocol_8c_a77211f2a6049be96c62e5849b74f7ae8}{proto\_status\_unpack}}(\textcolor{keyword}{const}\ uint8\_t\ payload[\doxymbox{\hyperlink{protocol_8h_a219d11c1c86072a2ed4922b81fe8b7b3}{PROTO\_STATUS\_LEN}}],\ \doxymbox{\hyperlink{structproto__status__t}{proto\_status\_t}}\ *status);}
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{protocol_8h_source_l00100}00100\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PROTOCOL\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi2 Safety: src/pi2_safety/sensors.h Quellcode</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d1/d9f/sensors_8h_source.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/d9f/sensors_8h_source.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,65 +116,64 @@ $(function(){initNavTree('d1/d9f/sensors_8h_source.html','../../',''); });
 <a href="../../d1/d9f/sensors_8h.html">gehe zur Dokumentation dieser Datei</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * sensors.h - Sensor-Threads (HC-SR04) mit den Einzelpruefungen P1 und P2.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2),</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * geprueft von: &lt;Name&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifndef SENSORS_H</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define SENSORS_H</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">/* Zustand der Einzelpruefung eines Sensors (vorherige Messung fuer P2). */</span></div>
-<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html">   14</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd">   15</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd">have_prev</a>;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html#a06b7188c6499b34531cb5d039b7808c6">   16</a></span>    uint16_t <a class="code hl_variable" href="../../da/d2e/structsensor__check__t.html#a06b7188c6499b34531cb5d039b7808c6">prev_mm</a>;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html#ad993938f8b41befab43026bc6607807e">   17</a></span>    uint64_t <a class="code hl_variable" href="../../da/d2e/structsensor__check__t.html#ad993938f8b41befab43026bc6607807e">prev_ts_us</a>;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>} <a class="code hl_struct" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a>;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2).</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef SENSORS_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define SENSORS_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">/* Zustand der Einzelpruefung eines Sensors (vorherige Messung fuer P2). */</span></div>
+<div class="foldopen" id="foldopen00013" data-start="{" data-end="};">
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html">   13</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd">   14</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd">have_prev</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html#a06b7188c6499b34531cb5d039b7808c6">   15</a></span>    uint16_t <a class="code hl_variable" href="../../da/d2e/structsensor__check__t.html#a06b7188c6499b34531cb5d039b7808c6">prev_mm</a>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../da/d2e/structsensor__check__t.html#ad993938f8b41befab43026bc6607807e">   16</a></span>    uint64_t <a class="code hl_variable" href="../../da/d2e/structsensor__check__t.html#ad993938f8b41befab43026bc6607807e">prev_ts_us</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>} <a class="code hl_struct" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a>;</div>
 </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d9f/sensors_8h.html#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a>(<a class="code hl_struct" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx);</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * Bewertet eine Messung nach P1 (Messbereich, Echo vorhanden) und P2</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * (Abstandsaenderung gegenueber der vorherigen Messung desselben Sensors).</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * Rueckgabe true = gueltig, *out_mm enthaelt den Abstand; sonst</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * *out_mm = DIST_INVALID_MM.</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * Bezugswert d_(k-1) ist die letzte Messung desselben Sensors, die P1</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * bestanden hat, unabhaengig von ihrem P2-Ergebnis. Gibt es keinen Bezugswert</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * (Programmstart, nach Timeout oder Bereichsfehler), wird P2 nicht geprueft</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> * und die Messung gilt als gueltig.</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/d9f/sensors_8h.html#afdfa4b5fc26545e8c349e744ef49d88c">sensor_check_sample</a>(<a class="code hl_struct" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx, <span class="keywordtype">bool</span> have_echo, uint32_t distance_mm,</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                         uint64_t timestamp_us, uint16_t *out_mm);</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">/* Thread-Funktion; arg zeigt auf den Sensorindex (const uint32_t *). */</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d1/d9f/sensors_8h.html#a3b85c62e160bc8fd2a5517edd1dda3e7">sensor_thread</a>(<span class="keywordtype">void</span> *arg);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">/* Legt den gemeinsamen Startzeitpunkt beider Sensor-Threads fest (monotone</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> * Zeit in Mikrosekunden). Vor dem Start der Threads aufrufen. */</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d9f/sensors_8h.html#ac366789ab6c02a0dce5bc7b319d27d8e">sensors_set_start_time</a>(uint64_t start_us);</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#ifdef SSM_TESTMODE</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">/* --- Testmodus (TC-01a, TC-01b, TC-02, TC-04) ---------------------------- */</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">/* Ersetzt den Rohmesswert von Sensor idx; mm &lt; 0 hebt die Vorgabe auf. */</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keywordtype">void</span> sensors_test_force(uint32_t idx, int32_t mm);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">/* Blockiert den Sensor-Thread idx einmalig fuer ms Millisekunden. */</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keywordtype">void</span> sensors_test_block(uint32_t idx, uint32_t ms);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif </span><span class="comment">/* SENSORS_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="asensors_8h_html_a3b85c62e160bc8fd2a5517edd1dda3e7"><div class="ttname"><a href="../../d1/d9f/sensors_8h.html#a3b85c62e160bc8fd2a5517edd1dda3e7">sensor_thread</a></div><div class="ttdeci">void * sensor_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00075">sensors.c:75</a></div></div>
-<div class="ttc" id="asensors_8h_html_abe22a1a2876c305ad04d8d45aaf4f5d8"><div class="ttname"><a href="../../d1/d9f/sensors_8h.html#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a></div><div class="ttdeci">void sensor_check_init(sensor_check_t *ctx)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00027">sensors.c:27</a></div></div>
-<div class="ttc" id="asensors_8h_html_ac366789ab6c02a0dce5bc7b319d27d8e"><div class="ttname"><a href="../../d1/d9f/sensors_8h.html#ac366789ab6c02a0dce5bc7b319d27d8e">sensors_set_start_time</a></div><div class="ttdeci">void sensors_set_start_time(uint64_t start_us)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00151">sensors.c:151</a></div></div>
-<div class="ttc" id="asensors_8h_html_afdfa4b5fc26545e8c349e744ef49d88c"><div class="ttname"><a href="../../d1/d9f/sensors_8h.html#afdfa4b5fc26545e8c349e744ef49d88c">sensor_check_sample</a></div><div class="ttdeci">bool sensor_check_sample(sensor_check_t *ctx, bool have_echo, uint32_t distance_mm, uint64_t timestamp_us, uint16_t *out_mm)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00036">sensors.c:36</a></div></div>
-<div class="ttc" id="astructsensor__check__t_html"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00014">sensors.h:14</a></div></div>
-<div class="ttc" id="astructsensor__check__t_html_a06b7188c6499b34531cb5d039b7808c6"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html#a06b7188c6499b34531cb5d039b7808c6">sensor_check_t::prev_mm</a></div><div class="ttdeci">uint16_t prev_mm</div><div class="ttdef"><b>Definition</b> <a href="#l00016">sensors.h:16</a></div></div>
-<div class="ttc" id="astructsensor__check__t_html_ab2ef9bed6038e6a7c45e6ceb9efb34dd"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd">sensor_check_t::have_prev</a></div><div class="ttdeci">bool have_prev</div><div class="ttdef"><b>Definition</b> <a href="#l00015">sensors.h:15</a></div></div>
-<div class="ttc" id="astructsensor__check__t_html_ad993938f8b41befab43026bc6607807e"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html#ad993938f8b41befab43026bc6607807e">sensor_check_t::prev_ts_us</a></div><div class="ttdeci">uint64_t prev_ts_us</div><div class="ttdef"><b>Definition</b> <a href="#l00017">sensors.h:17</a></div></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d9f/sensors_8c.html#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a>(<a class="code hl_struct" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * Bewertet eine Messung nach P1 (Messbereich, Echo vorhanden) und P2</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * (Abstandsaenderung gegenueber der vorherigen Messung desselben Sensors).</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * Rueckgabe true = gueltig, *out_mm enthaelt den Abstand; sonst</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * *out_mm = DIST_INVALID_MM.</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * Bezugswert d_(k-1) ist die letzte Messung desselben Sensors, die P1</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * bestanden hat, unabhaengig von ihrem P2-Ergebnis. Gibt es keinen Bezugswert</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * (Programmstart, nach Timeout oder Bereichsfehler), wird P2 nicht geprueft</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * und die Messung gilt als gueltig.</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d7/d9f/sensors_8c.html#afdfa4b5fc26545e8c349e744ef49d88c">sensor_check_sample</a>(<a class="code hl_struct" href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a> *ctx, <span class="keywordtype">bool</span> have_echo, uint32_t distance_mm,</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>                         uint64_t timestamp_us, uint16_t *out_mm);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">/* Thread-Funktion; arg zeigt auf den Sensorindex (const uint32_t *). */</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">void</span> *<a class="code hl_function" href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7">sensor_thread</a>(<span class="keywordtype">void</span> *arg);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">/* Legt den gemeinsamen Startzeitpunkt beider Sensor-Threads fest (monotone</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> * Zeit in Mikrosekunden). Vor dem Start der Threads aufrufen. */</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d9f/sensors_8c.html#ac366789ab6c02a0dce5bc7b319d27d8e">sensors_set_start_time</a>(uint64_t start_us);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#ifdef SSM_TESTMODE</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">/* --- Testmodus (TC-01a, TC-01b, TC-02, TC-04) ---------------------------- */</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">/* Ersetzt den Rohmesswert von Sensor idx; mm &lt; 0 hebt die Vorgabe auf. */</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keywordtype">void</span> sensors_test_force(uint32_t idx, int32_t mm);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">/* Blockiert den Sensor-Thread idx einmalig fuer ms Millisekunden. */</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> sensors_test_block(uint32_t idx, uint32_t ms);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#endif </span><span class="comment">/* SENSORS_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="asensors_8c_html_a3b85c62e160bc8fd2a5517edd1dda3e7"><div class="ttname"><a href="../../d7/d9f/sensors_8c.html#a3b85c62e160bc8fd2a5517edd1dda3e7">sensor_thread</a></div><div class="ttdeci">void * sensor_thread(void *arg)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00077">sensors.c:77</a></div></div>
+<div class="ttc" id="asensors_8c_html_abe22a1a2876c305ad04d8d45aaf4f5d8"><div class="ttname"><a href="../../d7/d9f/sensors_8c.html#abe22a1a2876c305ad04d8d45aaf4f5d8">sensor_check_init</a></div><div class="ttdeci">void sensor_check_init(sensor_check_t *ctx)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00029">sensors.c:29</a></div></div>
+<div class="ttc" id="asensors_8c_html_ac366789ab6c02a0dce5bc7b319d27d8e"><div class="ttname"><a href="../../d7/d9f/sensors_8c.html#ac366789ab6c02a0dce5bc7b319d27d8e">sensors_set_start_time</a></div><div class="ttdeci">void sensors_set_start_time(uint64_t start_us)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00150">sensors.c:150</a></div></div>
+<div class="ttc" id="asensors_8c_html_afdfa4b5fc26545e8c349e744ef49d88c"><div class="ttname"><a href="../../d7/d9f/sensors_8c.html#afdfa4b5fc26545e8c349e744ef49d88c">sensor_check_sample</a></div><div class="ttdeci">bool sensor_check_sample(sensor_check_t *ctx, bool have_echo, uint32_t distance_mm, uint64_t timestamp_us, uint16_t *out_mm)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d9f/sensors_8c_source.html#l00038">sensors.c:38</a></div></div>
+<div class="ttc" id="astructsensor__check__t_html"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html">sensor_check_t</a></div><div class="ttdef"><b>Definition</b> <a href="#l00013">sensors.h:13</a></div></div>
+<div class="ttc" id="astructsensor__check__t_html_a06b7188c6499b34531cb5d039b7808c6"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html#a06b7188c6499b34531cb5d039b7808c6">sensor_check_t::prev_mm</a></div><div class="ttdeci">uint16_t prev_mm</div><div class="ttdef"><b>Definition</b> <a href="#l00015">sensors.h:15</a></div></div>
+<div class="ttc" id="astructsensor__check__t_html_ab2ef9bed6038e6a7c45e6ceb9efb34dd"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html#ab2ef9bed6038e6a7c45e6ceb9efb34dd">sensor_check_t::have_prev</a></div><div class="ttdeci">bool have_prev</div><div class="ttdef"><b>Definition</b> <a href="#l00014">sensors.h:14</a></div></div>
+<div class="ttc" id="astructsensor__check__t_html_ad993938f8b41befab43026bc6607807e"><div class="ttname"><a href="../../da/d2e/structsensor__check__t.html#ad993938f8b41befab43026bc6607807e">sensor_check_t::prev_ts_us</a></div><div class="ttdeci">uint64_t prev_ts_us</div><div class="ttdef"><b>Definition</b> <a href="#l00016">sensors.h:16</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -161,7 +181,7 @@ $(function(){initNavTree('d1/d9f/sensors_8h_source.html','../../',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../d1/d9f/sensors_8h.html">sensors.h</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

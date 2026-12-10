@@ -1,0 +1,166 @@
+\doxysection{testmode.\+c}
+\hypertarget{testmode_8c_source}{}\label{testmode_8c_source}\index{src/pi2\_safety/testmode.c@{src/pi2\_safety/testmode.c}}
+\doxymbox{\hyperlink{testmode_8c}{gehe zur Dokumentation dieser Datei}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00002}00002\ \textcolor{comment}{\ *\ testmode.c\ -\/\ Testmodus\ von\ Pi\ 2\ (siehe\ testmode.h).\ Wird\ ausschliesslich}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00003}00003\ \textcolor{comment}{\ *\ vom\ Hauptprogramm-\/Thread\ aufgerufen,\ nie\ aus\ dem\ Safety-\/Logik-\/Thread.}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00004}00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00005}00005\ \textcolor{comment}{\ *\ Erstellt\ mit\ Unterstuetzung\ eines\ Sprachmodells\ (Claude\ Code,\ Claude\ Fable\ 5.2}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00006}00006\ \textcolor{comment}{\ *\ und\ Claude\ Opus\ 5.5).}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00007}00007\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{testmode_8h}{testmode.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <poll.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00016}00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{hal_8h}{hal.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{names_8h}{names.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00018}00018\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pi2__config_8h}{pi2\_config.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00019}00019\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{protocol_8h}{protocol.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00020}00020\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{safety__logic_8h}{safety\_logic.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00021}00021\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{sensors_8h}{sensors.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00022}00022\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{time__utils_8h}{time\_utils.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00023}00023\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{types_8h}{types.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00025}\doxymbox{\hyperlink{testmode_8c_a9fa897e7b9d0520e860137b7d06ba5ff}{00025}}\ \textcolor{preprocessor}{\#define\ CONSOLE\_VALUE\_MAX\ 100000}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00026}\doxymbox{\hyperlink{testmode_8c_ac4d387e869e005e717dc90caa4ed9439}{00026}}\ \textcolor{preprocessor}{\#define\ CONSOLE\_LINE\_LEN\ \ 64U}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00028}\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{00028}}\ \textcolor{keyword}{static}\ FILE\ *\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00029}\doxymbox{\hyperlink{testmode_8c_aede090cb03cfae30a81000f9d2de7201}{00029}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{testmode_8c_aede090cb03cfae30a81000f9d2de7201}{g\_stdin\_open}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00030}\doxymbox{\hyperlink{testmode_8c_a86fbc500437fd9ccfe7dc47037d150d7}{00030}}\ \textcolor{keyword}{static}\ uint32\_t\ \doxymbox{\hyperlink{testmode_8c_a86fbc500437fd9ccfe7dc47037d150d7}{g\_logged\_overruns}}\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00032}\doxymbox{\hyperlink{testmode_8c_a5706ae6b287208ee731a365a988243fd}{00032}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a5706ae6b287208ee731a365a988243fd}{print\_console\_help}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00033}00033\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00034}00034\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Testkonsole:\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ d\ <1|2>\ <mm>\ \ \ \ \ \ simulierten\ Abstand\ setzen\ (nur\ Simulation,\ 0\ =\ kein\ Echo)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ force\ <1|2>\ <mm>\ \ Rohmesswert\ des\ Sensors\ ersetzen\ (TC-\/01a/b,\ TC-\/02)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00037}00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ unforce\ <1|2>\ \ \ \ \ Vorgabe\ aufheben\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ block\ <1|2>\ <ms>\ \ Sensor-\/Thread\ einmalig\ blockieren\ (TC-\/04)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ run\ <1|2|3>\ <s>\ \ \ Stufe\ LOW/MEDIUM/HIGH\ fuer\ s\ Sekunden\ ohne\ Pi\ 1\ freigeben,\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ danach\ Motor\ AUS\ (Nachlaufmessung,\ SAF-\/10)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ stop\ \ \ \ \ \ \ \ \ \ \ \ \ \ lokaler\ Stop/Shutdown\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00042}00042\ \ \ \ \ (void)fflush(stdout);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00043}00043\ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00045}\doxymbox{\hyperlink{testmode_8c_ae099198799d3d87786daaec62c59f303}{00045}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_ae099198799d3d87786daaec62c59f303}{handle\_console\_line}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ *line)}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00046}00046\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00047}00047\ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ cmd[16];}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00048}00048\ \ \ \ \ uint32\_t\ sensor\ =\ 0U;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00049}00049\ \ \ \ \ int32\_t\ value\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00050}00050\ \ \ \ \ int32\_t\ fields\ =\ sscanf(line,\ \textcolor{stringliteral}{"{}\%15s\ \%"{}}\ SCNu32\ \textcolor{stringliteral}{"{}\ \%"{}}\ SCNd32,\ cmd,\ \&sensor,\ \&value);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00052}00052\ \ \ \ \ \textcolor{keywordflow}{if}\ (fields\ >=\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ sensor\_ok\ =\ (fields\ >=\ 2)\ \&\&\ (sensor\ >=\ 1U)\ \&\&\ (sensor\ <=\ \doxymbox{\hyperlink{pi2__config_8h_adb6af7ed8689b3af8abc20736f75d26a}{SENSOR\_COUNT}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ value\_ok\ =\ (fields\ >=\ 3)\ \&\&\ (value\ >=\ 0)\ \&\&\ (value\ <=\ \doxymbox{\hyperlink{testmode_8c_a9fa897e7b9d0520e860137b7d06ba5ff}{CONSOLE\_VALUE\_MAX}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00056}00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(cmd,\ \textcolor{stringliteral}{"{}stop"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{shared_8c_a5c6cdd82e1be9f6853e5c46107bdf5ff}{shared\_request\_stop}}();}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00058}00058\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}d"{}})\ ==\ 0)\ \&\&\ sensor\_ok\ \&\&\ value\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{hal_8h_aa69369e8327c1e140f68fd4d15f2aac3}{hal\_test\_set\_distance\_mm}}(sensor\ -\/\ 1U,\ (uint32\_t)value)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}'d'\ wird\ nur\ von\ der\ Simulation\ unterstuetzt\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}force"{}})\ ==\ 0)\ \&\&\ sensor\_ok\ \&\&\ value\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ sensors\_test\_force(sensor\ -\/\ 1U,\ value);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00064}00064\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}unforce"{}})\ ==\ 0)\ \&\&\ sensor\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ sensors\_test\_force(sensor\ -\/\ 1U,\ -\/1);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00066}00066\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}block"{}})\ ==\ 0)\ \&\&\ sensor\_ok\ \&\&\ value\_ok)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ sensors\_test\_block(sensor\ -\/\ 1U,\ (uint32\_t)value);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00068}00068\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((strcmp(cmd,\ \textcolor{stringliteral}{"{}run"{}})\ ==\ 0)\ \&\&\ (fields\ >=\ 3)\ \&\&\ (sensor\ >=\ \doxymbox{\hyperlink{protocol_8h_a54466dd17fd53b573ab50b64ee5d84af}{LEVEL\_LOW}})\ \&\&}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (sensor\ <=\ \doxymbox{\hyperlink{protocol_8h_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc}{LEVEL\_HIGH}})\ \&\&\ (value\ >\ 0)\ \&\&\ (value\ <=\ \doxymbox{\hyperlink{pi2__config_8h_a870f573a81f7557ec99242ea7f241aff}{TEST\_RUN\_MAX\_SECONDS}}))\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ zweites\ Feld\ ist\ hier\ die\ Stufe,\ drittes\ die\ Dauer\ in\ Sekunden\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ safety\_test\_run((uint8\_t)sensor,\ (uint32\_t)value\ *\ 1000U);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00072}00072\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a5706ae6b287208ee731a365a988243fd}{print\_console\_help}}();}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00074}00074\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00075}00075\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00076}00076\ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00078}\doxymbox{\hyperlink{testmode_8c_a973155ce1b31c57fa31112322dee98bb}{00078}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a973155ce1b31c57fa31112322dee98bb}{testmode\_begin}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00079}00079\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00080}00080\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}TESTMODUS:\ Fehlereinspeisung\ aktiv,\ nicht\ fuer\ den\ normalen\ Betrieb\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00081}00081\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a5706ae6b287208ee731a365a988243fd}{print\_console\_help}}();}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00083}00083\ \ \ \ \ \textcolor{comment}{/*\ Ohne\ Datei\ laeuft\ der\ Test\ mit\ Konsolenausgabe\ weiter.\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00084}00084\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}}\ =\ fopen(\doxymbox{\hyperlink{pi2__config_8h_a48c6f3cb6ddc60a9ce7c50b6feb86545}{TESTLOG\_FILE}},\ \textcolor{stringliteral}{"{}w"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00085}00085\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}}\ ==\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00086}00086\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Test-\/Log\ \%s\ konnte\ nicht\ angelegt\ werden\(\backslash\)n"{}},\ \doxymbox{\hyperlink{pi2__config_8h_a48c6f3cb6ddc60a9ce7c50b6feb86545}{TESTLOG\_FILE}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00087}00087\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00088}00088\ \ \ \ \ \ \ \ \ (void)fprintf(\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}},\ \textcolor{stringliteral}{"{}state\_since\_us,state,error,motor,d1\_mm,d2\_mm,"{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}last\_valid\_msg\_us,overruns,max\_late\_us\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00090}00090\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00092}00092\ \ \ \ \ \textcolor{comment}{/*\ Ungepuffert,\ damit\ poll()\ auf\ stdin\ keine\ bereits\ gelesenen\ Zeilen\ uebersieht.\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{if}\ (setvbuf(stdin,\ NULL,\ \_IONBF,\ 0)\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_aede090cb03cfae30a81000f9d2de7201}{g\_stdin\_open}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00095}00095\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00096}00096\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Testkonsole\ nicht\ verfuegbar\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00097}00097\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00098}00098\ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00100}\doxymbox{\hyperlink{testmode_8c_a944e073e759b7c94195ed9ff0912cf7e}{00100}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a944e073e759b7c94195ed9ff0912cf7e}{testmode\_wait}}(uint32\_t\ timeout\_ms)}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00101}00101\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{testmode_8c_aede090cb03cfae30a81000f9d2de7201}{g\_stdin\_open}})\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }pollfd\ pfd\ =\ \{\ STDIN\_FILENO,\ POLLIN,\ 0\ \};}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00105}00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (poll(\&pfd,\ 1U,\ (int32\_t)timeout\_ms)\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{types_8h_a40bb5262bf908c328fbcfbe5d29d0201}{char\_t}}\ line[\doxymbox{\hyperlink{testmode_8c_ac4d387e869e005e717dc90caa4ed9439}{CONSOLE\_LINE\_LEN}}];}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00108}00108\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fgets(line,\ (int32\_t)\textcolor{keyword}{sizeof}(line),\ stdin)\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_ae099198799d3d87786daaec62c59f303}{handle\_console\_line}}(line);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_aede090cb03cfae30a81000f9d2de7201}{g\_stdin\_open}}\ =\ \textcolor{keyword}{false};\ \textcolor{comment}{/*\ Eingabe\ beendet\ (z.\ B.\ Pipe\ geschlossen)\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00113}00113\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00114}00114\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00115}00115\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{time__utils_8c_a95dae4686123ee026a0234409a940612}{time\_sleep\_until\_us}}(\doxymbox{\hyperlink{time__utils_8c_a27282b6455f997c30e5de4c113d200af}{time\_now\_us}}()\ +\ ((uint64\_t)timeout\_ms\ *\ \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\_US\_PER\_MS}}));}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00116}00116\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00117}00117\ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00119}\doxymbox{\hyperlink{testmode_8c_a44f17d051a4d9d182697f3a457b98b83}{00119}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_a44f17d051a4d9d182697f3a457b98b83}{testmode\_log\_row}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *s0,}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsensor__data__t}{sensor\_data\_t}}\ *s1,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structcomm__data__t}{comm\_data\_t}}\ *comm)}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00121}00121\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00122}00122\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}}\ !=\ NULL)\ \&\&\ (state\ !=\ NULL)\ \&\&\ (s0\ !=\ NULL)\ \&\&\ (s1\ !=\ NULL)\ \&\&\ (comm\ !=\ NULL))\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00123}00123\ \ \ \ \ \ \ \ \ (void)fprintf(\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}},}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{},\%s,\%s,\%s,\%"{}}\ PRIu16\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu16\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu32\ \textcolor{stringliteral}{"{},\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a8453c1fb5362213ee232a2d0b8ee8f9e}{state\_since\_us}},\ \doxymbox{\hyperlink{names_8c_a7b302e871a31b9a84ef65d490a6159aa}{name\_state}}(state-\/>\doxymbox{\hyperlink{structsafety__state__t_a124ff007d848d82ef54ae61956bf7e96}{state}}),\ \doxymbox{\hyperlink{names_8c_a30dbb626db94972d67b2f6c3d210e531}{name\_error}}(state-\/>\doxymbox{\hyperlink{structsafety__state__t_a7cd54c1095c89f9f088ae579097049c8}{error}}),}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{names_8c_a0e612827b2616037ebdbb9c38ca51212}{name\_level}}(state-\/>\doxymbox{\hyperlink{structsafety__state__t_a44d8543b86ec7fb789f24cccfd0d19ad}{motor\_level}}),}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s0-\/>\doxymbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s0-\/>\doxymbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s1-\/>\doxymbox{\hyperlink{structsensor__data__t_ab6dd2bff720deedff44d436800b75ad9}{valid}}\ ?\ s1-\/>\doxymbox{\hyperlink{structsensor__data__t_a92c81a85431f3bb8f144495d1ec1825d}{distance\_mm}}\ :\ (uint16\_t)\doxymbox{\hyperlink{protocol_8h_a3a2025396b784e58b3af34a1ebf3a100}{DIST\_INVALID\_MM}},}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00129}00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ comm-\/>\doxymbox{\hyperlink{structcomm__data__t_a4ad80d2c5fa1c8283f14fc3954cd3092}{last\_valid\_us}},\ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}},\ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00130}00130\ \ \ \ \ \ \ \ \ (void)fflush(\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00131}00131\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00132}00132\ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00134}\doxymbox{\hyperlink{testmode_8c_a1f4a55ac0690bf21fc804c731c9f2236}{00134}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{testmode_8c_a1f4a55ac0690bf21fc804c731c9f2236}{testmode\_overruns\_changed}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ *state)}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00135}00135\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00136}00136\ \ \ \ \ \textcolor{keywordtype}{bool}\ changed\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00138}00138\ \ \ \ \ \textcolor{comment}{/*\ SAF-\/06:\ Zyklusueberschreitungen\ der\ Safety-\/Logik\ melden\ */}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00139}00139\ \ \ \ \ \textcolor{keywordflow}{if}\ ((state\ !=\ NULL)\ \&\&\ (state-\/>\doxymbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}}\ !=\ \doxymbox{\hyperlink{testmode_8c_a86fbc500437fd9ccfe7dc47037d150d7}{g\_logged\_overruns}}))\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00140}00140\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a86fbc500437fd9ccfe7dc47037d150d7}{g\_logged\_overruns}}\ =\ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}};}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00141}00141\ \ \ \ \ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Safety-\/Logik:\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Zyklusueberschreitung(en),\ groesste\ Verspaetung\ "{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ us\(\backslash\)n"{}},\ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}},\ state-\/>\doxymbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00143}00143\ \ \ \ \ \ \ \ \ changed\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00144}00144\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00145}00145\ \ \ \ \ \textcolor{keywordflow}{return}\ changed;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00146}00146\ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00148}\doxymbox{\hyperlink{testmode_8c_afc90f4756e71f564787d26e85dba2e6e}{00148}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{testmode_8c_afc90f4756e71f564787d26e85dba2e6e}{testmode\_end}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00149}00149\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00150}00150\ \ \ \ \ \doxymbox{\hyperlink{structsafety__state__t}{safety\_state\_t}}\ final\_state;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00152}00152\ \ \ \ \ \doxymbox{\hyperlink{shared_8c_afca9c79b735589207892c30d8e711c33}{shared\_state\_read}}(\&final\_state);}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00153}00153\ \ \ \ \ (void)printf(\textcolor{stringliteral}{"{}Safety-\/Logik:\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Zyklen,\ \%"{}}\ PRIu32\ \textcolor{stringliteral}{"{}\ Ueberschreitung(en),\ "{}}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}groesste\ Verspaetung\ \%"{}}\ PRIu64\ \textcolor{stringliteral}{"{}\ us\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ final\_state.\doxymbox{\hyperlink{structsafety__state__t_ac68a335523946c2ba665e30943acfe31}{generation}},\ final\_state.\doxymbox{\hyperlink{structsafety__state__t_a9c4cdf3d8faf11f50f07dd6f29de1369}{overruns}},\ final\_state.\doxymbox{\hyperlink{structsafety__state__t_a97a6d75940a4260b453fb98757184abb}{max\_late\_us}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00156}00156\ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}}\ !=\ NULL)\ \&\&\ (fclose(\doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}})\ !=\ 0))\ \{}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00157}00157\ \ \ \ \ \ \ \ \ (void)fprintf(stderr,\ \textcolor{stringliteral}{"{}Warnung:\ Test-\/Log\ nicht\ vollstaendig\ geschrieben\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00158}00158\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00159}00159\ \ \ \ \ \doxymbox{\hyperlink{testmode_8c_a2fffeb9bfe16ca19c312383ebe5c6653}{g\_testlog}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{testmode_8c_source_l00160}00160\ \}}
+
+\end{DoxyCode}

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: comm_t Strukturreferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('d6/d76/structcomm__t.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d6/d76/structcomm__t.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -97,46 +118,48 @@ Zusammengehörigkeiten von comm_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../df/d02/structcomm__t__coll__graph.png" border="0" usemap="#acomm__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="acomm__t_coll__map" id="acomm__t_coll__map">
-<area shape="rect" title=" " alt="" coords="290,497,446,726"/>
-<area shape="rect" href="../../d6/d0a/structcomm__cfg__t.html" title=" " alt="" coords="28,296,119,368"/>
-<area shape="poly" title=" " alt="" coords="91,365,111,395,133,422,203,490,278,548,273,550,200,494,129,426,107,398,92,371"/>
-<area shape="rect" href="../../d4/de2/structtransport__cfg__t.html" title=" " alt="" coords="5,5,141,167"/>
-<area shape="poly" title=" " alt="" coords="74,164,76,279,71,279,73,169"/>
-<area shape="rect" href="../../d3/d4e/structtransport__t.html" title=" " alt="" coords="143,285,225,379"/>
-<area shape="poly" title=" " alt="" coords="210,376,240,423,283,488,278,488,235,425,210,382"/>
-<area shape="rect" href="../../db/d35/structproto__stream__t.html" title=" " alt="" coords="249,285,359,379"/>
-<area shape="poly" title=" " alt="" coords="316,377,341,481,335,480,313,381"/>
-<area shape="rect" href="../../dd/db0/structsession__t.html" title=" " alt="" coords="383,262,484,402"/>
-<area shape="poly" title=" " alt="" coords="421,399,407,474,404,482,400,479,401,472,418,403"/>
-<area shape="rect" href="../../da/d3d/structlink__status__t.html" title=" " alt="" coords="508,240,636,424"/>
-<area shape="poly" title=" " alt="" coords="519,422,485,475,459,508,455,504,481,471,514,426"/>
-<area shape="rect" href="../../d4/daf/structproto__status__t.html" title=" " alt="" coords="520,5,624,167"/>
-<area shape="poly" title=" " alt="" coords="573,164,574,224,570,222,571,169"/>
-<area shape="rect" href="../../d7/d39/structoperator__cmd__t.html" title=" " alt="" coords="660,274,772,390"/>
-<area shape="poly" title=" " alt="" coords="680,389,650,426,605,465,557,501,462,561,460,557,553,497,601,461,646,422,676,392"/>
+<area shape="rect" title=" " alt="" coords="265,480,404,741"/>
+<area shape="rect" href="../../d6/d0a/structcomm__cfg__t.html" title=" " alt="" coords="24,285,107,355"/>
+<area shape="poly" title=" " alt="" coords="83,352,121,406,186,478,255,541,250,543,183,481,117,410,83,357"/>
+<area shape="rect" href="../../d4/de2/structtransport__cfg__t.html" title=" " alt="" coords="5,5,125,160"/>
+<area shape="poly" title=" " alt="" coords="66,157,68,269,63,269,65,162"/>
+<area shape="rect" href="../../d3/d4e/structtransport__t.html" title=" " alt="" coords="130,275,203,365"/>
+<area shape="poly" title=" " alt="" coords="191,362,217,407,259,479,254,480,212,409,190,368"/>
+<area shape="rect" href="../../db/d35/structproto__stream__t.html" title=" " alt="" coords="227,275,325,365"/>
+<area shape="poly" title=" " alt="" coords="286,363,308,464,302,463,284,367"/>
+<area shape="rect" href="../../dd/db0/structsession__t.html" title=" " alt="" coords="349,253,440,387"/>
+<area shape="poly" title=" " alt="" coords="383,384,367,465,363,462,380,388"/>
+<area shape="rect" href="../../da/d3d/structlink__status__t.html" title=" " alt="" coords="464,232,576,408"/>
+<area shape="poly" title=" " alt="" coords="468,406,438,457,415,493,411,489,434,455,465,410"/>
+<area shape="rect" href="../../d4/daf/structproto__status__t.html" title=" " alt="" coords="473,5,567,160"/>
+<area shape="poly" title=" " alt="" coords="521,157,523,216,517,214,519,162"/>
+<area shape="rect" href="../../d7/d39/structoperator__cmd__t.html" title=" " alt="" coords="600,264,701,376"/>
+<area shape="poly" title=" " alt="" coords="617,374,590,410,505,488,419,555,416,550,501,484,586,406,613,378"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Datenfelder</h2></td></tr>
-<tr class="memitem:aaca59260207f88029586a4ba90e63fcd" id="r_aaca59260207f88029586a4ba90e63fcd"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaca59260207f88029586a4ba90e63fcd">cfg</a></td></tr>
-<tr class="memitem:a64aab18bc3e090a6afbee4c8bb05216d" id="r_a64aab18bc3e090a6afbee4c8bb05216d"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64aab18bc3e090a6afbee4c8bb05216d">phase</a></td></tr>
-<tr class="memitem:ac2a004b8ff9f9fdbe18f05c7e96de615" id="r_ac2a004b8ff9f9fdbe18f05c7e96de615"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/d4e/structtransport__t.html">transport_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2a004b8ff9f9fdbe18f05c7e96de615">tp</a></td></tr>
-<tr class="memitem:af0e9f1c1832649043132423a19a8e4d8" id="r_af0e9f1c1832649043132423a19a8e4d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0e9f1c1832649043132423a19a8e4d8">stream</a></td></tr>
-<tr class="memitem:a16302df8a1499e5f2c9523aaf62fd162" id="r_a16302df8a1499e5f2c9523aaf62fd162"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dd/db0/structsession__t.html">session_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16302df8a1499e5f2c9523aaf62fd162">session</a></td></tr>
-<tr class="memitem:ac798b174a7b4d75e053f8442ddeab678" id="r_ac798b174a7b4d75e053f8442ddeab678"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../da/d3d/structlink__status__t.html">link_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac798b174a7b4d75e053f8442ddeab678">link</a></td></tr>
-<tr class="memitem:a78f544bf646aa73be198f8be9b008c14" id="r_a78f544bf646aa73be198f8be9b008c14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d39/structoperator__cmd__t.html">operator_cmd_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78f544bf646aa73be198f8be9b008c14">op</a></td></tr>
-<tr class="memitem:a35e87115f16cab6542792613d231943f" id="r_a35e87115f16cab6542792613d231943f"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35e87115f16cab6542792613d231943f">next_attempt_us</a></td></tr>
-<tr class="memitem:a7ce37964cb73a8ce4182b136e010e18d" id="r_a7ce37964cb73a8ce4182b136e010e18d"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ce37964cb73a8ce4182b136e010e18d">phase_since_us</a></td></tr>
-<tr class="memitem:a22b1819e76b8af0784539ea4a70f19e8" id="r_a22b1819e76b8af0784539ea4a70f19e8"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22b1819e76b8af0784539ea4a70f19e8">next_hb_us</a></td></tr>
-<tr class="memitem:a3a4947054306eda6ac28c0624b1542eb" id="r_a3a4947054306eda6ac28c0624b1542eb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a4947054306eda6ac28c0624b1542eb">hb_running</a></td></tr>
-<tr class="memitem:a243efebda11c3eef57b9bf7c872241f3" id="r_a243efebda11c3eef57b9bf7c872241f3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a243efebda11c3eef57b9bf7c872241f3">link_lost_logged</a></td></tr>
-<tr class="memitem:a7945ac8a2742c8905d830544c26b623d" id="r_a7945ac8a2742c8905d830544c26b623d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7945ac8a2742c8905d830544c26b623d">connect_fail_logged</a></td></tr>
-<tr class="memitem:aa002fcba864cb7d89805d22a9f53dca0" id="r_aa002fcba864cb7d89805d22a9f53dca0"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa002fcba864cb7d89805d22a9f53dca0">connect_fail_err</a></td></tr>
+<tr class="memitem:aaca59260207f88029586a4ba90e63fcd" id="r_aaca59260207f88029586a4ba90e63fcd"><td class="memItemLeft">const <a class="el" href="../../d6/d0a/structcomm__cfg__t.html">comm_cfg_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aaca59260207f88029586a4ba90e63fcd">cfg</a></td></tr>
+<tr class="memitem:a64aab18bc3e090a6afbee4c8bb05216d" id="r_a64aab18bc3e090a6afbee4c8bb05216d"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a64aab18bc3e090a6afbee4c8bb05216d">phase</a></td></tr>
+<tr class="memitem:ac2a004b8ff9f9fdbe18f05c7e96de615" id="r_ac2a004b8ff9f9fdbe18f05c7e96de615"><td class="memItemLeft"><a class="el" href="../../d3/d4e/structtransport__t.html">transport_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac2a004b8ff9f9fdbe18f05c7e96de615">tp</a></td></tr>
+<tr class="memitem:af0e9f1c1832649043132423a19a8e4d8" id="r_af0e9f1c1832649043132423a19a8e4d8"><td class="memItemLeft"><a class="el" href="../../db/d35/structproto__stream__t.html">proto_stream_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#af0e9f1c1832649043132423a19a8e4d8">stream</a></td></tr>
+<tr class="memitem:a16302df8a1499e5f2c9523aaf62fd162" id="r_a16302df8a1499e5f2c9523aaf62fd162"><td class="memItemLeft"><a class="el" href="../../dd/db0/structsession__t.html">session_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a16302df8a1499e5f2c9523aaf62fd162">session</a></td></tr>
+<tr class="memitem:ac798b174a7b4d75e053f8442ddeab678" id="r_ac798b174a7b4d75e053f8442ddeab678"><td class="memItemLeft"><a class="el" href="../../da/d3d/structlink__status__t.html">link_status_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac798b174a7b4d75e053f8442ddeab678">link</a></td></tr>
+<tr class="memitem:a78f544bf646aa73be198f8be9b008c14" id="r_a78f544bf646aa73be198f8be9b008c14"><td class="memItemLeft"><a class="el" href="../../d7/d39/structoperator__cmd__t.html">operator_cmd_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a78f544bf646aa73be198f8be9b008c14">op</a></td></tr>
+<tr class="memitem:a35e87115f16cab6542792613d231943f" id="r_a35e87115f16cab6542792613d231943f"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a35e87115f16cab6542792613d231943f">next_attempt_us</a></td></tr>
+<tr class="memitem:a7ce37964cb73a8ce4182b136e010e18d" id="r_a7ce37964cb73a8ce4182b136e010e18d"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a7ce37964cb73a8ce4182b136e010e18d">phase_since_us</a></td></tr>
+<tr class="memitem:a22b1819e76b8af0784539ea4a70f19e8" id="r_a22b1819e76b8af0784539ea4a70f19e8"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a22b1819e76b8af0784539ea4a70f19e8">next_hb_us</a></td></tr>
+<tr class="memitem:a3a4947054306eda6ac28c0624b1542eb" id="r_a3a4947054306eda6ac28c0624b1542eb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3a4947054306eda6ac28c0624b1542eb">hb_running</a></td></tr>
+<tr class="memitem:a243efebda11c3eef57b9bf7c872241f3" id="r_a243efebda11c3eef57b9bf7c872241f3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a243efebda11c3eef57b9bf7c872241f3">link_lost_logged</a></td></tr>
+<tr class="memitem:a7945ac8a2742c8905d830544c26b623d" id="r_a7945ac8a2742c8905d830544c26b623d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7945ac8a2742c8905d830544c26b623d">connect_fail_logged</a></td></tr>
+<tr class="memitem:aa002fcba864cb7d89805d22a9f53dca0" id="r_aa002fcba864cb7d89805d22a9f53dca0"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa002fcba864cb7d89805d22a9f53dca0">connect_fail_err</a></td></tr>
+<tr class="memitem:a45c0963098c3048939eaa08fbadd3167" id="r_a45c0963098c3048939eaa08fbadd3167"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a45c0963098c3048939eaa08fbadd3167">wait_tag_failures</a></td></tr>
+<tr class="memitem:a5a77d84bf9f549c6b65878df25bb1d9e" id="r_a5a77d84bf9f549c6b65878df25bb1d9e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5a77d84bf9f549c6b65878df25bb1d9e">key_hint_shown</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Ausführliche Beschreibung</h2>
 <div class="textblock">
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00049">49</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00048">48</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentation der Felder</h2>
 <a id="aaca59260207f88029586a4ba90e63fcd" name="aaca59260207f88029586a4ba90e63fcd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaca59260207f88029586a4ba90e63fcd">&#9670;&#160;</a></span>cfg</h2>
@@ -150,9 +173,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00050">50</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00049">49</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00373">step_disconnected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00382">step_disconnected()</a>.</p>
 
 </div>
 </div>
@@ -168,9 +191,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00063">63</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00062">62</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00356">connect_failed()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00365">connect_failed()</a>.</p>
 
 </div>
 </div>
@@ -186,9 +209,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00062">62</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00061">61</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00356">connect_failed()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00340">on_connected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00365">connect_failed()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a>.</p>
 
 </div>
 </div>
@@ -204,9 +227,27 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00060">60</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00059">59</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00452">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00184">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00315">heartbeat_if_due()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00292">heartbeat_timeout_ms()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00472">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00189">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00323">heartbeat_if_due()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00300">heartbeat_timeout_ms()</a>.</p>
+
+</div>
+</div>
+<a id="a5a77d84bf9f549c6b65878df25bb1d9e" name="a5a77d84bf9f549c6b65878df25bb1d9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a77d84bf9f549c6b65878df25bb1d9e">&#9670;&#160;</a></span>key_hint_shown</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool comm_t::key_hint_shown</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00064">64</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a>.</p>
 
 </div>
 </div>
@@ -222,9 +263,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00055">55</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00054">54</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00154">accept_status()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00452">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00073">comm_log()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00184">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00209">handle_frame()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00413">step_connected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00159">accept_status()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00472">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00074">comm_log()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00189">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a>.</p>
 
 </div>
 </div>
@@ -240,9 +281,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00061">61</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00060">60</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00154">accept_status()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00413">step_connected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00159">accept_status()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a>.</p>
 
 </div>
 </div>
@@ -258,9 +299,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00057">57</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00056">56</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00373">step_disconnected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00382">step_disconnected()</a>.</p>
 
 </div>
 </div>
@@ -276,9 +317,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00059">59</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00058">58</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00315">heartbeat_if_due()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00292">heartbeat_timeout_ms()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00323">heartbeat_if_due()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00300">heartbeat_timeout_ms()</a>.</p>
 
 </div>
 </div>
@@ -294,9 +335,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00056">56</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00055">55</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00315">heartbeat_if_due()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00292">heartbeat_timeout_ms()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00068">level_for_log()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00323">heartbeat_if_due()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00300">heartbeat_timeout_ms()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00069">level_for_log()</a>.</p>
 
 </div>
 </div>
@@ -312,9 +353,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00051">51</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00050">50</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00452">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00356">connect_failed()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00184">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00209">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00315">heartbeat_if_due()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00292">heartbeat_timeout_ms()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00340">on_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00254">receive()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00413">step_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00373">step_disconnected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00472">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00365">connect_failed()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00189">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00323">heartbeat_if_due()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00300">heartbeat_timeout_ms()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00262">receive()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00382">step_disconnected()</a>.</p>
 
 </div>
 </div>
@@ -330,9 +371,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00058">58</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00057">57</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00452">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00340">on_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00413">step_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00397">step_connecting()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00373">step_disconnected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00472">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00406">step_connecting()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00382">step_disconnected()</a>.</p>
 
 </div>
 </div>
@@ -348,9 +389,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00054">54</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00053">53</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00184">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00209">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00340">on_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00109">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00189">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00114">send_frame()</a>.</p>
 
 </div>
 </div>
@@ -366,9 +407,9 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00053">53</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00052">52</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00340">on_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00254">receive()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00262">receive()</a>.</p>
 
 </div>
 </div>
@@ -384,9 +425,27 @@ Datenfelder</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00052">52</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00051">51</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00452">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00477">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00356">connect_failed()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00080">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00209">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00254">receive()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00109">send_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00413">step_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00397">step_connecting()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00373">step_disconnected()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00472">begin_stop()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00497">comm_thread()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00365">connect_failed()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00081">disconnect()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00262">receive()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00114">send_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00406">step_connecting()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00382">step_disconnected()</a>.</p>
+
+</div>
+</div>
+<a id="a45c0963098c3048939eaa08fbadd3167" name="a45c0963098c3048939eaa08fbadd3167"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45c0963098c3048939eaa08fbadd3167">&#9670;&#160;</a></span>wait_tag_failures</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t comm_t::wait_tag_failures</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definiert in Zeile <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00063">63</a> der Datei <a class="el" href="../../d5/de6/bt__client_8c_source.html">bt_client.c</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00348">on_connected()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00422">step_connected()</a>.</p>
 
 </div>
 </div>
@@ -407,7 +466,7 @@ Datenfelder</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../d6/d76/structcomm__t.html">comm_t</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

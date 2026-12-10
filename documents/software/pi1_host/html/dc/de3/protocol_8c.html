@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Pi1 Host: src/common/protocol.c-Dateireferenz</title>
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../jquery.js"></script>
 <script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
 <script type="text/javascript" src="../../clipboard.js"></script>
 <link href="../../navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../navtreedata.js"></script>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Erzeugt von Doxygen 1.14.0 -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="../../menudata.js"></script>
 <script type="text/javascript" src="../../menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('../../',true,false,'search.php','Suchen',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('dc/de3/protocol_8c.html','../../',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/de3/protocol_8c.html','../../',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,26 +121,26 @@ Include-Abhängigkeitsdiagramm für protocol.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/dda/protocol_8c__incl.png" border="0" usemap="#asrc_2common_2protocol_8c" loading="lazy" alt=""/></div>
 <map name="asrc_2common_2protocol_8c" id="asrc_2common_2protocol_8c">
-<area shape="rect" title=" " alt="" coords="101,5,270,33"/>
-<area shape="rect" href="../../d2/d5e/protocol_8h.html" title=" " alt="" coords="145,157,232,184"/>
-<area shape="poly" title=" " alt="" coords="188,31,191,141,185,140,184,35"/>
-<area shape="rect" title=" " alt="" coords="223,81,293,109"/>
-<area shape="poly" title=" " alt="" coords="199,31,237,70,232,70,198,36"/>
-<area shape="rect" href="../../d9/dce/crypto__utils_8h.html" title=" " alt="" coords="36,81,146,109"/>
-<area shape="poly" title=" " alt="" coords="167,36,122,73,118,69,171,31"/>
-<area shape="rect" title=" " alt="" coords="100,232,181,260"/>
-<area shape="poly" title=" " alt="" coords="182,184,159,221,155,217,178,186"/>
-<area shape="rect" title=" " alt="" coords="205,232,278,260"/>
-<area shape="poly" title=" " alt="" coords="199,182,226,220,221,219,197,187"/>
-<area shape="rect" title=" " alt="" coords="5,232,76,260"/>
-<area shape="poly" title=" " alt="" coords="163,187,81,228,79,223,161,183"/>
-<area shape="poly" title=" " alt="" coords="146,100,173,107,201,118,225,134,245,155,252,170,255,187,252,219,248,216,250,187,247,172,241,158,222,138,198,123,172,112,147,105"/>
-<area shape="poly" title=" " alt="" coords="74,112,58,132,43,158,37,187,38,217,33,216,32,187,38,156,54,128,77,107"/>
-<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="52,157,122,184"/>
-<area shape="poly" title=" " alt="" coords="91,107,91,142,86,140,89,112"/>
-<area shape="poly" title=" " alt="" coords="98,182,125,220,119,220,96,187"/>
-<area shape="poly" title=" " alt="" coords="115,182,203,224,198,227,114,187"/>
-<area shape="poly" title=" " alt="" coords="81,183,59,221,55,218,77,186"/>
+<area shape="rect" title=" " alt="" coords="98,5,252,32"/>
+<area shape="rect" href="../../d2/d5e/protocol_8h.html" title=" " alt="" coords="138,155,217,181"/>
+<area shape="poly" title=" " alt="" coords="177,31,180,140,174,139,173,34"/>
+<area shape="rect" title=" " alt="" coords="212,80,276,107"/>
+<area shape="poly" title=" " alt="" coords="187,30,224,68,219,69,187,35"/>
+<area shape="rect" href="../../d9/dce/crypto__utils_8h.html" title=" " alt="" coords="36,80,135,107"/>
+<area shape="poly" title=" " alt="" coords="158,35,115,72,111,68,161,30"/>
+<area shape="rect" title=" " alt="" coords="94,229,168,256"/>
+<area shape="poly" title=" " alt="" coords="172,181,149,218,145,214,167,183"/>
+<area shape="rect" title=" " alt="" coords="193,229,261,256"/>
+<area shape="poly" title=" " alt="" coords="187,180,212,217,207,216,185,184"/>
+<area shape="rect" title=" " alt="" coords="5,229,70,256"/>
+<area shape="poly" title=" " alt="" coords="155,184,77,224,74,219,152,180"/>
+<area shape="poly" title=" " alt="" coords="136,99,188,117,211,132,230,153,237,168,240,184,237,216,233,212,234,184,232,169,226,156,208,136,185,122,136,104"/>
+<area shape="poly" title=" " alt="" coords="70,110,55,130,40,156,35,185,36,215,30,214,29,185,35,154,50,127,72,105"/>
+<area shape="rect" href="../../d9/d49/types_8h.html" title=" " alt="" coords="49,155,114,181"/>
+<area shape="poly" title=" " alt="" coords="86,105,86,140,80,138,84,110"/>
+<area shape="poly" title=" " alt="" coords="91,179,116,216,111,216,89,184"/>
+<area shape="poly" title=" " alt="" coords="107,179,190,221,186,223,106,184"/>
+<area shape="poly" title=" " alt="" coords="76,180,55,218,51,214,72,183"/>
 </map>
 </div>
 </div>
@@ -127,17 +148,17 @@ Include-Abhängigkeitsdiagramm für protocol.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funktionen</h2></td></tr>
-<tr class="memitem:a4c24c04a1ac03701bc882d51e0e02468" id="r_a4c24c04a1ac03701bc882d51e0e02468"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c24c04a1ac03701bc882d51e0e02468">put_u16</a> (uint8_t *p, uint16_t v)</td></tr>
-<tr class="memitem:a8bbad1b7fce58815a7be2985527db3e2" id="r_a8bbad1b7fce58815a7be2985527db3e2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bbad1b7fce58815a7be2985527db3e2">put_u32</a> (uint8_t *p, uint32_t v)</td></tr>
-<tr class="memitem:a46660cf72765945eeec4fd1f1012ef44" id="r_a46660cf72765945eeec4fd1f1012ef44"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46660cf72765945eeec4fd1f1012ef44">get_u16</a> (const uint8_t *p)</td></tr>
-<tr class="memitem:aa407882216751f021024cfcce8e0333d" id="r_aa407882216751f021024cfcce8e0333d"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa407882216751f021024cfcce8e0333d">get_u32</a> (const uint8_t *p)</td></tr>
-<tr class="memitem:a2d2b67d7cbe49df3b0e4a5c8c55cae88" id="r_a2d2b67d7cbe49df3b0e4a5c8c55cae88"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d2b67d7cbe49df3b0e4a5c8c55cae88">proto_payload_len</a> (uint8_t type)</td></tr>
-<tr class="memitem:a7ee725022e6ac7b43a812a0961a10fef" id="r_a7ee725022e6ac7b43a812a0961a10fef"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ee725022e6ac7b43a812a0961a10fef">proto_peek</a> (const uint8_t *buf, size_t *total_len)</td></tr>
-<tr class="memitem:a0e86ddc1b63373a28feda355e0276c7b" id="r_a0e86ddc1b63373a28feda355e0276c7b"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e86ddc1b63373a28feda355e0276c7b">proto_encode</a> (const <a class="el" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame, uint8_t *buf, size_t cap, size_t *out_len)</td></tr>
-<tr class="memitem:a7247ecb608e1ddb50e40d1bc225832bb" id="r_a7247ecb608e1ddb50e40d1bc225832bb"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7247ecb608e1ddb50e40d1bc225832bb">proto_decode</a> (const uint8_t *buf, size_t len, <a class="el" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame)</td></tr>
-<tr class="memitem:aadb624eb2f05254bb0bd6d4f25dea7dc" id="r_aadb624eb2f05254bb0bd6d4f25dea7dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadb624eb2f05254bb0bd6d4f25dea7dc">proto_level_valid</a> (uint8_t level)</td></tr>
-<tr class="memitem:a15e16ce2322f9e627fd6914e57936492" id="r_a15e16ce2322f9e627fd6914e57936492"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15e16ce2322f9e627fd6914e57936492">proto_status_pack</a> (const <a class="el" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status, uint8_t payload[<a class="el" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>])</td></tr>
-<tr class="memitem:a77211f2a6049be96c62e5849b74f7ae8" id="r_a77211f2a6049be96c62e5849b74f7ae8"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77211f2a6049be96c62e5849b74f7ae8">proto_status_unpack</a> (const uint8_t payload[<a class="el" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>], <a class="el" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status)</td></tr>
+<tr class="memitem:a4c24c04a1ac03701bc882d51e0e02468" id="r_a4c24c04a1ac03701bc882d51e0e02468"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4c24c04a1ac03701bc882d51e0e02468">put_u16</a> (uint8_t *p, uint16_t v)</td></tr>
+<tr class="memitem:a8bbad1b7fce58815a7be2985527db3e2" id="r_a8bbad1b7fce58815a7be2985527db3e2"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8bbad1b7fce58815a7be2985527db3e2">put_u32</a> (uint8_t *p, uint32_t v)</td></tr>
+<tr class="memitem:a46660cf72765945eeec4fd1f1012ef44" id="r_a46660cf72765945eeec4fd1f1012ef44"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a46660cf72765945eeec4fd1f1012ef44">get_u16</a> (const uint8_t *p)</td></tr>
+<tr class="memitem:aa407882216751f021024cfcce8e0333d" id="r_aa407882216751f021024cfcce8e0333d"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa407882216751f021024cfcce8e0333d">get_u32</a> (const uint8_t *p)</td></tr>
+<tr class="memitem:a2d2b67d7cbe49df3b0e4a5c8c55cae88" id="r_a2d2b67d7cbe49df3b0e4a5c8c55cae88"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a2d2b67d7cbe49df3b0e4a5c8c55cae88">proto_payload_len</a> (uint8_t type)</td></tr>
+<tr class="memitem:a7ee725022e6ac7b43a812a0961a10fef" id="r_a7ee725022e6ac7b43a812a0961a10fef"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7ee725022e6ac7b43a812a0961a10fef">proto_peek</a> (const uint8_t *buf, size_t *total_len)</td></tr>
+<tr class="memitem:a0e86ddc1b63373a28feda355e0276c7b" id="r_a0e86ddc1b63373a28feda355e0276c7b"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a0e86ddc1b63373a28feda355e0276c7b">proto_encode</a> (const <a class="el" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame, uint8_t *buf, size_t cap, size_t *out_len)</td></tr>
+<tr class="memitem:a7247ecb608e1ddb50e40d1bc225832bb" id="r_a7247ecb608e1ddb50e40d1bc225832bb"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7247ecb608e1ddb50e40d1bc225832bb">proto_decode</a> (const uint8_t *buf, size_t len, <a class="el" href="../../d7/d37/structproto__frame__t.html">proto_frame_t</a> *frame)</td></tr>
+<tr class="memitem:aadb624eb2f05254bb0bd6d4f25dea7dc" id="r_aadb624eb2f05254bb0bd6d4f25dea7dc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aadb624eb2f05254bb0bd6d4f25dea7dc">proto_level_valid</a> (uint8_t level)</td></tr>
+<tr class="memitem:a15e16ce2322f9e627fd6914e57936492" id="r_a15e16ce2322f9e627fd6914e57936492"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a15e16ce2322f9e627fd6914e57936492">proto_status_pack</a> (const <a class="el" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status, uint8_t payload[<a class="el" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>])</td></tr>
+<tr class="memitem:a77211f2a6049be96c62e5849b74f7ae8" id="r_a77211f2a6049be96c62e5849b74f7ae8"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a77211f2a6049be96c62e5849b74f7ae8">proto_status_unpack</a> (const uint8_t payload[<a class="el" href="../../d2/d5e/protocol_8h.html#a219d11c1c86072a2ed4922b81fe8b7b3">PROTO_STATUS_LEN</a>], <a class="el" href="../../d4/daf/structproto__status__t.html">proto_status_t</a> *status)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentation der Funktionen</h2>
 <a id="a46660cf72765945eeec4fd1f1012ef44" name="a46660cf72765945eeec4fd1f1012ef44"></a>
@@ -163,39 +184,61 @@ Funktionen</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00028">28</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00027">27</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00061">proto_peek()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00145">proto_status_unpack()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/de3/protocol_8c_source.html#l00027">get_u16()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00027">get_u16()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">proto_peek()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00144">proto_status_unpack()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_cgraph" id="adc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,73,56"/>
+<area shape="poly" title=" " alt="" coords="26,28,25,12,30,5,39,3,48,5,53,14,48,14,45,10,39,8,33,10,30,14,31,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_icgraph" id="adc/de3/protocol_8c_a46660cf72765945eeec4fd1f1012ef44_icgraph">
-<area shape="rect" title=" " alt="" coords="1145,56,1218,84"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="766,55,875,82"/>
-<area shape="poly" title=" " alt="" coords="1126,70,875,71,875,66,1132,69"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="971,5,1066,33"/>
-<area shape="poly" title=" " alt="" coords="1127,54,1065,36,1066,31,1132,54"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a77211f2a6049be96c62e5849b74f7ae8" title=" " alt="" coords="940,107,1097,134"/>
-<area shape="poly" title=" " alt="" coords="1132,85,1066,109,1065,103,1127,86"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="572,81,684,109"/>
-<area shape="poly" title=" " alt="" coords="753,78,684,90,683,85,748,78"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,56,508,84"/>
-<area shape="poly" title=" " alt="" coords="554,84,508,78,508,73,559,84"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,56,390,84"/>
-<area shape="poly" title=" " alt="" coords="420,70,391,72,391,67,425,70"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,56,219,84"/>
-<area shape="poly" title=" " alt="" coords="249,70,220,72,219,67,254,69"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,56,60,84"/>
-<area shape="poly" title=" " alt="" coords="90,71,61,72,59,67,94,68"/>
-<area shape="poly" title=" " alt="" coords="959,34,876,58,875,52,953,35"/>
-<area shape="rect" href="../../de/d20/proto__stream_8c.html#a30edcbbbe9d956f8f781dff29ee7f294" title=" " alt="" coords="556,17,700,45"/>
-<area shape="poly" title=" " alt="" coords="953,21,701,32,700,26,958,21"/>
-<area shape="poly" title=" " alt="" coords="558,49,509,64,507,59,552,50"/>
-<area shape="poly" title=" " alt="" coords="950,138,853,154,800,155,747,148,696,132,654,112,655,107,698,127,749,143,800,149,852,149,945,138"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#af1d08c6414435adebe54aba2f820a367" title=" " alt="" coords="748,107,892,134"/>
-<area shape="poly" title=" " alt="" coords="922,121,893,123,893,118,927,120"/>
-<area shape="poly" title=" " alt="" coords="730,109,684,105,684,100,735,109"/>
+<area shape="rect" title=" " alt="" coords="1068,85,1135,112"/>
+<area shape="poly" title=" " alt="" coords="1126,69,1118,66,1101,64,1086,66,1077,70,1075,76,1079,86,1075,84,1070,77,1073,67,1084,61,1101,59,1120,61,1131,71"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="716,85,815,112"/>
+<area shape="poly" title=" " alt="" coords="1049,99,815,101,815,96,1055,98"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="906,35,991,61"/>
+<area shape="poly" title=" " alt="" coords="1050,83,991,65,992,59,1055,83"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a77211f2a6049be96c62e5849b74f7ae8" title=" " alt="" coords="877,160,1020,187"/>
+<area shape="poly" title=" " alt="" coords="1061,119,978,162,977,157,1056,120"/>
+<area shape="poly" title=" " alt="" coords="794,70,785,66,765,64,747,66,737,71,735,76,739,86,735,84,729,77,733,67,745,61,765,59,786,61,799,71"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="539,123,638,149"/>
+<area shape="poly" title=" " alt="" coords="703,112,639,128,638,123,698,113"/>
+<area shape="poly" title=" " alt="" coords="611,107,604,104,588,101,574,103,566,108,564,114,568,123,563,121,559,114,562,104,572,98,588,96,606,99,616,108"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,85,476,112"/>
+<area shape="poly" title=" " alt="" coords="521,119,476,109,476,104,527,119"/>
+<area shape="poly" title=" " alt="" coords="465,70,459,66,444,64,430,66,423,70,421,76,425,86,420,84,416,77,419,67,428,61,444,59,461,61,471,71"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,85,364,112"/>
+<area shape="poly" title=" " alt="" coords="395,99,365,101,365,96,400,98"/>
+<area shape="poly" title=" " alt="" coords="329,70,322,66,308,64,294,66,287,70,285,76,289,86,283,84,279,77,282,67,292,61,308,59,324,61,334,70"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,85,203,112"/>
+<area shape="poly" title=" " alt="" coords="233,99,204,101,203,96,238,98"/>
+<area shape="poly" title=" " alt="" coords="172,70,166,66,153,64,141,66,134,70,133,76,136,85,131,84,127,76,130,67,139,61,153,59,168,61,177,70"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,85,55,112"/>
+<area shape="poly" title=" " alt="" coords="85,100,56,101,54,96,89,97"/>
+<area shape="poly" title=" " alt="" coords="49,71,43,66,30,64,18,66,11,70,10,76,13,84,8,85,4,76,7,67,16,61,30,59,45,61,54,69"/>
+<area shape="poly" title=" " alt="" coords="893,63,816,88,815,82,888,64"/>
+<area shape="poly" title=" " alt="" coords="973,19,965,16,948,13,933,15,925,20,923,25,927,35,922,33,917,26,920,16,931,10,949,8,967,11,978,20"/>
+<area shape="rect" href="../../de/d20/proto__stream_8c.html#a30edcbbbe9d956f8f781dff29ee7f294" title=" " alt="" coords="524,29,653,56"/>
+<area shape="poly" title=" " alt="" coords="888,48,654,46,653,41,893,47"/>
+<area shape="poly" title=" " alt="" coords="540,61,477,89,475,84,535,63"/>
+<area shape="poly" title=" " alt="" coords="611,14,604,10,588,8,574,10,566,14,564,20,568,30,563,28,559,21,562,11,572,5,588,3,606,5,616,14"/>
+<area shape="poly" title=" " alt="" coords="891,191,847,202,799,208,749,209,700,201,673,192,647,179,607,152,608,147,650,174,675,187,702,196,750,203,799,203,846,197,885,191"/>
+<area shape="poly" title=" " alt="" coords="973,144,965,141,948,139,933,141,925,145,923,151,927,161,922,158,917,151,920,142,931,136,949,133,967,136,978,145"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#af1d08c6414435adebe54aba2f820a367" title=" " alt="" coords="701,160,829,187"/>
+<area shape="poly" title=" " alt="" coords="859,173,830,176,830,171,864,173"/>
+<area shape="poly" title=" " alt="" coords="683,156,638,149,639,144,689,157"/>
+<area shape="poly" title=" " alt="" coords="794,144,785,141,765,139,747,141,737,145,735,151,739,161,735,158,729,151,733,142,745,135,765,133,786,136,799,145"/>
 </map>
 </div>
 
@@ -224,27 +267,45 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00033">33</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00032">32</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/de3/protocol_8c_source.html#l00032">get_u32()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00032">get_u32()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_cgraph" id="adc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,73,56"/>
+<area shape="poly" title=" " alt="" coords="26,28,25,12,30,5,39,3,48,5,53,14,48,14,45,10,39,8,33,10,30,14,31,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_icgraph" id="adc/de3/protocol_8c_aa407882216751f021024cfcce8e0333d_icgraph">
-<area shape="rect" title=" " alt="" coords="872,5,946,33"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="715,5,824,33"/>
-<area shape="poly" title=" " alt="" coords="854,19,825,22,825,17,859,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="556,5,667,33"/>
-<area shape="poly" title=" " alt="" coords="697,19,667,22,667,17,702,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,5,508,33"/>
-<area shape="poly" title=" " alt="" coords="537,19,508,22,508,17,543,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,5,390,33"/>
-<area shape="poly" title=" " alt="" coords="420,19,391,22,391,17,425,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="818,29,886,56"/>
+<area shape="poly" title=" " alt="" coords="873,13,866,10,852,8,839,10,832,14,830,20,833,30,829,27,825,21,828,11,837,5,852,3,868,5,878,15"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="671,29,770,56"/>
+<area shape="poly" title=" " alt="" coords="800,43,771,45,771,40,805,43"/>
+<area shape="poly" title=" " alt="" coords="741,13,735,10,721,8,707,10,700,14,699,20,702,30,698,27,693,21,696,11,706,5,721,3,737,5,746,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="524,29,623,56"/>
+<area shape="poly" title=" " alt="" coords="652,43,624,45,624,40,658,43"/>
+<area shape="poly" title=" " alt="" coords="594,13,587,10,573,8,560,10,553,14,552,20,555,30,550,28,546,21,549,11,558,5,573,3,589,5,599,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,29,476,56"/>
+<area shape="poly" title=" " alt="" coords="505,43,476,45,476,40,511,43"/>
+<area shape="poly" title=" " alt="" coords="464,13,458,10,444,8,431,10,424,14,422,20,426,30,421,28,417,21,420,11,429,5,444,3,460,5,469,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,29,364,56"/>
+<area shape="poly" title=" " alt="" coords="395,43,365,45,365,40,400,43"/>
+<area shape="poly" title=" " alt="" coords="329,13,322,10,308,8,294,10,287,14,285,20,288,30,284,28,279,21,282,11,292,5,308,3,324,5,334,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -274,32 +335,40 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">105</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">104</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00028">get_u16()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00033">get_u32()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00064">proto_frame_t::len</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00067">proto_frame_t::payload</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00052">PROTO_AAD_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00053">PROTO_NONCE_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00055">PROTO_OVERHEAD</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00061">proto_peek()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00066">proto_frame_t::seq</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00065">proto_frame_t::session_id</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00063">proto_frame_t::type</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00259">crypto_open()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00027">get_u16()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00032">get_u32()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00063">proto_frame_t::len</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00066">proto_frame_t::payload</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00051">PROTO_AAD_LEN</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00052">PROTO_NONCE_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00054">PROTO_OVERHEAD</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">proto_peek()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00065">proto_frame_t::seq</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00064">proto_frame_t::session_id</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00062">proto_frame_t::type</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00209">handle_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_cgraph" id="adc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_cgraph">
-<area shape="rect" title=" " alt="" coords="5,120,115,148"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4" title=" " alt="" coords="163,44,264,72"/>
-<area shape="poly" title=" " alt="" coords="89,117,171,77,169,81,91,122"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="346,121,419,149"/>
-<area shape="poly" title=" " alt="" coords="115,131,264,131,333,134,328,135,264,136,115,136"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#aa407882216751f021024cfcce8e0333d" title=" " alt="" coords="177,145,250,173"/>
-<area shape="poly" title=" " alt="" coords="115,140,164,150,159,152,116,146"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="166,197,260,225"/>
-<area shape="poly" title=" " alt="" coords="90,146,173,189,168,191,89,151"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="338,5,427,33"/>
-<area shape="poly" title=" " alt="" coords="263,44,325,32,321,34,265,49"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="332,57,433,85"/>
-<area shape="poly" title=" " alt="" coords="264,59,320,65,315,67,265,64"/>
-<area shape="poly" title=" " alt="" coords="246,194,333,156,339,155,247,199"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="312,197,453,225"/>
-<area shape="poly" title=" " alt="" coords="261,209,299,211,294,211,261,214"/>
+<area shape="rect" title=" " alt="" coords="5,179,105,205"/>
+<area shape="poly" title=" " alt="" coords="30,179,25,170,28,160,39,154,55,152,73,155,83,163,78,164,71,160,55,157,40,159,33,164,31,170,35,178"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#ae3ff36654fe5fdc3a929e64b668edef4" title=" " alt="" coords="153,91,245,117"/>
+<area shape="poly" title=" " alt="" coords="77,176,163,124,161,128,80,180"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="322,191,390,217"/>
+<area shape="poly" title=" " alt="" coords="104,182,152,177,199,175,245,177,310,191,305,192,245,183,199,180,153,183,106,187"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#aa407882216751f021024cfcce8e0333d" title=" " alt="" coords="165,216,232,243"/>
+<area shape="poly" title=" " alt="" coords="105,202,153,216,148,218,106,208"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="156,291,242,317"/>
+<area shape="poly" title=" " alt="" coords="75,203,171,280,166,282,73,208"/>
+<area shape="poly" title=" " alt="" coords="173,90,169,82,172,72,182,66,199,64,216,67,227,75,222,76,214,72,199,69,184,71,176,76,175,82,179,90"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="316,29,396,56"/>
+<area shape="poly" title=" " alt="" coords="234,88,308,60,304,64,237,92"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a8966612d7bbf6cd7f3251266ea152007" title=" " alt="" coords="310,104,402,131"/>
+<area shape="poly" title=" " alt="" coords="245,105,297,111,292,113,246,110"/>
+<area shape="poly" title=" " alt="" coords="329,28,324,21,327,11,338,5,356,3,375,5,387,14,381,14,373,10,356,8,340,10,331,15,329,20,334,29"/>
+<area shape="poly" title=" " alt="" coords="329,103,324,95,327,86,338,80,356,77,375,80,387,89,381,89,373,85,356,83,340,85,331,89,329,95,334,104"/>
+<area shape="poly" title=" " alt="" coords="329,189,324,182,327,172,338,166,356,164,375,167,387,176,381,175,373,172,356,169,340,171,331,176,329,181,334,191"/>
+<area shape="poly" title=" " alt="" coords="173,215,169,207,172,198,182,192,199,189,216,192,227,201,222,201,214,197,199,195,184,197,176,201,175,207,179,216"/>
+<area shape="poly" title=" " alt="" coords="220,288,318,226,323,226,223,292"/>
+<area shape="poly" title=" " alt="" coords="174,289,169,282,172,272,182,266,199,264,216,267,227,276,222,275,214,272,199,269,184,271,176,276,175,282,178,291"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="293,291,419,317"/>
+<area shape="poly" title=" " alt="" coords="242,301,280,304,275,304,242,307"/>
+<area shape="poly" title=" " alt="" coords="329,289,324,282,327,272,338,266,356,264,375,267,387,276,381,275,373,272,356,269,340,271,331,276,329,281,334,291"/>
 </map>
 </div>
 <div class="dynheader">
@@ -307,17 +376,23 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_icgraph" id="adc/de3/protocol_8c_a7247ecb608e1ddb50e40d1bc225832bb_icgraph">
-<area shape="rect" title=" " alt="" coords="715,5,824,33"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="556,5,667,33"/>
-<area shape="poly" title=" " alt="" coords="697,19,667,22,667,17,702,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,5,508,33"/>
-<area shape="poly" title=" " alt="" coords="537,19,508,22,508,17,543,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,5,390,33"/>
-<area shape="poly" title=" " alt="" coords="420,19,391,22,391,17,425,19"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,5,219,33"/>
-<area shape="poly" title=" " alt="" coords="249,19,219,22,219,17,254,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" title=" " alt="" coords="671,29,770,56"/>
+<area shape="poly" title=" " alt="" coords="744,13,737,10,721,8,706,10,698,14,696,20,700,30,695,28,690,21,694,11,704,5,721,3,739,5,749,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="524,29,623,56"/>
+<area shape="poly" title=" " alt="" coords="652,43,624,45,624,40,658,43"/>
+<area shape="poly" title=" " alt="" coords="594,13,587,10,573,8,560,10,553,14,552,20,555,30,550,28,546,21,549,11,558,5,573,3,589,5,599,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,29,476,56"/>
+<area shape="poly" title=" " alt="" coords="505,43,476,45,476,40,511,43"/>
+<area shape="poly" title=" " alt="" coords="464,13,458,10,444,8,431,10,424,14,422,20,426,30,421,28,417,21,420,11,429,5,444,3,460,5,469,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,29,364,56"/>
+<area shape="poly" title=" " alt="" coords="395,43,365,45,365,40,400,43"/>
+<area shape="poly" title=" " alt="" coords="329,13,322,10,308,8,294,10,287,14,285,20,288,30,284,28,279,21,282,11,292,5,308,3,324,5,334,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,29,203,56"/>
+<area shape="poly" title=" " alt="" coords="233,43,203,45,203,40,238,43"/>
+<area shape="poly" title=" " alt="" coords="172,14,166,10,153,8,141,10,134,14,133,20,136,30,131,28,127,20,130,11,139,5,153,3,168,5,177,15"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,29,55,56"/>
+<area shape="poly" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
+<area shape="poly" title=" " alt="" coords="49,15,43,10,30,8,18,10,11,14,10,20,13,28,8,29,4,20,7,11,16,5,30,3,45,5,54,14"/>
 </map>
 </div>
 
@@ -352,29 +427,36 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">77</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">76</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00049">crypto_random()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">crypto_seal()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00064">proto_frame_t::len</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00067">proto_frame_t::payload</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00052">PROTO_AAD_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00053">PROTO_NONCE_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00055">PROTO_OVERHEAD</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00039">proto_payload_len()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00014">put_u16()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00020">put_u32()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00066">proto_frame_t::seq</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00065">proto_frame_t::session_id</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00063">proto_frame_t::type</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00049">crypto_random()</a>, <a class="el" href="../../dc/d33/crypto__utils_8c_source.html#l00224">crypto_seal()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00063">proto_frame_t::len</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00066">proto_frame_t::payload</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00051">PROTO_AAD_LEN</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00052">PROTO_NONCE_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00054">PROTO_OVERHEAD</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00038">proto_payload_len()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00013">put_u16()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00019">put_u32()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00065">proto_frame_t::seq</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00064">proto_frame_t::session_id</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00062">proto_frame_t::type</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00109">send_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00114">send_frame()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_cgraph" id="adc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_cgraph">
-<area shape="rect" title=" " alt="" coords="5,109,115,137"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a46c54d49498edd12d9f7774f51ba4d23" title=" " alt="" coords="174,5,293,33"/>
-<area shape="poly" title=" " alt="" coords="75,107,113,76,161,44,177,38,173,41,164,48,116,80,79,111"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a1d396121973b52f448edd75e32edf9d7" title=" " alt="" coords="185,57,282,85"/>
-<area shape="poly" title=" " alt="" coords="108,106,172,88,168,92,110,111"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="163,109,304,137"/>
-<area shape="poly" title=" " alt="" coords="115,121,149,122,145,124,116,126"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a4c24c04a1ac03701bc882d51e0e02468" title=" " alt="" coords="197,161,270,189"/>
-<area shape="poly" title=" " alt="" coords="109,135,184,159,179,161,109,140"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a8bbad1b7fce58815a7be2985527db3e2" title=" " alt="" coords="197,213,270,241"/>
-<area shape="poly" title=" " alt="" coords="78,135,116,166,164,198,185,210,180,210,161,203,113,171,77,140"/>
-<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="352,57,440,85"/>
-<area shape="poly" title=" " alt="" coords="281,69,339,70,334,72,282,74"/>
+<area shape="rect" title=" " alt="" coords="5,179,105,205"/>
+<area shape="poly" title=" " alt="" coords="27,179,22,170,26,160,37,154,55,152,74,155,86,162,81,164,73,160,55,157,38,159,30,164,28,169,32,178"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a46c54d49498edd12d9f7774f51ba4d23" title=" " alt="" coords="162,29,270,56"/>
+<area shape="poly" title=" " alt="" coords="61,177,96,124,121,93,151,66,161,62,157,66,154,70,125,97,100,127,66,179"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a1d396121973b52f448edd75e32edf9d7" title=" " alt="" coords="172,104,260,131"/>
+<area shape="poly" title=" " alt="" coords="80,176,152,140,167,135,163,139,154,145,83,180"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="153,179,279,205"/>
+<area shape="poly" title=" " alt="" coords="104,190,139,191,135,193,106,194"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a4c24c04a1ac03701bc882d51e0e02468" title=" " alt="" coords="182,253,250,280"/>
+<area shape="poly" title=" " alt="" coords="86,203,174,245,169,248,85,209"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a8bbad1b7fce58815a7be2985527db3e2" title=" " alt="" coords="182,328,250,355"/>
+<area shape="poly" title=" " alt="" coords="69,203,154,290,187,319,182,318,151,294,67,208"/>
+<area shape="poly" title=" " alt="" coords="189,29,185,21,188,11,199,5,216,3,234,5,245,14,240,15,232,10,216,8,200,10,192,14,190,20,194,29"/>
+<area shape="poly" title=" " alt="" coords="189,103,185,95,188,86,199,80,216,77,234,80,245,88,240,89,232,85,216,83,200,85,192,89,190,95,194,104"/>
+<area shape="rect" href="../../dc/d33/crypto__utils_8c.html#a511d24f322d2060ca141889d0b240798" title=" " alt="" coords="327,104,407,131"/>
+<area shape="poly" title=" " alt="" coords="260,115,314,116,309,118,261,120"/>
+<area shape="poly" title=" " alt="" coords="341,103,336,95,339,86,350,80,367,77,386,80,397,89,391,89,384,85,367,83,352,85,343,89,342,95,346,104"/>
+<area shape="poly" title=" " alt="" coords="189,178,185,170,188,160,199,154,216,152,234,155,245,163,240,164,232,160,216,157,200,159,192,164,190,169,194,179"/>
+<area shape="poly" title=" " alt="" coords="189,252,185,245,188,235,199,229,216,227,234,229,245,238,240,238,232,234,216,232,200,234,192,238,190,244,194,254"/>
+<area shape="poly" title=" " alt="" coords="189,326,185,319,188,310,199,304,216,301,234,304,245,313,240,312,232,309,216,307,200,309,192,313,190,319,194,329"/>
 </map>
 </div>
 <div class="dynheader">
@@ -382,20 +464,27 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_icgraph" id="adc/de3/protocol_8c_a0e86ddc1b63373a28feda355e0276c7b_icgraph">
-<area shape="rect" title=" " alt="" coords="764,32,873,60"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="618,32,716,60"/>
-<area shape="poly" title=" " alt="" coords="746,46,717,48,716,43,751,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,5,375,33"/>
-<area shape="poly" title=" " alt="" coords="599,41,375,25,375,20,604,40"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,57,570,85"/>
-<area shape="poly" title=" " alt="" coords="605,56,571,64,570,58,599,56"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="264,30,220,39,219,34,270,29"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,47,61,48,60,43,95,45"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,57,390,85"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,74,391,69,425,71"/>
-<area shape="poly" title=" " alt="" coords="249,59,219,57,219,52,255,59"/>
+<area shape="rect" title=" " alt="" coords="715,67,814,93"/>
+<area shape="poly" title=" " alt="" coords="787,51,780,48,765,45,750,47,743,52,741,58,744,68,740,65,735,58,738,48,748,42,765,40,782,43,792,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="578,67,667,93"/>
+<area shape="poly" title=" " alt="" coords="697,80,668,83,667,77,702,80"/>
+<area shape="poly" title=" " alt="" coords="645,51,638,48,622,45,608,47,600,52,598,58,602,67,597,65,593,58,596,48,606,42,622,40,640,43,650,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,29,350,56"/>
+<area shape="poly" title=" " alt="" coords="560,72,529,71,350,50,350,45,530,65,565,72"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,94,528,106,528,101,560,95"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,30,281,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="248,57,204,70,203,65,253,56"/>
+<area shape="poly" title=" " alt="" coords="172,51,166,48,153,45,141,47,134,52,133,58,136,67,131,65,127,58,130,49,139,42,153,40,168,43,177,52"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,83,54,77,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="495,88,488,85,471,83,456,85,447,89,445,95,449,105,445,102,440,95,443,86,454,80,471,77,489,80,500,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,104,364,131"/>
+<area shape="poly" title=" " alt="" coords="394,117,365,120,364,115,400,117"/>
+<area shape="poly" title=" " alt="" coords="233,100,203,95,204,89,238,100"/>
+<area shape="poly" title=" " alt="" coords="332,88,325,85,308,83,292,85,283,89,281,95,285,105,281,102,276,95,279,86,290,80,308,77,326,80,338,89"/>
 </map>
 </div>
 
@@ -416,28 +505,43 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00129">129</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00128">128</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00034">LEVEL_HIGH</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00032">LEVEL_LOW</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00033">LEVEL_MEDIUM</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00033">LEVEL_HIGH</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00031">LEVEL_LOW</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00032">LEVEL_MEDIUM</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00128">proto_level_valid()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00292">heartbeat_timeout_ms()</a> und <a class="el" href="../../d1/d06/input_8c_source.html#l00129">input_thread()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00300">heartbeat_timeout_ms()</a>, <a class="el" href="../../d1/d06/input_8c_source.html#l00128">input_thread()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00128">proto_level_valid()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_cgraph" id="adc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,124,56"/>
+<area shape="poly" title=" " alt="" coords="43,29,40,20,42,11,51,5,65,3,79,5,88,14,83,14,77,10,64,8,53,10,47,14,45,20,48,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_icgraph" id="adc/de3/protocol_8c_aadb624eb2f05254bb0bd6d4f25dea7dc_icgraph">
-<area shape="rect" title=" " alt="" coords="656,32,789,60"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#ab5f8a7b16cd21fcd6581718a41ce024b" title=" " alt="" coords="438,7,608,34"/>
-<area shape="poly" title=" " alt="" coords="638,35,608,34,608,29,643,36"/>
-<area shape="rect" href="../../d1/d06/input_8c.html#a5be4c4db72f75485b5e80da33c774d12" title=" " alt="" coords="277,57,380,85"/>
-<area shape="poly" title=" " alt="" coords="643,51,381,71,380,65,637,51"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,5,390,33"/>
-<area shape="poly" title=" " alt="" coords="420,20,391,22,391,17,426,20"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,7,219,34"/>
-<area shape="poly" title=" " alt="" coords="249,20,220,23,219,17,254,19"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,36,61,43,59,38,94,33"/>
-<area shape="poly" title=" " alt="" coords="261,68,60,51,60,45,262,63"/>
+<area shape="rect" title=" " alt="" coords="611,67,729,93"/>
+<area shape="poly" title=" " alt="" coords="699,51,690,48,670,45,651,47,641,52,638,57,643,67,638,65,633,58,637,48,649,42,670,40,692,43,705,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#ab5f8a7b16cd21fcd6581718a41ce024b" title=" " alt="" coords="412,36,563,63"/>
+<area shape="poly" title=" " alt="" coords="592,67,563,65,563,59,598,68"/>
+<area shape="rect" href="../../d1/d06/input_8c.html#a5be4c4db72f75485b5e80da33c774d12" title=" " alt="" coords="262,104,354,131"/>
+<area shape="poly" title=" " alt="" coords="598,88,354,115,354,110,593,88"/>
+<area shape="poly" title=" " alt="" coords="517,20,507,17,487,15,469,17,459,21,457,27,461,37,456,35,451,27,455,18,467,11,488,9,509,12,522,21"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,29,364,56"/>
+<area shape="poly" title=" " alt="" coords="394,46,365,47,364,42,400,46"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,30,281,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,36,203,63"/>
+<area shape="poly" title=" " alt="" coords="233,46,204,50,203,45,238,45"/>
+<area shape="poly" title=" " alt="" coords="172,21,166,17,153,15,141,17,134,21,133,27,136,36,131,35,127,27,130,18,139,12,153,9,168,12,177,21"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="86,67,56,76,54,72,90,64"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="245,112,55,86,55,81,247,107"/>
+<area shape="poly" title=" " alt="" coords="332,88,325,85,308,83,292,85,283,89,281,95,285,105,281,102,276,95,279,86,290,80,308,77,326,80,338,89"/>
 </map>
 </div>
 
@@ -458,44 +562,66 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00039">39</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00038">38</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00028">MSG_ACK</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00025">MSG_HEARTBEAT</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00027">MSG_STATUS</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00026">MSG_STOP</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00059">PROTO_HEARTBEAT_LEN</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00060">PROTO_STATUS_LEN</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00027">MSG_ACK</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00024">MSG_HEARTBEAT</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00026">MSG_STATUS</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00025">MSG_STOP</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00058">PROTO_HEARTBEAT_LEN</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00038">proto_payload_len()</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00059">PROTO_STATUS_LEN</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00061">proto_peek()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00038">proto_payload_len()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">proto_peek()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_cgraph" id="adc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,132,56"/>
+<area shape="poly" title=" " alt="" coords="46,29,42,21,45,11,54,5,69,3,84,5,93,14,88,14,82,10,68,8,56,10,49,14,48,20,51,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_icgraph" id="adc/de3/protocol_8c_a2d2b67d7cbe49df3b0e4a5c8c55cae88_icgraph">
-<area shape="rect" title=" " alt="" coords="1127,57,1268,85"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="969,31,1079,58"/>
-<area shape="poly" title=" " alt="" coords="1109,58,1079,56,1079,50,1114,58"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="977,83,1071,110"/>
-<area shape="poly" title=" " alt="" coords="1114,83,1072,92,1071,87,1109,84"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="624,31,722,58"/>
-<area shape="poly" title=" " alt="" coords="951,45,723,47,722,42,956,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,5,375,33"/>
-<area shape="poly" title=" " alt="" coords="606,41,375,25,375,20,611,39"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,56,570,84"/>
-<area shape="poly" title=" " alt="" coords="606,55,571,63,570,57,611,54"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="264,30,220,39,219,34,269,28"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,48,61,48,59,43,94,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,57,390,85"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,73,390,68,425,70"/>
-<area shape="poly" title=" " alt="" coords="249,60,220,57,219,52,255,59"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="794,81,904,109"/>
-<area shape="poly" title=" " alt="" coords="959,96,904,98,904,93,964,96"/>
-<area shape="rect" href="../../de/d20/proto__stream_8c.html#a30edcbbbe9d956f8f781dff29ee7f294" title=" " alt="" coords="777,133,921,161"/>
-<area shape="poly" title=" " alt="" coords="965,114,900,135,899,130,959,115"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="618,83,729,110"/>
-<area shape="poly" title=" " alt="" coords="776,96,729,99,729,93,782,96"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="469,108,539,136"/>
-<area shape="poly" title=" " alt="" coords="605,107,539,119,539,114,600,107"/>
-<area shape="poly" title=" " alt="" coords="452,108,379,88,380,83,457,108"/>
-<area shape="poly" title=" " alt="" coords="759,141,539,127,539,122,764,141"/>
+<area shape="rect" title=" " alt="" coords="1050,101,1176,128"/>
+<area shape="poly" title=" " alt="" coords="1139,86,1130,82,1113,80,1096,82,1087,87,1085,92,1090,102,1085,100,1080,93,1083,83,1095,77,1113,75,1132,77,1144,87"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="902,64,1002,91"/>
+<area shape="poly" title=" " alt="" coords="1035,97,1002,91,1002,86,1041,97"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7ee725022e6ac7b43a812a0961a10fef" title=" " alt="" coords="909,139,995,165"/>
+<area shape="poly" title=" " alt="" coords="1041,132,995,145,995,140,1035,132"/>
+<area shape="poly" title=" " alt="" coords="978,48,970,45,952,43,935,45,927,49,925,55,929,65,924,62,919,55,923,46,934,40,952,37,971,40,983,49"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="583,64,672,91"/>
+<area shape="poly" title=" " alt="" coords="884,78,673,80,672,75,889,77"/>
+<area shape="poly" title=" " alt="" coords="652,48,644,45,627,43,611,45,603,49,601,55,605,65,600,63,595,55,599,46,610,40,627,37,646,40,658,49"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,29,350,56"/>
+<area shape="poly" title=" " alt="" coords="565,72,350,50,350,45,570,70"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,93,527,106,525,101,570,92"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,29,280,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="248,58,205,70,202,65,253,55"/>
+<area shape="poly" title=" " alt="" coords="172,52,166,48,153,45,141,47,134,52,133,58,136,66,131,66,127,58,130,49,139,42,153,40,168,43,177,51"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,82,54,78,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,50"/>
+<area shape="poly" title=" " alt="" coords="496,88,488,85,471,83,455,85,446,89,444,95,449,105,444,103,439,95,442,86,453,80,471,77,490,80,501,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,104,364,131"/>
+<area shape="poly" title=" " alt="" coords="394,118,365,120,364,115,400,117"/>
+<area shape="poly" title=" " alt="" coords="233,101,204,95,203,89,238,99"/>
+<area shape="poly" title=" " alt="" coords="332,89,325,85,308,83,292,85,283,89,281,95,286,104,281,103,276,95,279,86,290,80,308,77,326,80,338,89"/>
+<area shape="poly" title=" " alt="" coords="978,123,970,120,952,117,935,119,927,124,925,129,929,139,924,137,919,130,923,120,934,114,952,112,971,115,983,124"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="740,139,839,165"/>
+<area shape="poly" title=" " alt="" coords="891,152,840,155,839,149,896,152"/>
+<area shape="rect" href="../../de/d20/proto__stream_8c.html#a30edcbbbe9d956f8f781dff29ee7f294" title=" " alt="" coords="725,213,854,240"/>
+<area shape="poly" title=" " alt="" coords="910,172,821,215,820,210,905,173"/>
+<area shape="poly" title=" " alt="" coords="816,123,808,120,790,117,773,119,764,124,762,129,766,139,761,137,757,130,760,120,771,114,790,112,809,115,821,124"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="578,151,677,177"/>
+<area shape="poly" title=" " alt="" coords="722,157,677,163,677,158,727,157"/>
+<area shape="poly" title=" " alt="" coords="652,135,644,132,627,129,611,131,603,136,601,141,605,151,600,149,595,142,599,132,610,126,627,124,646,127,658,136"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="439,179,503,205"/>
+<area shape="poly" title=" " alt="" coords="565,175,504,189,503,184,560,176"/>
+<area shape="poly" title=" " alt="" coords="423,172,338,134,339,129,429,172"/>
+<area shape="poly" title=" " alt="" coords="496,163,488,160,471,157,455,159,446,164,444,169,449,179,444,177,439,170,442,160,453,154,471,152,490,155,501,164"/>
+<area shape="poly" title=" " alt="" coords="707,218,503,198,503,193,712,218"/>
+<area shape="poly" title=" " alt="" coords="816,197,808,194,790,192,773,194,764,199,762,204,766,214,762,212,757,205,760,195,771,189,790,187,809,189,821,199"/>
 </map>
 </div>
 
@@ -520,21 +646,24 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00061">61</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">60</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../dc/de3/protocol_8c_source.html#l00028">get_u16()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00055">PROTO_OVERHEAD</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00039">proto_payload_len()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/de3/protocol_8c_source.html#l00027">get_u16()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00054">PROTO_OVERHEAD</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00038">proto_payload_len()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">proto_peek()</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00105">proto_decode()</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00043">proto_stream_next()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00104">proto_decode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00060">proto_peek()</a> und <a class="el" href="../../de/d20/proto__stream_8c_source.html#l00042">proto_stream_next()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_cgraph" id="adc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_cgraph">
-<area shape="rect" title=" " alt="" coords="5,32,100,60"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="182,5,255,33"/>
-<area shape="poly" title=" " alt="" coords="100,36,169,26,164,29,101,41"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="148,57,289,85"/>
-<area shape="poly" title=" " alt="" coords="100,50,135,58,130,59,100,56"/>
+<area shape="rect" title=" " alt="" coords="5,67,91,93"/>
+<area shape="poly" title=" " alt="" coords="21,67,17,58,20,48,31,42,48,40,67,43,78,51,73,52,65,48,48,45,32,47,24,52,22,57,26,66"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="168,29,236,56"/>
+<area shape="poly" title=" " alt="" coords="90,67,155,53,151,56,92,72"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a2d2b67d7cbe49df3b0e4a5c8c55cae88" title=" " alt="" coords="139,104,265,131"/>
+<area shape="poly" title=" " alt="" coords="91,88,132,99,127,101,91,93"/>
+<area shape="poly" title=" " alt="" coords="175,28,170,21,174,11,184,5,202,3,221,5,232,14,226,14,219,10,202,8,186,10,178,14,176,20,180,30"/>
+<area shape="poly" title=" " alt="" coords="175,102,170,95,174,86,184,80,202,77,221,80,232,89,226,88,219,85,202,83,186,85,178,89,176,95,180,105"/>
 </map>
 </div>
 <div class="dynheader">
@@ -542,22 +671,30 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_icgraph" id="adc/de3/protocol_8c_a7ee725022e6ac7b43a812a0961a10fef_icgraph">
-<area shape="rect" title=" " alt="" coords="905,32,1000,60"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="748,7,857,34"/>
-<area shape="poly" title=" " alt="" coords="887,35,858,32,858,27,893,35"/>
-<area shape="rect" href="../../de/d20/proto__stream_8c.html#a30edcbbbe9d956f8f781dff29ee7f294" title=" " alt="" coords="556,57,700,85"/>
-<area shape="poly" title=" " alt="" coords="892,51,701,68,700,63,887,51"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="572,5,684,33"/>
-<area shape="poly" title=" " alt="" coords="730,20,684,22,684,17,735,20"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,32,508,60"/>
-<area shape="poly" title=" " alt="" coords="559,31,508,43,508,37,554,32"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,32,390,60"/>
-<area shape="poly" title=" " alt="" coords="420,46,391,48,391,43,425,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="249,46,220,48,219,43,254,46"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,47,61,48,60,43,95,45"/>
-<area shape="poly" title=" " alt="" coords="538,57,508,54,508,49,543,57"/>
+<area shape="rect" title=" " alt="" coords="848,67,934,93"/>
+<area shape="poly" title=" " alt="" coords="913,51,906,48,891,45,877,47,869,52,867,58,871,68,866,65,862,58,865,48,875,42,891,40,908,43,918,52"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a7247ecb608e1ddb50e40d1bc225832bb" title=" " alt="" coords="701,36,800,63"/>
+<area shape="poly" title=" " alt="" coords="831,67,801,63,801,58,836,68"/>
+<area shape="rect" href="../../de/d20/proto__stream_8c.html#a30edcbbbe9d956f8f781dff29ee7f294" title=" " alt="" coords="524,104,653,131"/>
+<area shape="poly" title=" " alt="" coords="836,87,654,112,653,107,830,87"/>
+<area shape="poly" title=" " alt="" coords="773,20,766,17,751,15,736,17,729,21,727,27,731,37,726,34,722,27,725,18,735,12,751,9,768,12,778,21"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="539,29,638,56"/>
+<area shape="poly" title=" " alt="" coords="683,47,638,47,638,42,688,47"/>
+<area shape="poly" title=" " alt="" coords="611,14,604,10,588,8,574,10,566,14,564,20,568,30,563,28,559,21,562,11,572,5,588,3,606,5,616,15"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,67,476,93"/>
+<area shape="poly" title=" " alt="" coords="526,59,477,75,475,69,521,60"/>
+<area shape="poly" title=" " alt="" coords="465,51,459,48,444,45,430,47,423,52,421,58,425,67,420,65,416,58,419,49,428,42,444,40,461,43,471,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,67,364,93"/>
+<area shape="poly" title=" " alt="" coords="395,80,365,83,365,77,400,80"/>
+<area shape="poly" title=" " alt="" coords="329,51,322,48,308,45,294,47,287,52,285,58,288,67,284,65,279,58,282,49,292,42,308,40,324,43,334,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="233,80,204,83,203,77,238,80"/>
+<area shape="poly" title=" " alt="" coords="172,51,166,48,153,45,141,47,134,52,133,58,136,67,131,65,127,58,130,49,139,42,153,40,168,43,177,52"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,83,54,77,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="517,99,476,91,477,86,522,100"/>
+<area shape="poly" title=" " alt="" coords="611,88,604,85,588,83,574,85,566,89,564,95,568,105,563,102,559,95,562,86,572,80,588,77,606,80,616,89"/>
 </map>
 </div>
 
@@ -582,17 +719,30 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00134">134</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00133">133</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00074">proto_status_t::d1_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00075">proto_status_t::d2_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00072">proto_status_t::error</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00073">proto_status_t::level</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00060">PROTO_STATUS_LEN</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00014">put_u16()</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00071">proto_status_t::state</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00073">proto_status_t::d1_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00074">proto_status_t::d2_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00071">proto_status_t::error</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00072">proto_status_t::level</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00059">PROTO_STATUS_LEN</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00133">proto_status_pack()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00013">put_u16()</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00070">proto_status_t::state</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00133">proto_status_pack()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_cgraph" id="adc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,146,33"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a4c24c04a1ac03701bc882d51e0e02468" title=" " alt="" coords="194,5,267,33"/>
-<area shape="poly" title=" " alt="" coords="146,17,181,19,175,19,146,22"/>
+<area shape="rect" title=" " alt="" coords="5,29,134,56"/>
+<area shape="poly" title=" " alt="" coords="44,29,40,21,43,11,53,5,70,3,87,5,98,14,93,14,85,10,69,8,55,10,47,14,45,20,49,29"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a4c24c04a1ac03701bc882d51e0e02468" title=" " alt="" coords="182,29,249,56"/>
+<area shape="poly" title=" " alt="" coords="134,40,169,42,164,43,134,45"/>
+<area shape="poly" title=" " alt="" coords="190,28,185,21,188,11,199,5,215,3,233,5,244,15,238,14,231,10,215,8,200,10,193,14,191,20,195,30"/>
+</map>
+</div>
+<div class="dynheader">
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_icgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_icgraph" id="adc/de3/protocol_8c_a15e16ce2322f9e627fd6914e57936492_icgraph">
+<area shape="rect" title=" " alt="" coords="5,29,134,56"/>
+<area shape="poly" title=" " alt="" coords="90,14,83,10,69,8,57,10,50,14,48,20,52,29,46,28,43,21,46,11,55,5,70,3,85,5,95,14"/>
 </map>
 </div>
 
@@ -617,19 +767,21 @@ Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00145">145</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00144">144</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00074">proto_status_t::d1_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00075">proto_status_t::d2_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00047">ERR_DATENALTER</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00072">proto_status_t::error</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00028">get_u16()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00073">proto_status_t::level</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00034">LEVEL_HIGH</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00060">PROTO_STATUS_LEN</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00071">proto_status_t::state</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00041">STATE_SHUTDOWN</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00073">proto_status_t::d1_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00074">proto_status_t::d2_mm</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00046">ERR_DATENALTER</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00071">proto_status_t::error</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00027">get_u16()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00072">proto_status_t::level</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00033">LEVEL_HIGH</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00059">PROTO_STATUS_LEN</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00144">proto_status_unpack()</a>, <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00070">proto_status_t::state</a> und <a class="el" href="../../d2/d5e/protocol_8h_source.html#l00040">STATE_SHUTDOWN</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00184">handle_first_frame()</a> und <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00209">handle_frame()</a>.</p>
+<p class="reference">Wird benutzt von <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00189">handle_first_frame()</a>, <a class="el" href="../../d5/de6/bt__client_8c_source.html#l00214">handle_frame()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00144">proto_status_unpack()</a>.</p>
 <div class="dynheader">
 Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_cgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_cgraph" id="adc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,162,33"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="210,5,283,33"/>
-<area shape="poly" title=" " alt="" coords="162,17,197,19,191,19,162,22"/>
+<area shape="rect" title=" " alt="" coords="5,29,148,56"/>
+<area shape="poly" title=" " alt="" coords="50,29,45,21,48,11,59,5,77,3,95,5,106,14,101,14,93,10,76,8,61,10,53,14,51,20,55,29"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a46660cf72765945eeec4fd1f1012ef44" title=" " alt="" coords="196,29,263,56"/>
+<area shape="poly" title=" " alt="" coords="148,40,183,43,177,43,148,45"/>
+<area shape="poly" title=" " alt="" coords="203,28,198,21,201,11,212,5,229,3,248,5,259,15,254,14,246,10,229,8,214,10,205,14,203,20,207,30"/>
 </map>
 </div>
 <div class="dynheader">
@@ -637,20 +789,27 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_icgraph" id="adc/de3/protocol_8c_a77211f2a6049be96c62e5849b74f7ae8_icgraph">
-<area shape="rect" title=" " alt="" coords="907,31,1064,58"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#af1d08c6414435adebe54aba2f820a367" title=" " alt="" coords="715,5,859,33"/>
-<area shape="poly" title=" " alt="" coords="889,32,859,31,860,26,894,33"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="556,31,667,58"/>
-<area shape="poly" title=" " alt="" coords="889,45,667,47,667,42,894,44"/>
-<area shape="poly" title=" " alt="" coords="702,32,668,39,667,34,697,32"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="438,31,508,58"/>
-<area shape="poly" title=" " alt="" coords="537,45,508,47,508,42,543,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,31,390,58"/>
-<area shape="poly" title=" " alt="" coords="420,45,391,47,391,42,425,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,31,219,58"/>
-<area shape="poly" title=" " alt="" coords="249,45,219,47,219,42,254,44"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,31,60,58"/>
-<area shape="poly" title=" " alt="" coords="90,45,60,47,60,42,95,44"/>
+<area shape="rect" title=" " alt="" coords="847,55,990,81"/>
+<area shape="poly" title=" " alt="" coords="948,39,939,36,918,33,899,35,889,40,887,45,892,55,887,53,882,46,885,36,898,30,919,28,940,31,954,40"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#af1d08c6414435adebe54aba2f820a367" title=" " alt="" coords="671,29,799,56"/>
+<area shape="poly" title=" " alt="" coords="829,56,800,54,800,49,834,56"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#afeff57f822943bcc381c712e272c5236" title=" " alt="" coords="524,55,623,81"/>
+<area shape="poly" title=" " alt="" coords="829,68,623,71,623,65,835,68"/>
+<area shape="poly" title=" " alt="" coords="761,13,753,10,735,8,719,10,710,15,708,20,712,30,707,28,702,21,706,11,717,5,735,3,755,5,766,15"/>
+<area shape="poly" title=" " alt="" coords="658,55,624,63,623,58,653,55"/>
+<area shape="poly" title=" " alt="" coords="594,39,587,36,573,33,560,35,553,40,552,46,555,56,550,53,546,46,549,37,558,30,573,28,589,31,599,40"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#acc208764f32326486bf04b3e78c4c201" title=" " alt="" coords="412,55,476,81"/>
+<area shape="poly" title=" " alt="" coords="505,68,476,71,476,65,511,68"/>
+<area shape="poly" title=" " alt="" coords="464,39,458,36,444,33,431,35,424,40,422,46,426,56,421,53,417,46,420,37,429,30,444,28,460,31,469,40"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,55,364,81"/>
+<area shape="poly" title=" " alt="" coords="395,68,365,71,365,65,400,68"/>
+<area shape="poly" title=" " alt="" coords="329,39,322,36,308,33,294,35,287,40,285,46,288,55,284,53,279,46,282,37,292,30,308,28,324,31,334,40"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,55,203,81"/>
+<area shape="poly" title=" " alt="" coords="233,68,203,71,203,65,238,68"/>
+<area shape="poly" title=" " alt="" coords="172,39,166,36,153,33,141,35,134,40,133,46,136,55,131,53,127,46,130,37,139,30,153,28,168,31,177,40"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,55,55,81"/>
+<area shape="poly" title=" " alt="" coords="85,69,55,71,55,65,90,67"/>
+<area shape="poly" title=" " alt="" coords="49,40,43,36,30,33,18,35,11,40,10,46,13,54,8,55,4,46,7,37,16,30,30,28,45,31,54,39"/>
 </map>
 </div>
 
@@ -683,32 +842,52 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00014">14</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00013">13</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00134">proto_status_pack()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/de3/protocol_8c_source.html#l00013">put_u16()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a>, <a class="el" href="../../dc/de3/protocol_8c_source.html#l00133">proto_status_pack()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00013">put_u16()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_cgraph" id="adc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,73,56"/>
+<area shape="poly" title=" " alt="" coords="26,28,25,12,30,5,39,3,48,5,53,14,48,14,45,10,39,8,33,10,30,14,31,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_icgraph" id="adc/de3/protocol_8c_a4c24c04a1ac03701bc882d51e0e02468_icgraph">
-<area shape="rect" title=" " alt="" coords="952,59,1026,86"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="780,32,889,60"/>
-<area shape="poly" title=" " alt="" coords="935,64,889,58,890,53,940,64"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a15e16ce2322f9e627fd6914e57936492" title=" " alt="" coords="764,84,904,112"/>
-<area shape="poly" title=" " alt="" coords="940,81,905,89,904,84,934,81"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="618,32,716,60"/>
-<area shape="poly" title=" " alt="" coords="761,46,717,48,717,43,767,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,5,375,33"/>
-<area shape="poly" title=" " alt="" coords="599,42,375,25,375,20,604,40"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,57,570,85"/>
-<area shape="poly" title=" " alt="" coords="605,56,571,64,570,58,599,56"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="264,30,220,39,219,34,270,28"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,47,61,48,59,43,94,44"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,57,390,85"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,74,390,69,425,71"/>
-<area shape="poly" title=" " alt="" coords="249,60,219,57,219,52,255,59"/>
+<area shape="rect" title=" " alt="" coords="891,104,959,131"/>
+<area shape="poly" title=" " alt="" coords="948,88,941,85,925,83,910,85,902,89,900,95,904,105,900,102,895,95,898,86,908,80,925,77,943,80,953,89"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="730,67,829,93"/>
+<area shape="poly" title=" " alt="" coords="874,105,829,95,830,90,879,105"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a15e16ce2322f9e627fd6914e57936492" title=" " alt="" coords="715,141,843,168"/>
+<area shape="poly" title=" " alt="" coords="879,129,834,143,834,138,874,130"/>
+<area shape="poly" title=" " alt="" coords="802,51,795,48,779,45,764,47,756,52,755,58,758,67,754,65,749,58,752,48,763,42,779,40,797,43,808,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="578,67,667,93"/>
+<area shape="poly" title=" " alt="" coords="711,80,668,83,667,77,716,80"/>
+<area shape="poly" title=" " alt="" coords="646,51,639,48,622,45,607,47,599,52,597,57,601,67,596,65,591,58,595,48,605,42,622,40,641,43,652,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,29,350,56"/>
+<area shape="poly" title=" " alt="" coords="560,72,529,71,350,50,350,45,530,65,565,72"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,94,528,106,527,101,560,95"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,30,281,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="248,57,204,70,203,65,253,55"/>
+<area shape="poly" title=" " alt="" coords="172,51,166,48,153,45,141,47,134,52,133,58,136,67,131,66,127,58,130,49,139,42,153,40,168,43,177,51"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,83,54,77,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="495,88,488,85,471,83,456,85,447,89,445,95,449,105,445,102,440,95,443,86,454,80,471,77,489,80,500,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,104,364,131"/>
+<area shape="poly" title=" " alt="" coords="394,118,365,120,364,115,400,117"/>
+<area shape="poly" title=" " alt="" coords="233,100,203,95,203,89,238,100"/>
+<area shape="poly" title=" " alt="" coords="332,88,325,85,308,83,292,85,283,89,281,95,286,105,281,103,276,95,279,86,290,80,308,77,326,80,338,89"/>
+<area shape="poly" title=" " alt="" coords="802,125,795,122,779,120,764,122,756,126,755,132,758,142,754,140,749,133,752,123,763,117,779,115,797,117,808,127"/>
 </map>
 </div>
 
@@ -741,30 +920,49 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00020">20</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
+<p class="definition">Definiert in Zeile <a class="el" href="../../dc/de3/protocol_8c_source.html#l00019">19</a> der Datei <a class="el" href="../../dc/de3/protocol_8c_source.html">protocol.c</a>.</p>
 
-<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00077">proto_encode()</a>.</p>
+<p class="reference">Benutzt <a class="el" href="../../dc/de3/protocol_8c_source.html#l00019">put_u32()</a>.</p>
+
+<p class="reference">Wird benutzt von <a class="el" href="../../dc/de3/protocol_8c_source.html#l00076">proto_encode()</a> und <a class="el" href="../../dc/de3/protocol_8c_source.html#l00019">put_u32()</a>.</p>
+<div class="dynheader">
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_cgraph.png" border="0" usemap="#adc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_cgraph" loading="lazy" alt=""/></div>
+<map name="adc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_cgraph" id="adc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,73,56"/>
+<area shape="poly" title=" " alt="" coords="26,28,25,12,30,5,39,3,48,5,53,14,48,14,45,10,39,8,33,10,30,14,31,29"/>
+</map>
+</div>
 <div class="dynheader">
 Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_icgraph.png" border="0" usemap="#adc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_icgraph" loading="lazy" alt=""/></div>
 <map name="adc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_icgraph" id="adc/de3/protocol_8c_a8bbad1b7fce58815a7be2985527db3e2_icgraph">
-<area shape="rect" title=" " alt="" coords="921,32,995,60"/>
-<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="764,32,873,60"/>
-<area shape="poly" title=" " alt="" coords="903,46,874,48,874,43,908,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="618,32,716,60"/>
-<area shape="poly" title=" " alt="" coords="746,46,717,48,716,43,751,46"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="282,5,375,33"/>
-<area shape="poly" title=" " alt="" coords="599,41,375,25,375,20,604,40"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="438,57,570,85"/>
-<area shape="poly" title=" " alt="" coords="605,56,571,64,570,58,599,56"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="108,32,219,60"/>
-<area shape="poly" title=" " alt="" coords="264,30,220,39,219,34,270,29"/>
-<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,32,60,60"/>
-<area shape="poly" title=" " alt="" coords="90,47,61,48,60,43,95,45"/>
-<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="267,57,390,85"/>
-<area shape="poly" title=" " alt="" coords="420,71,391,74,391,69,425,71"/>
-<area shape="poly" title=" " alt="" coords="249,59,219,57,219,52,255,59"/>
+<area shape="rect" title=" " alt="" coords="862,67,930,93"/>
+<area shape="poly" title=" " alt="" coords="917,51,910,48,896,45,883,47,876,52,874,58,877,68,873,65,869,58,872,49,881,42,896,40,912,43,922,52"/>
+<area shape="rect" href="../../dc/de3/protocol_8c.html#a0e86ddc1b63373a28feda355e0276c7b" title=" " alt="" coords="715,67,814,93"/>
+<area shape="poly" title=" " alt="" coords="844,80,815,83,815,77,849,80"/>
+<area shape="poly" title=" " alt="" coords="785,51,779,48,765,45,751,47,744,52,743,58,746,68,741,65,737,58,740,49,750,42,765,40,781,43,790,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a351fa2a1a4798b23f22359f439c80d40" title=" " alt="" coords="578,67,667,93"/>
+<area shape="poly" title=" " alt="" coords="697,80,668,83,667,77,702,80"/>
+<area shape="poly" title=" " alt="" coords="645,51,638,48,622,45,608,47,600,52,598,58,602,67,597,65,593,58,596,48,606,42,622,40,640,43,650,52"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a7adc3cad8712171d3a700d08d4bb4f01" title=" " alt="" coords="266,29,350,56"/>
+<area shape="poly" title=" " alt="" coords="560,72,529,71,350,50,350,45,530,65,565,72"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a422b3457606d9d86d4308685ca292bcb" title=" " alt="" coords="412,104,530,131"/>
+<area shape="poly" title=" " alt="" coords="565,94,528,106,528,101,560,95"/>
+<area shape="poly" title=" " alt="" coords="332,14,325,10,308,8,292,10,283,15,281,20,286,30,281,28,276,21,279,11,290,5,308,3,326,5,338,14"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a37e0ba3f2ec411cd88f01a3625e2ce5b" title=" " alt="" coords="103,67,203,93"/>
+<area shape="poly" title=" " alt="" coords="248,57,204,70,203,65,253,56"/>
+<area shape="poly" title=" " alt="" coords="172,51,166,48,153,45,141,47,134,52,133,58,136,67,131,65,127,58,130,49,139,42,153,40,168,43,177,52"/>
+<area shape="rect" href="../../d7/d17/main__pi1_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,67,55,93"/>
+<area shape="poly" title=" " alt="" coords="85,82,56,83,54,77,89,78"/>
+<area shape="poly" title=" " alt="" coords="49,52,43,48,30,45,18,47,11,52,10,58,13,66,8,67,4,58,7,49,16,42,30,40,45,43,54,51"/>
+<area shape="poly" title=" " alt="" coords="495,88,488,85,471,83,456,85,447,89,445,95,449,105,445,102,440,95,443,86,454,80,471,77,489,80,500,89"/>
+<area shape="rect" href="../../d5/de6/bt__client_8c.html#a4f8f90f0bbe9ca17b1115acb70641e6d" title=" " alt="" coords="251,104,364,131"/>
+<area shape="poly" title=" " alt="" coords="394,117,365,120,364,115,400,117"/>
+<area shape="poly" title=" " alt="" coords="233,100,203,95,204,89,238,100"/>
+<area shape="poly" title=" " alt="" coords="332,88,325,85,308,83,292,85,283,89,281,95,285,105,281,102,276,95,279,86,290,80,308,77,326,80,338,89"/>
 </map>
 </div>
 
@@ -784,7 +982,7 @@ Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_fdedb0aba14d44ce9d99bc100e026e6a.html">common</a></li><li class="navelem"><a href="../../dc/de3/protocol_8c.html">protocol.c</a></li>
-    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

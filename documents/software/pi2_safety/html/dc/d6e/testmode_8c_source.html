@@ -1,0 +1,351 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pi2 Safety: src/pi2_safety/testmode.c Quellcode</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Pi2 Safety<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Safety- und Security-Demonstrator mit rotierendem Aktor</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Erzeugt von Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "../../",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Suchen" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/d6e/testmode_8c_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Lade ...</div>
+<div class="SRStatus" id="Searching">Suche ...</div>
+<div class="SRStatus" id="NoMatches">Keine Treffer</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">testmode.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../dc/d6e/testmode_8c.html">gehe zur Dokumentation dieser Datei</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * testmode.c - Testmodus von Pi 2 (siehe testmode.h). Wird ausschliesslich</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * vom Hauptprogramm-Thread aufgerufen, nie aus dem Safety-Logik-Thread.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Erstellt mit Unterstuetzung eines Sprachmodells (Claude Code, Claude Fable 5.2</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * und Claude Opus 5.5).</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/dea/testmode_8h.html">testmode.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;inttypes.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;poll.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d4b/hal_8h.html">hal.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="../../d8/d22/names_8h.html">names.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d5e/protocol_8h.html">protocol.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="../../d1/dcf/safety__logic_8h.html">safety_logic.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="../../d1/d9f/sensors_8h.html">sensors.h</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="../../d5/dd4/time__utils_8h.html">time_utils.h</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d49/types_8h.html">types.h</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a9fa897e7b9d0520e860137b7d06ba5ff">   25</a></span><span class="preprocessor">#define CONSOLE_VALUE_MAX 100000</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#ac4d387e869e005e717dc90caa4ed9439">   26</a></span><span class="preprocessor">#define CONSOLE_LINE_LEN  64U</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">   28</a></span><span class="keyword">static</span> FILE *<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a> = NULL;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#aede090cb03cfae30a81000f9d2de7201">   29</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#aede090cb03cfae30a81000f9d2de7201">g_stdin_open</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a86fbc500437fd9ccfe7dc47037d150d7">   30</a></span><span class="keyword">static</span> uint32_t <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a86fbc500437fd9ccfe7dc47037d150d7">g_logged_overruns</a> = 0U;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a5706ae6b287208ee731a365a988243fd">   32</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a5706ae6b287208ee731a365a988243fd">print_console_help</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    (void)printf(<span class="stringliteral">&quot;Testkonsole:\n&quot;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                 <span class="stringliteral">&quot;  d &lt;1|2&gt; &lt;mm&gt;      simulierten Abstand setzen (nur Simulation, 0 = kein Echo)\n&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                 <span class="stringliteral">&quot;  force &lt;1|2&gt; &lt;mm&gt;  Rohmesswert des Sensors ersetzen (TC-01a/b, TC-02)\n&quot;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                 <span class="stringliteral">&quot;  unforce &lt;1|2&gt;     Vorgabe aufheben\n&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>                 <span class="stringliteral">&quot;  block &lt;1|2&gt; &lt;ms&gt;  Sensor-Thread einmalig blockieren (TC-04)\n&quot;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                 <span class="stringliteral">&quot;  run &lt;1|2|3&gt; &lt;s&gt;   Stufe LOW/MEDIUM/HIGH fuer s Sekunden ohne Pi 1 freigeben,\n&quot;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                 <span class="stringliteral">&quot;                    danach Motor AUS (Nachlaufmessung, SAF-10)\n&quot;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                 <span class="stringliteral">&quot;  stop              lokaler Stop/Shutdown\n&quot;</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    (void)fflush(stdout);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>}</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#ae099198799d3d87786daaec62c59f303">   45</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#ae099198799d3d87786daaec62c59f303">handle_console_line</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> *line)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>{</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> cmd[16];</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    uint32_t sensor = 0U;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    int32_t value = 0;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    int32_t fields = sscanf(line, <span class="stringliteral">&quot;%15s %&quot;</span> SCNu32 <span class="stringliteral">&quot; %&quot;</span> SCNd32, cmd, &amp;sensor, &amp;value);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> (fields &gt;= 1) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordtype">bool</span> sensor_ok = (fields &gt;= 2) &amp;&amp; (sensor &gt;= 1U) &amp;&amp; (sensor &lt;= <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a>);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordtype">bool</span> value_ok = (fields &gt;= 3) &amp;&amp; (value &gt;= 0) &amp;&amp; (value &lt;= <a class="code hl_define" href="../../dc/d6e/testmode_8c.html#a9fa897e7b9d0520e860137b7d06ba5ff">CONSOLE_VALUE_MAX</a>);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">if</span> (strcmp(cmd, <span class="stringliteral">&quot;stop&quot;</span>) == 0) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            <a class="code hl_function" href="../../d1/d8c/shared_8c.html#a5c6cdd82e1be9f6853e5c46107bdf5ff">shared_request_stop</a>();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((strcmp(cmd, <span class="stringliteral">&quot;d&quot;</span>) == 0) &amp;&amp; sensor_ok &amp;&amp; value_ok) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a>(sensor - 1U, (uint32_t)value) != 0) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                (void)printf(<span class="stringliteral">&quot;&#39;d&#39; wird nur von der Simulation unterstuetzt\n&quot;</span>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((strcmp(cmd, <span class="stringliteral">&quot;force&quot;</span>) == 0) &amp;&amp; sensor_ok &amp;&amp; value_ok) {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            sensors_test_force(sensor - 1U, value);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((strcmp(cmd, <span class="stringliteral">&quot;unforce&quot;</span>) == 0) &amp;&amp; sensor_ok) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            sensors_test_force(sensor - 1U, -1);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((strcmp(cmd, <span class="stringliteral">&quot;block&quot;</span>) == 0) &amp;&amp; sensor_ok &amp;&amp; value_ok) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            sensors_test_block(sensor - 1U, (uint32_t)value);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((strcmp(cmd, <span class="stringliteral">&quot;run&quot;</span>) == 0) &amp;&amp; (fields &gt;= 3) &amp;&amp; (sensor &gt;= <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a54466dd17fd53b573ab50b64ee5d84af">LEVEL_LOW</a>) &amp;&amp;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                   (sensor &lt;= <a class="code hl_define" href="../../d2/d5e/protocol_8h.html#ae3f3cbd9fc2a6cb553c402bb9b2ea9dc">LEVEL_HIGH</a>) &amp;&amp; (value &gt; 0) &amp;&amp; (value &lt;= <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a870f573a81f7557ec99242ea7f241aff">TEST_RUN_MAX_SECONDS</a>)) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="comment">/* zweites Feld ist hier die Stufe, drittes die Dauer in Sekunden */</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            safety_test_run((uint8_t)sensor, (uint32_t)value * 1000U);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a5706ae6b287208ee731a365a988243fd">print_console_help</a>();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        }</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}</div>
+</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a973155ce1b31c57fa31112322dee98bb">   78</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a973155ce1b31c57fa31112322dee98bb">testmode_begin</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    (void)printf(<span class="stringliteral">&quot;TESTMODUS: Fehlereinspeisung aktiv, nicht fuer den normalen Betrieb\n&quot;</span>);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a5706ae6b287208ee731a365a988243fd">print_console_help</a>();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="comment">/* Ohne Datei laeuft der Test mit Konsolenausgabe weiter. */</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a> = fopen(<a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a48c6f3cb6ddc60a9ce7c50b6feb86545">TESTLOG_FILE</a>, <span class="stringliteral">&quot;w&quot;</span>);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a> == NULL) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Test-Log %s konnte nicht angelegt werden\n&quot;</span>, <a class="code hl_define" href="../../d2/d08/pi2__config_8h.html#a48c6f3cb6ddc60a9ce7c50b6feb86545">TESTLOG_FILE</a>);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        (void)fprintf(<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a>, <span class="stringliteral">&quot;state_since_us,state,error,motor,d1_mm,d2_mm,&quot;</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                                 <span class="stringliteral">&quot;last_valid_msg_us,overruns,max_late_us\n&quot;</span>);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="comment">/* Ungepuffert, damit poll() auf stdin keine bereits gelesenen Zeilen uebersieht. */</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">if</span> (setvbuf(stdin, NULL, _IONBF, 0) == 0) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#aede090cb03cfae30a81000f9d2de7201">g_stdin_open</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Testkonsole nicht verfuegbar\n&quot;</span>);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
+</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a944e073e759b7c94195ed9ff0912cf7e">  100</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a944e073e759b7c94195ed9ff0912cf7e">testmode_wait</a>(uint32_t timeout_ms)</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>{</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#aede090cb03cfae30a81000f9d2de7201">g_stdin_open</a>) {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keyword">struct </span>pollfd pfd = { STDIN_FILENO, POLLIN, 0 };</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">if</span> (poll(&amp;pfd, 1U, (int32_t)timeout_ms) &gt; 0) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <a class="code hl_typedef" href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a> line[<a class="code hl_define" href="../../dc/d6e/testmode_8c.html#ac4d387e869e005e717dc90caa4ed9439">CONSOLE_LINE_LEN</a>];</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            <span class="keywordflow">if</span> (fgets(line, (int32_t)<span class="keyword">sizeof</span>(line), stdin) != NULL) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#ae099198799d3d87786daaec62c59f303">handle_console_line</a>(line);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#aede090cb03cfae30a81000f9d2de7201">g_stdin_open</a> = <span class="keyword">false</span>; <span class="comment">/* Eingabe beendet (z. B. Pipe geschlossen) */</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a>(<a class="code hl_function" href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a>() + ((uint64_t)timeout_ms * <a class="code hl_define" href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a>));</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
+</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a44f17d051a4d9d182697f3a457b98b83">  119</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a44f17d051a4d9d182697f3a457b98b83">testmode_log_row</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state, <span class="keyword">const</span> <a class="code hl_struct" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> *s0,</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                      <span class="keyword">const</span> <a class="code hl_struct" href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a> *s1, <span class="keyword">const</span> <a class="code hl_struct" href="../../db/ddc/structcomm__data__t.html">comm_data_t</a> *comm)</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>{</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">if</span> ((<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a> != NULL) &amp;&amp; (state != NULL) &amp;&amp; (s0 != NULL) &amp;&amp; (s1 != NULL) &amp;&amp; (comm != NULL)) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        (void)fprintf(<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a>,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                      <span class="stringliteral">&quot;%&quot;</span> PRIu64 <span class="stringliteral">&quot;,%s,%s,%s,%&quot;</span> PRIu16 <span class="stringliteral">&quot;,%&quot;</span> PRIu16 <span class="stringliteral">&quot;,%&quot;</span> PRIu64 <span class="stringliteral">&quot;,%&quot;</span> PRIu32 <span class="stringliteral">&quot;,%&quot;</span> PRIu64 <span class="stringliteral">&quot;\n&quot;</span>,</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                      state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a8453c1fb5362213ee232a2d0b8ee8f9e">state_since_us</a>, <a class="code hl_function" href="../../d9/d67/names_8c.html#a7b302e871a31b9a84ef65d490a6159aa">name_state</a>(state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a124ff007d848d82ef54ae61956bf7e96">state</a>), <a class="code hl_function" href="../../d9/d67/names_8c.html#a30dbb626db94972d67b2f6c3d210e531">name_error</a>(state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a7cd54c1095c89f9f088ae579097049c8">error</a>),</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                      <a class="code hl_function" href="../../d9/d67/names_8c.html#a0e612827b2616037ebdbb9c38ca51212">name_level</a>(state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a44d8543b86ec7fb789f24cccfd0d19ad">motor_level</a>),</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                      s0-&gt;<a class="code hl_variable" href="../../d2/d06/structsensor__data__t.html#ab6dd2bff720deedff44d436800b75ad9">valid</a> ? s0-&gt;<a class="code hl_variable" href="../../d2/d06/structsensor__data__t.html#a92c81a85431f3bb8f144495d1ec1825d">distance_mm</a> : (uint16_t)<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a3a2025396b784e58b3af34a1ebf3a100">DIST_INVALID_MM</a>,</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                      s1-&gt;<a class="code hl_variable" href="../../d2/d06/structsensor__data__t.html#ab6dd2bff720deedff44d436800b75ad9">valid</a> ? s1-&gt;<a class="code hl_variable" href="../../d2/d06/structsensor__data__t.html#a92c81a85431f3bb8f144495d1ec1825d">distance_mm</a> : (uint16_t)<a class="code hl_define" href="../../d2/d5e/protocol_8h.html#a3a2025396b784e58b3af34a1ebf3a100">DIST_INVALID_MM</a>,</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                      comm-&gt;<a class="code hl_variable" href="../../db/ddc/structcomm__data__t.html#a4ad80d2c5fa1c8283f14fc3954cd3092">last_valid_us</a>, state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a>, state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a97a6d75940a4260b453fb98757184abb">max_late_us</a>);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        (void)fflush(<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a>);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#a1f4a55ac0690bf21fc804c731c9f2236">  134</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#a1f4a55ac0690bf21fc804c731c9f2236">testmode_overruns_changed</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> *state)</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>{</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordtype">bool</span> changed = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="comment">/* SAF-06: Zyklusueberschreitungen der Safety-Logik melden */</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">if</span> ((state != NULL) &amp;&amp; (state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a> != <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a86fbc500437fd9ccfe7dc47037d150d7">g_logged_overruns</a>)) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a86fbc500437fd9ccfe7dc47037d150d7">g_logged_overruns</a> = state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        (void)printf(<span class="stringliteral">&quot;Safety-Logik: %&quot;</span> PRIu32 <span class="stringliteral">&quot; Zyklusueberschreitung(en), groesste Verspaetung &quot;</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                     <span class="stringliteral">&quot;%&quot;</span> PRIu64 <span class="stringliteral">&quot; us\n&quot;</span>, state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a>, state-&gt;<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a97a6d75940a4260b453fb98757184abb">max_late_us</a>);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        changed = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordflow">return</span> changed;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="../../dc/d6e/testmode_8c.html#afc90f4756e71f564787d26e85dba2e6e">  148</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d6e/testmode_8c.html#afc90f4756e71f564787d26e85dba2e6e">testmode_end</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>{</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_struct" href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a> final_state;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <a class="code hl_function" href="../../d1/d8c/shared_8c.html#afca9c79b735589207892c30d8e711c33">shared_state_read</a>(&amp;final_state);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    (void)printf(<span class="stringliteral">&quot;Safety-Logik: %&quot;</span> PRIu32 <span class="stringliteral">&quot; Zyklen, %&quot;</span> PRIu32 <span class="stringliteral">&quot; Ueberschreitung(en), &quot;</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                 <span class="stringliteral">&quot;groesste Verspaetung %&quot;</span> PRIu64 <span class="stringliteral">&quot; us\n&quot;</span>,</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                 final_state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#ac68a335523946c2ba665e30943acfe31">generation</a>, final_state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a9c4cdf3d8faf11f50f07dd6f29de1369">overruns</a>, final_state.<a class="code hl_variable" href="../../d2/dc1/structsafety__state__t.html#a97a6d75940a4260b453fb98757184abb">max_late_us</a>);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordflow">if</span> ((<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a> != NULL) &amp;&amp; (fclose(<a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a>) != 0)) {</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        (void)fprintf(stderr, <span class="stringliteral">&quot;Warnung: Test-Log nicht vollstaendig geschrieben\n&quot;</span>);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    }</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <a class="code hl_variable" href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a> = NULL;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>}</div>
+</div>
+<div class="ttc" id="ahal_8h_html"><div class="ttname"><a href="../../d8/d4b/hal_8h.html">hal.h</a></div></div>
+<div class="ttc" id="ahal_8h_html_aa69369e8327c1e140f68fd4d15f2aac3"><div class="ttname"><a href="../../d8/d4b/hal_8h.html#aa69369e8327c1e140f68fd4d15f2aac3">hal_test_set_distance_mm</a></div><div class="ttdeci">int32_t hal_test_set_distance_mm(uint32_t idx, uint32_t distance_mm)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d04/hal__pigpio_8c_source.html#l00192">hal_pigpio.c:192</a></div></div>
+<div class="ttc" id="anames_8c_html_a0e612827b2616037ebdbb9c38ca51212"><div class="ttname"><a href="../../d9/d67/names_8c.html#a0e612827b2616037ebdbb9c38ca51212">name_level</a></div><div class="ttdeci">const char_t * name_level(uint8_t level)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d67/names_8c_source.html#l00061">names.c:61</a></div></div>
+<div class="ttc" id="anames_8c_html_a30dbb626db94972d67b2f6c3d210e531"><div class="ttname"><a href="../../d9/d67/names_8c.html#a30dbb626db94972d67b2f6c3d210e531">name_error</a></div><div class="ttdeci">const char_t * name_error(uint8_t error)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d67/names_8c_source.html#l00037">names.c:37</a></div></div>
+<div class="ttc" id="anames_8c_html_a7b302e871a31b9a84ef65d490a6159aa"><div class="ttname"><a href="../../d9/d67/names_8c.html#a7b302e871a31b9a84ef65d490a6159aa">name_state</a></div><div class="ttdeci">const char_t * name_state(uint8_t state)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d67/names_8c_source.html#l00010">names.c:10</a></div></div>
+<div class="ttc" id="anames_8h_html"><div class="ttname"><a href="../../d8/d22/names_8h.html">names.h</a></div></div>
+<div class="ttc" id="api2__config_8h_html"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html">pi2_config.h</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a48c6f3cb6ddc60a9ce7c50b6feb86545"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a48c6f3cb6ddc60a9ce7c50b6feb86545">TESTLOG_FILE</a></div><div class="ttdeci">#define TESTLOG_FILE</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00063">pi2_config.h:63</a></div></div>
+<div class="ttc" id="api2__config_8h_html_a870f573a81f7557ec99242ea7f241aff"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#a870f573a81f7557ec99242ea7f241aff">TEST_RUN_MAX_SECONDS</a></div><div class="ttdeci">#define TEST_RUN_MAX_SECONDS</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00064">pi2_config.h:64</a></div></div>
+<div class="ttc" id="api2__config_8h_html_adb6af7ed8689b3af8abc20736f75d26a"><div class="ttname"><a href="../../d2/d08/pi2__config_8h.html#adb6af7ed8689b3af8abc20736f75d26a">SENSOR_COUNT</a></div><div class="ttdeci">#define SENSOR_COUNT</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d08/pi2__config_8h_source.html#l00011">pi2_config.h:11</a></div></div>
+<div class="ttc" id="aprotocol_8h_html"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html">protocol.h</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_a3a2025396b784e58b3af34a1ebf3a100"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a3a2025396b784e58b3af34a1ebf3a100">DIST_INVALID_MM</a></div><div class="ttdeci">#define DIST_INVALID_MM</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00048">protocol.h:48</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_a54466dd17fd53b573ab50b64ee5d84af"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#a54466dd17fd53b573ab50b64ee5d84af">LEVEL_LOW</a></div><div class="ttdeci">#define LEVEL_LOW</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00031">protocol.h:31</a></div></div>
+<div class="ttc" id="aprotocol_8h_html_ae3f3cbd9fc2a6cb553c402bb9b2ea9dc"><div class="ttname"><a href="../../d2/d5e/protocol_8h.html#ae3f3cbd9fc2a6cb553c402bb9b2ea9dc">LEVEL_HIGH</a></div><div class="ttdeci">#define LEVEL_HIGH</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d5e/protocol_8h_source.html#l00033">protocol.h:33</a></div></div>
+<div class="ttc" id="asafety__logic_8h_html"><div class="ttname"><a href="../../d1/dcf/safety__logic_8h.html">safety_logic.h</a></div></div>
+<div class="ttc" id="asensors_8h_html"><div class="ttname"><a href="../../d1/d9f/sensors_8h.html">sensors.h</a></div></div>
+<div class="ttc" id="ashared_8c_html_a5c6cdd82e1be9f6853e5c46107bdf5ff"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#a5c6cdd82e1be9f6853e5c46107bdf5ff">shared_request_stop</a></div><div class="ttdeci">void shared_request_stop(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00194">shared.c:194</a></div></div>
+<div class="ttc" id="ashared_8c_html_afca9c79b735589207892c30d8e711c33"><div class="ttname"><a href="../../d1/d8c/shared_8c.html#afca9c79b735589207892c30d8e711c33">shared_state_read</a></div><div class="ttdeci">void shared_state_read(safety_state_t *state)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d8c/shared_8c_source.html#l00138">shared.c:138</a></div></div>
+<div class="ttc" id="astructcomm__data__t_html"><div class="ttname"><a href="../../db/ddc/structcomm__data__t.html">comm_data_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00032">shared.h:32</a></div></div>
+<div class="ttc" id="astructcomm__data__t_html_a4ad80d2c5fa1c8283f14fc3954cd3092"><div class="ttname"><a href="../../db/ddc/structcomm__data__t.html#a4ad80d2c5fa1c8283f14fc3954cd3092">comm_data_t::last_valid_us</a></div><div class="ttdeci">uint64_t last_valid_us</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00036">shared.h:36</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html">safety_state_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00040">shared.h:40</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a124ff007d848d82ef54ae61956bf7e96"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a124ff007d848d82ef54ae61956bf7e96">safety_state_t::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00041">shared.h:41</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a44d8543b86ec7fb789f24cccfd0d19ad"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a44d8543b86ec7fb789f24cccfd0d19ad">safety_state_t::motor_level</a></div><div class="ttdeci">uint8_t motor_level</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00043">shared.h:43</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a7cd54c1095c89f9f088ae579097049c8"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a7cd54c1095c89f9f088ae579097049c8">safety_state_t::error</a></div><div class="ttdeci">uint8_t error</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00042">shared.h:42</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a8453c1fb5362213ee232a2d0b8ee8f9e"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a8453c1fb5362213ee232a2d0b8ee8f9e">safety_state_t::state_since_us</a></div><div class="ttdeci">uint64_t state_since_us</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00045">shared.h:45</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a97a6d75940a4260b453fb98757184abb"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a97a6d75940a4260b453fb98757184abb">safety_state_t::max_late_us</a></div><div class="ttdeci">uint64_t max_late_us</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00049">shared.h:49</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_a9c4cdf3d8faf11f50f07dd6f29de1369"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#a9c4cdf3d8faf11f50f07dd6f29de1369">safety_state_t::overruns</a></div><div class="ttdeci">uint32_t overruns</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00048">shared.h:48</a></div></div>
+<div class="ttc" id="astructsafety__state__t_html_ac68a335523946c2ba665e30943acfe31"><div class="ttname"><a href="../../d2/dc1/structsafety__state__t.html#ac68a335523946c2ba665e30943acfe31">safety_state_t::generation</a></div><div class="ttdeci">uint32_t generation</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00046">shared.h:46</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html"><div class="ttname"><a href="../../d2/d06/structsensor__data__t.html">sensor_data_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00024">shared.h:24</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a92c81a85431f3bb8f144495d1ec1825d"><div class="ttname"><a href="../../d2/d06/structsensor__data__t.html#a92c81a85431f3bb8f144495d1ec1825d">sensor_data_t::distance_mm</a></div><div class="ttdeci">uint16_t distance_mm</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00025">shared.h:25</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_ab6dd2bff720deedff44d436800b75ad9"><div class="ttname"><a href="../../d2/d06/structsensor__data__t.html#ab6dd2bff720deedff44d436800b75ad9">sensor_data_t::valid</a></div><div class="ttdeci">bool valid</div><div class="ttdef"><b>Definition</b> <a href="../../da/db4/shared_8h_source.html#l00026">shared.h:26</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a1f4a55ac0690bf21fc804c731c9f2236"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a1f4a55ac0690bf21fc804c731c9f2236">testmode_overruns_changed</a></div><div class="ttdeci">bool testmode_overruns_changed(const safety_state_t *state)</div><div class="ttdef"><b>Definition</b> <a href="#l00134">testmode.c:134</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a2fffeb9bfe16ca19c312383ebe5c6653"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a2fffeb9bfe16ca19c312383ebe5c6653">g_testlog</a></div><div class="ttdeci">static FILE * g_testlog</div><div class="ttdef"><b>Definition</b> <a href="#l00028">testmode.c:28</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a44f17d051a4d9d182697f3a457b98b83"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a44f17d051a4d9d182697f3a457b98b83">testmode_log_row</a></div><div class="ttdeci">void testmode_log_row(const safety_state_t *state, const sensor_data_t *s0, const sensor_data_t *s1, const comm_data_t *comm)</div><div class="ttdef"><b>Definition</b> <a href="#l00119">testmode.c:119</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a5706ae6b287208ee731a365a988243fd"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a5706ae6b287208ee731a365a988243fd">print_console_help</a></div><div class="ttdeci">static void print_console_help(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00032">testmode.c:32</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a86fbc500437fd9ccfe7dc47037d150d7"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a86fbc500437fd9ccfe7dc47037d150d7">g_logged_overruns</a></div><div class="ttdeci">static uint32_t g_logged_overruns</div><div class="ttdef"><b>Definition</b> <a href="#l00030">testmode.c:30</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a944e073e759b7c94195ed9ff0912cf7e"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a944e073e759b7c94195ed9ff0912cf7e">testmode_wait</a></div><div class="ttdeci">void testmode_wait(uint32_t timeout_ms)</div><div class="ttdef"><b>Definition</b> <a href="#l00100">testmode.c:100</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a973155ce1b31c57fa31112322dee98bb"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a973155ce1b31c57fa31112322dee98bb">testmode_begin</a></div><div class="ttdeci">void testmode_begin(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00078">testmode.c:78</a></div></div>
+<div class="ttc" id="atestmode_8c_html_a9fa897e7b9d0520e860137b7d06ba5ff"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#a9fa897e7b9d0520e860137b7d06ba5ff">CONSOLE_VALUE_MAX</a></div><div class="ttdeci">#define CONSOLE_VALUE_MAX</div><div class="ttdef"><b>Definition</b> <a href="#l00025">testmode.c:25</a></div></div>
+<div class="ttc" id="atestmode_8c_html_ac4d387e869e005e717dc90caa4ed9439"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#ac4d387e869e005e717dc90caa4ed9439">CONSOLE_LINE_LEN</a></div><div class="ttdeci">#define CONSOLE_LINE_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00026">testmode.c:26</a></div></div>
+<div class="ttc" id="atestmode_8c_html_ae099198799d3d87786daaec62c59f303"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#ae099198799d3d87786daaec62c59f303">handle_console_line</a></div><div class="ttdeci">static void handle_console_line(const char_t *line)</div><div class="ttdef"><b>Definition</b> <a href="#l00045">testmode.c:45</a></div></div>
+<div class="ttc" id="atestmode_8c_html_aede090cb03cfae30a81000f9d2de7201"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#aede090cb03cfae30a81000f9d2de7201">g_stdin_open</a></div><div class="ttdeci">static bool g_stdin_open</div><div class="ttdef"><b>Definition</b> <a href="#l00029">testmode.c:29</a></div></div>
+<div class="ttc" id="atestmode_8c_html_afc90f4756e71f564787d26e85dba2e6e"><div class="ttname"><a href="../../dc/d6e/testmode_8c.html#afc90f4756e71f564787d26e85dba2e6e">testmode_end</a></div><div class="ttdeci">void testmode_end(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00148">testmode.c:148</a></div></div>
+<div class="ttc" id="atestmode_8h_html"><div class="ttname"><a href="../../da/dea/testmode_8h.html">testmode.h</a></div></div>
+<div class="ttc" id="atime__utils_8c_html_a27282b6455f997c30e5de4c113d200af"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a27282b6455f997c30e5de4c113d200af">time_now_us</a></div><div class="ttdeci">uint64_t time_now_us(void)</div><div class="ttdef"><b>Definition</b> <a href="../../da/d6e/time__utils_8c_source.html#l00012">time_utils.c:12</a></div></div>
+<div class="ttc" id="atime__utils_8c_html_a95dae4686123ee026a0234409a940612"><div class="ttname"><a href="../../da/d6e/time__utils_8c.html#a95dae4686123ee026a0234409a940612">time_sleep_until_us</a></div><div class="ttdeci">void time_sleep_until_us(uint64_t deadline_us)</div><div class="ttdef"><b>Definition</b> <a href="../../da/d6e/time__utils_8c_source.html#l00023">time_utils.c:23</a></div></div>
+<div class="ttc" id="atime__utils_8h_html"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html">time_utils.h</a></div></div>
+<div class="ttc" id="atime__utils_8h_html_aca9c747297d1100019a2a745174aa1c6"><div class="ttname"><a href="../../d5/dd4/time__utils_8h.html#aca9c747297d1100019a2a745174aa1c6">TIME_US_PER_MS</a></div><div class="ttdeci">#define TIME_US_PER_MS</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dd4/time__utils_8h_source.html#l00012">time_utils.h:12</a></div></div>
+<div class="ttc" id="atypes_8h_html"><div class="ttname"><a href="../../d9/d49/types_8h.html">types.h</a></div></div>
+<div class="ttc" id="atypes_8h_html_a40bb5262bf908c328fbcfbe5d29d0201"><div class="ttname"><a href="../../d9/d49/types_8h.html#a40bb5262bf908c328fbcfbe5d29d0201">char_t</a></div><div class="ttdeci">char char_t</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00016">types.h:16</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="../../dir_d418ab651db1688bff4d1856e25a3dd7.html">pi2_safety</a></li><li class="navelem"><a href="../../dc/d6e/testmode_8c.html">testmode.c</a></li>
+    <li class="footer">Erzeugt von <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

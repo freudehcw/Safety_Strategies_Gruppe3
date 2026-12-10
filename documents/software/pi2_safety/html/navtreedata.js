@@ -49,10 +49,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d5/d37/hal__sim_8c.html#a799244c4873dd2715df7658ced53f953",
-"dd/db0/structsession__t.html#a028f76f575848ea6e1c6a2eb65340e78"
+"d4/de2/structtransport__cfg__t.html#a410c3f956e3213d774dc570e4c63f577",
+"dc/d33/crypto__utils_8c.html#a46c54d49498edd12d9f7774f51ba4d23"
 ];
 
-var SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';
-var SYNCOFFMSG = 'Klicken um Panelsynchronisation einzuschalten';
-var LISTOFALLMEMBERS = 'Aufstellung aller Elemente';
+const SYNCONMSG = 'Klicken um Panelsynchronisation auszuschalten';
+const SYNCOFFMSG = 'Klicken um Panelsynchronisation einzuschalten';
+const LISTOFALLMEMBERS = 'Aufstellung aller Elemente';

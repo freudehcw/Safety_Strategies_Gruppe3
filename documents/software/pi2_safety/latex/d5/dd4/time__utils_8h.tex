@@ -1,16 +1,14 @@
-\doxysection{src/common/time\+\_\+utils.h-\/\+Dateireferenz}
+\doxysection{src/\+common/\+time\+\_\+utils.h-\/\+Dateireferenz}
 \hypertarget{time__utils_8h}{}\label{time__utils_8h}\index{src/common/time\_utils.h@{src/common/time\_utils.h}}
-{\ttfamily \#include $<$stdint.\+h$>$}\newline
-Include-\/\+Abhängigkeitsdiagramm für time\+\_\+utils.\+h\+:
-\nopagebreak
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+Include-\/\+Abhängigkeitsdiagramm für time\+\_\+utils.\+h:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=217pt]{dc/dde/time__utils_8h__incl}
+\includegraphics[width=203pt]{dc/dde/time__utils_8h__incl}
 \end{center}
 \end{figure}
-Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
-\nopagebreak
+Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -20,39 +18,39 @@ Dieser Graph zeigt, welche Datei direkt oder indirekt diese Datei enthält\+:
 \doxysubsubsection*{Makrodefinitionen}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}~((uint64\+\_\+t)1000U)
+\+\#define \doxymbox{\hyperlink{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}{TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS}}~((uint64\+\_\+t)1000U)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funktionen}
 \begin{DoxyCompactItemize}
 \item 
-uint64\+\_\+t \mbox{\hyperlink{time__utils_8h_a27282b6455f997c30e5de4c113d200af}{time\+\_\+now\+\_\+us}} (void)
+uint64\+\_\+t \doxymbox{\hyperlink{time__utils_8h_a27282b6455f997c30e5de4c113d200af}{time\+\_\+now\+\_\+us}} (void)
 \item 
-void \mbox{\hyperlink{time__utils_8h_a95dae4686123ee026a0234409a940612}{time\+\_\+sleep\+\_\+until\+\_\+us}} (uint64\+\_\+t deadline\+\_\+us)
+void \doxymbox{\hyperlink{time__utils_8h_a95dae4686123ee026a0234409a940612}{time\+\_\+sleep\+\_\+until\+\_\+us}} (uint64\+\_\+t deadline\+\_\+us)
 \item 
-uint64\+\_\+t \mbox{\hyperlink{time__utils_8h_abe384e7d55aec1fe1443299339b17212}{time\+\_\+age\+\_\+us}} (uint64\+\_\+t now\+\_\+us, uint64\+\_\+t timestamp\+\_\+us)
+uint64\+\_\+t \doxymbox{\hyperlink{time__utils_8h_abe384e7d55aec1fe1443299339b17212}{time\+\_\+age\+\_\+us}} (uint64\+\_\+t now\+\_\+us, uint64\+\_\+t timestamp\+\_\+us)
 \end{DoxyCompactItemize}
 
 
-\label{doc-define-members}
+\label{time__utils_8h_doc-define-members}
 \Hypertarget{time__utils_8h_doc-define-members}
 \doxysubsection{Makro-\/\+Dokumentation}
 \Hypertarget{time__utils_8h_aca9c747297d1100019a2a745174aa1c6}\index{time\_utils.h@{time\_utils.h}!TIME\_US\_PER\_MS@{TIME\_US\_PER\_MS}}
 \index{TIME\_US\_PER\_MS@{TIME\_US\_PER\_MS}!time\_utils.h@{time\_utils.h}}
 \doxysubsubsection{\texorpdfstring{TIME\_US\_PER\_MS}{TIME\_US\_PER\_MS}}
 {\footnotesize\ttfamily \label{time__utils_8h_aca9c747297d1100019a2a745174aa1c6} 
-\#define TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS~((uint64\+\_\+t)1000U)}
+\+\#define TIME\+\_\+\+US\+\_\+\+PER\+\_\+\+MS~((uint64\+\_\+t)1000U)}
 
 
 
-Definiert in Zeile \mbox{\hyperlink{time__utils_8h_source_l00013}{13}} der Datei \mbox{\hyperlink{time__utils_8h_source}{time\+\_\+utils.\+h}}.
+Definiert in Zeile \doxymbox{\hyperlink{time__utils_8h_source_l00012}{12}} der Datei \doxymbox{\hyperlink{time__utils_8h_source}{time\+\_\+utils.\+h}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{main__pi2_8c_source_l00124}{log\+\_\+state()}}, \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}, \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}, \mbox{\hyperlink{bt__server_8c_source_l00270}{receive\+\_\+timeout\+\_\+ms()}}, \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}, \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}, \mbox{\hyperlink{bt__server_8c_source_l00332}{send\+\_\+periodic\+\_\+status()}}, \mbox{\hyperlink{sensors_8c_source_l00036}{sensor\+\_\+check\+\_\+sample()}}, \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}, \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}}, \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}} und \mbox{\hyperlink{main__pi2_8c_source_l00468}{wait\+\_\+one\+\_\+round()}}.
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00101}{log\+\_\+state()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}, \doxymbox{\hyperlink{motor_8c_source_l00074}{motor\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00337}{receive\+\_\+timeout\+\_\+ms()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00394}{send\+\_\+periodic\+\_\+status()}}, \doxymbox{\hyperlink{sensors_8c_source_l00038}{sensor\+\_\+check\+\_\+sample()}}, \doxymbox{\hyperlink{sensors_8c_source_l00077}{sensor\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{start\+\_\+all\+\_\+threads()}}, \doxymbox{\hyperlink{testmode_8c_source_l00100}{testmode\+\_\+wait()}}, \doxymbox{\hyperlink{transport_8c_source_l00347}{transport\+\_\+send()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
 
 
 
-\label{doc-func-members}
+\label{time__utils_8h_doc-func-members}
 \Hypertarget{time__utils_8h_doc-func-members}
 \doxysubsection{Dokumentation der Funktionen}
 \Hypertarget{time__utils_8h_abe384e7d55aec1fe1443299339b17212}\index{time\_utils.h@{time\_utils.h}!time\_age\_us@{time\_age\_us}}
@@ -63,14 +61,24 @@ uint64\+\_\+t time\+\_\+age\+\_\+us (\begin{DoxyParamCaption}\item[{uint64\+\_\+
 
 
 
-Definiert in Zeile \mbox{\hyperlink{time__utils_8c_source_l00037}{37}} der Datei \mbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{time__utils_8c_source_l00036}{36}} der Datei \doxymbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}, \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}} und \mbox{\hyperlink{safety__logic_8c_source_l00091}{safety\+\_\+evaluate()}}.
+Benutzt \doxymbox{\hyperlink{time__utils_8c_source_l00036}{time\+\_\+age\+\_\+us()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}, \doxymbox{\hyperlink{motor_8c_source_l00074}{motor\+\_\+thread()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00090}{safety\+\_\+evaluate()}} und \doxymbox{\hyperlink{time__utils_8c_source_l00036}{time\+\_\+age\+\_\+us()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=152pt]{d5/dd4/time__utils_8h_abe384e7d55aec1fe1443299339b17212_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -85,14 +93,24 @@ uint64\+\_\+t time\+\_\+now\+\_\+us (\begin{DoxyParamCaption}\item[{void}]{}{}\e
 
 
 
-Definiert in Zeile \mbox{\hyperlink{time__utils_8c_source_l00013}{13}} der Datei \mbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{time__utils_8c_source_l00012}{12}} der Datei \doxymbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{bt__server_8c_source_l00247}{accept\+\_\+connection()}}, \mbox{\hyperlink{bt__server_8c_source_l00162}{handle\+\_\+frame()}}, \mbox{\hyperlink{bt__server_8c_source_l00291}{handle\+\_\+shutdown()}}, \mbox{\hyperlink{main__pi2_8c_source_l00494}{main\+\_\+loop\+\_\+round()}}, \mbox{\hyperlink{motor_8c_source_l00073}{motor\+\_\+thread()}}, \mbox{\hyperlink{bt__server_8c_source_l00270}{receive\+\_\+timeout\+\_\+ms()}}, \mbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}, \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}, \mbox{\hyperlink{bt__server_8c_source_l00332}{send\+\_\+periodic\+\_\+status()}}, \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}}, \mbox{\hyperlink{main__pi2_8c_source_l00420}{start\+\_\+all\+\_\+threads()}}, \mbox{\hyperlink{transport_8c_source_l00323}{transport\+\_\+send()}} und \mbox{\hyperlink{main__pi2_8c_source_l00468}{wait\+\_\+one\+\_\+round()}}.
+Benutzt \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00311}{accept\+\_\+connection()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00270}{check\+\_\+link\+\_\+timeouts()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00170}{handle\+\_\+frame()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00358}{handle\+\_\+shutdown()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00389}{main\+\_\+loop\+\_\+round()}}, \doxymbox{\hyperlink{motor_8c_source_l00074}{motor\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00223}{receive\+\_\+data()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00337}{receive\+\_\+timeout\+\_\+ms()}}, \doxymbox{\hyperlink{motor_8c_source_l00037}{report\+\_\+status()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}, \doxymbox{\hyperlink{bt__server_8c_source_l00394}{send\+\_\+periodic\+\_\+status()}}, \doxymbox{\hyperlink{sensors_8c_source_l00077}{sensor\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00333}{start\+\_\+all\+\_\+threads()}}, \doxymbox{\hyperlink{testmode_8c_source_l00100}{testmode\+\_\+wait()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00012}{time\+\_\+now\+\_\+us()}}, \doxymbox{\hyperlink{transport_8c_source_l00347}{transport\+\_\+send()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{d5/dd4/time__utils_8h_a27282b6455f997c30e5de4c113d200af_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -107,14 +125,24 @@ void time\+\_\+sleep\+\_\+until\+\_\+us (\begin{DoxyParamCaption}\item[{uint64\+
 
 
 
-Definiert in Zeile \mbox{\hyperlink{time__utils_8c_source_l00024}{24}} der Datei \mbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
+Definiert in Zeile \doxymbox{\hyperlink{time__utils_8c_source_l00023}{23}} der Datei \doxymbox{\hyperlink{time__utils_8c_source}{time\+\_\+utils.\+c}}.
 
 
 
-Wird benutzt von \mbox{\hyperlink{safety__logic_8c_source_l00177}{safety\+\_\+thread()}}, \mbox{\hyperlink{sensors_8c_source_l00075}{sensor\+\_\+thread()}}, \mbox{\hyperlink{main__pi2_8c_source_l00573}{shutdown\+\_\+system()}} und \mbox{\hyperlink{main__pi2_8c_source_l00468}{wait\+\_\+one\+\_\+round()}}.
+Benutzt \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}}.
 
-Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird\+:
-\nopagebreak
+
+
+Wird benutzt von \doxymbox{\hyperlink{bt__server_8c_source_l00407}{bt\+\_\+server\+\_\+thread()}}, \doxymbox{\hyperlink{safety__logic_8c_source_l00176}{safety\+\_\+thread()}}, \doxymbox{\hyperlink{sensors_8c_source_l00077}{sensor\+\_\+thread()}}, \doxymbox{\hyperlink{main__pi2_8c_source_l00438}{shutdown\+\_\+system()}}, \doxymbox{\hyperlink{testmode_8c_source_l00100}{testmode\+\_\+wait()}}, \doxymbox{\hyperlink{time__utils_8c_source_l00023}{time\+\_\+sleep\+\_\+until\+\_\+us()}} und \doxymbox{\hyperlink{main__pi2_8c_source_l00377}{wait\+\_\+one\+\_\+round()}}.
+
+Hier ist ein Graph, der zeigt, was diese Funktion aufruft:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=182pt]{d5/dd4/time__utils_8h_a95dae4686123ee026a0234409a940612_cgraph}
+\end{center}
+\end{figure}
+Hier ist ein Graph der zeigt, wo diese Funktion aufgerufen wird:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
